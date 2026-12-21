@@ -30,7 +30,7 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 - Une source sans rien d’installé reste désactivée et s’active d’elle-même dès qu’un élément apparaît.
 
 ## Réglages
-- **{{Style}}** : sept apparences pour les fenêtres de Stackvane. **{{Native}}** (par défaut) suit le mode clair ou sombre et la couleur d’accentuation du Mac, comme le Finder.
+- **{{Style}}** : neuf apparences pour les fenêtres de Stackvane. **{{Native}}** (par défaut) suit le mode clair ou sombre et la couleur d’accentuation du Mac, comme le Finder.
 - **{{General}}** : langue, ouverture à la connexion et assistant des autorisations.
 - **{{Update Checks}}** : fréquence, vérification au démarrage, notifications, installation automatique des petites mises à jour des outils de développement (désactivée par défaut), dépendances Homebrew et synchronisation des recettes communautaires.
 - **{{Sources}}** : désactivez une source pour la retirer de la liste, du nombre de mises à jour et du voyant.

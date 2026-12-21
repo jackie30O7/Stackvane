@@ -30,7 +30,7 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 - Eine Quelle ohne installierte Objekte bleibt aus und schaltet sich ein, sobald etwas auftaucht.
 
 ## Einstellungen
-- **{{Style}}**: sieben Looks für die Fenster von Stackvane. **{{Native}}** (Standard) folgt wie der Finder dem hellen oder dunklen Modus und der Akzentfarbe deines Mac.
+- **{{Style}}**: neun Looks für die Fenster von Stackvane. **{{Native}}** (Standard) folgt wie der Finder dem hellen oder dunklen Modus und der Akzentfarbe deines Mac.
 - **{{General}}**: Sprache, beim Anmelden starten und der Berechtigungsassistent.
 - **{{Update Checks}}**: wie oft geprüft wird, beim Start prüfen, Mitteilungen, automatische kleine Updates für Entwicklerwerkzeuge (standardmäßig aus), Homebrew-Abhängigkeiten und Synchronisation der Community-Rezepte.
 - **{{Sources}}**: Schalte eine Quelle aus, um sie aus der Liste, der Update-Anzahl und dem Menüleisten-Licht zu entfernen.

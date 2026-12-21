@@ -30,7 +30,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 - Nguồn chưa có gì được cài sẽ tắt, và tự bật khi có mục xuất hiện.
 
 ## Cài đặt
-- **{{Style}}**: bảy giao diện cho cửa sổ Stackvane. **{{Native}}** (mặc định) theo chế độ sáng hoặc tối và màu nhấn của Mac, giống Finder.
+- **{{Style}}**: chín giao diện cho cửa sổ Stackvane. **{{Native}}** (mặc định) theo chế độ sáng hoặc tối và màu nhấn của Mac, giống Finder.
 - **{{General}}**: ngôn ngữ, mở khi đăng nhập và trình hướng dẫn quyền.
 - **{{Update Checks}}**: tần suất kiểm tra, kiểm tra khi mở, thông báo, tự cài bản cập nhật nhỏ cho công cụ lập trình (mặc định tắt), gói phụ thuộc của Homebrew và đồng bộ công thức cộng đồng.
 - **{{Sources}}**: tắt một nguồn để ẩn nó khỏi danh sách, số bản cập nhật và đèn.

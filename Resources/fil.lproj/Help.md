@@ -30,7 +30,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 - Nananatiling naka-off ang pinagmulang walang naka-install, at kusang bumubukas kapag may lumitaw.
 
 ## Mga setting
-- **Estilo**: pitong hitsura para sa mga window ng Stackvane. Ang **Native** (default) ay sumusunod sa light o dark mode at accent color ng Mac, gaya ng Finder.
+- **Estilo**: siyam hitsura para sa mga window ng Stackvane. Ang **Native** (default) ay sumusunod sa light o dark mode at accent color ng Mac, gaya ng Finder.
 - **Pangkalahatan**: wika, buksan sa pag-log in, at ang permission wizard.
 - **Pagsusuri ng Update**: gaano kadalas titingin, tumingin sa pagbukas, mga notification, awtomatikong pag-install ng maliliit na update ng mga developer tool (naka-off bilang default), mga dependency ng Homebrew, at pag-sync ng mga recipe ng komunidad.
 - **Mga Source**: i-off ang isang pinagmulan para alisin ito sa listahan, sa bilang ng update at sa ilaw.

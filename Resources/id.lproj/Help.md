@@ -30,7 +30,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 - Sumber yang belum berisi apa pun tetap mati, dan menyala sendiri begitu ada item.
 
 ## Pengaturan
-- **Gaya**: tujuh tampilan untuk jendela Stackvane. **Bawaan** (bawaan) mengikuti mode terang atau gelap dan warna aksen Mac, seperti Finder.
+- **Gaya**: sembilan tampilan untuk jendela Stackvane. **Bawaan** (bawaan) mengikuti mode terang atau gelap dan warna aksen Mac, seperti Finder.
 - **Umum**: bahasa, buka saat masuk, dan asisten izin.
 - **Pemeriksaan Pembaruan**: seberapa sering memeriksa, periksa saat dibuka, notifikasi, pasang otomatis pembaruan kecil alat pengembang (mati secara bawaan), dependensi Homebrew, dan sinkronisasi resep komunitas.
 - **Sumber**: matikan sumber untuk menyembunyikannya dari daftar, jumlah pembaruan, dan lampu.

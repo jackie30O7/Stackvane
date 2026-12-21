@@ -148,4 +148,4 @@ Stackvane 會讀 OpenUpdater（MIT）的社群食譜，用 bundle ID 對應「�
 
 ### 介面風格
 
-「設定 › 介面風格」有七種：原生（預設，像 Finder 一樣跟著系統的淺色／深色模式和強調色）、電光藍潮（原本的科技風）、赤紅核心、櫻花汽水、棉花糖天空、黑曜石、帕德嫩。顏色都定義在 `Sources/Theme.swift` 的 `Palette`，介面元件一律用 `Theme.xxx` 取色，換風格時 `.themed()` 會讓視窗整個重畫（存在 `uiStyle`）。測試：`open stackvane://style/obsidian`。
+「設定 › 介面風格」有九種：原生（預設，像 Finder 一樣跟著系統的淺色／深色模式和強調色）、電光藍潮（原本的科技風）、赤紅核心、櫻花汽水、棉花糖天空、黑曜石、帕德嫩、抹茶拿鐵、夕陽公路。顏色都定義在 `Sources/Theme.swift` 的 `Palette`，介面元件一律用 `Theme.xxx` 取色，換風格時 `.themed()` 會讓視窗整個重畫（存在 `uiStyle`）。測試：`open stackvane://style/obsidian`。

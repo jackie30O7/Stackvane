@@ -30,7 +30,7 @@ Stackvane vive nella barra dei menu. Elenca tutte le app e i pacchetti del tuo M
 - Un’origine senza nulla di installato resta spenta e si accende da sola quando compare qualcosa.
 
 ## Impostazioni
-- **{{Style}}**: sette aspetti per le finestre di Stackvane. **{{Native}}** (predefinito) segue la modalità chiara o scura e il colore di accento del Mac, come il Finder.
+- **{{Style}}**: nove aspetti per le finestre di Stackvane. **{{Native}}** (predefinito) segue la modalità chiara o scura e il colore di accento del Mac, come il Finder.
 - **{{General}}**: lingua, avvio al login e assistente dei permessi.
 - **{{Update Checks}}**: frequenza dei controlli, controllo all’avvio, notifiche, installazione automatica degli aggiornamenti minori degli strumenti di sviluppo (disattivata di default), dipendenze di Homebrew e sincronizzazione delle ricette della community.
 - **{{Sources}}**: disattiva un’origine per toglierla dall’elenco, dal numero di aggiornamenti e dalla luce.

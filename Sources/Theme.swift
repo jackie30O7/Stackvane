@@ -3,7 +3,7 @@ import AppKit
 
 /// 介面風格。預設「原生」：跟 Finder 一樣，顏色跟著系統的淺色／深色模式和強調色。
 enum UIStyle: String, CaseIterable, Identifiable {
-    case native, cyberTide, crimsonCore, sakuraSoda, cottonSky, obsidian, parthenon
+    case native, cyberTide, crimsonCore, sakuraSoda, cottonSky, obsidian, parthenon, matchaLatte, sunsetDrive
     var id: String { rawValue }
 
     var title: String {
@@ -15,6 +15,8 @@ enum UIStyle: String, CaseIterable, Identifiable {
         case .cottonSky: L("Cotton Sky")
         case .obsidian: L("Obsidian")
         case .parthenon: L("Parthenon")
+        case .matchaLatte: L("Matcha Latte")
+        case .sunsetDrive: L("Sunset Drive")
         }
     }
 
@@ -27,6 +29,8 @@ enum UIStyle: String, CaseIterable, Identifiable {
         case .cottonSky: .cottonSky
         case .obsidian: .obsidian
         case .parthenon: .parthenon
+        case .matchaLatte: .matchaLatte
+        case .sunsetDrive: .sunsetDrive
         }
     }
 }
@@ -40,6 +44,7 @@ struct Palette {
     var glow: Double = 0        // 光暈、發光的強度（0 = 不發光）
     var radius: CGFloat = 12    // 面板圓角
     var design: Font.Design = .default   // 數字用的字型
+    var sun: Color? = nil       // 底部的夕陽光暈
 
     var scheme: ColorScheme? { mode == .system ? nil : mode == .dark ? .dark : .light }
     var appearance: NSAppearance? {
@@ -108,6 +113,23 @@ struct Palette {
         accent: c(0.12, 0.36, 0.62), green: c(0.30, 0.52, 0.32), red: c(0.70, 0.26, 0.20), orange: c(0.74, 0.55, 0.18),
         purple: c(0.45, 0.30, 0.52), blue: c(0.20, 0.45, 0.70), onAccent: .white,
         well: c(1, 1, 1, 0.70), stripe: c(0.72, 0.60, 0.38, 0.05), radius: 6, design: .serif)
+
+    /// 抹茶拿鐵：奶油白底、抹茶綠、圓潤字體，溫暖療癒
+    static let matchaLatte = Palette(
+        mode: .light, bg: c(0.925, 0.945, 0.885), bg2: c(0.985, 0.980, 0.950), panel: c(1, 1, 0.98, 0.80),
+        line: c(0.42, 0.58, 0.32, 0.26), text: c(0.20, 0.26, 0.16), dim: c(0.47, 0.52, 0.42),
+        accent: c(0.40, 0.60, 0.30), green: c(0.22, 0.58, 0.50), red: c(0.80, 0.36, 0.30), orange: c(0.82, 0.56, 0.24),
+        purple: c(0.56, 0.44, 0.66), blue: c(0.34, 0.54, 0.68), onAccent: .white,
+        well: c(1, 1, 0.97, 0.75), stripe: c(0.42, 0.58, 0.32, 0.05), glow: 0.3, radius: 14, design: .rounded)
+
+    /// 夕陽公路：80 年代復古合成波，深紫夜空、桃紅霓虹、底部夕陽
+    static let sunsetDrive = Palette(
+        mode: .dark, bg: c(0.075, 0.035, 0.140), bg2: c(0.150, 0.060, 0.230), panel: c(0.160, 0.075, 0.250, 0.82),
+        line: c(1.0, 0.42, 0.78, 0.18), text: c(1.0, 0.94, 0.98), dim: c(0.74, 0.62, 0.84),
+        accent: c(1.0, 0.40, 0.76), green: c(0.30, 0.95, 0.75), red: c(1.0, 0.38, 0.42), orange: c(1.0, 0.66, 0.30),
+        purple: c(0.62, 0.50, 1.0), blue: c(0.35, 0.85, 1.0), onAccent: c(0.10, 0.03, 0.16),
+        well: c(0, 0, 0, 0.32), stripe: c(1, 1, 1, 0.025), grid: true, glow: 1, design: .monospaced,
+        sun: c(1.0, 0.55, 0.30))
 }
 
 /// 目前用的風格；改了之後所有視窗重畫
@@ -186,6 +208,9 @@ struct TechBackground: View {
                     while y < size.height { p.move(to: CGPoint(x: 0, y: y)); p.addLine(to: CGPoint(x: size.width, y: y)); y += step }
                     ctx.stroke(p, with: .color(Theme.cyan.opacity(0.035)), lineWidth: 1)
                 }
+            }
+            if let sun = Theme.palette.sun {
+                RadialGradient(colors: [sun.opacity(0.22), Theme.cyan.opacity(0.08), .clear], center: .bottom, startRadius: 0, endRadius: 520)
             }
             if Theme.glow > 0 {
                 RadialGradient(colors: [Theme.cyan.opacity(0.10 * Theme.glow), .clear], center: .topLeading, startRadius: 0, endRadius: 600)

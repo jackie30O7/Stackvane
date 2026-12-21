@@ -30,7 +30,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 - Hiçbir şey kurulu olmayan bir kaynak kapalı kalır, bir şey belirince kendiliğinden açılır.
 
 ## Ayarlar
-- **Stil**: Stackvane pencereleri için yedi görünüm. Varsayılan **Yerel**, Finder gibi Mac’in açık veya koyu modunu ve vurgu rengini izler.
+- **Stil**: Stackvane pencereleri için dokuz görünüm. Varsayılan **Yerel**, Finder gibi Mac’in açık veya koyu modunu ve vurgu rengini izler.
 - **Genel**: dil, oturum açılınca başlatma ve izin sihirbazı.
 - **Güncelleme Denetimi**: ne sıklıkla denetleneceği, açılışta denetleme, bildirimler, geliştirici araçlarının küçük güncellemelerini otomatik yükleme (varsayılan olarak kapalı), Homebrew bağımlılıkları ve topluluk tariflerinin eşzamanlanması.
 - **Kaynaklar**: bir kaynağı kapatarak listeden, güncelleme sayısından ve ışıktan çıkarın.

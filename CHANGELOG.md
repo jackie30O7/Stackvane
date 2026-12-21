@@ -2,6 +2,9 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.29.0
+- Two more styles: Matcha Latte (cream and matcha green) and Sunset Drive (80s retro synthwave).
+
 ## 2.28.1
 - Clicking the menu bar icon again now closes the panel.
 
@@ -79,6 +82,9 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.29.0
+- 再加兩種介面風格：抹茶拿鐵（奶油白配抹茶綠）、夕陽公路（80 年代復古合成波）。
 
 ## 2.28.1
 - 再點一次選單列圖示會關掉面板。
