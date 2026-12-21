@@ -7,6 +7,14 @@ final class PanelState: ObservableObject {
     @Published var query = "" { didSet { if query != oldValue { selected = nil } } }
     /// 用上下鍵選到的項目（Item.id）
     @Published var selected: String?
+    /// 每一列在面板裡的位置（SwiftUI 座標，左上為原點），按右鍵時用來找出點到哪一列
+    var rowFrames: [String: CGRect] = [:]
+    /// 清單可見區域，避免點到捲出畫面的列
+    var listFrame: CGRect = .zero
+    func row(at p: CGPoint) -> String? {
+        guard listFrame.contains(p) else { return nil }
+        return items.first { rowFrames[$0.id]?.contains(p) == true }?.id
+    }
 
     var trimmed: String { query.trimmingCharacters(in: .whitespaces) }
     var allUpdates: [Item] { Store.shared.visibleItems.filter(\.hasUpdate).sorted { $0.sortName < $1.sortName } }
@@ -165,6 +173,11 @@ struct MenuPanel: View {
                 }
             }
             .frame(height: min(CGFloat(ups.count) * 44, 286))
+            .background(GeometryReader { g in
+                Color.clear
+                    .onAppear { ps.listFrame = g.frame(in: .global) }
+                    .onChange(of: g.frame(in: .global)) { _, f in ps.listFrame = f }
+            })
             .panel()
         }
     }
@@ -217,12 +230,39 @@ struct MenuPanel: View {
             }
         }
         .contentShape(Rectangle())
+        .background(GeometryReader { g in
+            Color.clear
+                .onAppear { ps.rowFrames[it.id] = g.frame(in: .global) }
+                .onChange(of: g.frame(in: .global)) { _, f in ps.rowFrames[it.id] = f }
+        })
+        .contextMenu { rowMenu(it) }
         // 點一下選取、點兩下更新
         .onTapGesture { ps.selected = it.id }
         .simultaneousGesture(TapGesture(count: 2).onEnded {
             ps.selected = it.id
             _ = ps.activate(close: close)
         })
+    }
+
+    /// 右鍵選單：跟主視窗相同的項目
+    @ViewBuilder private func rowMenu(_ it: Item) -> some View {
+        if it.update != nil {
+            Button(L("Update…")) { Actions.updateFromRow(it, fromPanel: true) }
+            Divider()
+        } else if it.source == .macOS {
+            Button(L("Open Software Update")) { Updater.openSoftwareUpdate(); close() }
+            Divider()
+        }
+        if let p = it.path {
+            Button(L("Show in Finder")) { close(); NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") }
+        }
+        if let h = it.homepage, let u = URL(string: h) {
+            Button(L("Open Website")) { close(); NSWorkspace.shared.open(u) }
+        }
+        Button(L("Copy Name")) {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(it.name, forType: .string)
+        }
     }
 
     private var buttons: some View {
@@ -248,6 +288,8 @@ struct MenuPanel: View {
             Button { close(); AppDelegate.shared.openWindow() } label: { Label(L("Open Stackvane…"), systemImage: "macwindow") }
                 .buttonStyle(NeonButtonStyle(color: Theme.cyan))
             Spacer()
+            Button { close(); AppDelegate.shared.openPermissions() } label: { Image(systemName: "lock.shield") }
+                .buttonStyle(NeonButtonStyle(color: Theme.dim)).help(L("Permissions…"))
             Button { close(); AppDelegate.shared.openSettings() } label: { Image(systemName: "gearshape") }
                 .buttonStyle(NeonButtonStyle(color: Theme.dim)).help(L("Settings…"))
             Button { NSApp.terminate(nil) } label: { Image(systemName: "power") }

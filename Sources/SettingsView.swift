@@ -50,6 +50,7 @@ struct SettingsView: View {
                     Button(L("Relaunch Now")) { Relauncher.relaunch() }
                 }
                 Toggle(L("Launch at login"), isOn: $model.launchAtLogin)
+                Button(L("Permissions…")) { AppDelegate.shared.openPermissions() }
             }
 
             Section(L("Update Checks")) {

@@ -66,8 +66,18 @@ final class PanelController: NSObject, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
         Log.info("panel frame \(panel.frame) screen \(panel.screen?.visibleFrame ?? .zero)")
         // ↑ ↓ 選擇項目、Return 更新選到的項目（游標在搜尋框裡也可以）
-        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .rightMouseDown]) { [weak self] e in
             guard let self, e.window === self.panel else { return e }
+            // 右鍵：先選取滑鼠下的那一列，再交給右鍵選單
+            if e.type == .rightMouseDown {
+                // 視窗座標（左下為原點）換成 SwiftUI 座標（左上為原點）
+                if let v = self.panel.contentView {
+                    let p = v.convert(e.locationInWindow, from: nil)
+                    let top = CGPoint(x: p.x, y: v.isFlipped ? p.y : v.bounds.height - p.y)
+                    if let id = PanelState.shared.row(at: top) { PanelState.shared.selected = id }
+                }
+                return e
+            }
             // 注音等輸入法正在選字時，方向鍵和 Return 交給輸入法
             if let tv = self.panel.firstResponder as? NSTextView, tv.hasMarkedText() { return e }
             if !e.modifierFlags.intersection([.command, .option, .control]).isEmpty { return e }

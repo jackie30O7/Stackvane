@@ -86,6 +86,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var clickMonitor: Any?
     private var window: NSWindow?
     private var settingsWindow: NSWindow?
+    private var permissionsWindow: NSWindow?
+    let permissionsModel = PermissionsModel()
     private let viewState = ViewState()
     private var timer: Timer?
     private var timerHours = -1
@@ -144,6 +146,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setUpMainMenu()
         scheduleTimer()
         store.refresh(checkUpdates: Prefs.checkAtLaunch)
+        // 第一次啟動時打開權限精靈（之後可從設定或面板再打開）
+        if !UserDefaults.standard.bool(forKey: "permissionsWizardShown") {
+            UserDefaults.standard.set(true, forKey: "permissionsWizardShown")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.openPermissions() }
+        }
     }
 
     private func prefsChanged() {
@@ -194,6 +201,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         if u.host == "settings" { openSettings() }
+        if u.host == "permissions" { openPermissions() }
         // stackvane://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
         if u.host == "update", let it = store.items.first(where: { $0.id == String(u.path.dropFirst()) }),
            it.hasUpdate, it.update?.sudo != true {
@@ -213,7 +221,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             return
         }
-        if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : window)?.contentView,
+        if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : u.path == "/permissions" ? permissionsWindow : window)?.contentView,
            let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
             v.cacheDisplay(in: v.bounds, to: rep)
             try? rep.representation(using: .png, properties: [:])?.write(to: Updater.folder.appendingPathComponent("snapshot.png"))
@@ -232,10 +240,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openWindowAction() { openWindow() }
     @objc private func openSettingsAction() { openSettings() }
+    @objc private func openPermissionsAction() { openPermissions() }
 
     /// 有視窗開著時當一般 App（出現在 ⌘Tab 和 Dock），全部關掉就回到只在選單列。
     private func updateActivationPolicy() {
-        let open = [window, settingsWindow].contains { $0?.isVisible == true }
+        let open = [window, settingsWindow, permissionsWindow].contains { $0?.isVisible == true }
         let want: NSApplication.ActivationPolicy = open ? .regular : .accessory
         if NSApp.activationPolicy() != want {
             NSApp.setActivationPolicy(want)
@@ -250,6 +259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appMenu = NSMenu()
         let s = appMenu.addItem(withTitle: L("Settings…"), action: #selector(openSettingsAction), keyEquivalent: ",")
         s.target = self
+        appMenu.addItem(withTitle: L("Permissions…"), action: #selector(openPermissionsAction), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: L("Quit Stackvane"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
@@ -300,6 +310,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window = w
         }
         window?.makeKeyAndOrderFront(nil)
+        updateActivationPolicy()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    /// 權限精靈
+    func openPermissions() {
+        if permissionsWindow == nil {
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 520),
+                             styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
+            w.title = L("Stackvane Permissions")
+            w.titlebarAppearsTransparent = true
+            w.titleVisibility = .hidden
+            w.appearance = NSAppearance(named: .darkAqua)
+            w.backgroundColor = NSColor(red: 0.035, green: 0.05, blue: 0.09, alpha: 1)
+            w.contentViewController = NSHostingController(rootView: PermissionsView(model: permissionsModel, done: { [weak w] in w?.performClose(nil) }))
+            w.isReleasedWhenClosed = false
+            w.center()
+            permissionsWindow = w
+            NotificationCenter.default.publisher(for: NSWindow.willCloseNotification, object: w)
+                .sink { [weak self] _ in self?.permissionsModel.stop() }
+                .store(in: &bag)
+        }
+        permissionsModel.start()
+        permissionsWindow?.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)
     }
