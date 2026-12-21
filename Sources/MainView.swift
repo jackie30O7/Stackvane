@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Filter: Hashable {
-    case all, updates, cantUpdate, source(Source)
+    case all, updates, major, cantUpdate, source(Source)
 }
 
 enum SortOrder: String, CaseIterable {
@@ -36,6 +36,7 @@ final class ViewState: ObservableObject {
         switch filter {
         case .all: if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
         case .updates: list = list.filter(\.hasUpdate)
+        case .major: list = list.filter { $0.hasUpdate && $0.isMajorUpdate }
         case .cantUpdate: list = list.filter { $0.cantUpdateReason != nil }
         case .source(let s):
             list = list.filter { $0.source == s }
@@ -98,6 +99,7 @@ struct MainView: View {
         switch vs.filter {
         case .all: L("All")
         case .updates: L("Updates")
+        case .major: L("Major updates")
         case .cantUpdate: L("Can't update")
         case .source(let s): s.title
         }
@@ -132,7 +134,7 @@ struct MainView: View {
     private var header: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(filterTitle).font(.system(size: 24, weight: .bold))
+                Text(filterTitle).font(.system(size: 24, weight: .bold)).lineLimit(1).fixedSize()
                 Text(L("Showing %@ · %@ updates", visible.count, store.updateCount))
                     .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(1).fixedSize()
             }
@@ -191,21 +193,28 @@ struct MainView: View {
     private var stats: some View {
         let ups = base.filter(\.hasUpdate)
         return HStack(spacing: 12) {
-            StatCard(title: L("Installed"), value: "\(base.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count)",
-                     symbol: "square.stack.3d.up", color: Theme.cyan)
-            StatCard(title: L("Updates"), value: "\(ups.count)", symbol: "arrow.down.circle",
-                     color: ups.isEmpty ? Theme.green : Theme.red)
-            StatCard(title: L("Major updates"), value: "\(ups.filter(\.isMajorUpdate).count)",
-                     symbol: "exclamationmark.triangle", color: Theme.orange)
-            StatCard(title: L("Can't update"), value: "\(base.filter { $0.cantUpdateReason != nil }.count)",
-                     symbol: "nosign", color: Theme.dim)
-                .contentShape(Rectangle())
-                .onTapGesture { vs.filter = .cantUpdate }
+            card(.all, StatCard(title: L("Installed"), value: "\(base.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count)",
+                     symbol: "square.stack.3d.up", color: Theme.cyan))
+            card(.updates, StatCard(title: L("Updates"), value: "\(ups.count)", symbol: "arrow.down.circle",
+                     color: ups.isEmpty ? Theme.green : Theme.red))
+            card(.major, StatCard(title: L("Major updates"), value: "\(ups.filter(\.isMajorUpdate).count)",
+                     symbol: "exclamationmark.triangle", color: Theme.orange))
+            card(.cantUpdate, StatCard(title: L("Can't update"), value: "\(base.filter { $0.cantUpdateReason != nil }.count)",
+                     symbol: "nosign", color: Theme.dim))
                 .help(L("Show the items Stackvane can't update, and why"))
             StatCard(title: L("Last checked"),
                      value: store.checking ? "…" : (store.lastChecked.map { Self.hhmm.string(from: $0) } ?? "—"),
                      symbol: "clock", color: Theme.purple, busy: store.checking || store.loading)
         }
+    }
+
+    /// 可以點的統計卡：點了切換到對應的清單，選中的那張外框亮起來
+    private func card(_ f: Filter, _ c: StatCard) -> some View {
+        Button { vs.filter = f } label: {
+            c.overlay(RoundedRectangle(cornerRadius: 12).stroke(c.color.opacity(vs.filter == f ? 0.9 : 0), lineWidth: 1.5))
+        }
+        .buttonStyle(.plain)
+        .onHover { $0 ? NSCursor.pointingHand.push() : NSCursor.pop() }
     }
 
     private static let hhmm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
