@@ -161,7 +161,6 @@
 "Administrator password" = "Kata sandi administrator";
 "Allowed" = "Diizinkan";
 "App Management" = "Manajemen App";
-"Asked when needed" = "Ditanyakan saat diperlukan";
 "Can't check right now" = "Tidak dapat memeriksa saat ini";
 "Check Again" = "Periksa Lagi";
 "Checking…" = "Memeriksa…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "Diperlukan untuk memperbarui app Homebrew: macOS hanya mengizinkan app dengan izin ini mengganti app lain di folder Aplikasi.";
 "Set up permissions" = "Atur izin";
 "Stackvane Permissions" = "Izin Stackvane";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane hanya meminta yang diperlukan untuk memperbarui app Anda.";
-"Turn On" = "Nyalakan";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "Nyalakan Stackvane di Pengaturan Sistem › Privasi & Keamanan › Manajemen App.";
 "Waiting for approval in System Settings" = "Menunggu persetujuan di Pengaturan Sistem";
 "You can open this again from Settings or the menu bar panel." = "Anda dapat membuka ini lagi dari Pengaturan atau panel bar menu.";
+"As needed" = "Bila perlu";
+"Automation" = "Otomatisasi";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "Di halaman yang terbuka, luaskan Stackvane dan nyalakan app yang tercantum di atas.";
+"In the page that opens, turn on Stackvane." = "Di halaman yang terbuka, nyalakan Stackvane.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Di halaman yang terbuka, nyalakan Stackvane. Jika tidak tercantum, klik + dan pilih Stackvane.app.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "Diurutkan dari yang paling hingga paling tidak penting. Setiap tombol membawa Anda ke halaman yang tepat di Pengaturan Sistem.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Beberapa app harus ditutup sebelum dapat diperbarui, dan Homebrew melakukannya melalui Stackvane. macOS bertanya sekali untuk setiap app.";
+"Turned off for: %@" = "Dimatikan untuk: %@";
+"macOS asks when needed" = "macOS akan bertanya bila perlu";

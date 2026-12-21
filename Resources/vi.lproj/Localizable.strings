@@ -161,7 +161,6 @@
 "Administrator password" = "Mật khẩu quản trị viên";
 "Allowed" = "Đã cho phép";
 "App Management" = "Quản lý ứng dụng";
-"Asked when needed" = "Hỏi khi cần";
 "Can't check right now" = "Không thể kiểm tra lúc này";
 "Check Again" = "Kiểm tra lại";
 "Checking…" = "Đang kiểm tra…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "Cần để cập nhật ứng dụng Homebrew: macOS chỉ cho phép ứng dụng có quyền này thay thế ứng dụng khác trong thư mục Ứng dụng.";
 "Set up permissions" = "Thiết lập quyền";
 "Stackvane Permissions" = "Quyền của Stackvane";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane chỉ yêu cầu những gì cần để cập nhật ứng dụng của bạn.";
-"Turn On" = "Bật";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "Bật Stackvane trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Quản lý ứng dụng.";
 "Waiting for approval in System Settings" = "Đang chờ phê duyệt trong Cài đặt hệ thống";
 "You can open this again from Settings or the menu bar panel." = "Bạn có thể mở lại mục này từ Cài đặt hoặc bảng trên thanh menu.";
+"As needed" = "Khi cần";
+"Automation" = "Tự động hóa";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "Trong trang được mở, hãy mở rộng Stackvane và bật các ứng dụng được liệt kê ở trên.";
+"In the page that opens, turn on Stackvane." = "Trong trang được mở, hãy bật Stackvane.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Trong trang được mở, hãy bật Stackvane. Nếu không có trong danh sách, hãy bấm + và chọn Stackvane.app.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "Được sắp xếp từ quan trọng nhất đến ít quan trọng nhất. Mỗi nút sẽ đưa bạn đến đúng trang trong Cài đặt hệ thống.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Một số ứng dụng phải được thoát trước khi có thể cập nhật và Homebrew làm việc này thông qua Stackvane. macOS hỏi một lần cho mỗi ứng dụng.";
+"Turned off for: %@" = "Đã tắt cho: %@";
+"macOS asks when needed" = "macOS sẽ hỏi khi cần";

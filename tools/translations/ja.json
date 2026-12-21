@@ -160,7 +160,6 @@
  "Administrator password": "管理者パスワード",
  "Allowed": "許可済み",
  "App Management": "App管理",
- "Asked when needed": "必要なときに入力",
  "Can't check right now": "現在確認できません",
  "Check Again": "再確認",
  "Checking…": "確認中…",
@@ -176,9 +175,15 @@
  "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder.": "Homebrew App のアップデートに必要です：macOS では、この権限を持つ App だけが“アプリケーション”フォルダ内のほかの App を置き換えられます。",
  "Set up permissions": "権限を設定",
  "Stackvane Permissions": "Stackvane の権限",
- "Stackvane only asks for what it needs to update your apps.": "Stackvane は App のアップデートに必要なものだけを求めます。",
- "Turn On": "オンにする",
- "Turn on Stackvane in System Settings › Privacy & Security › App Management.": "“システム設定” › “プライバシーとセキュリティ” › “App管理”で Stackvane をオンにしてください。",
  "Waiting for approval in System Settings": "システム設定での承認を待っています",
- "You can open this again from Settings or the menu bar panel.": "この画面は設定またはメニューバーのパネルからいつでも開けます。"
+ "You can open this again from Settings or the menu bar panel.": "この画面は設定またはメニューバーのパネルからいつでも開けます。",
+ "As needed": "必要に応じて",
+ "Automation": "オートメーション",
+ "In the page that opens, expand Stackvane and turn on the apps listed above.": "開いたページで Stackvane を展開し、上に表示されている App をオンにします。",
+ "In the page that opens, turn on Stackvane.": "開いたページで Stackvane をオンにします。",
+ "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.": "開いたページで Stackvane をオンにします。表示されていない場合は「+」をクリックして Stackvane.app を選択します。",
+ "Listed from most to least important. Each button takes you to the right page in System Settings.": "重要度の高い順に並んでいます。各ボタンで「システム設定」の該当ページが開きます。",
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "一部の App はアップデートの前に終了する必要があり、Homebrew は Stackvane を通じて終了させます。macOS は App ごとに一度だけ確認します。",
+ "Turned off for: %@": "オフ：%@",
+ "macOS asks when needed": "必要なときに macOS が確認します"
 }

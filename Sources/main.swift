@@ -149,7 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 第一次啟動時打開權限精靈（之後可從設定或面板再打開）
         if !UserDefaults.standard.bool(forKey: "permissionsWizardShown") {
             UserDefaults.standard.set(true, forKey: "permissionsWizardShown")
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.openPermissions() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in self?.openPermissions() }
         }
     }
 
@@ -317,7 +317,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// 權限精靈
     func openPermissions() {
         if permissionsWindow == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 520),
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 560),
                              styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
             w.title = L("Stackvane Permissions")
             w.titlebarAppearsTransparent = true
@@ -326,14 +326,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.backgroundColor = NSColor(red: 0.035, green: 0.05, blue: 0.09, alpha: 1)
             w.contentViewController = NSHostingController(rootView: PermissionsView(model: permissionsModel, done: { [weak w] in w?.performClose(nil) }))
             w.isReleasedWhenClosed = false
-            w.center()
             permissionsWindow = w
             NotificationCenter.default.publisher(for: NSWindow.willCloseNotification, object: w)
                 .sink { [weak self] _ in self?.permissionsModel.stop() }
                 .store(in: &bag)
         }
         permissionsModel.start()
-        permissionsWindow?.makeKeyAndOrderFront(nil)
+        if let w = permissionsWindow {
+            // 放在螢幕正中央（系統的 center() 會偏上）；用滑鼠所在的螢幕
+            // 先依內容算出視窗大小，否則第一次打開時大小還是 0，會算錯位置
+            if let fit = w.contentViewController?.view.fittingSize, fit.width > 0, fit.height > 0 { w.setContentSize(fit) }
+            let mouse = NSEvent.mouseLocation
+            if let vis = (NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main)?.visibleFrame {
+                let size = w.frame.size
+                w.setFrameOrigin(NSPoint(x: (vis.midX - size.width / 2).rounded(), y: (vis.midY - size.height / 2).rounded()))
+            }
+            w.makeKeyAndOrderFront(nil)
+        }
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)
     }

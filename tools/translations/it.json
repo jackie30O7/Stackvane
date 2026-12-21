@@ -160,7 +160,6 @@
  "Administrator password": "Password amministratore",
  "Allowed": "Consentito",
  "App Management": "Gestione app",
- "Asked when needed": "Richiesta solo quando serve",
  "Can't check right now": "Impossibile controllare ora",
  "Check Again": "Controlla di nuovo",
  "Checking…": "Controllo in corso…",
@@ -176,9 +175,15 @@
  "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder.": "Necessario per aggiornare le app Homebrew: macOS consente solo alle app con questo permesso di sostituire altre app nella cartella Applicazioni.",
  "Set up permissions": "Configura permessi",
  "Stackvane Permissions": "Permessi di Stackvane",
- "Stackvane only asks for what it needs to update your apps.": "Stackvane chiede solo ciò che serve per aggiornare le tue app.",
- "Turn On": "Attiva",
- "Turn on Stackvane in System Settings › Privacy & Security › App Management.": "Attiva Stackvane in Impostazioni di Sistema › Privacy e sicurezza › Gestione app.",
  "Waiting for approval in System Settings": "In attesa di approvazione in Impostazioni di Sistema",
- "You can open this again from Settings or the menu bar panel.": "Puoi riaprire questa finestra dalle impostazioni o dal pannello della barra dei menu."
+ "You can open this again from Settings or the menu bar panel.": "Puoi riaprire questa finestra dalle impostazioni o dal pannello della barra dei menu.",
+ "As needed": "Se necessario",
+ "Automation": "Automazione",
+ "In the page that opens, expand Stackvane and turn on the apps listed above.": "Nella pagina che si apre, espandi Stackvane e attiva le app elencate sopra.",
+ "In the page that opens, turn on Stackvane.": "Nella pagina che si apre, attiva Stackvane.",
+ "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.": "Nella pagina che si apre, attiva Stackvane. Se non è elencato, fai clic su + e scegli Stackvane.app.",
+ "Listed from most to least important. Each button takes you to the right page in System Settings.": "Ordinati dal più al meno importante. Ogni pulsante ti porta alla pagina giusta di Impostazioni di Sistema.",
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Alcune app devono essere chiuse prima di essere aggiornate e Homebrew lo fa tramite Stackvane. macOS lo chiede una volta per ogni app.",
+ "Turned off for: %@": "Disattivato per: %@",
+ "macOS asks when needed": "macOS lo chiederà quando necessario"
 }

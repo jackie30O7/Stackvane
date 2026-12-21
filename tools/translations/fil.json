@@ -160,7 +160,6 @@
  "Administrator password": "Administrator password",
  "Allowed": "Pinapayagan",
  "App Management": "App Management",
- "Asked when needed": "Hinihingi lang kapag kailangan",
  "Can't check right now": "Hindi masuri sa ngayon",
  "Check Again": "Suriin Muli",
  "Checking…": "Sinusuri…",
@@ -176,9 +175,15 @@
  "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder.": "Kailangan para ma-update ang mga Homebrew app: pinapayagan lang ng macOS ang mga app na may ganitong pahintulot na palitan ang ibang app sa Applications folder.",
  "Set up permissions": "I-set up ang mga pahintulot",
  "Stackvane Permissions": "Mga Pahintulot ng Stackvane",
- "Stackvane only asks for what it needs to update your apps.": "Hinihingi lang ng Stackvane ang kailangan nito para i-update ang iyong mga app.",
- "Turn On": "I-on",
- "Turn on Stackvane in System Settings › Privacy & Security › App Management.": "I-on ang Stackvane sa System Settings › Privacy & Security › App Management.",
  "Waiting for approval in System Settings": "Naghihintay ng pag-apruba sa System Settings",
- "You can open this again from Settings or the menu bar panel.": "Mabubuksan mo ulit ito mula sa Settings o sa panel ng menu bar."
+ "You can open this again from Settings or the menu bar panel.": "Mabubuksan mo ulit ito mula sa Settings o sa panel ng menu bar.",
+ "As needed": "Kapag kailangan",
+ "Automation": "Automation",
+ "In the page that opens, expand Stackvane and turn on the apps listed above.": "Sa pahinang magbubukas, i-expand ang Stackvane at i-on ang mga app na nakalista sa itaas.",
+ "In the page that opens, turn on Stackvane.": "Sa pahinang magbubukas, i-on ang Stackvane.",
+ "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.": "Sa pahinang magbubukas, i-on ang Stackvane. Kung wala ito sa listahan, i-click ang + at piliin ang Stackvane.app.",
+ "Listed from most to least important. Each button takes you to the right page in System Settings.": "Nakaayos mula sa pinakamahalaga hanggang sa pinakahindi mahalaga. Dadalhin ka ng bawat button sa tamang pahina sa System Settings.",
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Kailangang i-quit muna ang ilang app bago ma-update, at ginagawa ito ng Homebrew sa pamamagitan ng Stackvane. Magtatanong ang macOS nang isang beses para sa bawat app.",
+ "Turned off for: %@": "Naka-off para sa: %@",
+ "macOS asks when needed": "Magtatanong ang macOS kapag kailangan"
 }

@@ -160,7 +160,6 @@
  "Administrator password": "管理员密码",
  "Allowed": "已允许",
  "App Management": "App 管理",
- "Asked when needed": "需要时询问",
  "Can't check right now": "目前无法检查",
  "Check Again": "再次检查",
  "Checking…": "正在检查…",
@@ -176,9 +175,15 @@
  "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder.": "更新 Homebrew App 时需要：macOS 只允许拥有此权限的 App 替换“应用程序”文件夹中的其他 App。",
  "Set up permissions": "设置权限",
  "Stackvane Permissions": "Stackvane 权限",
- "Stackvane only asks for what it needs to update your apps.": "Stackvane 只请求更新你的 App 所需的权限。",
- "Turn On": "打开",
- "Turn on Stackvane in System Settings › Privacy & Security › App Management.": "在“系统设置” › “隐私与安全性” › “App 管理”中打开 Stackvane。",
  "Waiting for approval in System Settings": "正在等待在系统设置中批准",
- "You can open this again from Settings or the menu bar panel.": "你可以从设置或菜单栏面板再次打开此窗口。"
+ "You can open this again from Settings or the menu bar panel.": "你可以从设置或菜单栏面板再次打开此窗口。",
+ "As needed": "需要时",
+ "Automation": "自动化",
+ "In the page that opens, expand Stackvane and turn on the apps listed above.": "在打开的页面中展开 Stackvane，然后打开上面列出的 App。",
+ "In the page that opens, turn on Stackvane.": "在打开的页面中打开 Stackvane。",
+ "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.": "在打开的页面中打开 Stackvane。如果列表中没有，请点按“+”并选择 Stackvane.app。",
+ "Listed from most to least important. Each button takes you to the right page in System Settings.": "按重要程度从高到低排列。每个按钮都会带你前往“系统设置”中对应的页面。",
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "有些 App 需要先退出才能更新，Homebrew 会通过 Stackvane 来退出它们。macOS 会为每个 App 询问一次。",
+ "Turned off for: %@": "已关闭：%@",
+ "macOS asks when needed": "需要时 macOS 会询问"
 }

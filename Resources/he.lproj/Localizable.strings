@@ -161,7 +161,6 @@
 "Administrator password" = "סיסמת מנהל";
 "Allowed" = "מותר";
 "App Management" = "ניהול יישומים";
-"Asked when needed" = "נדרשת רק בעת הצורך";
 "Can't check right now" = "לא ניתן לבדוק כעת";
 "Check Again" = "בדוק שוב";
 "Checking…" = "בודק…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "נדרש לעדכון יישומי Homebrew: macOS מאפשר רק ליישומים עם הרשאה זו להחליף יישומים אחרים בתיקייה ״יישומים״.";
 "Set up permissions" = "הגדרת הרשאות";
 "Stackvane Permissions" = "הרשאות Stackvane";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane מבקש רק את מה שדרוש לו כדי לעדכן את היישומים שלך.";
-"Turn On" = "הפעל";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "הפעל את Stackvane ב״הגדרות המערכת״ › ״פרטיות ואבטחה״ › ״ניהול יישומים״.";
 "Waiting for approval in System Settings" = "ממתין לאישור ב״הגדרות המערכת״";
 "You can open this again from Settings or the menu bar panel." = "ניתן לפתוח זאת שוב מההגדרות או מהלוח בשורת התפריטים.";
+"As needed" = "לפי הצורך";
+"Automation" = "אוטומציה";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "בעמוד שנפתח, הרחב את Stackvane והפעל את היישומים שמופיעים למעלה.";
+"In the page that opens, turn on Stackvane." = "בעמוד שנפתח, הפעל את Stackvane.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "בעמוד שנפתח, הפעל את Stackvane. אם הוא לא מופיע, לחץ על + ובחר ב‑Stackvane.app‏.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "מסודר מהחשוב ביותר לפחות חשוב. כל כפתור מוביל לעמוד המתאים ב״הגדרות המערכת״.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "יש לסגור יישומים מסוימים לפני שניתן לעדכן אותם, ו‑Homebrew עושה זאת דרך Stackvane. ‏macOS שואל פעם אחת לכל יישום.";
+"Turned off for: %@" = "כבוי עבור: %@";
+"macOS asks when needed" = "‏macOS ישאל כשיהיה צורך";

@@ -161,7 +161,6 @@
 "Administrator password" = "Yönetici parolası";
 "Allowed" = "İzin verildi";
 "App Management" = "Uygulama Yönetimi";
-"Asked when needed" = "Gerektiğinde sorulur";
 "Can't check right now" = "Şu anda denetlenemiyor";
 "Check Again" = "Yeniden Denetle";
 "Checking…" = "Denetleniyor…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "Homebrew uygulamalarını güncellemek için gereklidir: macOS, Uygulamalar klasöründeki diğer uygulamaları yalnızca bu izne sahip uygulamaların değiştirmesine izin verir.";
 "Set up permissions" = "İzinleri ayarla";
 "Stackvane Permissions" = "Stackvane İzinleri";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane yalnızca uygulamalarınızı güncellemek için gerekenleri ister.";
-"Turn On" = "Aç";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "Sistem Ayarları › Gizlilik ve Güvenlik › Uygulama Yönetimi'nde Stackvane'u açın.";
 "Waiting for approval in System Settings" = "Sistem Ayarları'nda onay bekleniyor";
 "You can open this again from Settings or the menu bar panel." = "Bunu Ayarlar'dan veya menü çubuğu panelinden yeniden açabilirsiniz.";
+"As needed" = "Gerektiğinde";
+"Automation" = "Otomasyon";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "Açılan sayfada Stackvane'i genişletin ve yukarıda listelenen uygulamaları açın.";
+"In the page that opens, turn on Stackvane." = "Açılan sayfada Stackvane'i açın.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Açılan sayfada Stackvane'i açın. Listede yoksa + düğmesini tıklayıp Stackvane.app'i seçin.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "En önemliden en az önemliye doğru sıralanmıştır. Her düğme sizi Sistem Ayarları'ndaki doğru sayfaya götürür.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Bazı uygulamaların güncellenmeden önce kapatılması gerekir ve Homebrew bunu Stackvane aracılığıyla yapar. macOS her uygulama için bir kez sorar.";
+"Turned off for: %@" = "Şunlar için kapalı: %@";
+"macOS asks when needed" = "macOS gerektiğinde sorar";

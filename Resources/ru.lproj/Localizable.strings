@@ -161,7 +161,6 @@
 "Administrator password" = "Пароль администратора";
 "Allowed" = "Разрешено";
 "App Management" = "Управление приложениями";
-"Asked when needed" = "Запрашивается при необходимости";
 "Can't check right now" = "Сейчас не удается проверить";
 "Check Again" = "Проверить снова";
 "Checking…" = "Проверка…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "Требуется для обновления приложений Homebrew: macOS позволяет заменять другие приложения в папке «Программы» только приложениям с этим разрешением.";
 "Set up permissions" = "Настройка разрешений";
 "Stackvane Permissions" = "Разрешения Stackvane";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane запрашивает только то, что нужно для обновления ваших приложений.";
-"Turn On" = "Включить";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "Включите Stackvane в разделе «Системные настройки» › «Конфиденциальность и безопасность» › «Управление приложениями».";
 "Waiting for approval in System Settings" = "Ожидание подтверждения в Системных настройках";
 "You can open this again from Settings or the menu bar panel." = "Это окно можно снова открыть из настроек или из панели в строке меню.";
+"As needed" = "По необходимости";
+"Automation" = "Автоматизация";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "На открывшейся странице разверните Stackvane и включите перечисленные выше приложения.";
+"In the page that opens, turn on Stackvane." = "На открывшейся странице включите Stackvane.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "На открывшейся странице включите Stackvane. Если его нет в списке, нажмите «+» и выберите Stackvane.app.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "Расположены по степени важности. Каждая кнопка открывает нужную страницу в Системных настройках.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Некоторые приложения нужно завершить перед обновлением, и Homebrew делает это через Stackvane. macOS спрашивает один раз для каждого приложения.";
+"Turned off for: %@" = "Выключено для: %@";
+"macOS asks when needed" = "macOS спросит при необходимости";

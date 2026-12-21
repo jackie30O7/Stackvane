@@ -161,7 +161,6 @@
 "Administrator password" = "Administrator password";
 "Allowed" = "Allowed";
 "App Management" = "App Management";
-"Asked when needed" = "Asked when needed";
 "Can't check right now" = "Can't check right now";
 "Check Again" = "Check Again";
 "Checking…" = "Checking…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder.";
 "Set up permissions" = "Set up permissions";
 "Stackvane Permissions" = "Stackvane Permissions";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane only asks for what it needs to update your apps.";
-"Turn On" = "Turn On";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "Turn on Stackvane in System Settings › Privacy & Security › App Management.";
 "Waiting for approval in System Settings" = "Waiting for approval in System Settings";
 "You can open this again from Settings or the menu bar panel." = "You can open this again from Settings or the menu bar panel.";
+"As needed" = "As needed";
+"Automation" = "Automation";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "In the page that opens, expand Stackvane and turn on the apps listed above.";
+"In the page that opens, turn on Stackvane." = "In the page that opens, turn on Stackvane.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "Listed from most to least important. Each button takes you to the right page in System Settings.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.";
+"Turned off for: %@" = "Turned off for: %@";
+"macOS asks when needed" = "macOS asks when needed";

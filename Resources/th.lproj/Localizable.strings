@@ -161,7 +161,6 @@
 "Administrator password" = "รหัสผ่านผู้ดูแลระบบ";
 "Allowed" = "อนุญาตแล้ว";
 "App Management" = "การจัดการแอพ";
-"Asked when needed" = "ถามเมื่อจำเป็น";
 "Can't check right now" = "ไม่สามารถตรวจสอบได้ในขณะนี้";
 "Check Again" = "ตรวจสอบอีกครั้ง";
 "Checking…" = "กำลังตรวจสอบ…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "จำเป็นสำหรับการอัพเดทแอพ Homebrew: macOS อนุญาตให้เฉพาะแอพที่มีสิทธิ์นี้แทนที่แอพอื่นในโฟลเดอร์แอปพลิเคชันได้";
 "Set up permissions" = "ตั้งค่าสิทธิ์";
 "Stackvane Permissions" = "สิทธิ์ของ Stackvane";
-"Stackvane only asks for what it needs to update your apps." = "Stackvane ขอเฉพาะสิ่งที่จำเป็นต่อการอัพเดทแอพของคุณเท่านั้น";
-"Turn On" = "เปิด";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "เปิด Stackvane ใน การตั้งค่าระบบ › ความเป็นส่วนตัวและความปลอดภัย › การจัดการแอพ";
 "Waiting for approval in System Settings" = "กำลังรอการอนุมัติในการตั้งค่าระบบ";
 "You can open this again from Settings or the menu bar panel." = "คุณสามารถเปิดหน้านี้อีกครั้งได้จากการตั้งค่าหรือแผงในแถบเมนู";
+"As needed" = "เมื่อจำเป็น";
+"Automation" = "การทำงานอัตโนมัติ";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "ในหน้าที่เปิดขึ้น ให้ขยาย Stackvane แล้วเปิดแอพที่แสดงด้านบน";
+"In the page that opens, turn on Stackvane." = "ในหน้าที่เปิดขึ้น ให้เปิด Stackvane";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "ในหน้าที่เปิดขึ้น ให้เปิด Stackvane หากไม่มีในรายการ ให้คลิก + แล้วเลือก Stackvane.app";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "เรียงจากสำคัญที่สุดไปน้อยที่สุด แต่ละปุ่มจะพาคุณไปยังหน้าที่ถูกต้องในการตั้งค่าระบบ";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "บางแอพต้องปิดก่อนจึงจะอัปเดตได้ และ Homebrew จะปิดแอพผ่าน Stackvane โดย macOS จะถามหนึ่งครั้งสำหรับแต่ละแอพ";
+"Turned off for: %@" = "ปิดอยู่สำหรับ: %@";
+"macOS asks when needed" = "macOS จะถามเมื่อจำเป็น";

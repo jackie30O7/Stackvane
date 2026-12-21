@@ -161,7 +161,6 @@
 "Administrator password" = "Senha de administrador";
 "Allowed" = "Permitido";
 "App Management" = "Gerenciamento de Apps";
-"Asked when needed" = "Pedida quando necessário";
 "Can't check right now" = "Não é possível verificar agora";
 "Check Again" = "Verificar Novamente";
 "Checking…" = "Verificando…";
@@ -177,8 +176,14 @@
 "Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder." = "Necessário para atualizar apps do Homebrew: o macOS só permite que apps com esta permissão substituam outros apps na pasta Aplicativos.";
 "Set up permissions" = "Configurar permissões";
 "Stackvane Permissions" = "Permissões do Stackvane";
-"Stackvane only asks for what it needs to update your apps." = "O Stackvane só pede o que precisa para atualizar seus apps.";
-"Turn On" = "Ativar";
-"Turn on Stackvane in System Settings › Privacy & Security › App Management." = "Ative o Stackvane em Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps.";
 "Waiting for approval in System Settings" = "Aguardando aprovação nos Ajustes do Sistema";
 "You can open this again from Settings or the menu bar panel." = "Você pode abrir isto de novo nos Ajustes ou no painel da barra de menus.";
+"As needed" = "Quando necessário";
+"Automation" = "Automação";
+"In the page that opens, expand Stackvane and turn on the apps listed above." = "Na página que abrir, expanda Stackvane e ative os apps listados acima.";
+"In the page that opens, turn on Stackvane." = "Na página que abrir, ative Stackvane.";
+"In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Na página que abrir, ative Stackvane. Se não estiver na lista, clique em + e escolha Stackvane.app.";
+"Listed from most to least important. Each button takes you to the right page in System Settings." = "Listadas da mais para a menos importante. Cada botão leva à página certa nos Ajustes do Sistema.";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Alguns apps precisam ser encerrados antes de serem atualizados, e o Homebrew faz isso através do Stackvane. O macOS pergunta uma vez para cada app.";
+"Turned off for: %@" = "Desativado para: %@";
+"macOS asks when needed" = "O macOS pergunta quando necessário";
