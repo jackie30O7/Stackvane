@@ -292,7 +292,7 @@ struct MenuPanel: View {
             }
             .buttonStyle(NeonButtonStyle(color: Theme.green, filled: true))
             .disabled(targets.isEmpty || runner.running)
-            Button { store.refresh(checkUpdates: true) } label: { Image(systemName: "arrow.clockwise") }
+            Button { store.refresh(checkUpdates: true, manual: true) } label: { Image(systemName: "arrow.clockwise") }
                 .buttonStyle(NeonButtonStyle())
                 .disabled(busy || runner.running)
                 .help(L("Check for Updates Now"))

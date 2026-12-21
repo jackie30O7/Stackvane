@@ -9,7 +9,7 @@ enum UpdateCheck {
         var macOSUpdates: [String] = []      // softwareupdate 找到的系統更新名稱
     }
 
-    static func run(items: [Item]) -> Outcome {
+    static func run(items: [Item], includeMacOS: Bool = true) -> Outcome {
         let checks: [(Source, () -> ([String: String], String?))] = [
             (.brewFormula, brew),
             (.appStore, mas),
@@ -24,7 +24,9 @@ enum UpdateCheck {
         ] + MoreManagers.checks.map { c in (c.0, { c.1(items) }) }
         var out = Outcome()
         let lock = NSLock()
-        DispatchQueue.concurrentPerform(iterations: checks.count + 1) { i in
+        DispatchQueue.concurrentPerform(iterations: checks.count + (includeMacOS ? 1 : 0)) { i in
+            let t0 = Date()
+            defer { timing(i == checks.count ? "macOS" : checks[i].0.rawValue, Date().timeIntervalSince(t0)) }
             if i == checks.count {
                 let names = softwareUpdate()
                 lock.lock(); out.macOSUpdates = names; lock.unlock()
@@ -38,6 +40,16 @@ enum UpdateCheck {
             lock.unlock()
         }
         return out
+    }
+
+    /// 上一次 softwareupdate 的結果（存在 UserDefaults）
+    enum MacOSCacheKey { static let names = "macOSUpdatesCache", at = "macOSUpdatesCheckedAt" }
+
+    /// 每個來源花了多久（寫進系統紀錄；設了 STACKVANE_TIMING 時也印出來）
+    private static func timing(_ name: String, _ sec: TimeInterval) {
+        let line = String(format: "check %@: %.1fs", name, sec)
+        Log.info(line)
+        if ProcessInfo.processInfo.environment["STACKVANE_TIMING"] != nil { FileHandle.standardError.write(Data((line + "\n").utf8)) }
     }
 
     // MARK: 從網頁下載的 App（各家自己的更新來源）
@@ -288,5 +300,21 @@ enum UpdateCheck {
             if p != q { return p > q }
         }
         return false
+    }
+}
+
+/// macOS 系統更新的檢查結果快取
+enum MacOSUpdateCache {
+    static func fresh(maxAge: TimeInterval) -> [String]? {
+        let d = UserDefaults.standard
+        guard let at = d.object(forKey: UpdateCheck.MacOSCacheKey.at) as? Date, Date().timeIntervalSince(at) < maxAge,
+              let names = d.stringArray(forKey: UpdateCheck.MacOSCacheKey.names) else { return nil }
+        return names
+    }
+
+    static func save(_ names: [String]) {
+        let d = UserDefaults.standard
+        d.set(names, forKey: UpdateCheck.MacOSCacheKey.names)
+        d.set(Date(), forKey: UpdateCheck.MacOSCacheKey.at)
     }
 }

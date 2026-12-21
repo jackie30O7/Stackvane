@@ -171,7 +171,7 @@ struct MainView: View {
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             .help(L("Sort and filter"))
 
-            Button { store.refresh(checkUpdates: true) } label: {
+            Button { store.refresh(checkUpdates: true, manual: true) } label: {
                 Label(L("Check for Updates"), systemImage: "arrow.clockwise")
             }
             .buttonStyle(NeonButtonStyle())

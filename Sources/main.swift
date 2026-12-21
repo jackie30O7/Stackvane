@@ -209,7 +209,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func handleURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
         guard let s = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
               let u = URL(string: s), u.scheme == "stackvane" else { return }
-        if u.host == "refresh" { store.refresh(checkUpdates: true) }
+        if u.host == "refresh" { store.refresh(checkUpdates: true, manual: true) }
         if u.host == "open" {
             openWindow()
             // 測試用：stackvane://open?q=brother 直接填入搜尋文字

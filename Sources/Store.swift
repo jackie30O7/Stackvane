@@ -9,6 +9,7 @@ final class Store: ObservableObject {
     @Published private(set) var items: [Item] = []
     @Published private(set) var loading = false
     @Published private(set) var checking = false
+    @Published private(set) var checkingMacOS = false     // macOS 系統更新另外查（要十幾秒，不擋其他結果）
     @Published private(set) var lastChecked: Date?
     @Published private(set) var notes: [Source: String] = [:]
     @Published private(set) var macOSUpdates: [String] = []
@@ -39,7 +40,8 @@ final class Store: ObservableObject {
     }
 
     /// 重新讀取本機清單；checkUpdates 為 true 時接著連網路檢查更新。
-    func refresh(checkUpdates: Bool) {
+    /// manual：使用者自己按「重新檢查」，連 macOS 系統更新也一定重新查
+    func refresh(checkUpdates: Bool, manual: Bool = false) {
         guard !loading else { return }
         loading = true
         let previous = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
@@ -55,28 +57,52 @@ final class Store: ObservableObject {
                 self.items = list
                 self.loading = false
                 Log.info("items: \(list.count)")
-                if checkUpdates { self.checkForUpdates() }
+                if checkUpdates { self.checkForUpdates(forceMacOS: manual) }
             }
         }
     }
 
-    func checkForUpdates() {
+    func checkForUpdates(forceMacOS: Bool = false) {
         guard !checking else { return }
         checking = true
         let snapshot = items
         Task.detached(priority: .utility) {
-            let outcome = UpdateCheck.run(items: snapshot)
+            let outcome = UpdateCheck.run(items: snapshot, includeMacOS: false)
             await MainActor.run { self.apply(outcome) }
+        }
+        checkMacOS(force: forceMacOS)
+    }
+
+    /// macOS 系統更新：softwareupdate 要問 Apple 的伺服器，常常要十幾秒，所以另外跑。
+    /// 自動檢查時，3 小時內查過就沿用上次的結果
+    func checkMacOS(force: Bool) {
+        guard !checkingMacOS else { return }
+        if !force, let cached = MacOSUpdateCache.fresh(maxAge: 3 * 3600) { applyMacOS(cached); return }
+        checkingMacOS = true
+        Task.detached(priority: .utility) {
+            let names = UpdateCheck.softwareUpdate()
+            MacOSUpdateCache.save(names)
+            await MainActor.run {
+                self.checkingMacOS = false
+                self.applyMacOS(names)
+            }
         }
     }
 
-    private func apply(_ o: UpdateCheck.Outcome) {
-        for i in items.indices {
-            items[i].latest = o.latest[items[i].id]
-        }
-        macOSUpdates = o.macOSUpdates
+    private func applyMacOS(_ names: [String]) {
+        macOSUpdates = names
         if let idx = items.firstIndex(where: { $0.source == .macOS }) {
-            items[idx].latest = o.macOSUpdates.isEmpty ? nil : o.macOSUpdates.joined(separator: "、")
+            items[idx].latest = names.isEmpty ? nil : names.joined(separator: "、")
+        }
+        Log.info("macOS check done: \(names.count)")
+        guard !checking else { return }          // 其他來源還在查：等它們做完一起通知
+        Notifier.shared.checkDone(visibleItems.filter(\.hasUpdate), quiet: [])
+        NotificationCenter.default.post(name: .storeDidCheck, object: nil)
+    }
+
+    private func apply(_ o: UpdateCheck.Outcome) {
+        for i in items.indices where items[i].source != .macOS {   // macOS 由 checkMacOS 另外填
+            items[i].latest = o.latest[items[i].id]
         }
         notes = o.notes
         lastChecked = Date()
