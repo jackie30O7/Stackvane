@@ -25,6 +25,8 @@ final class ViewState: ObservableObject {
     @Published var showLog = false
     /// 用上下鍵選到的項目（Item.id）
     @Published var selected: String?
+    /// 滑鼠目前停在哪一列；按右鍵時把它設為選取
+    var hovered: String?
 
     /// 目前清單（篩選、搜尋、排序後）。主視窗和上下鍵都用這個。
     func items() -> [Item] {
@@ -246,6 +248,9 @@ struct MainView: View {
                             ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
                                 ItemRow(item: item, job: runner.job(for: item.id), icon: store.icon(for: item),
                                         striped: i % 2 == 1, selected: vs.selected == item.id)
+                                    .onHover { inside in
+                                        if inside { vs.hovered = item.id } else if vs.hovered == item.id { vs.hovered = nil }
+                                    }
                                     // 點一下選取、點兩下更新
                                     .onTapGesture { vs.selected = item.id }
                                     .simultaneousGesture(TapGesture(count: 2).onEnded {
@@ -547,6 +552,9 @@ struct ItemRow: View {
     @ViewBuilder private var menu: some View {
         if item.hasUpdate, item.update != nil {
             Button(L("Update…")) { Actions.updateFromRow(item) }
+            Divider()
+        } else if item.hasUpdate, item.source == .macOS {
+            Button(L("Open Software Update")) { Updater.openSoftwareUpdate() }
             Divider()
         }
         if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }

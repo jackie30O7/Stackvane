@@ -124,8 +124,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                                      forEventClass: AEEventClass(kInternetEventClass),
                                                      andEventID: AEEventID(kAEGetURL))
         // 主視窗：↑ ↓ 選擇項目、Return 更新選到的項目（游標在搜尋框裡也可以）
-        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
+        NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .rightMouseDown]) { [weak self] e in
             guard let self, let w = self.window, e.window === w else { return e }
+            // 右鍵：先選取滑鼠下的那一列，再交給右鍵選單
+            if e.type == .rightMouseDown {
+                if let h = self.viewState.hovered { self.viewState.selected = h }
+                return e
+            }
             // 注音等輸入法正在選字時，方向鍵和 Return 交給輸入法
             if let tv = w.firstResponder as? NSTextView, tv.hasMarkedText() { return e }
             if !e.modifierFlags.intersection([.command, .option, .control]).isEmpty { return e }
