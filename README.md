@@ -119,3 +119,7 @@ python3 -I tools/extract_installomator.py /tmp/inst/fragments/labels /tmp/raw.js
 python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-recipes.json
 ```
 測試單一 App：`Stackvane --feed /Applications/某個.app`；測試 JSON 規則：`Stackvane --feed 'json:<網址>#<欄位>'`。
+
+### Homebrew Cask 的資料
+
+不是用 Homebrew 安裝的 App，如果自己、食譜和 Installomator 都找不到更新來源，會再查 Homebrew Cask 的公開資料（BSD-2，約 3,500 個 App）。App 檔名要相同；cask 有寫 bundle ID 時也要相同。資料一天最多下載一次（約 20 MB），壓成約 0.5 MB 的索引存在 `~/Library/Application Support/Stackvane/cask-index.json`。

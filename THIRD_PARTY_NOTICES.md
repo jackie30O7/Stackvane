@@ -48,3 +48,11 @@ SOFTWARE.
 - 修改：Stackvane 不執行 Installomator 的 shell 指令，而是用 `tools/extract_installomator.py`
   把能轉的 label 改寫成宣告式的版本檢查規則，再用 `tools/probe_installomator.py` 實際查詢，
   只保留查得到版本號的規則（2026-12-22：410 / 437 條）。
+
+## Homebrew Cask
+
+- 資料來源：https://formulae.brew.sh/api/cask.json（由 https://github.com/Homebrew/homebrew-cask 產生）
+- 授權：BSD 2-Clause（全文：`licenses/homebrew-cask-LICENSE.txt`）
+- 用到的部分：每個 cask 的名稱、版本、首頁、App 檔名和 uninstall 裡的 bundle ID。
+  Stackvane 一天最多下載一次，壓成 `~/Library/Application Support/Stackvane/cask-index.json`，
+  用來檢查「不是用 Homebrew 安裝」的 App 有沒有新版；不內含在 App 裡，也不改動原始資料。

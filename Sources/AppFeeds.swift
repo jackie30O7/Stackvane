@@ -15,6 +15,7 @@ enum AppFeeds {
         case repo(CodeRepo)          // GitHub、Gitee、Codeberg、GitLab… 上的專案
         case electron(String)        // latest-mac.yml 所在的網址
         case json(url: String, key: String)   // JSON 裡某個欄位（用「.」分隔的路徑）
+        case cask(String)            // Homebrew Cask 的公開資料（App 不是用 Homebrew 裝的）
     }
 
     /// Installomator 的一條規則（tools/extract_installomator.py 轉出來、probe 驗證過的）
@@ -114,7 +115,11 @@ enum AppFeeds {
                 return (.electron(u.hasSuffix("/") ? String(u.dropLast()) : u), nil)
             }
         }
-        return installomatorFeed(appPath: appPath)
+        if let f = installomatorFeed(appPath: appPath) { return f }
+        if let c = CaskIndex.lookup(appPath: appPath, bundleID: bundleID) {
+            return (.cask(c.token), c.homepage ?? "https://formulae.brew.sh/cask/\(c.token)")
+        }
+        return nil
     }
 
     /// 查最新版本（會連網路）；查不到回傳 nil
@@ -136,6 +141,8 @@ enum AppFeeds {
         case .repo(let repo):
             if case .version(let v) = repo.latest() { return v }
             return nil
+        case .cask(let token):
+            return CaskIndex.version(token: token)
         case .json(let url, let key):
             var obj: Any? = Inventory.json(get(url))
             for k in key.split(separator: ".").map(String.init) {

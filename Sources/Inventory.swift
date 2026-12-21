@@ -7,6 +7,7 @@ enum Inventory {
     static let selfMadeFolder = "/Applications/自製小工具/"
 
     static func collect() -> [Item] {
+        CaskIndex.refreshIfNeeded()          // 一天最多下載一次 Homebrew Cask 的公開資料
         let brew = BrewInfo.load()
         let jobs: [() -> [Item]] = [
             {
