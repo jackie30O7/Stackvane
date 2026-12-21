@@ -277,9 +277,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.setContentSize(NSSize(width: 1240, height: 760))
             w.contentViewController = NSHostingController(rootView: MainView(vs: viewState))
             w.isReleasedWhenClosed = false
-            // Esc：清除搜尋（游標在搜尋框裡也一樣）
+            // Esc：先取消選取；沒有選取時清除搜尋（游標在搜尋框裡也一樣）
             w.onEscape = { [weak self] in
-                guard let self, !self.viewState.search.isEmpty else { return false }
+                guard let self else { return false }
+                if self.viewState.selected != nil { self.viewState.selected = nil; return true }
+                guard !self.viewState.search.isEmpty else { return false }
                 self.viewState.search = ""
                 return true
             }
