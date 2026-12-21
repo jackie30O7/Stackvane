@@ -1,0 +1,2889 @@
+[
+ {
+  "kind": "json",
+  "url": "https://app-updates.agilebits.com/check/2/14.6.1/arm64/OPM8/en/80000000/A1/N",
+  "key": "version",
+  "name": "1Password",
+  "teamID": "2BUA8C4S2C",
+  "label": "1password8"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://app-updates.agilebits.com/download/OPM7",
+  "name": "1Password 7",
+  "teamID": "2BUA8C4S2C",
+  "label": "1password7"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://dl.4kdownload.com/app/appcast/videodownloader.xml",
+  "name": "4K Video Downloader",
+  "teamID": "GHQ37VJF83",
+  "label": "4kvideodownloader"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://dl.4kdownload.com/app/appcast/videodownloaderplus.xml",
+  "name": "4K Video Downloader+",
+  "teamID": "GHQ37VJF83",
+  "label": "4kvideodownloaderplus"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.publicspace.net/app/signed_abfr11.xml",
+  "name": "A Better Finder Rename 11",
+  "teamID": "7Y9KW4ND8W",
+  "label": "abetterfinderrename11"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://go.acronis.com/AcronisCyberProtectConnect_ForMac",
+  "name": "Acronis Cyber Protect Connect",
+  "teamID": "ZU2TV78AA6",
+  "label": "acroniscyberprotectconnect"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://go.acronis.com/AcronisCyberProtectConnect_AgentForMac",
+  "name": "Acronis Cyber Protect Connect Agent",
+  "teamID": "ZU2TV78AA6",
+  "label": "acroniscyberprotectconnectagent"
+ },
+ {
+  "kind": "repo",
+  "repo": "TypesettingTools/Aegisub",
+  "name": "Aegisub",
+  "teamID": "7NZK26BU3C",
+  "label": "aegisub"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://affinity-update.s3.amazonaws.com/mac2/retail/studiopro.xml",
+  "name": "Affinity",
+  "teamID": "5HD2ARTBFS",
+  "label": "affinityapp"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/aftermath",
+  "name": "Aftermath",
+  "teamID": "483DWKW443",
+  "label": "aftermath"
+ },
+ {
+  "kind": "repo",
+  "repo": "AirLabsTeam/airflow-releases",
+  "name": "Air",
+  "teamID": "8RBYE8TY7T",
+  "label": "airflow"
+ },
+ {
+  "kind": "repo",
+  "repo": "byrencheema/airstats",
+  "name": "AirStats",
+  "teamID": "L77LA4GLFN",
+  "label": "airstats"
+ },
+ {
+  "kind": "repo",
+  "repo": "davidwernhart/AlDente",
+  "name": "AlDente",
+  "teamID": "3WVC84GB99",
+  "label": "aldente"
+ },
+ {
+  "kind": "repo",
+  "repo": "Aleph-One-Marathon/alephone",
+  "name": "Aleph One",
+  "teamID": "E8K89CXZE7",
+  "label": "alephone"
+ },
+ {
+  "kind": "repo",
+  "repo": "lwouis/alt-tab-macos",
+  "name": "AltTab",
+  "teamID": "QXD7GW8FHY",
+  "label": "alttab"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://clients.chime.aws/mac/latest",
+  "name": "Amazon Chime",
+  "teamID": "94KV3E626L",
+  "label": "amazonchime"
+ },
+ {
+  "kind": "repo",
+  "repo": "ankitects/anki",
+  "name": "Anki",
+  "teamID": "ZL66D3NMZM",
+  "label": "anki"
+ },
+ {
+  "kind": "repo",
+  "repo": "qishibo/AnotherRedisDesktopManager",
+  "name": "Another Redis Desktop Manager",
+  "teamID": "68JN8DV835",
+  "label": "anotherredisdesktopmanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "Friends-of-Apache-NetBeans/netbeans-installers",
+  "name": "Apache NetBeans",
+  "teamID": "44YNN9Q525",
+  "label": "apachenetbeans"
+ },
+ {
+  "kind": "repo",
+  "repo": "App-Auto-Patch/App-Auto-Patch",
+  "name": "App Auto-Patch",
+  "teamID": "4XSYV3BTMX",
+  "label": "appautopatch"
+ },
+ {
+  "kind": "json",
+  "url": "https://downloads.appautopatch.app/latest.json",
+  "key": "build",
+  "name": "App Auto-Patch",
+  "teamID": "VRP7YQ5V7J",
+  "label": "appautopatch4"
+ },
+ {
+  "kind": "repo",
+  "repo": "App-Auto-Patch/Configuration-Helper-Releases",
+  "name": "App Auto-Patch Configuration Helper",
+  "teamID": "4XSYV3BTMX",
+  "label": "aapconfigurationhelper"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://freemacsoft.net/appcleaner/Updates.xml",
+  "name": "AppCleaner",
+  "teamID": "X85ZX835W9",
+  "label": "appcleaner"
+ },
+ {
+  "kind": "repo",
+  "repo": "aquamacs-emacs/aquamacs-emacs",
+  "name": "Aquamacs",
+  "teamID": "DTBC5BX3L9",
+  "label": "aquamacs"
+ },
+ {
+  "kind": "repo",
+  "repo": "codefirst/aquaskk",
+  "name": "aquaskk",
+  "teamID": "FPZK4WRGW7",
+  "label": "aquaskk"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.hedge.video/arctic/macos/appcast/arctic-prod.xml",
+  "name": "Arctic",
+  "teamID": "A43D9X8EYU",
+  "label": "arctic"
+ },
+ {
+  "kind": "repo",
+  "repo": "arduino/arduino-ide",
+  "name": "Arduino IDE",
+  "teamID": "7KT7ZWMCJT",
+  "label": "arduinoide"
+ },
+ {
+  "kind": "repo",
+  "repo": "binance/asymmetric-key-generator",
+  "name": "AsymmetricKeyGenerator",
+  "teamID": "89H83DPVB8",
+  "label": "asymmetrickeygenerator"
+ },
+ {
+  "kind": "repo",
+  "repo": "louispereira23/AudioPen-Releases",
+  "name": "AudioPen",
+  "teamID": "WBFQ68C53U",
+  "label": "audiopen"
+ },
+ {
+  "kind": "repo",
+  "repo": "MagerValp/AutoDMG",
+  "name": "AutoDMG",
+  "teamID": "5KQ3D3FG5H",
+  "label": "autodmg"
+ },
+ {
+  "kind": "repo",
+  "repo": "lindegroup/autopkgr",
+  "name": "AutoPkgr",
+  "teamID": "JVY2ZR6SEF",
+  "label": "autopkgr"
+ },
+ {
+  "kind": "repo",
+  "repo": "moragabriele/awdl-guard",
+  "name": "AWDL Guard",
+  "teamID": "9WCXJSYTFT",
+  "label": "awdlguard"
+ },
+ {
+  "kind": "repo",
+  "repo": "kyleneideck/BackgroundMusic",
+  "name": "BackgroundMusic",
+  "teamID": "PR7PXC66S5",
+  "label": "backgroundmusic"
+ },
+ {
+  "kind": "repo",
+  "repo": "SAP/backgrounds",
+  "name": "Backgrounds",
+  "teamID": "7R5ZEU67FQ",
+  "label": "backgrounds"
+ },
+ {
+  "kind": "repo",
+  "repo": "balena-io/etcher",
+  "name": "balenaEtcher",
+  "teamID": "66H43P8FRG",
+  "label": "balenaetcher"
+ },
+ {
+  "kind": "repo",
+  "repo": "bambulab/BambuStudio",
+  "name": "BambuStudio",
+  "teamID": "T3UBR9Y3B2",
+  "label": "bambustudio"
+ },
+ {
+  "kind": "repo",
+  "repo": "secondsonconsulting/Baseline",
+  "name": "Baseline",
+  "teamID": "7Q6XP5698G",
+  "label": "baseline-nodaemon"
+ },
+ {
+  "kind": "repo",
+  "repo": "beekeeper-studio/beekeeper-studio",
+  "name": "Beekeeper Studio",
+  "teamID": "7KK583U8H2",
+  "label": "beekeeperstudio"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://api.beeper.com/desktop/download/macos/arm64/stable/com.automattic.beeper.desktop",
+  "name": "Beeper Desktop",
+  "teamID": "PZYM8XX95Q",
+  "label": "beeperdesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "waydabber/BetterDisplay",
+  "name": "BetterDisplay",
+  "teamID": "299YSU96J7",
+  "label": "betterdisplay"
+ },
+ {
+  "kind": "repo",
+  "repo": "KartikLabhshetwar/better-shot",
+  "name": "BetterShot",
+  "teamID": "8JL39GK2DC",
+  "label": "bettershot"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.folivora.ai/appcast.xml",
+  "name": "BetterTouchTool",
+  "teamID": "DAFVSXZ82P",
+  "label": "bettertouchtool"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://macitbetter.com/BetterZip6.rss",
+  "name": "BetterZip",
+  "teamID": "79RR9LPM2N",
+  "label": "betterzip"
+ },
+ {
+  "kind": "repo",
+  "repo": "blitzit-hq/desktop-releases",
+  "name": "Blitzit",
+  "teamID": "29VYWQJ9TL",
+  "label": "blitzit"
+ },
+ {
+  "kind": "repo",
+  "repo": "jawheelr/Blueprint-Conversion-Utility",
+  "name": "Blueprint Conversion Utility",
+  "teamID": "PU669FP3N7",
+  "label": "blueprintconversionutility"
+ },
+ {
+  "kind": "repo",
+  "repo": "Jamf-Concepts/blueshift",
+  "name": "Blueshift",
+  "teamID": "483DWKW443",
+  "label": "jamfblueshift"
+ },
+ {
+  "kind": "repo",
+  "repo": "IvanMathy/Boop",
+  "name": "Boop",
+  "teamID": "RLZ8XBTX7G",
+  "label": "boop"
+ },
+ {
+  "kind": "repo",
+  "repo": "brackets-cont/brackets",
+  "name": "Brackets",
+  "teamID": "JQ525L2MZD",
+  "label": "bracketsio"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/appcast.xml",
+  "name": "Brave Browser",
+  "teamID": "KL8N8XSYF4",
+  "label": "brave"
+ },
+ {
+  "kind": "repo",
+  "repo": "will-stone/browserosaurus",
+  "name": "Browserosaurus",
+  "teamID": "Z89KPMLTFR",
+  "label": "browserosaurus"
+ },
+ {
+  "kind": "repo",
+  "repo": "usebruno/bruno",
+  "name": "Bruno",
+  "teamID": "W7LPPWA48L",
+  "label": "bruno"
+ },
+ {
+  "kind": "repo",
+  "repo": "jorio/Bugdom",
+  "name": "Bugdom",
+  "teamID": "RVNL7XC27G",
+  "label": "bugdom"
+ },
+ {
+  "kind": "repo",
+  "repo": "buttercup/buttercup-desktop",
+  "name": "Buttercup",
+  "teamID": "9D8F4J769D",
+  "label": "buttercup"
+ },
+ {
+  "kind": "repo",
+  "repo": "chidiwilliams/buzz",
+  "name": "Buzz",
+  "teamID": "G2V69FA555",
+  "label": "buzz"
+ },
+ {
+  "kind": "repo",
+  "repo": "IntelliScape/caffeine",
+  "name": "Caffeine",
+  "teamID": "YD6LEYT6WZ",
+  "label": "caffeine"
+ },
+ {
+  "kind": "repo",
+  "repo": "domzilla/caffeine",
+  "name": "Caffeine",
+  "teamID": "568T6RKXH7",
+  "label": "domzilla-caffeine"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.cakebrew.com/appcast/profileInfo.php",
+  "name": "Cakebrew",
+  "teamID": "R85D3K8ATT",
+  "label": "cakebrew"
+ },
+ {
+  "kind": "repo",
+  "repo": "LUMESCA/calibrite-profiler-releases",
+  "name": "calibrite PROFILER",
+  "teamID": "5C392763F5",
+  "label": "calibriteprofiler"
+ },
+ {
+  "kind": "repo",
+  "repo": "Itaybre/CameraController",
+  "name": "CameraController",
+  "teamID": "PY9WJ3M9MW",
+  "label": "cameracontroller"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.captureone.com/update/capture-one-mac.xml",
+  "name": "Capture One",
+  "teamID": "5WTDB5F65L",
+  "label": "captureone"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://persistent.oaistatic.com/codex-app-prod/appcast.xml",
+  "name": "ChatGPT",
+  "teamID": "2DC432GLL2",
+  "label": "chatgpt"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://persistent.oaistatic.com/sidekick/public/sparkle_public_appcast.xml",
+  "name": "ChatGPT Classic",
+  "teamID": "2DC432GLL2",
+  "label": "chatgptclassic"
+ },
+ {
+  "kind": "repo",
+  "repo": "Aleph-One-Marathon/alephone",
+  "name": "Classic Marathon",
+  "teamID": "E8K89CXZE7",
+  "label": "marathon"
+ },
+ {
+  "kind": "repo",
+  "repo": "Aleph-One-Marathon/alephone",
+  "name": "Classic Marathon 2",
+  "teamID": "E8K89CXZE7",
+  "label": "marathon2"
+ },
+ {
+  "kind": "repo",
+  "repo": "Aleph-One-Marathon/alephone",
+  "name": "Classic Marathon Infinity",
+  "teamID": "E8K89CXZE7",
+  "label": "marathoninfinity"
+ },
+ {
+  "kind": "json",
+  "url": "https://downloads.claude.ai/releases/darwin/universal/RELEASES.json",
+  "key": "currentRelease",
+  "name": "Claude",
+  "teamID": "Q6L2SF6YDW",
+  "label": "claudedesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "Clipy/Clipy",
+  "name": "Clipy",
+  "teamID": "BBCHAJ584H",
+  "label": "clipy"
+ },
+ {
+  "kind": "repo",
+  "repo": "FuzzyIdeas/Clop",
+  "name": "Clop",
+  "teamID": "RDDXV84A73",
+  "label": "clop"
+ },
+ {
+  "kind": "repo",
+  "repo": "closeio/closeio-desktop-releases",
+  "name": "Close.io",
+  "teamID": "WTNQ6773UC",
+  "label": "closeio"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://downloads.cloudflareclient.com/v1/update/sparkle/macos/ga",
+  "name": "Cloudflare_WARP",
+  "teamID": "68WVV388M8",
+  "label": "cloudflarewarp"
+ },
+ {
+  "kind": "repo",
+  "repo": "Kitware/CMake",
+  "name": "CMake",
+  "teamID": "W38PE5Y733",
+  "label": "cmake"
+ },
+ {
+  "kind": "repo",
+  "repo": "CocoaPods/CocoaPods-app",
+  "name": "CocoaPods",
+  "teamID": "AX2Q2BH2XR",
+  "label": "cocoapods"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://coconut-flavour.com/updates/coconutBattery_4.xml",
+  "name": "coconutBattery",
+  "teamID": "R5SC3K86L5",
+  "label": "coconutbattery"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://coderunnerapp.com/download",
+  "name": "CodeRunner",
+  "teamID": "R4GD98AJF9",
+  "label": "coderunner"
+ },
+ {
+  "kind": "repo",
+  "repo": "ThePacielloGroup/CCAe",
+  "name": "Colour Contrast Analyser",
+  "teamID": "34RS4UC3M6",
+  "label": "colourcontrastanalyser"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://raw.githubusercontent.com/CommandPost/CommandPost/develop/appcast/appcast.xml",
+  "name": "CommandPost",
+  "teamID": "A5HDJTY9X5",
+  "label": "commandpost"
+ },
+ {
+  "kind": "repo",
+  "repo": "apple/container",
+  "name": "container",
+  "teamID": "UPBK2H6LZM",
+  "label": "container"
+ },
+ {
+  "kind": "repo",
+  "repo": "bartreardon/ContainerManager-App",
+  "name": "ContainerManager",
+  "teamID": "N8GJ2Y5Z9T",
+  "label": "containermanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "coteditor/CotEditor",
+  "name": "CotEditor",
+  "teamID": "HT3Z3A72WZ",
+  "label": "coteditor"
+ },
+ {
+  "kind": "json",
+  "url": "https://software.cricut.com/prod/osx-arm64/latest.json",
+  "key": "rolloutVersion",
+  "name": "Cricut Design Space",
+  "teamID": "25627ZFVT7",
+  "label": "cricutdesignspace"
+ },
+ {
+  "kind": "repo",
+  "repo": "didriksg/Crisp",
+  "name": "Crisp",
+  "teamID": "HQHWD6JXX7",
+  "label": "crisp"
+ },
+ {
+  "kind": "repo",
+  "repo": "TuringSoftware/CrystalFetch",
+  "name": "CrystalFetch",
+  "teamID": "WDNLXAD4W8",
+  "label": "crystalfetch"
+ },
+ {
+  "kind": "repo",
+  "repo": "cytoscape/cytoscape",
+  "name": "Cytoscape",
+  "teamID": "35LDCJ33QT",
+  "label": "cytoscape"
+ },
+ {
+  "kind": "repo",
+  "repo": "freedomofpress/dangerzone",
+  "name": "Dangerzone",
+  "teamID": "94ZZGGGJ3W",
+  "label": "dangerzone"
+ },
+ {
+  "kind": "repo",
+  "repo": "darktable-org/darktable",
+  "name": "darktable",
+  "teamID": "85Q3K4KQRY",
+  "label": "darktable"
+ },
+ {
+  "kind": "repo",
+  "repo": "sqlitebrowser/sqlitebrowser",
+  "name": "DB Browser for SQLite",
+  "teamID": "C34AV33YLK",
+  "label": "sqlitebrowser"
+ },
+ {
+  "kind": "repo",
+  "repo": "dbgate/dbgate",
+  "name": "DbGate",
+  "teamID": "79WVL87KXQ",
+  "label": "dbgate"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.stclairsoft.com/cgi-bin/sparkle.cgi?DX5",
+  "name": "Default Folder X",
+  "teamID": "7HK42V8R9D",
+  "label": "defaultfolderx"
+ },
+ {
+  "kind": "repo",
+  "repo": "Stengo/DeskPad",
+  "name": "DeskPad",
+  "teamID": "TYPC962S4N",
+  "label": "deskpad"
+ },
+ {
+  "kind": "repo",
+  "repo": "scriptingosx/desktoppr",
+  "name": "desktoppr",
+  "teamID": "JME5BW3F3R",
+  "label": "desktoppr"
+ },
+ {
+  "kind": "repo",
+  "repo": "swiftDialog/swiftDialog",
+  "name": "Dialog",
+  "teamID": "PWA5E9TQ59",
+  "label": "dialog"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.cleverfiles.com/releases/auto-update/dd5-newestr.xml",
+  "name": "Disk Drill",
+  "teamID": "Z6C22PNU8R",
+  "label": "diskdrill"
+ },
+ {
+  "kind": "repo",
+  "repo": "scriptingosx/diskspace",
+  "name": "diskspace",
+  "teamID": "JME5BW3F3R",
+  "label": "diskspace"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://desktop.docker.com/mac/main/arm64/appcast.xml",
+  "name": "Docker",
+  "teamID": "9BNSXJN65R",
+  "label": "docker"
+ },
+ {
+  "kind": "repo",
+  "repo": "PrajwalSD/Dockside",
+  "name": "Dockside",
+  "teamID": "8T2DC9NRXS",
+  "label": "dockside"
+ },
+ {
+  "kind": "repo",
+  "repo": "kcrawford/dockutil",
+  "name": "dockutil",
+  "teamID": "Z5J8CJBUWC",
+  "label": "dockutil"
+ },
+ {
+  "kind": "repo",
+  "repo": "jgraph/drawio-desktop",
+  "name": "draw.io",
+  "teamID": "UZEUFB4N53",
+  "label": "drawio"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://www.dropbox.com/download?plat=mac&full=1&arch=arm64",
+  "name": "Dropbox",
+  "teamID": "G7HH3F8CAK",
+  "label": "dropbox"
+ },
+ {
+  "kind": "repo",
+  "repo": "Droplr/droplr-desktop-releases",
+  "name": "Droplr",
+  "teamID": "MZ25PHMY7Y",
+  "label": "droplr"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://staticcdn.duckduckgo.com/macos-desktop-browser/appcast2.xml",
+  "name": "DuckDuckGo",
+  "teamID": "HKE973VLUW",
+  "label": "duckduckgo"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.hedge.video/editready/macos/appcast/editready-prod.xml",
+  "name": "EditReady",
+  "teamID": "A43D9X8EYU",
+  "label": "editready"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://edits.instagram.com/macos/appcast.xml",
+  "name": "Edits",
+  "teamID": "777W53UFB2",
+  "label": "edits"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://egnyte-cdn.egnyte.com/egnytedrive/mac/en-us/versions/default.xml",
+  "name": "Egnyte Connect",
+  "teamID": "FELUD555VC",
+  "label": "egnyte"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://egnyte-cdn.egnyte.com/desktopapp/mac/en-us/versions/default.xml",
+  "name": "Egnyte Core",
+  "teamID": "FELUD555VC",
+  "label": "egnytecore"
+ },
+ {
+  "kind": "repo",
+  "repo": "cars10/elasticvue",
+  "name": "elasticvue",
+  "teamID": "9L4YGY6JVY",
+  "label": "elasticvue"
+ },
+ {
+  "kind": "repo",
+  "repo": "element-hq/element-web",
+  "name": "Element",
+  "teamID": "7J4U792NQT",
+  "label": "element"
+ },
+ {
+  "kind": "repo",
+  "repo": "Jigsaw24/Elevate24",
+  "name": "Elevate24",
+  "teamID": "563MYW3H73",
+  "label": "elevate24"
+ },
+ {
+  "kind": "json",
+  "url": "https://gc-updates.elgato.com/mac/echm-update/final/app-version-check.json",
+  "key": "Automatic.Version",
+  "name": "Elgato Camera Hub",
+  "teamID": "Y93VXCB8Q5",
+  "label": "elgatocamerahub"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://gc-updates.elgato.com/mac/estm-update/final/feed-manual.xml",
+  "name": "Elgato Studio",
+  "teamID": "Y93VXCB8Q5",
+  "label": "elgatostudio"
+ },
+ {
+  "kind": "repo",
+  "repo": "generalaction/emdash",
+  "name": "Emdash",
+  "teamID": "2AZ6648627",
+  "label": "emdash"
+ },
+ {
+  "kind": "json",
+  "url": "https://storage.googleapis.com/es-plugin-builds/desktop/darwin/arm64/RELEASES.json",
+  "key": "currentRelease",
+  "name": "Epidemic Sound",
+  "teamID": "LE95XJ5KXM",
+  "label": "epidemicsound"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/escrow-buddy",
+  "name": "Escrow Buddy",
+  "teamID": "T4SK8ZXCXG",
+  "label": "escrowbuddy"
+ },
+ {
+  "kind": "repo",
+  "repo": "espanso/espanso",
+  "name": "Espanso",
+  "teamID": "6424323YUH",
+  "label": "espanso"
+ },
+ {
+  "kind": "repo",
+  "repo": "gao-sun/eul",
+  "name": "eul",
+  "teamID": "M8G2RFZVFV",
+  "label": "eul"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://anastasiy.com/checkupdates.sp.xml?product=ExtensionManager",
+  "name": "ExtensionManager",
+  "teamID": "D3SBBNFWTC",
+  "label": "anastasiysextensionmanager"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://flexibits.com/fantastical/download",
+  "name": "Fantastical",
+  "teamID": "85C27NK92C",
+  "label": "fantastical"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://redsweater.com/fastscripts/appcast3.php",
+  "name": "FastScripts",
+  "teamID": "493CVA9A35",
+  "label": "fastscripts"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://fellow.app/desktop/download/darwin/latest/",
+  "name": "Fellow",
+  "teamID": "2NF46HY8D8",
+  "label": "fellow"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://findanyfile.app/appcast2.php",
+  "name": "Find Any File",
+  "teamID": "25856V4B4X",
+  "label": "findanyfile"
+ },
+ {
+  "kind": "json",
+  "url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+  "key": "LATEST_FIREFOX_VERSION",
+  "name": "Firefox",
+  "teamID": "43AQ936H96",
+  "label": "firefox"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://flexbox.reconfigure.me/download/electron/mac/arm64/current",
+  "name": "FLEXOPTIX App",
+  "teamID": "C5JETSFPHL",
+  "label": "flexoptixapp"
+ },
+ {
+  "kind": "repo",
+  "repo": "TermiT/Flycut",
+  "name": "Flycut",
+  "teamID": "S8JLSG5ES7",
+  "label": "flycut"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://releases.focusrite.com/com.focusrite.focusrite-control/release/focusrite-control.release.mac.xml",
+  "name": "Focusrite Control 2",
+  "teamID": "7VYBQV3T2Q",
+  "label": "focusritecontrol2"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.insidersoftware.com/software/fontagent10/release/notes.xml",
+  "name": "FontAgent",
+  "teamID": "936VDEB3YQ",
+  "label": "fontagent10"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.hedge.video/foolcat/macos/appcast/foolcat-prod.xml",
+  "name": "FoolCat",
+  "teamID": "A43D9X8EYU",
+  "label": "foolcat"
+ },
+ {
+  "kind": "repo",
+  "repo": "lab421/forel",
+  "name": "Forel",
+  "teamID": "W8P3Z5M86T",
+  "label": "forel"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://git-fork.com/update/feed.xml",
+  "name": "Fork",
+  "teamID": "Q6M7LEEA66",
+  "label": "fork"
+ },
+ {
+  "kind": "repo",
+  "repo": "meetfranz/franz",
+  "name": "Franz",
+  "teamID": "TAC9P63ANZ",
+  "label": "franz"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://fsmonitor.com/FSMonitor/Archives/appcast2.xml",
+  "name": "FSMonitor",
+  "teamID": "V85GBYB7B9",
+  "label": "fsmonitor"
+ },
+ {
+  "kind": "repo",
+  "repo": "osxfuse/osxfuse",
+  "name": "FUSE for macOS",
+  "teamID": "3T5GSNBU6W",
+  "label": "macfuse"
+ },
+ {
+  "kind": "repo",
+  "repo": "m4gg13/gary",
+  "name": "gary",
+  "teamID": "82DMLR8WGF",
+  "label": "gary"
+ },
+ {
+  "kind": "repo",
+  "repo": "4ian/GDevelop",
+  "name": "GDevelop 5",
+  "teamID": "5CG65LEVUK",
+  "label": "gdevelop"
+ },
+ {
+  "kind": "repo",
+  "repo": "gephi/gephi",
+  "name": "Gephi",
+  "teamID": "3D8H75J8UL",
+  "label": "gephi"
+ },
+ {
+  "kind": "repo",
+  "repo": "codykrieger/gfxCardStatus",
+  "name": "gfxCardStatus",
+  "teamID": "LF22FTQC25",
+  "label": "gfxcardstatus"
+ },
+ {
+  "kind": "repo",
+  "repo": "git-ecosystem/git-credential-manager",
+  "name": "Git Credential Manager",
+  "teamID": "UBF8T346G9",
+  "label": "gitcredentialmanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "github/CopilotForXcode",
+  "name": "GitHub Copilot for Xcode",
+  "teamID": "VEKTX9H2N7",
+  "label": "githubcopilotforxcode"
+ },
+ {
+  "kind": "repo",
+  "repo": "glpi-project/glpi-agent",
+  "name": "GLPI-agent",
+  "teamID": "H7XJV96LX2",
+  "label": "glpiagent"
+ },
+ {
+  "kind": "repo",
+  "repo": "GNS3/gns3-gui",
+  "name": "GNS3",
+  "teamID": "5C3VHX9RG5",
+  "label": "gns3"
+ },
+ {
+  "kind": "repo",
+  "repo": "aaif-goose/goose",
+  "name": "Goose",
+  "teamID": "5N2JF58U87",
+  "label": "goose"
+ },
+ {
+  "kind": "repo",
+  "repo": "firstlookmedia/gpgsync",
+  "name": "GPG Sync",
+  "teamID": "P24U45L8P5",
+  "label": "gpgsync"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://download-mac.grammarly.com/appcast.xml",
+  "name": "Grammarly Desktop",
+  "teamID": "W8F64X92K3",
+  "label": "grammarly"
+ },
+ {
+  "kind": "json",
+  "url": "https://formulae.brew.sh/api/cask/granola.json",
+  "key": "version",
+  "name": "Granola",
+  "teamID": "QZ7DHHLN25",
+  "label": "granola"
+ },
+ {
+  "kind": "json",
+  "url": "https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable",
+  "key": "name",
+  "name": "Grok Bot",
+  "teamID": "DCNK4UB866",
+  "label": "grokbot"
+ },
+ {
+  "kind": "json",
+  "url": "https://www.cursor.com/api/download?platform=darwin-universal&releaseTrack=latest",
+  "key": "version",
+  "name": "Grok Build",
+  "teamID": "VDXQ22DGB9",
+  "label": "cursorai"
+ },
+ {
+  "kind": "repo",
+  "repo": "Hammerspoon/hammerspoon",
+  "name": "Hammerspoon",
+  "teamID": "VQCYSNZB89",
+  "label": "hammerspoon"
+ },
+ {
+  "kind": "repo",
+  "repo": "JeremyAgost/Hancock",
+  "name": "Hancock",
+  "teamID": "SWD2B88S58",
+  "label": "hancock"
+ },
+ {
+  "kind": "repo",
+  "repo": "HandBrake/HandBrake",
+  "name": "HandBrake",
+  "teamID": "5X9DE89KYV",
+  "label": "handbrake"
+ },
+ {
+  "kind": "repo",
+  "repo": "cjpais/Handy",
+  "name": "Handy",
+  "teamID": "UWFLB4GC25",
+  "label": "handy"
+ },
+ {
+  "kind": "repo",
+  "repo": "kubernetes-sigs/headlamp",
+  "name": "Headlamp",
+  "teamID": "5N2JF58U87",
+  "label": "headlamp"
+ },
+ {
+  "kind": "repo",
+  "repo": "HexFiend/HexFiend",
+  "name": "Hex Fiend",
+  "teamID": "QK92QP33YN",
+  "label": "hexfiend"
+ },
+ {
+  "kind": "repo",
+  "repo": "dwarvesf/hidden",
+  "name": "Hidden Bar",
+  "teamID": "W777S7V8TN",
+  "label": "hiddenbar"
+ },
+ {
+  "kind": "repo",
+  "repo": "Homebrew/brew",
+  "name": "Homebrew",
+  "teamID": "927JGANW46",
+  "label": "homebrew"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://builds.homerow.app/appcast.xml",
+  "name": "Homerow",
+  "teamID": "XDP69BYUP9",
+  "label": "homerow"
+ },
+ {
+  "kind": "repo",
+  "repo": "hoppscotch/releases",
+  "name": "Hoppscotch",
+  "teamID": "XBK86CMQGZ",
+  "label": "hoppscotch"
+ },
+ {
+  "kind": "repo",
+  "repo": "macmade/Hot",
+  "name": "Hot",
+  "teamID": "326Y53CJMD",
+  "label": "hot"
+ },
+ {
+  "kind": "repo",
+  "repo": "vercel/hyper",
+  "name": "Hyper",
+  "teamID": "JW6Y669B67",
+  "label": "hyper"
+ },
+ {
+  "kind": "repo",
+  "repo": "IBM/mac-ibm-migration-tool",
+  "name": "IBM Data Shift",
+  "teamID": "PETKK2G752",
+  "label": "ibmdatashift"
+ },
+ {
+  "kind": "repo",
+  "repo": "IBM/mac-ibm-notifications",
+  "name": "IBM Notifier",
+  "teamID": "PETKK2G752",
+  "label": "ibmnotifier"
+ },
+ {
+  "kind": "repo",
+  "repo": "jordanbaird/Ice",
+  "name": "Ice",
+  "teamID": "K2ATHQPJDP",
+  "label": "ice"
+ },
+ {
+  "kind": "repo",
+  "repo": "SAP/macOS-icon-generator",
+  "name": "Icons",
+  "teamID": "7R5ZEU67FQ",
+  "label": "icons"
+ },
+ {
+  "kind": "repo",
+  "repo": "iina/iina",
+  "name": "IINA",
+  "teamID": "67CQ77V27R",
+  "label": "iina"
+ },
+ {
+  "kind": "repo",
+  "repo": "kong/insomnia",
+  "name": "Insomnia",
+  "teamID": "FX44YY62GV",
+  "label": "insomnia"
+ },
+ {
+  "kind": "repo",
+  "repo": "Installomator/Installomator",
+  "name": "Installomator",
+  "teamID": "JME5BW3F3R",
+  "label": "installomator"
+ },
+ {
+  "kind": "repo",
+  "repo": "gilburns/Intune-PPPC-Utility",
+  "name": "Intune PPPC Utility",
+  "teamID": "G4MQ57TVLE",
+  "label": "intunepppcutility"
+ },
+ {
+  "kind": "repo",
+  "repo": "gilburns/IntuneLogWatch",
+  "name": "IntuneLogWatch",
+  "teamID": "G4MQ57TVLE",
+  "label": "intunelogwatch"
+ },
+ {
+  "kind": "repo",
+  "repo": "ThalesMMS/IsiX-DICOM-Viewer-macOS",
+  "name": "IsiX DICOM Viewer",
+  "teamID": "H4Q6WN7NV5",
+  "label": "isixdicomviewer"
+ },
+ {
+  "kind": "repo",
+  "repo": "joshlin2201/itspaint",
+  "name": "ItsPaint",
+  "teamID": "H87MY889P5",
+  "label": "itspaint"
+ },
+ {
+  "kind": "json",
+  "url": "https://jabraexpressonlinejdo.jabra.com/jdo/jdo.json",
+  "key": "MacVersion",
+  "name": "Jabra Direct",
+  "teamID": "55LV32M29R",
+  "label": "jabradirect"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/jamf-printer-manager",
+  "name": "Jamf Printer Manager",
+  "teamID": "483DWKW443",
+  "label": "jamfprintermanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "Jamf-Concepts/Setup-Checklist",
+  "name": "JAMF Setup Checklist",
+  "teamID": "483DWKW443",
+  "label": "jamfsetupchecklist"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/JamfSync",
+  "name": "Jamf Sync",
+  "teamID": "483DWKW443",
+  "label": "jamfsync"
+ },
+ {
+  "kind": "repo",
+  "repo": "Jamf-Concepts/jamf-cli",
+  "name": "jamf-cli",
+  "teamID": "483DWKW443",
+  "label": "jamfcli"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/JamfMigrator",
+  "name": "jamf-migrator",
+  "teamID": "PS2F6S478M",
+  "label": "jamfmigrator"
+ },
+ {
+  "kind": "repo",
+  "repo": "txhaflaire/JamfCheck",
+  "name": "jamfcheck",
+  "teamID": "CLQKFNPCCP",
+  "label": "jamfcheck"
+ },
+ {
+  "kind": "repo",
+  "repo": "BIG-RAT/jamfcpr",
+  "name": "jamfcpr",
+  "teamID": "PS2F6S478M",
+  "label": "jamfcpr"
+ },
+ {
+  "kind": "repo",
+  "repo": "meetjamie/releases",
+  "name": "Jamie",
+  "teamID": "88YHHX72GQ",
+  "label": "jamie"
+ },
+ {
+  "kind": "repo",
+  "repo": "jasp-stats/jasp-desktop",
+  "name": "JASP",
+  "teamID": "AWJJ3YVK9B",
+  "label": "jasp"
+ },
+ {
+  "kind": "repo",
+  "repo": "BIG-RAT/jhc",
+  "name": "jhc",
+  "teamID": "PS2F6S478M",
+  "label": "jhc"
+ },
+ {
+  "kind": "repo",
+  "repo": "Jitsi/jitsi-meet-electron",
+  "name": "Jitsi Meet",
+  "teamID": "FC967L3QRG",
+  "label": "jitsimeet"
+ },
+ {
+  "kind": "repo",
+  "repo": "laurent22/joplin",
+  "name": "Joplin",
+  "teamID": "A9BXAFS6CT",
+  "label": "joplin"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://mirror.jumpdesktop.com/downloads/jdm/jdmac-web-appcast.xml",
+  "name": "Jump Desktop",
+  "teamID": "2HCKV38EEC",
+  "label": "jumpdesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "jupyterlab/jupyterlab-desktop",
+  "name": "JupyterLab",
+  "teamID": "2YJ64GUAVW",
+  "label": "jupyterlab"
+ },
+ {
+  "kind": "repo",
+  "repo": "wulkano/kap",
+  "name": "Kap",
+  "teamID": "2KEEHXF6R6",
+  "label": "kap"
+ },
+ {
+  "kind": "repo",
+  "repo": "pqrs-org/Karabiner-Elements",
+  "name": "Karabiner-Elements",
+  "teamID": "G43BCU2T37",
+  "label": "karabinerelements"
+ },
+ {
+  "kind": "repo",
+  "repo": "keepassxreboot/keepassxc",
+  "name": "KeePassXC",
+  "teamID": "G2S7P7J672",
+  "label": "keepassxc"
+ },
+ {
+  "kind": "repo",
+  "repo": "Keeper-Security/Commander",
+  "name": "Keeper Commander",
+  "teamID": "234QNB7GCA",
+  "label": "keepercommander"
+ },
+ {
+  "kind": "repo",
+  "repo": "newmarcel/KeepingYouAwake",
+  "name": "KeepingYouAwake",
+  "teamID": "5KESHV9W85",
+  "label": "keepingyouawake"
+ },
+ {
+  "kind": "repo",
+  "repo": "aonez/Keka",
+  "name": "Keka",
+  "teamID": "4FG648TM2A",
+  "label": "keka"
+ },
+ {
+  "kind": "repo",
+  "repo": "kaikramer/keystore-explorer",
+  "name": "KeyStore Explorer",
+  "teamID": "BKXPBP395L",
+  "label": "keystoreexplorer"
+ },
+ {
+  "kind": "repo",
+  "repo": "KiCad/kicad-source-mirror",
+  "name": "KiCad",
+  "teamID": "9FQDHNY6U2",
+  "label": "kicad"
+ },
+ {
+  "kind": "repo",
+  "repo": "seifip/kilobat-releases",
+  "name": "Kilobat",
+  "teamID": "HAR874R67J",
+  "label": "kilobat"
+ },
+ {
+  "kind": "repo",
+  "repo": "objective-see/KnockKnock",
+  "name": "KnockKnock",
+  "teamID": "VBG97UB4TA",
+  "label": "knockknock"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://download.krisp.ai/mac?package=package_arm",
+  "name": "Krisp",
+  "teamID": "U5R26XM5Z2",
+  "label": "krisp"
+ },
+ {
+  "kind": "json",
+  "url": "https://download.cloud.lastpass.com/lastpass-for-desktop-macos/universal/releases.json",
+  "key": "currentRelease",
+  "name": "LastPass for Desktop",
+  "teamID": "RNDLY9ZML8",
+  "label": "lastpassdesktop"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://pierre.chachatelier.fr/latexit/downloads/latexit-sparkle-en.rss",
+  "name": "LaTeXiT",
+  "teamID": "7SFX84GNR7",
+  "label": "latexit"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.soma-zone.com/LaunchControl/a/appcast-update-2.xml",
+  "name": "LaunchControl",
+  "teamID": "H665B6EEXC",
+  "label": "launchcontrol"
+ },
+ {
+  "kind": "repo",
+  "repo": "linearmouse/linearmouse",
+  "name": "LinearMouse",
+  "teamID": "C5686NKYJ7",
+  "label": "linearmouse"
+ },
+ {
+  "kind": "repo",
+  "repo": "logseq/logseq",
+  "name": "Logseq",
+  "teamID": "K378MFWK59",
+  "label": "logseq"
+ },
+ {
+  "kind": "repo",
+  "repo": "mifi/lossless-cut",
+  "name": "LosslessCut",
+  "teamID": "46F6T3M669",
+  "label": "losslesscut"
+ },
+ {
+  "kind": "repo",
+  "repo": "ninxsoft/LowProfile",
+  "name": "Low Profile",
+  "teamID": "7K3HVCLV7Z",
+  "label": "lowprofile"
+ },
+ {
+  "kind": "repo",
+  "repo": "objective-see/LuLu",
+  "name": "LuLu",
+  "teamID": "VBG97UB4TA",
+  "label": "lulu"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/python",
+  "name": "MacAdmins Python",
+  "teamID": "T4SK8ZXCXG",
+  "label": "macadminspython"
+ },
+ {
+  "kind": "repo",
+  "repo": "p0deje/Maccy",
+  "name": "Maccy",
+  "teamID": "MN3X4648SC",
+  "label": "maccyapp"
+ },
+ {
+  "kind": "repo",
+  "repo": "MACE-App/MACE",
+  "name": "MACE",
+  "teamID": "7U624389H9",
+  "label": "mace"
+ },
+ {
+  "kind": "repo",
+  "repo": "MacPass/MacPass",
+  "name": "MacPass",
+  "teamID": "55SM4L4Z97",
+  "label": "macpass"
+ },
+ {
+  "kind": "repo",
+  "repo": "macports/macports-base",
+  "name": "MacPorts",
+  "teamID": "QTA3A3B7F3",
+  "label": "macports"
+ },
+ {
+  "kind": "repo",
+  "repo": "crystalidea/macs-fan-control",
+  "name": "Macs Fan Control",
+  "teamID": "ACC5R6RH47",
+  "label": "macsfancontrol"
+ },
+ {
+  "kind": "repo",
+  "repo": "sw33tLie/macshot",
+  "name": "macshot",
+  "teamID": "J4XGH8RFS8",
+  "label": "macshot"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://update.mactracker.ca/appcast-b.xml",
+  "name": "Mactracker",
+  "teamID": "63TP32R3AB",
+  "label": "mactracker"
+ },
+ {
+  "kind": "repo",
+  "repo": "Kruszoneq/macUSB",
+  "name": "macUSB",
+  "teamID": "27NC66L8P2",
+  "label": "macusb"
+ },
+ {
+  "kind": "repo",
+  "repo": "MDMMagic/Magic-Toolbox",
+  "name": "Magic Toolbox",
+  "teamID": "HFUN8K236G",
+  "label": "magictoolbox"
+ },
+ {
+  "kind": "repo",
+  "repo": "caledavis/Magnolia",
+  "name": "Magnolia",
+  "teamID": "DTRLLXT8T7",
+  "label": "magnolia"
+ },
+ {
+  "kind": "repo",
+  "repo": "BIG-RAT/Managed-App-Schema-Builder",
+  "name": "Managed App Schema Builder",
+  "teamID": "PS2F6S478M",
+  "label": "managedappschemabuilder"
+ },
+ {
+  "kind": "repo",
+  "repo": "pluk-inc/markdown-preview",
+  "name": "Markdown Preview",
+  "teamID": "5P3TSMNV42",
+  "label": "markdownpreview"
+ },
+ {
+  "kind": "repo",
+  "repo": "mattermost/desktop",
+  "name": "Mattermost",
+  "teamID": "UQ8HT4Q2XM",
+  "label": "mattermost"
+ },
+ {
+  "kind": "repo",
+  "repo": "MDMMagic/MDM-Reporting-Tool",
+  "name": "MDM Reporting Tool",
+  "teamID": "HFUN8K236G",
+  "label": "mdmreportingtool"
+ },
+ {
+  "kind": "repo",
+  "repo": "leits/MeetingBar",
+  "name": "Meetingbar",
+  "teamID": "KGH289N6T8",
+  "label": "meetingbar"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://memory.timelyapp.com/download/mac",
+  "name": "Memory",
+  "teamID": "NGR7G7F269",
+  "label": "timelymemory"
+ },
+ {
+  "kind": "repo",
+  "repo": "yujitach/MenuMeters",
+  "name": "MenuMeters",
+  "teamID": "95AQ7YKR5A",
+  "label": "menumeters"
+ },
+ {
+  "kind": "repo",
+  "repo": "microsoft/AzureStorageExplorer",
+  "name": "Microsoft Azure Storage Explorer",
+  "teamID": "UBF8T346G9",
+  "label": "microsoftazurestorageexplorer"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.snoize.com/MIDIMonitor/MIDIMonitor.xml",
+  "name": "MIDI Monitor",
+  "teamID": "YDJAW5GX9U",
+  "label": "midimonitor"
+ },
+ {
+  "kind": "repo",
+  "repo": "jorio/MightyMike",
+  "name": "Mighty Mike",
+  "teamID": "RVNL7XC27G",
+  "label": "mightymike"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://www.mindmanager.com/mm-mac-dmg",
+  "name": "MindManager",
+  "teamID": "ZF6ZZ779N5",
+  "label": "mindmanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "okwasniewski/MiniSim",
+  "name": "Minisim",
+  "teamID": "Z3M9P6G4WY",
+  "label": "minisim"
+ },
+ {
+  "kind": "repo",
+  "repo": "ninxsoft/mist",
+  "name": "Mist",
+  "teamID": "7K3HVCLV7Z",
+  "label": "mist"
+ },
+ {
+  "kind": "repo",
+  "repo": "ninxsoft/mist-cli",
+  "name": "Mist-CLI",
+  "teamID": "7K3HVCLV7Z",
+  "label": "mist-cli"
+ },
+ {
+  "kind": "repo",
+  "repo": "mixxxdj/mixxx",
+  "name": "Mixxx",
+  "teamID": "JBLRSP95FC",
+  "label": "mixxx"
+ },
+ {
+  "kind": "repo",
+  "repo": "freegeek-pdx/mkuser",
+  "name": "mkuser",
+  "teamID": "YRW6NUGA63",
+  "label": "mkuser"
+ },
+ {
+  "kind": "repo",
+  "repo": "BIG-RAT/mobile_to_local",
+  "name": "Mobile to Local",
+  "teamID": "PS2F6S478M",
+  "label": "mobiletolocal"
+ },
+ {
+  "kind": "repo",
+  "repo": "mockoon/mockoon",
+  "name": "Mockoon",
+  "teamID": "8443RQQKK6",
+  "label": "mockoon"
+ },
+ {
+  "kind": "repo",
+  "repo": "mongodb-js/compass",
+  "name": "MongoDB Compass",
+  "teamID": "4XWMY46275",
+  "label": "mongodbcompass"
+ },
+ {
+  "kind": "repo",
+  "repo": "MonitorControl/MonitorControl",
+  "name": "MonitorControl",
+  "teamID": "299YSU96J7",
+  "label": "monitorcontrol"
+ },
+ {
+  "kind": "repo",
+  "repo": "Theile/montereyblocker",
+  "name": "montereyblocker",
+  "teamID": "FXW6QXBFW5",
+  "label": "montereyblocker"
+ },
+ {
+  "kind": "repo",
+  "repo": "usemotion/desktopapp",
+  "name": "Motion",
+  "teamID": "6J5V225MV6",
+  "label": "motion"
+ },
+ {
+  "kind": "repo",
+  "repo": "canonical/multipass",
+  "name": "multipass",
+  "teamID": "X4QN7LTP59",
+  "label": "multipass"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/munki-builds",
+  "name": "Munki",
+  "teamID": "T4SK8ZXCXG",
+  "label": "munki"
+ },
+ {
+  "kind": "repo",
+  "repo": "hjuutilainen/munkiadmin",
+  "name": "MunkiAdmin",
+  "teamID": "8XXWJ76X9Y",
+  "label": "munkiadmin"
+ },
+ {
+  "kind": "repo",
+  "repo": "musescore/MuseScore",
+  "name": "MuseScore 4",
+  "teamID": "6EPAF2X3PR",
+  "label": "musescore"
+ },
+ {
+  "kind": "repo",
+  "repo": "jorio/Nanosaur",
+  "name": "Nanosaur",
+  "teamID": "RVNL7XC27G",
+  "label": "nanosaur"
+ },
+ {
+  "kind": "repo",
+  "repo": "netbirdio/netbird",
+  "name": "NetBird",
+  "teamID": "TA739QLA7A",
+  "label": "netbird"
+ },
+ {
+  "kind": "repo",
+  "repo": "objective-see/Netiquette",
+  "name": "Netiquette",
+  "teamID": "VBG97UB4TA",
+  "label": "netiquette"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.netspotapp.com/updates/netspot2-appcast.xml",
+  "name": "NetSpot",
+  "teamID": "5QLDY8TU83",
+  "label": "netspot"
+ },
+ {
+  "kind": "repo",
+  "repo": "nextcloud-releases/desktop",
+  "name": "Nextcloud",
+  "teamID": "NKUJUXUJ3B",
+  "label": "nextcloud"
+ },
+ {
+  "kind": "repo",
+  "repo": "viewer12/Nexus-Shell-Releases",
+  "name": "Nexus Shell",
+  "teamID": "5MBFAB57U2",
+  "label": "nexusshell"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://www.notion.so/calendar/desktop/mac-apple-silicon/download",
+  "name": "Notion Calendar",
+  "teamID": "LBQJ96FQ8D",
+  "label": "notioncalendar"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/Nudge",
+  "name": "Nudge App",
+  "teamID": "T4SK8ZXCXG",
+  "label": "nudge"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/Nudge",
+  "name": "Nudge Suite",
+  "teamID": "T4SK8ZXCXG",
+  "label": "nudgesuite"
+ },
+ {
+  "kind": "repo",
+  "repo": "obsproject/obs-studio",
+  "name": "OBS",
+  "teamID": "2MMRE5MTB8",
+  "label": "obs"
+ },
+ {
+  "kind": "json",
+  "url": "https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/desktop-releases.json",
+  "key": "latestVersion",
+  "name": "Obsidian",
+  "teamID": "6JSW4SJWN9",
+  "label": "obsidian"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.hedge.video/hedge/macos/appcast/hedge-prod.xml",
+  "name": "OffShoot",
+  "teamID": "A43D9X8EYU",
+  "label": "offshoot"
+ },
+ {
+  "kind": "repo",
+  "repo": "ollama/ollama",
+  "name": "Ollama",
+  "teamID": "3MU9H2V9Y9",
+  "label": "ollama"
+ },
+ {
+  "kind": "repo",
+  "repo": "ONLYOFFICE/DesktopEditors",
+  "name": "ONLYOFFICE",
+  "teamID": "2WH24U26GJ",
+  "label": "onlyofficedesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "jely2002/youtube-dl-gui",
+  "name": "Open Video Downloader",
+  "teamID": "4YH4NYX6B6",
+  "label": "openvideodownloader"
+ },
+ {
+  "kind": "repo",
+  "repo": "anomalyco/opencode",
+  "name": "OpenCode",
+  "teamID": "5NZ4Q7NXJ4",
+  "label": "opencode"
+ },
+ {
+  "kind": "repo",
+  "repo": "MuhammedKalkan/OpenLens",
+  "name": "OpenLens",
+  "teamID": "HGC72W36QJ",
+  "label": "openlens"
+ },
+ {
+  "kind": "repo",
+  "repo": "OpenRefine/OpenRefine",
+  "name": "OpenRefine",
+  "teamID": "P7W52F7J7L",
+  "label": "openrefine"
+ },
+ {
+  "kind": "repo",
+  "repo": "different-ai/openwork",
+  "name": "OpenWork Enterprise",
+  "teamID": "F5DJWB4CCV",
+  "label": "openworkenterprise"
+ },
+ {
+  "kind": "repo",
+  "repo": "SoftFever/OrcaSlicer",
+  "name": "OrcaSlicer",
+  "teamID": "XQK7C38HH5",
+  "label": "orcaslicer"
+ },
+ {
+  "kind": "repo",
+  "repo": "macstadium/orka-desktop",
+  "name": "Orka Desktop",
+  "teamID": "23KP83Z488",
+  "label": "orkadesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "osquery/osquery",
+  "name": "osquery-*",
+  "teamID": "3522FA9PXF",
+  "label": "osquery"
+ },
+ {
+  "kind": "repo",
+  "repo": "jorio/OttoMatic",
+  "name": "Otto Matic",
+  "teamID": "RVNL7XC27G",
+  "label": "ottomatic"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/outset",
+  "name": "Outset",
+  "teamID": "T4SK8ZXCXG",
+  "label": "outset"
+ },
+ {
+  "kind": "repo",
+  "repo": "battleaxedotco/underling",
+  "name": "Overlord",
+  "teamID": "4BF6YF8AAU",
+  "label": "overlord"
+ },
+ {
+  "kind": "repo",
+  "repo": "owncloud/client",
+  "name": "ownCloud",
+  "teamID": "4AP2STM4H5",
+  "label": "owncloud"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.charlessoft.com/cgi-bin/pacifist_sparkle.cgi",
+  "name": "Pacifist",
+  "teamID": "HRLUCP7QP4",
+  "label": "pacifist"
+ },
+ {
+  "kind": "repo",
+  "repo": "jgm/pandoc",
+  "name": "Pandoc",
+  "teamID": "5U2WKE6DES",
+  "label": "pandoc"
+ },
+ {
+  "kind": "repo",
+  "repo": "ParetoSecurity/pareto-mac",
+  "name": "Pareto Security",
+  "teamID": "PM784W7B8X",
+  "label": "paretosecurity"
+ },
+ {
+  "kind": "repo",
+  "repo": "Mac-Nerd/patchomator",
+  "name": "patchomator",
+  "teamID": "4VAAB6AM7X",
+  "label": "patchomator"
+ },
+ {
+  "kind": "repo",
+  "repo": "storytold/pdfcraft",
+  "name": "PdfCraft",
+  "teamID": "DJ6XS33FX8",
+  "label": "pdfcraft"
+ },
+ {
+  "kind": "repo",
+  "repo": "torakiki/pdfsam",
+  "name": "PDFsam Basic",
+  "teamID": "8XM3GHX436",
+  "label": "pdfsam"
+ },
+ {
+  "kind": "repo",
+  "repo": "phcode-dev/phoenix-desktop",
+  "name": "Phoenix Code",
+  "teamID": "8F632A866K",
+  "label": "phoenixcode"
+ },
+ {
+  "kind": "repo",
+  "repo": "superhighfives/pika",
+  "name": "Pika",
+  "teamID": "TGHU37N6EX",
+  "label": "pika"
+ },
+ {
+  "kind": "repo",
+  "repo": "macadmins/pique",
+  "name": "Pique",
+  "teamID": "T4SK8ZXCXG",
+  "label": "pique"
+ },
+ {
+  "kind": "repo",
+  "repo": "sveinbjornt/Platypus",
+  "name": "Platypus",
+  "teamID": "55GP2M789L",
+  "label": "platypus"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.fatcatsoftware.com/plisteditpro/downloads/appcast.xml",
+  "name": "PlistEdit Pro",
+  "teamID": "8NQ43ND65V",
+  "label": "plisteditpro"
+ },
+ {
+  "kind": "repo",
+  "repo": "podman-container-tools/podman",
+  "name": "Podman",
+  "teamID": "HYSCB8KRL2",
+  "label": "podman"
+ },
+ {
+  "kind": "repo",
+  "repo": "containers/podman-desktop",
+  "name": "Podman Desktop",
+  "teamID": "HYSCB8KRL2",
+  "label": "podmandesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "PostgresApp/PostgresApp",
+  "name": "Postgres",
+  "teamID": "ZF84SJ5A3G",
+  "label": "postgresapp"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.hedge.video/postlab/macos/appcast/postlab-prod.xml",
+  "name": "PostLab",
+  "teamID": "A43D9X8EYU",
+  "label": "postlab"
+ },
+ {
+  "kind": "repo",
+  "repo": "sap/power-monitoring-tool-for-macos",
+  "name": "Power Monitor",
+  "teamID": "7R5ZEU67FQ",
+  "label": "powermonitor"
+ },
+ {
+  "kind": "repo",
+  "repo": "PowerShell/PowerShell",
+  "name": "PowerShell",
+  "teamID": "UBF8T346G9",
+  "label": "microsoftpowershell"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/PPPC-Utility",
+  "name": "PPPC Utility",
+  "teamID": "483DWKW443",
+  "label": "jamfpppcutility"
+ },
+ {
+  "kind": "repo",
+  "repo": "praat/praat.github.io",
+  "name": "Praat",
+  "teamID": "J9C6R9XA5W",
+  "label": "praat"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://licenses.graphpad.com/updates?version=11.0.0&configuration=full&platform=Mac&osVersion=26.0.0&osBitVersion=arm&appLanguageCode=en-us",
+  "name": "Prism 11",
+  "teamID": "YQ2D36NS9M",
+  "label": "prism11"
+ },
+ {
+  "kind": "repo",
+  "repo": "pritunl/pritunl-client-electron",
+  "name": "Pritunl",
+  "teamID": "U22BLATN63",
+  "label": "pritunl"
+ },
+ {
+  "kind": "repo",
+  "repo": "SAP/macOS-enterprise-privileges",
+  "name": "Privileges",
+  "teamID": "7R5ZEU67FQ",
+  "label": "privileges2"
+ },
+ {
+  "kind": "repo",
+  "repo": "processing/processing",
+  "name": "Processing",
+  "teamID": "8SBRM6J77J",
+  "label": "processing3"
+ },
+ {
+  "kind": "repo",
+  "repo": "processing/processing4",
+  "name": "Processing",
+  "teamID": "6297K33652",
+  "label": "processing4"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://protonvpn.com/download/macos-update5.xml",
+  "name": "ProtonVPN",
+  "teamID": "J6S6Q257EK",
+  "label": "protonvpn"
+ },
+ {
+  "kind": "repo",
+  "repo": "ProxymanApp/Proxyman",
+  "name": "Proxyman",
+  "teamID": "3X57WP8E8V",
+  "label": "proxyman"
+ },
+ {
+  "kind": "repo",
+  "repo": "BIG-RAT/Prune",
+  "name": "Prune",
+  "teamID": "PS2F6S478M",
+  "label": "prune"
+ },
+ {
+  "kind": "repo",
+  "repo": "prusa3d/PrusaSlicer",
+  "name": "PrusaSlicer",
+  "teamID": "DKPB65N43Z",
+  "label": "prusaslicer"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf-concepts/psso-utility",
+  "name": "PSSO Utility",
+  "teamID": "483DWKW443",
+  "label": "jamfpssoutility"
+ },
+ {
+  "kind": "repo",
+  "repo": "psychopy/psychopy",
+  "name": "PsychoPy Studio",
+  "teamID": "NM3SX67P2X",
+  "label": "psychopystudio"
+ },
+ {
+  "kind": "repo",
+  "repo": "pulsar-edit/pulsar",
+  "name": "Pulsar",
+  "teamID": "D3KV2P2CZ8",
+  "label": "pulsar"
+ },
+ {
+  "kind": "json",
+  "url": "https://raw.githubusercontent.com/qgis/QGIS-Website/refs/heads/main/data/conf.json",
+  "key": "release",
+  "name": "QGIS",
+  "teamID": "4F7N4UDA22",
+  "label": "qgis-pr"
+ },
+ {
+  "kind": "json",
+  "url": "https://raw.githubusercontent.com/qgis/QGIS-Website/refs/heads/main/data/conf.json",
+  "key": "ltrrelease",
+  "name": "QGIS-LTR",
+  "teamID": "4F7N4UDA22",
+  "label": "qgisltr"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://qlab.app/appcast/v5/",
+  "name": "QLab",
+  "teamID": "7672N4CCJM",
+  "label": "qlab"
+ },
+ {
+  "kind": "repo",
+  "repo": "quarto-dev/quarto-cli",
+  "name": "Quarto",
+  "teamID": "FYF2F5GFX4",
+  "label": "quarto"
+ },
+ {
+  "kind": "repo",
+  "repo": "ZUGFeRD/quba-viewer",
+  "name": "Quba",
+  "teamID": "W92KCRC9LM",
+  "label": "qubaviewer"
+ },
+ {
+  "kind": "repo",
+  "repo": "colinvkim/Radix",
+  "name": "Radix",
+  "teamID": "42MBX5D86L",
+  "label": "radix"
+ },
+ {
+  "kind": "repo",
+  "repo": "raindropio/desktop",
+  "name": "Raindrop.io",
+  "teamID": "7459JWM5TY",
+  "label": "raindropio"
+ },
+ {
+  "kind": "repo",
+  "repo": "rancher-sandbox/rancher-desktop",
+  "name": "Rancher Desktop",
+  "teamID": "2Q6FHJR3H3",
+  "label": "rancherdesktop"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://paw.cloud/download",
+  "name": "RapidAPI",
+  "teamID": "84599RL58A",
+  "label": "rapidapi"
+ },
+ {
+  "kind": "repo",
+  "repo": "rxhanson/Rectangle",
+  "name": "Rectangle",
+  "teamID": "XSYZ3E4B7D",
+  "label": "rectangle"
+ },
+ {
+  "kind": "repo",
+  "repo": "redcanaryco/mac-monitor",
+  "name": "Red Canary Mac Monitor",
+  "teamID": "UA6JCQGF3F",
+  "label": "redcanarymacmonitor"
+ },
+ {
+  "kind": "repo",
+  "repo": "redis/RedisInsight",
+  "name": "Redis Insight",
+  "teamID": "UUK47G4BAZ",
+  "label": "redisinsight"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/ReEnroller",
+  "name": "ReEnroller",
+  "teamID": "PS2F6S478M",
+  "label": "jamfreenroller"
+ },
+ {
+  "kind": "repo",
+  "repo": "secondsonconsulting/Renew",
+  "name": "Renew",
+  "teamID": "7Q6XP5698G",
+  "label": "renew"
+ },
+ {
+  "kind": "repo",
+  "repo": "secondsonconsulting/Renew",
+  "name": "Renew-NoAgent",
+  "teamID": "7Q6XP5698G",
+  "label": "renew-noagent"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://dl.superlogical.com/public/rex-app/stable-arm64/appcast.xml",
+  "name": "Rex",
+  "teamID": "AG92C3PT77",
+  "label": "superlogicalrex"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://rightfontapp.com/update/appcast.xml",
+  "name": "RightFont",
+  "teamID": "VABUY2Z595",
+  "label": "rightfont"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://releases.rive.app/release.xml",
+  "name": "Rive",
+  "teamID": "NJ3JMFUNS9",
+  "label": "rive"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://assets.riverside.fm/mac-desktop-app/current-release/appcast.xml",
+  "name": "Riverside Studio",
+  "teamID": "LH94UTHM4U",
+  "label": "riversidestudio"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://macrelease.matthewpalmer.net/distribution/appcasts/rocket.xml",
+  "name": "Rocket",
+  "teamID": "Z4JV2M65MH",
+  "label": "rocket"
+ },
+ {
+  "kind": "repo",
+  "repo": "RocketChat/Rocket.Chat.Electron",
+  "name": "Rocket.Chat",
+  "teamID": "S6UPZG7ZR3",
+  "label": "rocketchat"
+ },
+ {
+  "kind": "repo",
+  "repo": "nateships/rolle",
+  "name": "rolle",
+  "teamID": "AMR56F4NQB",
+  "label": "rolle"
+ },
+ {
+  "kind": "repo",
+  "repo": "rustdesk/rustdesk",
+  "name": "RustDesk",
+  "teamID": "HZF9JMC8YN",
+  "label": "rustdesk"
+ },
+ {
+  "kind": "repo",
+  "repo": "SafeExamBrowser/seb-mac",
+  "name": "Safe Exam Browser",
+  "teamID": "6F38DNSC7X",
+  "label": "safeexambrowser"
+ },
+ {
+  "kind": "repo",
+  "repo": "northpolesec/santa",
+  "name": "Santa",
+  "teamID": "ZMCG7MLDV9",
+  "label": "npssanta"
+ },
+ {
+  "kind": "repo",
+  "repo": "google/santa",
+  "name": "Santa",
+  "teamID": "EQHXZ8M8AV",
+  "label": "santa"
+ },
+ {
+  "kind": "repo",
+  "repo": "docker/sbx-releases",
+  "name": "Sbx",
+  "teamID": "9BNSXJN65R",
+  "label": "dockersbx"
+ },
+ {
+  "kind": "repo",
+  "repo": "boberito/sc_menu",
+  "name": "SC Menu",
+  "teamID": "2WUMX954UB",
+  "label": "scmenu"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://scrivener.s3.amazonaws.com/mac_updates/scapple.xml",
+  "name": "Scapple",
+  "teamID": "W4QTL7X778",
+  "label": "scapple"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://downloads.scratch.mit.edu/desktop/Scratch.dmg",
+  "name": "Scratch 3",
+  "teamID": "W7AR3WMP87",
+  "label": "scratch"
+ },
+ {
+  "kind": "repo",
+  "repo": "pilotmoon/Scroll-Reverser",
+  "name": "Scroll Reverser",
+  "teamID": "6W6K75YWQ9",
+  "label": "scrollreverser"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://seconddisplay.app/updates/appcast.xml",
+  "name": "Second Display",
+  "teamID": "Z26LH56G3H",
+  "label": "seconddisplay"
+ },
+ {
+  "kind": "repo",
+  "repo": "maxgoedjen/secretive",
+  "name": "Secretive",
+  "teamID": "Z72PRUAWF6",
+  "label": "secretive"
+ },
+ {
+  "kind": "repo",
+  "repo": "sequel-ace/sequel-ace",
+  "name": "Sequel Ace",
+  "teamID": "NKQ4HJ66PX",
+  "label": "sequelace"
+ },
+ {
+  "kind": "repo",
+  "repo": "session-foundation/session-desktop",
+  "name": "Session",
+  "teamID": "SUQ8J2PCT7",
+  "label": "sessiondesktop"
+ },
+ {
+  "kind": "repo",
+  "repo": "jamf/Setup-Manager",
+  "name": "Setup Manager",
+  "teamID": "483DWKW443",
+  "label": "jamfsetupmanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "theevilbit/Shield",
+  "name": "Shield",
+  "teamID": "33YRLYRBYV",
+  "label": "shield"
+ },
+ {
+  "kind": "repo",
+  "repo": "mltframework/shotcut",
+  "name": "shotcut",
+  "teamID": "Y6RX44QG2G",
+  "label": "shotcut"
+ },
+ {
+  "kind": "repo",
+  "repo": "Sigil-Ebook/Sigil",
+  "name": "Sigil",
+  "teamID": "2SMCVQU3CJ",
+  "label": "sigil"
+ },
+ {
+  "kind": "json",
+  "url": "https://updates.signiant.com/signiant-app-v2/signiant-app-v2-info.json",
+  "key": "version",
+  "name": "SigniantApp",
+  "teamID": "U6ZZ4QLU4Q",
+  "label": "signiantapp2"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://skim-app.sourceforge.io/skim.xml",
+  "name": "Skim",
+  "teamID": "J33JTA7SY9",
+  "label": "skim"
+ },
+ {
+  "kind": "repo",
+  "repo": "slab/desktop-releases",
+  "name": "Slab",
+  "teamID": "Q67SW996Z5",
+  "label": "slab"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://slack.com/api/desktop.latestRelease?redirect=1&variant=pkg&arch=universal",
+  "name": "Slack",
+  "teamID": "BQR82RBBHL",
+  "label": "slack"
+ },
+ {
+  "kind": "repo",
+  "repo": "sveinbjornt/Sloth",
+  "name": "Sloth",
+  "teamID": "5WX26Y89JP",
+  "label": "sloth"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://snapapp.im/updates/appcast.xml",
+  "name": "SnapApp",
+  "teamID": "ZX9KHY6763",
+  "label": "snapapp"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://www.snapgene.com/local/targets/download.php?os=mac&majorRelease=latest&minorRelease=latest",
+  "name": "SnapGene",
+  "teamID": "WVCV9Q8Y78",
+  "label": "snapgene"
+ },
+ {
+  "kind": "repo",
+  "repo": "sonic-visualiser/sonic-visualiser",
+  "name": "Sonic Visualiser",
+  "teamID": "73F996B92S",
+  "label": "sonicvisualiser"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://product-downloads.atlassian.com/software/sourcetree/Appcast/SparkleAppcast.xml",
+  "name": "Sourcetree",
+  "teamID": "UPXU4CQZ5P",
+  "label": "sourcetree"
+ },
+ {
+  "kind": "repo",
+  "repo": "libfuse/sshfs",
+  "name": "sshfs-3.7.3-ccb6821",
+  "teamID": "3T5GSNBU6W",
+  "label": "sshfs"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.starface-cdn.de/starface/clients/mac/appcast.xml",
+  "name": "STARFACE",
+  "teamID": "Q965D3UXEW",
+  "label": "starface10x"
+ },
+ {
+  "kind": "repo",
+  "repo": "exelban/stats",
+  "name": "Stats",
+  "teamID": "RP2S87B72W",
+  "label": "exelbanstats"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://steelseries.com/engine/latest/darwin",
+  "name": "SteelSeries GG",
+  "teamID": "6WGL6CHFH2",
+  "label": "steelseriesengine"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://updates.expandrive.com/appcast/strongsync.xml",
+  "name": "Strongsync",
+  "teamID": "CH86M498V4",
+  "label": "strongsync"
+ },
+ {
+  "kind": "repo",
+  "repo": "subethaedit/SubEthaEdit",
+  "name": "SubEthaEdit",
+  "teamID": "S76GCAG929",
+  "label": "subethaedit"
+ },
+ {
+  "kind": "repo",
+  "repo": "jeremy4971/sumb_public",
+  "name": "SUMB",
+  "teamID": "73MS2PM6D7",
+  "label": "sumb"
+ },
+ {
+  "kind": "repo",
+  "repo": "supercollider/supercollider",
+  "name": "SuperCollider",
+  "teamID": "HE5VJFE9E4",
+  "label": "supercollider"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://superwhisper.com/appcast.xml",
+  "name": "superwhisper",
+  "teamID": "XDP69BYUP9",
+  "label": "superwhisper"
+ },
+ {
+  "kind": "repo",
+  "repo": "root3nl/SupportApp",
+  "name": "Support",
+  "teamID": "98LJ4XBGYK",
+  "label": "supportapp"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://releases.surfstage.co/appcast.xml",
+  "name": "SurfStage",
+  "teamID": "4U85R8YXNR",
+  "label": "surfstage"
+ },
+ {
+  "kind": "repo",
+  "repo": "codecarton/swiftpkg",
+  "name": "swiftpkg",
+  "teamID": "DPXY7JLK67",
+  "label": "swiftpkgcli"
+ },
+ {
+  "kind": "repo",
+  "repo": "codecarton/swiftpkg",
+  "name": "Swiftpkgr",
+  "teamID": "DPXY7JLK67",
+  "label": "swiftpkgcombined"
+ },
+ {
+  "kind": "repo",
+  "repo": "setup-your-mac/SYM-Helper",
+  "name": "SYM-Helper",
+  "teamID": "PS2F6S478M",
+  "label": "symhelper"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.snoize.com/SysExLibrarian/SysExLibrarian.xml",
+  "name": "SysEx Librarian",
+  "teamID": "YDJAW5GX9U",
+  "label": "sysexlibrarian"
+ },
+ {
+  "kind": "repo",
+  "repo": "Eugeny/tabby",
+  "name": "Tabby",
+  "teamID": "V4JSMC46SY",
+  "label": "tabby"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://download.teamviewer.com/download/update/macupdates.xml?lang=en&version=15.00.0&os=macos&osversion=27.0&type=1&channel=1",
+  "name": "TeamViewerHost",
+  "teamID": "H7UGFBUGV6",
+  "label": "teamviewerhost"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://osx.telegram.org/updates/versions.xml",
+  "name": "Telegram",
+  "teamID": "6N38VWS5BX",
+  "label": "telegram"
+ },
+ {
+  "kind": "repo",
+  "repo": "amaxwell/tlutility",
+  "name": "TeX Live Utility",
+  "teamID": "966Z24PX4J",
+  "label": "texliveutility"
+ },
+ {
+  "kind": "repo",
+  "repo": "TeXShop/TeXShop",
+  "name": "TeXShop",
+  "teamID": "RBGCY5RJWM",
+  "label": "texshop-alternative"
+ },
+ {
+  "kind": "repo",
+  "repo": "textmate/textmate",
+  "name": "TextMate",
+  "teamID": "45TL96F76G",
+  "label": "textmate"
+ },
+ {
+  "kind": "repo",
+  "repo": "f/textream",
+  "name": "Textream",
+  "teamID": "RJA7656U34",
+  "label": "textream"
+ },
+ {
+  "kind": "repo",
+  "repo": "thaw-app/Thaw",
+  "name": "Thaw",
+  "teamID": "456BPWQ6U5",
+  "label": "thaw"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://static.culturedcode.com/things/sparkle-things3-unified/sparkle_en.xml",
+  "name": "Things3",
+  "teamID": "JLMPQHK86H",
+  "label": "things"
+ },
+ {
+  "kind": "repo",
+  "repo": "gilburns/Third-Party-Patcher",
+  "name": "Third Party Patcher",
+  "teamID": "G4MQ57TVLE",
+  "label": "thirdpartypatcher"
+ },
+ {
+  "kind": "repo",
+  "repo": "thonny/thonny",
+  "name": "Thonny",
+  "teamID": "2SA9D4CVU8",
+  "label": "thonny"
+ },
+ {
+  "kind": "repo",
+  "repo": "edrlab/thorium-reader",
+  "name": "Thorium",
+  "teamID": "327YA3JNGT",
+  "label": "thoriumreader"
+ },
+ {
+  "kind": "repo",
+  "repo": "OWASP/threat-dragon",
+  "name": "Threat-Dragon-ng",
+  "teamID": "J8C9TX9747",
+  "label": "threatdragon"
+ },
+ {
+  "kind": "repo",
+  "repo": "toggl-open-source/toggldesktop",
+  "name": "Toggl Track",
+  "teamID": "B227VTMZ94",
+  "label": "toggltrack"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://topazlabs.com/d/gigapixel/latest/mac/full",
+  "name": "Topaz Gigapixel AI",
+  "teamID": "3G3JE37ZHF",
+  "label": "topazgigapixelai"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://topazlabs.com/d/photo/latest/mac/full",
+  "name": "Topaz Photo AI",
+  "teamID": "3G3JE37ZHF",
+  "label": "topazphotoai"
+ },
+ {
+  "kind": "repo",
+  "repo": "shopify/tophat",
+  "name": "tophat",
+  "teamID": "A7XGC83MZE",
+  "label": "tophat"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.intuitibits.com/appcasts/transfercast.xml",
+  "name": "Transfer",
+  "teamID": "2B9R362QNU",
+  "label": "transfer"
+ },
+ {
+  "kind": "repo",
+  "repo": "amebalabs/TRex",
+  "name": "TRex",
+  "teamID": "X93LWC49WV",
+  "label": "trex"
+ },
+ {
+  "kind": "repo",
+  "repo": "tropy/tropy",
+  "name": "Tropy",
+  "teamID": "8LAYR367YV",
+  "label": "tropy"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.typora.io/download/dev_update.xml",
+  "name": "Typora",
+  "teamID": "9HWK5273G4",
+  "label": "typora"
+ },
+ {
+  "kind": "repo",
+  "repo": "Ultimaker/Cura",
+  "name": "Ultimaker Cura",
+  "teamID": "V4B3JXRRQS",
+  "label": "ultimakercura"
+ },
+ {
+  "kind": "repo",
+  "repo": "ther0n/UnnaturalScrollWheels",
+  "name": "UnnaturalScrollWheels",
+  "teamID": "VH8UL6UKQL",
+  "label": "unnaturalscrollwheels"
+ },
+ {
+  "kind": "repo",
+  "repo": "upscayl/upscayl",
+  "name": "Upscayl",
+  "teamID": "W2T4W74X87",
+  "label": "upscayl"
+ },
+ {
+  "kind": "repo",
+  "repo": "scriptingosx/utiluti",
+  "name": "utiluti",
+  "teamID": "JME5BW3F3R",
+  "label": "utiluti"
+ },
+ {
+  "kind": "repo",
+  "repo": "utmapp/UTM",
+  "name": "UTM",
+  "teamID": "WDNLXAD4W8",
+  "label": "utm"
+ },
+ {
+  "kind": "repo",
+  "repo": "Theile/venturablocker",
+  "name": "venturablocker",
+  "teamID": "FXW6QXBFW5",
+  "label": "venturablocker"
+ },
+ {
+  "kind": "repo",
+  "repo": "veracrypt/VeraCrypt",
+  "name": "VeraCrypt",
+  "teamID": "Z933746L2S",
+  "label": "veracrypt"
+ },
+ {
+  "kind": "repo",
+  "repo": "insidegui/VirtualBuddy",
+  "name": "VirtualBuddy",
+  "teamID": "8C7439RJLG",
+  "label": "virtualbuddy"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://www.sparklabs.com/downloads/Viscosity.dmg",
+  "name": "Viscosity",
+  "teamID": "34XR7GXFPX",
+  "label": "viscosity"
+ },
+ {
+  "kind": "repo",
+  "repo": "madchops1/visualz-releases",
+  "name": "Visualz",
+  "teamID": "6RLU6426R3",
+  "label": "visualz"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://update.vivaldi.com/update/1.0/public/mac/appcast.xml",
+  "name": "Vivaldi",
+  "teamID": "4XF3XNRN6Y",
+  "label": "vivaldi"
+ },
+ {
+  "kind": "repo",
+  "repo": "vorssaint/vorssaint-utils",
+  "name": "Vorssaint",
+  "teamID": "3D485NHW29",
+  "label": "vorssaint"
+ },
+ {
+  "kind": "repo",
+  "repo": "VSCodium/vscodium",
+  "name": "VSCodium",
+  "teamID": "VC39D2VNQ7",
+  "label": "vscodium"
+ },
+ {
+  "kind": "repo",
+  "repo": "koush/vysor.io",
+  "name": "Vysor",
+  "teamID": "XT4C9EJNUG",
+  "label": "vysor"
+ },
+ {
+  "kind": "repo",
+  "repo": "nroduit/Weasis",
+  "name": "Weasis",
+  "teamID": "T52M998N47",
+  "label": "weasis"
+ },
+ {
+  "kind": "repo",
+  "repo": "darrylmorley/whatcable",
+  "name": "WhatCable",
+  "teamID": "M4RUJ7W6MP",
+  "label": "whatcable"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.whatroute.net/whatroute2appcast.xml",
+  "name": "WhatRoute",
+  "teamID": "H5879E8LML",
+  "label": "whatroute"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://www.wireshark.org/update/0/Wireshark/4.6.0/macOS/x86-64/en-US/stable.xml",
+  "name": "Wireshark",
+  "teamID": "7Z6EMTD2C6",
+  "label": "wireshark"
+ },
+ {
+  "kind": "json",
+  "url": "https://sync.wavevms.com/api/utils/downloads-releases",
+  "key": "releases.version",
+  "name": "Wisenet WAVE",
+  "teamID": "L6FE34GJWM",
+  "label": "wisenetwave"
+ },
+ {
+  "kind": "repo",
+  "repo": "insidegui/WWDC",
+  "name": "WWDC",
+  "teamID": "8C7439RJLG",
+  "label": "wwdc"
+ },
+ {
+  "kind": "repo",
+  "repo": "matryer/xbar",
+  "name": "xbar",
+  "teamID": "N3H5B92L5N",
+  "label": "xbar"
+ },
+ {
+  "kind": "repo",
+  "repo": "XcodesOrg/XcodesApp",
+  "name": "Xcodes",
+  "teamID": "ZU6GR6B2FY",
+  "label": "xcodesapp"
+ },
+ {
+  "kind": "sparkle",
+  "url": "https://downloads.xink.io/macos/appcast",
+  "name": "Xink",
+  "teamID": "F287823HVS",
+  "label": "xink"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://xmind.app/zen/download/mac/",
+  "name": "Xmind",
+  "teamID": "4WV38P2X5K",
+  "label": "xmind"
+ },
+ {
+  "kind": "repo",
+  "repo": "XQuartz/XQuartz",
+  "name": "XQuartz",
+  "teamID": "NA574AWV7E",
+  "label": "xquartz"
+ },
+ {
+  "kind": "repo",
+  "repo": "Yubico/yubikey-manager",
+  "name": "YubiKey Manager",
+  "teamID": "LQA3CS5MM7",
+  "label": "yubikeymanager"
+ },
+ {
+  "kind": "repo",
+  "repo": "zed-industries/zed",
+  "name": "Zed",
+  "teamID": "MQ55VZLNZQ",
+  "label": "zed"
+ },
+ {
+  "kind": "repo",
+  "repo": "zen-browser/desktop",
+  "name": "Zen",
+  "teamID": "9V5K9TP787",
+  "label": "zen"
+ },
+ {
+  "kind": "repo",
+  "repo": "zerotier/ZeroTierOne",
+  "name": "ZeroTier%20One",
+  "teamID": "8ZD9JUCZ4V",
+  "label": "zerotier"
+ },
+ {
+  "kind": "repo",
+  "repo": "Zettlr/Zettlr",
+  "name": "Zettlr",
+  "teamID": "QS52BN8W68",
+  "label": "zettlr"
+ },
+ {
+  "kind": "redirect",
+  "url": "https://zulip.com/apps/download/mac",
+  "name": "Zulip",
+  "teamID": "66KHCWMEYB",
+  "label": "zulip"
+ }
+]

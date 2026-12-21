@@ -107,3 +107,15 @@ RubyGems、pipx、mise、MacPorts、Nix、conda：有裝才會出現。
 - **Nix、conda**：先只列出，還不會檢查新版本。
 
 測試解析可以用假的工具：`STACKVANE_TEST_PATH=<假工具資料夾> Stackvane --dump --check`。
+
+### Installomator 的資料
+
+`Resources/installomator-recipes.json` 取自 Installomator（Apache-2.0，見 THIRD_PARTY_NOTICES.md），約 410 個 App 的版本檢查規則（GitHub Release、Sparkle、JSON 欄位、下載網址跳轉）。用「App 檔名 + 開發者 Team ID」對應，兩個都相符才採用。只在 App 自己沒有更新來源時才用。
+
+更新資料：
+```
+git clone --depth 1 https://github.com/Installomator/Installomator.git /tmp/inst
+python3 -I tools/extract_installomator.py /tmp/inst/fragments/labels /tmp/raw.json
+python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-recipes.json
+```
+測試單一 App：`Stackvane --feed /Applications/某個.app`；測試 JSON 規則：`Stackvane --feed 'json:<網址>#<欄位>'`。

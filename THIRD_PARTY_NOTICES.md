@@ -38,3 +38,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Installomator
+
+- 專案：https://github.com/Installomator/Installomator（commit 2b2b93d，2026-12-21）
+- 授權：Apache License 2.0（全文：`licenses/Installomator-LICENSE.txt`）
+- 用到的部分：`Resources/installomator-recipes.json` 由 `fragments/labels/` 的 label 轉換而來，
+  只取 App 名稱、開發者 Team ID、GitHub 專案、Sparkle／JSON／跳轉網址與 JSON 欄位名稱等資料。
+- 修改：Stackvane 不執行 Installomator 的 shell 指令，而是用 `tools/extract_installomator.py`
+  把能轉的 label 改寫成宣告式的版本檢查規則，再用 `tools/probe_installomator.py` 實際查詢，
+  只保留查得到版本號的規則（2026-12-22：410 / 437 條）。

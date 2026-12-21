@@ -6,12 +6,56 @@ import AppKit
 /// 2. Sparkle 更新網址（App 的 Info.plist 裡的 SUFeedURL，或食譜裡記錄的網址）
 /// 3. GitHub Release（食譜裡記錄的專案）
 /// 4. Electron 的 app-update.yml（公司自己的伺服器，或 GitHub）
+/// 5. Installomator 的資料（Resources/installomator-recipes.json，Apache-2.0）：
+///    用「App 檔名 + 開發者 Team ID」對應，兩個都要相符才採用，避免同名的別家 App 被對錯
 enum AppFeeds {
     enum Feed: Hashable {
         case vendor(Recipe)
         case sparkle(String)
         case repo(CodeRepo)          // GitHub、Gitee、Codeberg、GitLab… 上的專案
         case electron(String)        // latest-mac.yml 所在的網址
+        case json(url: String, key: String)   // JSON 裡某個欄位（用「.」分隔的路徑）
+    }
+
+    /// Installomator 的一條規則（tools/extract_installomator.py 轉出來、probe 驗證過的）
+    private struct Installo: Codable {
+        let kind: String             // repo、sparkle、json、redirect
+        let name: String             // App 檔名（不含 .app）
+        let teamID: String
+        let label: String
+        var repo: String?
+        var url: String?
+        var key: String?
+    }
+
+    private static let installomator: [String: [Installo]] = {
+        guard let u = Bundle.main.url(forResource: "installomator-recipes", withExtension: "json"),
+              let d = try? Data(contentsOf: u),
+              let list = try? JSONDecoder().decode([Installo].self, from: d) else { return [:] }
+        return Dictionary(grouping: list, by: { $0.name.lowercased() })
+    }()
+
+    private static func installomatorFeed(appPath: String) -> (Feed, download: String?)? {
+        let name = ((appPath as NSString).lastPathComponent as NSString).deletingPathExtension.lowercased()
+        guard let cands = installomator[name], let team = Signing.teamID(of: appPath),
+              let r = cands.first(where: { $0.teamID == team }) else { return nil }
+        switch r.kind {
+        case "repo":
+            guard let p = r.repo else { return nil }
+            let repo = CodeRepo.github(p)
+            return (.repo(repo), repo.releasesPage)
+        case "sparkle":
+            return r.url.map { (.sparkle($0), nil) }
+        case "json":
+            guard let u = r.url, let k = r.key else { return nil }
+            return (.json(url: u, key: k), nil)
+        case "redirect":
+            guard let u = r.url else { return nil }
+            let rec = Recipe(bundleID: "", url: u, mode: "redirectFilename",
+                             pattern: #"([0-9]+(?:\.[0-9]+){1,3})[^/]*$"#, followRedirects: true, download: nil)
+            return (.vendor(rec), nil)
+        default: return nil
+        }
     }
 
     struct Recipe: Codable, Hashable {
@@ -70,7 +114,7 @@ enum AppFeeds {
                 return (.electron(u.hasSuffix("/") ? String(u.dropLast()) : u), nil)
             }
         }
-        return nil
+        return installomatorFeed(appPath: appPath)
     }
 
     /// 查最新版本（會連網路）；查不到回傳 nil
@@ -91,6 +135,16 @@ enum AppFeeds {
             return sparkle(get(url), installed: installed)
         case .repo(let repo):
             if case .version(let v) = repo.latest() { return v }
+            return nil
+        case .json(let url, let key):
+            var obj: Any? = Inventory.json(get(url))
+            for k in key.split(separator: ".").map(String.init) {
+                if let d = obj as? [String: Any] { obj = d[k] }
+                else if let a = obj as? [Any], let i = Int(k), i < a.count { obj = a[i] }
+                else { return nil }
+            }
+            if let s = obj as? String { return s }
+            if let n = obj as? NSNumber { return n.stringValue }
             return nil
         case .electron(let base):
             let t = get(base + "/latest-mac.yml")

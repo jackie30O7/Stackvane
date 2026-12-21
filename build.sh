@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.20.0"
+VERSION="2.21.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"
@@ -27,6 +27,7 @@ lipo -create "$BUILD_DIR/$EXE-arm64" "$BUILD_DIR/$EXE-x86_64" -output "$APP/Cont
 # App 圖示（重畫：swift tools/make_icon.swift /tmp/x && iconutil -c icns /tmp/x/AppIcon.iconset -o Icon/AppIcon.icns）
 cp Icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/vendor-recipes.json "$APP/Contents/Resources/"
+cp Resources/installomator-recipes.json "$APP/Contents/Resources/"
 
 # 翻譯：Resources/<語言>.lproj 會自動放進 App
 cp -R Resources/*.lproj "$APP/Contents/Resources/"

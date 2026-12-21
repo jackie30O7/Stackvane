@@ -406,6 +406,23 @@ if CommandLine.arguments.contains("--diagnose") {
     print(MainActor.assumeIsolated { Runner.Failure.diagnose(lines).text })
     exit(0)
 }
+// 測試用：Stackvane --feed <App 路徑>…，印出找到的更新來源和最新版本
+if let i = CommandLine.arguments.firstIndex(of: "--feed") {
+    for p in CommandLine.arguments[(i + 1)...] {
+        if p.hasPrefix("json:"), let h = p.lastIndex(of: "#") {     // json:<網址>#<欄位路徑>
+            let u = String(p[p.index(p.startIndex, offsetBy: 5)..<h]), k = String(p[p.index(after: h)...])
+            print("\(p) → \(AppFeeds.latest(.json(url: u, key: k), installed: "0") ?? "查不到")"); continue
+        }
+        let plist = NSDictionary(contentsOfFile: p + "/Contents/Info.plist") as? [String: Any]
+        let ver = plist?["CFBundleShortVersionString"] as? String ?? "—"
+        guard let f = AppFeeds.feed(bundleID: plist?["CFBundleIdentifier"] as? String, appPath: p, plist: plist) else {
+            print("\(p) → 找不到更新來源"); continue
+        }
+        print("\(p)（\(ver)，Team ID \(Signing.teamID(of: p) ?? "—")）→ \(f.0) → \(AppFeeds.latest(f.0, installed: ver) ?? "查不到")")
+    }
+    exit(0)
+}
+
 // 測試用：Stackvane --repo <git remote 網址>…，印出判斷的平台和最新 Release
 if let i = CommandLine.arguments.firstIndex(of: "--repo") {
     for u in CommandLine.arguments[(i + 1)...] {

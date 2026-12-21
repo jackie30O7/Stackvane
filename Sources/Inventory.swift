@@ -532,6 +532,17 @@ enum Signing {
         }
     }
 
+    /// 開發者的 Team ID（Developer ID 簽章才有，例如 Docker 的 9BNSXJN65R）
+    static func teamID(of path: String) -> String? {
+        var code: SecStaticCode?
+        guard SecStaticCodeCreateWithPath(URL(fileURLWithPath: path) as CFURL, [], &code) == errSecSuccess,
+              let code else { return nil }
+        var dict: CFDictionary?
+        guard SecCodeCopySigningInformation(code, SecCSFlags(rawValue: kSecCSSigningInformation), &dict) == errSecSuccess,
+              let info = dict as? [String: Any] else { return nil }
+        return info[kSecCodeInfoTeamIdentifier as String] as? String
+    }
+
     /// 「Copyright © 2003–2025 Apple Inc. All rights reserved.」→「Apple Inc.」
     static func cleanCopyright(_ s: String?) -> String? {
         guard var s, !s.isEmpty else { return nil }
