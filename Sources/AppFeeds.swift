@@ -88,15 +88,31 @@ enum AppFeeds {
     }()
 
     /// 找出這個 App 的更新來源；找不到回傳 nil
+    /// 依序找第一個可用、而且管道沒被關掉的更新來源
     static func feed(bundleID: String?, appPath: String, plist: [String: Any]?) -> (Feed, download: String?)? {
-        if let id = bundleID, let r = recipes[id] { return (.vendor(r), r.download) }
-        if let r = RecipeSync.recipe(bundleID: bundleID) { return (.recipe(r), r.downloadPage) }
-        if let s = plist?["SUFeedURL"] as? String, s.hasPrefix("https://") { return (.sparkle(s), nil) }
-        if let id = bundleID, let s = file?.sparkleFeeds[id] { return (.sparkle(s), nil) }
-        if let id = bundleID, let g = file?.github.first(where: { $0.bundleID == id }) {
+        firstFeed(bundleID: bundleID, appPath: appPath, plist: plist, off: Channel.disabled)
+    }
+
+    private static func firstFeed(bundleID: String?, appPath: String, plist: [String: Any]?, off: Set<Channel>) -> (Feed, download: String?)? {
+        func ok(_ f: (Feed, download: String?)) -> Bool { !off.contains(Channel.of(f.0)) }
+        if let id = bundleID, let r = recipes[id], ok((.vendor(r), nil)) { return (.vendor(r), r.download) }
+        if !off.contains(.openUpdater), let r = RecipeSync.recipe(bundleID: bundleID) { return (.recipe(r), r.downloadPage) }
+        if !off.contains(.appFeed), let s = plist?["SUFeedURL"] as? String, s.hasPrefix("https://") { return (.sparkle(s), nil) }
+        if !off.contains(.vendor), let id = bundleID, let s = file?.sparkleFeeds[id] { return (.sparkle(s), nil) }
+        if !off.contains(.vendor), !off.contains(.github), let id = bundleID, let g = file?.github.first(where: { $0.bundleID == id }) {
             let r = CodeRepo.github(g.owner + "/" + g.repo)
             return (.repo(r), r.releasesPage)
         }
+        if !off.contains(.appFeed), let f = appUpdateYml(appPath), ok(f) { return f }
+        if !off.contains(.installomator), let f = installomatorFeed(appPath: appPath), ok(f) { return f }
+        if !off.contains(.cask), let c = CaskIndex.lookup(appPath: appPath, bundleID: bundleID) {
+            return (.cask(c.token), c.homepage ?? "https://formulae.brew.sh/cask/\(c.token)")
+        }
+        return nil
+    }
+
+    /// Electron 的 app-update.yml（electron-builder 的更新設定）
+    private static func appUpdateYml(_ appPath: String) -> (Feed, download: String?)? {
         let yml = appPath + "/Contents/Resources/app-update.yml"
         if let text = try? String(contentsOfFile: yml, encoding: .utf8) {
             var kv: [String: String] = [:]
@@ -116,10 +132,6 @@ enum AppFeeds {
             if kv["provider"] == "generic", let u = kv["url"], u.hasPrefix("https://") {
                 return (.electron(u.hasSuffix("/") ? String(u.dropLast()) : u), nil)
             }
-        }
-        if let f = installomatorFeed(appPath: appPath) { return f }
-        if let c = CaskIndex.lookup(appPath: appPath, bundleID: bundleID) {
-            return (.cask(c.token), c.homepage ?? "https://formulae.brew.sh/cask/\(c.token)")
         }
         return nil
     }

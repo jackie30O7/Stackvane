@@ -141,3 +141,7 @@ Stackvane 會讀 OpenUpdater（MIT）的社群食譜，用 bundle ID 對應「�
 - 使用說明：`tools/help/<語言>.md`，20 種語言。介面上的字寫成 `{{英文鍵}}`，`tools/make_strings.py` 會換成該語言的翻譯，輸出到 `Resources/<語言>.lproj/Help.md`，所以說明裡的按鈕名稱一定跟畫面一致。
 - 版本紀錄：`CHANGELOG.md`，上半英文、`---` 以下中文；中文介面顯示中文，其他語言顯示英文。
 - 測試：`open stackvane://help`、`open stackvane://changelog`。
+
+### 查詢管道
+
+「設定 › 查詢管道」列出自製 App 和從網頁下載的 App 用來查新版本的管道：程式碼平台（GitHub、Gitee、極狐 GitLab、GitLab、Codeberg/Gitea/Forgejo、自架平台）和網頁 App 的版本資料（App 內建更新來源、開發公司伺服器、OpenUpdater、Installomator、Homebrew Cask）。它們不是獨立的來源，項目仍算在「自製」和「手動安裝」底下；每個管道會顯示有幾個項目在用，也可以個別關掉，關掉後會改用下一個管道（存在 `disabledChannels`）。

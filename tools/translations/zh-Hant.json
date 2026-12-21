@@ -274,5 +274,16 @@
  "written with": "開發工具",
  "Stackvane is up to date": "Stackvane 已是最新版本",
  "Couldn't check for updates": "無法檢查更新",
- "Update to %@": "更新到 %@"
+ "Update to %@": "更新到 %@",
+ "Code hosts": "程式碼託管平台",
+ "Apps downloaded from the web": "從網頁下載的 App",
+ "Lookup Channels": "查詢管道",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "自製 App 和從網頁下載的 App 會依序透過這些管道查新版本，項目列在「%@」和「%@」來源底下。關掉的管道會被略過。",
+ "In use: %@": "使用中：%@",
+ "JihuLab (Jihu GitLab)": "極狐 GitLab（JihuLab）",
+ "Self-hosted code hosts": "自架的程式碼平台",
+ "The app's own update feed (Sparkle, Electron)": "App 內建的更新來源（Sparkle、Electron）",
+ "Makers' servers": "開發公司的伺服器",
+ "OpenUpdater community recipes": "OpenUpdater 社群食譜",
+ "Homebrew Cask data": "Homebrew Cask 資料"
 }

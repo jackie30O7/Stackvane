@@ -276,3 +276,14 @@
 "Stackvane is up to date" = "Stackvane está al día";
 "Couldn't check for updates" = "No se pudieron buscar actualizaciones";
 "Update to %@" = "Actualizar a %@";
+"Code hosts" = "Alojamiento de código";
+"Apps downloaded from the web" = "Apps descargadas de la web";
+"Lookup Channels" = "Canales de consulta";
+"Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped." = "Las apps propias y las descargadas de la web se comprueban por estos canales, en este orden. Sus elementos aparecen en los orígenes «%@» y «%@». Un canal desactivado se omite.";
+"In use: %@" = "En uso: %@";
+"JihuLab (Jihu GitLab)" = "JihuLab (Jihu GitLab)";
+"Self-hosted code hosts" = "Plataformas de código propias";
+"The app's own update feed (Sparkle, Electron)" = "Canal de actualización de la app (Sparkle, Electron)";
+"Makers' servers" = "Servidores de los fabricantes";
+"OpenUpdater community recipes" = "Recetas de la comunidad de OpenUpdater";
+"Homebrew Cask data" = "Datos de Homebrew Cask";

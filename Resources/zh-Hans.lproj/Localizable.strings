@@ -276,3 +276,14 @@
 "Stackvane is up to date" = "Stackvane 已是最新版本";
 "Couldn't check for updates" = "无法检查更新";
 "Update to %@" = "更新到 %@";
+"Code hosts" = "代码托管平台";
+"Apps downloaded from the web" = "从网页下载的 App";
+"Lookup Channels" = "查询渠道";
+"Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped." = "自制 App 和从网页下载的 App 会依次通过这些渠道查询新版本，项目列在“%@”和“%@”来源下。关闭的渠道会被跳过。";
+"In use: %@" = "使用中：%@";
+"JihuLab (Jihu GitLab)" = "极狐 GitLab（JihuLab）";
+"Self-hosted code hosts" = "自建代码平台";
+"The app's own update feed (Sparkle, Electron)" = "App 自带的更新源（Sparkle、Electron）";
+"Makers' servers" = "开发商的服务器";
+"OpenUpdater community recipes" = "OpenUpdater 社区配方";
+"Homebrew Cask data" = "Homebrew Cask 数据";

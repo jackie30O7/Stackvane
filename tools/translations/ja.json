@@ -274,5 +274,16 @@
  "written with": "開発に使用",
  "Stackvane is up to date": "Stackvane は最新です",
  "Couldn't check for updates": "アップデートを確認できませんでした",
- "Update to %@": "%@ にアップデート"
+ "Update to %@": "%@ にアップデート",
+ "Code hosts": "コードホスティング",
+ "Apps downloaded from the web": "Web からダウンロードした App",
+ "Lookup Channels": "確認経路",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "自作 App と Web からダウンロードした App は、これらを順に使って新しいバージョンを確認します。項目は「%@」と「%@」の入手元に表示されます。オフにした経路は使いません。",
+ "In use: %@": "使用中：%@",
+ "JihuLab (Jihu GitLab)": "JihuLab（極狐 GitLab）",
+ "Self-hosted code hosts": "自前のコードホスティング",
+ "The app's own update feed (Sparkle, Electron)": "App 自身の更新フィード（Sparkle、Electron）",
+ "Makers' servers": "開発元のサーバ",
+ "OpenUpdater community recipes": "OpenUpdater コミュニティレシピ",
+ "Homebrew Cask data": "Homebrew Cask のデータ"
 }

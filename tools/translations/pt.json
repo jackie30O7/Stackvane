@@ -274,5 +274,16 @@
  "written with": "feito com",
  "Stackvane is up to date": "O Stackvane está atualizado",
  "Couldn't check for updates": "Não foi possível procurar atualizações",
- "Update to %@": "Atualizar para %@"
+ "Update to %@": "Atualizar para %@",
+ "Code hosts": "Hospedagem de código",
+ "Apps downloaded from the web": "Apps baixados da web",
+ "Lookup Channels": "Canais de consulta",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "Apps feitos por você e baixados da web são verificados por estes canais, nesta ordem. Os itens aparecem nas origens “%@” e “%@”. Um canal desligado é ignorado.",
+ "In use: %@": "Em uso: %@",
+ "JihuLab (Jihu GitLab)": "JihuLab (Jihu GitLab)",
+ "Self-hosted code hosts": "Plataformas de código próprias",
+ "The app's own update feed (Sparkle, Electron)": "Canal de atualização do app (Sparkle, Electron)",
+ "Makers' servers": "Servidores dos fabricantes",
+ "OpenUpdater community recipes": "Receitas da comunidade OpenUpdater",
+ "Homebrew Cask data": "Dados do Homebrew Cask"
 }

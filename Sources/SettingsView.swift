@@ -75,6 +75,18 @@ final class SettingsModel: ObservableObject {
         didSet { d.set(hidden.map(\.rawValue).sorted().joined(separator: ","), forKey: "hiddenSources") }
     }
 
+    @Published var disabledChannels = Channel.disabled
+
+    /// 查詢管道的開關；改了之後重新整理清單，讓 App 改用下一個管道
+    func channelBinding(_ c: Channel) -> Binding<Bool> {
+        Binding(get: { !self.disabledChannels.contains(c) },
+                set: { on in
+                    if on { self.disabledChannels.remove(c) } else { self.disabledChannels.insert(c) }
+                    Channel.disabled = self.disabledChannels
+                    Store.shared.refresh(checkUpdates: true)
+                })
+    }
+
     /// 沒偵測到項目的來源：開關顯示關閉、不能按；偵測到了就自動打開（除非你自己關掉）
     func binding(for s: Source, present: Bool) -> Binding<Bool> {
         Binding(get: { present && !self.hidden.contains(s) },
@@ -153,6 +165,19 @@ struct SettingsView: View {
             } footer: {
                 Text(L("Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found."))
                     .font(.caption).foregroundStyle(.secondary)
+            }
+
+            Section {
+                let used = channelUse
+                Text(L("Code hosts")).font(.caption).foregroundStyle(.secondary)
+                ForEach(Channel.codeHosts, id: \.self) { c in channelToggle(c, used[c] ?? 0) }
+                Text(L("Apps downloaded from the web")).font(.caption).foregroundStyle(.secondary)
+                ForEach(Channel.webSources, id: \.self) { c in channelToggle(c, used[c] ?? 0) }
+            } header: {
+                Text(L("Lookup Channels"))
+            } footer: {
+                Text(L("Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.", Source.selfMade.title, Source.manual.title))
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Section {
@@ -239,6 +264,25 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .frame(width: 520, height: 640)
+    }
+
+    /// 每個查詢管道目前有幾個項目在用
+    private var channelUse: [Channel: Int] {
+        var m: [Channel: Int] = [:]
+        for it in store.items {
+            if it.source == .selfMade, let r = it.repo { m[Channel.of(r), default: 0] += 1 }
+            if it.source == .manual, let f = it.feed { m[Channel.of(f), default: 0] += 1 }
+        }
+        return m
+    }
+
+    private func channelToggle(_ c: Channel, _ count: Int) -> some View {
+        Toggle(isOn: model.channelBinding(c)) {
+            HStack {
+                Label(c.title, systemImage: c.symbol)
+                if count > 0 { Text(L("In use: %@", count)).font(.caption).foregroundStyle(Theme.cyan) }
+            }
+        }
     }
 
     private func row<V: View>(_ title: String, _ value: V) -> some View {

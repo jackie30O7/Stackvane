@@ -274,5 +274,16 @@
  "written with": "נכתב בעזרת",
  "Stackvane is up to date": "Stackvane מעודכן",
  "Couldn't check for updates": "לא ניתן לבדוק עדכונים",
- "Update to %@": "עדכון ל-%@"
+ "Update to %@": "עדכון ל-%@",
+ "Code hosts": "אחסון קוד",
+ "Apps downloaded from the web": "יישומים שהורדו מהאינטרנט",
+ "Lookup Channels": "ערוצי בדיקה",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "יישומים שבנית בעצמך ויישומים שהורדו מהאינטרנט נבדקים דרך הערוצים האלה, לפי הסדר. הפריטים שלהם מופיעים תחת המקורות „%@” ו„%@”. ערוץ כבוי מדולג.",
+ "In use: %@": "בשימוש: %@",
+ "JihuLab (Jihu GitLab)": "JihuLab ‏(Jihu GitLab)",
+ "Self-hosted code hosts": "פלטפורמות קוד באירוח עצמי",
+ "The app's own update feed (Sparkle, Electron)": "מקור העדכונים של היישום (Sparkle, Electron)",
+ "Makers' servers": "השרתים של היצרנים",
+ "OpenUpdater community recipes": "מתכוני הקהילה של OpenUpdater",
+ "Homebrew Cask data": "נתוני Homebrew Cask"
 }

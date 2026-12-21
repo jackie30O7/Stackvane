@@ -276,3 +276,14 @@
 "Stackvane is up to date" = "Stackvane güncel";
 "Couldn't check for updates" = "Güncellemeler denetlenemedi";
 "Update to %@" = "%@ sürümüne güncelle";
+"Code hosts" = "Kod barındırma";
+"Apps downloaded from the web" = "Web’den indirilen uygulamalar";
+"Lookup Channels" = "Sorgu kanalları";
+"Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped." = "Kendi yaptığınız ve web’den indirilen uygulamalar bu kanallarla, bu sırayla denetlenir. Öğeleri “%@” ve “%@” kaynaklarında listelenir. Kapattığınız kanal atlanır.";
+"In use: %@" = "Kullanımda: %@";
+"JihuLab (Jihu GitLab)" = "JihuLab (Jihu GitLab)";
+"Self-hosted code hosts" = "Kendi barındırılan kod platformları";
+"The app's own update feed (Sparkle, Electron)" = "Uygulamanın kendi güncelleme kaynağı (Sparkle, Electron)";
+"Makers' servers" = "Geliştirici sunucuları";
+"OpenUpdater community recipes" = "OpenUpdater topluluk tarifleri";
+"Homebrew Cask data" = "Homebrew Cask verileri";

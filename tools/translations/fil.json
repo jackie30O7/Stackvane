@@ -274,5 +274,16 @@
  "written with": "isinulat gamit ang",
  "Stackvane is up to date": "Updated na ang Stackvane",
  "Couldn't check for updates": "Hindi matingnan ang mga update",
- "Update to %@": "I-update sa %@"
+ "Update to %@": "I-update sa %@",
+ "Code hosts": "Mga code host",
+ "Apps downloaded from the web": "Mga app na na-download sa web",
+ "Lookup Channels": "Mga daanan ng pagtingin",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "Tinitingnan ang mga app na ikaw ang gumawa at mga app na na-download sa web sa mga daanang ito, ayon sa pagkakasunod. Nakalista ang mga item sa ilalim ng mga pinagmulang “%@” at “%@”. Nilalaktawan ang daanang naka-off.",
+ "In use: %@": "Ginagamit: %@",
+ "JihuLab (Jihu GitLab)": "JihuLab (Jihu GitLab)",
+ "Self-hosted code hosts": "Mga sariling-host na code platform",
+ "The app's own update feed (Sparkle, Electron)": "Sariling update feed ng app (Sparkle, Electron)",
+ "Makers' servers": "Mga server ng gumawa",
+ "OpenUpdater community recipes": "Mga recipe ng komunidad ng OpenUpdater",
+ "Homebrew Cask data": "Data ng Homebrew Cask"
 }

@@ -2,6 +2,9 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.27.0
+- New in Settings: Lookup Channels lists the code hosts (GitHub, Gitee, JihuLab, GitLab, Codeberg, self-hosted) and web sources (the app's own feed, makers' servers, OpenUpdater, Installomator, Homebrew Cask) used for self-made and downloaded apps, with how many items use each. Each can be turned off.
+
 ## 2.26.0
 - New in Settings: Stackvane Help, Version History, Report a Problem, Check for Updates and About Stackvane.
 
@@ -70,6 +73,9 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.27.0
+- 設定新增「查詢管道」：列出自製 App 和網頁下載 App 用到的程式碼平台（GitHub、Gitee、極狐 GitLab、GitLab、Codeberg、自架平台）和版本資料來源（App 內建、開發公司伺服器、OpenUpdater、Installomator、Homebrew Cask），顯示各有幾個項目在用，每一個都可以關掉。
 
 ## 2.26.0
 - 設定新增：使用說明、版本紀錄、回報問題、檢查更新、關於 Stackvane。

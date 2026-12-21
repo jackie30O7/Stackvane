@@ -74,6 +74,7 @@ enum UpdateCheck {
     /// 版本比已安裝的新才算有更新
     static func codeHosts(_ items: [Item]) -> ([String: String], String?) {
         let mine = items.filter { $0.source == .selfMade && $0.sourceDir != nil }
+        let off = Channel.disabled
         guard !mine.isEmpty else { return ([:], nil) }
         var m: [String: String] = [:]
         func offer(_ v: String, for it: Item) {
@@ -84,7 +85,7 @@ enum UpdateCheck {
         for it in mine {
             if let dir = it.sourceDir, let v = Inventory.committedVersion(in: dir) { offer(v, for: it) }
         }
-        let repos = Array(Set(mine.compactMap(\.repo)))
+        let repos = Array(Set(mine.compactMap(\.repo))).filter { !off.contains(Channel.of($0)) }   // 關掉的管道不查
         var results: [CodeRepo: CodeRepo.Latest] = [:]
         let lock = NSLock()
         DispatchQueue.concurrentPerform(iterations: repos.count) { i in

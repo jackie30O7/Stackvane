@@ -276,3 +276,14 @@
 "Stackvane is up to date" = "Stackvane đã là bản mới nhất";
 "Couldn't check for updates" = "Không thể kiểm tra bản cập nhật";
 "Update to %@" = "Cập nhật lên %@";
+"Code hosts" = "Nền tảng lưu trữ mã";
+"Apps downloaded from the web" = "Ứng dụng tải từ web";
+"Lookup Channels" = "Kênh kiểm tra";
+"Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped." = "Ứng dụng tự làm và ứng dụng tải từ web được kiểm tra qua các kênh này theo thứ tự. Các mục của chúng nằm trong nguồn “%@” và “%@”. Kênh bị tắt sẽ được bỏ qua.";
+"In use: %@" = "Đang dùng: %@";
+"JihuLab (Jihu GitLab)" = "JihuLab (Jihu GitLab)";
+"Self-hosted code hosts" = "Nền tảng mã tự lưu trữ";
+"The app's own update feed (Sparkle, Electron)" = "Nguồn cập nhật của ứng dụng (Sparkle, Electron)";
+"Makers' servers" = "Máy chủ của nhà phát triển";
+"OpenUpdater community recipes" = "Công thức cộng đồng OpenUpdater";
+"Homebrew Cask data" = "Dữ liệu Homebrew Cask";

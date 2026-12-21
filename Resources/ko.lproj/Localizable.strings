@@ -276,3 +276,14 @@
 "Stackvane is up to date" = "Stackvane이 최신 버전입니다";
 "Couldn't check for updates" = "업데이트를 확인할 수 없습니다";
 "Update to %@" = "%@(으)로 업데이트";
+"Code hosts" = "코드 호스팅";
+"Apps downloaded from the web" = "웹에서 다운로드한 앱";
+"Lookup Channels" = "확인 경로";
+"Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped." = "직접 만든 앱과 웹에서 다운로드한 앱은 이 경로들을 순서대로 사용해 새 버전을 확인합니다. 항목은 '%@' 및 '%@' 출처 아래에 표시됩니다. 끈 경로는 건너뜁니다.";
+"In use: %@" = "사용 중: %@";
+"JihuLab (Jihu GitLab)" = "JihuLab(极狐 GitLab)";
+"Self-hosted code hosts" = "자체 호스팅 코드 플랫폼";
+"The app's own update feed (Sparkle, Electron)" = "앱 자체 업데이트 피드(Sparkle, Electron)";
+"Makers' servers" = "개발사 서버";
+"OpenUpdater community recipes" = "OpenUpdater 커뮤니티 레시피";
+"Homebrew Cask data" = "Homebrew Cask 데이터";

@@ -276,3 +276,14 @@
 "Stackvane is up to date" = "Stackvane sudah terbaru";
 "Couldn't check for updates" = "Tidak dapat memeriksa pembaruan";
 "Update to %@" = "Perbarui ke %@";
+"Code hosts" = "Hosting kode";
+"Apps downloaded from the web" = "Aplikasi yang diunduh dari web";
+"Lookup Channels" = "Saluran pemeriksaan";
+"Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped." = "Aplikasi buatan sendiri dan aplikasi yang diunduh dari web diperiksa melalui saluran ini, sesuai urutan. Itemnya tercantum di sumber “%@” dan “%@”. Saluran yang dimatikan dilewati.";
+"In use: %@" = "Dipakai: %@";
+"JihuLab (Jihu GitLab)" = "JihuLab (Jihu GitLab)";
+"Self-hosted code hosts" = "Platform kode yang di-host sendiri";
+"The app's own update feed (Sparkle, Electron)" = "Sumber pembaruan milik aplikasi (Sparkle, Electron)";
+"Makers' servers" = "Server pembuat";
+"OpenUpdater community recipes" = "Resep komunitas OpenUpdater";
+"Homebrew Cask data" = "Data Homebrew Cask";

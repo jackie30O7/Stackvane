@@ -274,5 +274,16 @@
  "written with": "создано с помощью",
  "Stackvane is up to date": "У вас последняя версия Stackvane",
  "Couldn't check for updates": "Не удалось проверить обновления",
- "Update to %@": "Обновить до %@"
+ "Update to %@": "Обновить до %@",
+ "Code hosts": "Хостинги кода",
+ "Apps downloaded from the web": "Приложения из интернета",
+ "Lookup Channels": "Каналы проверки",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "Собственные и загруженные из интернета приложения проверяются через эти каналы по порядку. Их объекты находятся в источниках «%@» и «%@». Выключенный канал пропускается.",
+ "In use: %@": "Используется: %@",
+ "JihuLab (Jihu GitLab)": "JihuLab (Jihu GitLab)",
+ "Self-hosted code hosts": "Собственные платформы кода",
+ "The app's own update feed (Sparkle, Electron)": "Собственный канал обновлений приложения (Sparkle, Electron)",
+ "Makers' servers": "Серверы разработчиков",
+ "OpenUpdater community recipes": "Рецепты сообщества OpenUpdater",
+ "Homebrew Cask data": "Данные Homebrew Cask"
 }

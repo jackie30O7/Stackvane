@@ -274,5 +274,16 @@
  "written with": "ساخته‌شده با",
  "Stackvane is up to date": "Stackvane به‌روز است",
  "Couldn't check for updates": "بررسی به‌روزرسانی ممکن نشد",
- "Update to %@": "به‌روزرسانی به %@"
+ "Update to %@": "به‌روزرسانی به %@",
+ "Code hosts": "میزبانی کد",
+ "Apps downloaded from the web": "برنامه‌های دانلودشده از وب",
+ "Lookup Channels": "کانال‌های جست‌وجو",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "برنامه‌های ساخت خودتان و برنامه‌های دانلودشده از وب به همین ترتیب از این کانال‌ها بررسی می‌شوند. موردهایشان زیر منبع‌های «%@» و «%@» آمده‌اند. کانال خاموش نادیده گرفته می‌شود.",
+ "In use: %@": "در حال استفاده: %@",
+ "JihuLab (Jihu GitLab)": "JihuLab ‏(Jihu GitLab)",
+ "Self-hosted code hosts": "پلتفرم‌های کد خودمیزبان",
+ "The app's own update feed (Sparkle, Electron)": "منبع به‌روزرسانی خود برنامه (Sparkle، Electron)",
+ "Makers' servers": "سرورهای سازندگان",
+ "OpenUpdater community recipes": "دستورهای جامعهٔ OpenUpdater",
+ "Homebrew Cask data": "داده‌های Homebrew Cask"
 }

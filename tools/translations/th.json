@@ -274,5 +274,16 @@
  "written with": "เขียนด้วย",
  "Stackvane is up to date": "Stackvane เป็นเวอร์ชันล่าสุดแล้ว",
  "Couldn't check for updates": "ตรวจหาอัปเดตไม่ได้",
- "Update to %@": "อัปเดตเป็น %@"
+ "Update to %@": "อัปเดตเป็น %@",
+ "Code hosts": "แพลตฟอร์มฝากโค้ด",
+ "Apps downloaded from the web": "แอปที่ดาวน์โหลดจากเว็บ",
+ "Lookup Channels": "ช่องทางตรวจสอบ",
+ "Self-made apps and apps downloaded from the web are checked through these, in this order. Their items are listed under the %@ and %@ sources. A channel you turn off is skipped.": "แอปที่คุณสร้างเองและแอปที่ดาวน์โหลดจากเว็บจะถูกตรวจผ่านช่องทางเหล่านี้ตามลำดับ รายการของมันอยู่ใต้แหล่ง “%@” และ “%@” ช่องทางที่ปิดไว้จะถูกข้าม",
+ "In use: %@": "ใช้อยู่: %@",
+ "JihuLab (Jihu GitLab)": "JihuLab (Jihu GitLab)",
+ "Self-hosted code hosts": "แพลตฟอร์มโค้ดที่โฮสต์เอง",
+ "The app's own update feed (Sparkle, Electron)": "ฟีดอัปเดตของแอปเอง (Sparkle, Electron)",
+ "Makers' servers": "เซิร์ฟเวอร์ของผู้พัฒนา",
+ "OpenUpdater community recipes": "สูตรจากชุมชน OpenUpdater",
+ "Homebrew Cask data": "ข้อมูล Homebrew Cask"
 }
