@@ -10,7 +10,7 @@ enum AppFeeds {
     enum Feed: Hashable {
         case vendor(Recipe)
         case sparkle(String)
-        case github(String)          // 擁有者/專案
+        case repo(CodeRepo)          // GitHub、Gitee、Codeberg、GitLab… 上的專案
         case electron(String)        // latest-mac.yml 所在的網址
     }
 
@@ -47,7 +47,8 @@ enum AppFeeds {
         if let s = plist?["SUFeedURL"] as? String, s.hasPrefix("https://") { return (.sparkle(s), nil) }
         if let id = bundleID, let s = file?.sparkleFeeds[id] { return (.sparkle(s), nil) }
         if let id = bundleID, let g = file?.github.first(where: { $0.bundleID == id }) {
-            return (.github(g.owner + "/" + g.repo), "https://github.com/\(g.owner)/\(g.repo)/releases/latest")
+            let r = CodeRepo.github(g.owner + "/" + g.repo)
+            return (.repo(r), r.releasesPage)
         }
         let yml = appPath + "/Contents/Resources/app-update.yml"
         if let text = try? String(contentsOfFile: yml, encoding: .utf8) {
@@ -57,7 +58,13 @@ enum AppFeeds {
                 if p.count == 2 { kv[p[0]] = p[1].trimmingCharacters(in: CharacterSet(charactersIn: "'\"")) }
             }
             if kv["provider"] == "github", let o = kv["owner"], let r = kv["repo"] {
-                return (.github(o + "/" + r), "https://github.com/\(o)/\(r)/releases/latest")
+                let repo = CodeRepo.github(o + "/" + r)
+                return (.repo(repo), repo.releasesPage)
+            }
+            // electron-builder 的 GitLab 設定：provider: gitlab，projectId 或 owner/repo，host 可省略
+            if kv["provider"] == "gitlab", let o = kv["owner"], let r = kv["repo"] {
+                let repo = CodeRepo(kind: .gitlab, host: kv["host"] ?? "gitlab.com", path: o + "/" + r)
+                return (.repo(repo), repo.releasesPage)
             }
             if kv["provider"] == "generic", let u = kv["url"], u.hasPrefix("https://") {
                 return (.electron(u.hasSuffix("/") ? String(u.dropLast()) : u), nil)
@@ -82,10 +89,9 @@ enum AppFeeds {
             return firstGroup(r.pattern, in: text)
         case .sparkle(let url):
             return sparkle(get(url), installed: installed)
-        case .github(let repo):
-            let t = get("https://api.github.com/repos/\(repo)/releases/latest")
-            guard let obj = Inventory.json(t) as? [String: Any], let tag = obj["tag_name"] as? String else { return nil }
-            return tag.hasPrefix("v") || tag.hasPrefix("V") ? String(tag.dropFirst()) : tag
+        case .repo(let repo):
+            if case .version(let v) = repo.latest() { return v }
+            return nil
         case .electron(let base):
             let t = get(base + "/latest-mac.yml")
             return firstGroup(#"(?m)^version:\s*['"]?([^'"\s]+)"#, in: t)

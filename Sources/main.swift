@@ -406,6 +406,16 @@ if CommandLine.arguments.contains("--diagnose") {
     print(MainActor.assumeIsolated { Runner.Failure.diagnose(lines).text })
     exit(0)
 }
+// 測試用：Stackvane --repo <git remote 網址>…，印出判斷的平台和最新 Release
+if let i = CommandLine.arguments.firstIndex(of: "--repo") {
+    for u in CommandLine.arguments[(i + 1)...] {
+        if u.hasPrefix("tag:") { print("\(u.dropFirst(4)) → \(CodeRepo.cleanTag(String(u.dropFirst(4))))"); continue }
+        guard let r = CodeRepo.parse(remote: u) else { print("\(u) → 無法解析"); continue }
+        print("\(u) → \(r.kind.rawValue) \(r.host) \(r.path) → \(r.latest())")
+    }
+    exit(0)
+}
+
 if CommandLine.arguments.contains("--dump") {
     Localization.apply()
     var items = Inventory.collect()

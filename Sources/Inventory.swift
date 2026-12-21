@@ -75,7 +75,7 @@ enum Inventory {
 
     /// 自製 App 的原始碼資料夾：「自製小工具/<App 名稱>」，要有 .git 和 build.sh，
     /// 而且 .git/config 裡的 origin 指向 GitHub
-    static func sourceFolder(for appPath: String) -> (dir: String, repo: String)? {
+    static func sourceFolder(for appPath: String) -> (dir: String, repo: CodeRepo)? {
         let fm = FileManager.default
         let name = ((appPath as NSString).lastPathComponent as NSString).deletingPathExtension
         let dir = selfMadeFolder + name
@@ -86,11 +86,7 @@ enum Inventory {
             if line.hasPrefix("[") { inOrigin = line == "[remote \"origin\"]"; continue }
             guard inOrigin, line.hasPrefix("url") else { continue }
             let url = line.split(separator: "=", maxSplits: 1).last.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
-            for prefix in ["https://github.com/", "git@github.com:", "ssh://git@github.com/"] where url.hasPrefix(prefix) {
-                var repo = String(url.dropFirst(prefix.count))
-                if repo.hasSuffix(".git") { repo = String(repo.dropLast(4)) }
-                if repo.split(separator: "/").count == 2 { return (dir, repo) }
-            }
+            if let repo = CodeRepo.parse(remote: url) { return (dir, repo) }
         }
         return nil
     }
@@ -162,8 +158,8 @@ enum Inventory {
             item.source = .selfMade
             if let s = sourceFolder(for: path) {
                 item.sourceDir = s.dir
-                item.github = s.repo
-                item.homepage = "https://github.com/" + s.repo
+                item.repo = s.repo
+                item.homepage = s.repo.web
                 if bundleID == "local.stackvane" {
                     // Stackvane 不能在自己裡面重新編譯自己（安裝時會把自己結束掉）
                     item.managedBy = L("Rebuild Stackvane from its source folder")

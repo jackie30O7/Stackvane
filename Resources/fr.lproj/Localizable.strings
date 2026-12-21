@@ -226,7 +226,7 @@
 "Automatically updated %@ developer tools" = "%@ outils de développement mis à jour automatiquement";
 "Failed: %@" = "Échec : %@";
 "Rebuild Stackvane from its source folder" = "Recompilez Stackvane depuis son dossier source";
-"Couldn't check GitHub for: %@" = "Impossible de vérifier GitHub pour : %@";
+"Couldn't check the code host for: %@" = "Impossible de vérifier auprès de l’hébergeur de code : %@";
 "None detected" = "Rien détecté";
 "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Les sources masquées n’apparaissent ni dans la liste, ni dans le nombre de mises à jour, ni dans le voyant de la barre des menus. Les sources sans élément détecté restent désactivées et s’activent seules dès qu’un élément est trouvé.";
 "Checking packages that depend on the updated ones…" = "Vérification des paquets qui dépendent de ceux mis à jour…";
@@ -239,7 +239,7 @@
 "Updated with macOS" = "Mis à jour avec macOS";
 "Updates itself inside the app; Stackvane can't check its version yet" = "Se met à jour seul ; Stackvane ne peut pas encore vérifier sa version";
 "No update source found; downloaded from a website" = "Aucune source de mise à jour trouvée ; téléchargé depuis un site web";
-"No source folder linked to GitHub, so Stackvane can't check it" = "Aucun dossier source lié à GitHub, Stackvane ne peut pas le vérifier";
+"No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it" = "Aucun dossier source lié à un hébergeur de code (GitHub, Gitee, Codeberg, GitLab…), Stackvane ne peut donc pas vérifier";
 "App Store ID not found" = "Identifiant App Store introuvable";
 "Stackvane has no update command for this" = "Stackvane n’a pas de commande de mise à jour pour cet élément";
 "Download page" = "Page de téléchargement";

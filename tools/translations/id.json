@@ -225,7 +225,6 @@
  "Automatically updated %@ developer tools": "%@ alat pengembang diperbarui otomatis",
  "Failed: %@": "Gagal: %@",
  "Rebuild Stackvane from its source folder": "Bangun ulang Stackvane dari folder kode sumbernya",
- "Couldn't check GitHub for: %@": "Tidak dapat memeriksa GitHub untuk: %@",
  "None detected": "Tidak terdeteksi",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Sumber yang disembunyikan tidak muncul di daftar, jumlah pembaruan, dan lampu bar menu. Sumber yang belum terdeteksi apa pun tetap mati dan menyala sendiri begitu ada yang ditemukan.",
  "Checking packages that depend on the updated ones…": "Memeriksa paket yang bergantung pada paket yang diperbarui…",
@@ -238,7 +237,6 @@
  "Updated with macOS": "Diperbarui bersama macOS",
  "Updates itself inside the app; Stackvane can't check its version yet": "Memperbarui dirinya sendiri; Stackvane belum dapat memeriksa versinya",
  "No update source found; downloaded from a website": "Sumber pembaruan tidak ditemukan; diunduh dari situs web",
- "No source folder linked to GitHub, so Stackvane can't check it": "Tidak ada folder sumber yang terhubung ke GitHub, jadi tidak dapat diperiksa",
  "App Store ID not found": "ID App Store tidak ditemukan",
  "Stackvane has no update command for this": "Stackvane tidak punya perintah pembaruan untuk ini",
  "Download page": "Halaman unduhan",
@@ -251,5 +249,7 @@
  "mise check failed: %@": "Pemeriksaan mise gagal: %@",
  "MacPorts check failed: %@": "Pemeriksaan MacPorts gagal: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane belum dapat memeriksa versi baru Nix; jalankan nix profile upgrade",
- "Stackvane can't check conda for new versions yet; run conda update": "Stackvane belum dapat memeriksa versi baru conda; jalankan conda update"
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane belum dapat memeriksa versi baru conda; jalankan conda update",
+ "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "Tidak ada folder sumber yang terhubung ke layanan hosting kode (GitHub, Gitee, Codeberg, GitLab…), jadi Stackvane tidak dapat memeriksa",
+ "Couldn't check the code host for: %@": "Tidak dapat memeriksa di layanan hosting kode: %@"
 }

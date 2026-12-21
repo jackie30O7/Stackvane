@@ -225,7 +225,6 @@
  "Automatically updated %@ developer tools": "%@ ابزار توسعه به‌طور خودکار به‌روز شد",
  "Failed: %@": "ناموفق: %@",
  "Rebuild Stackvane from its source folder": "Stackvane را از پوشه کد منبع آن دوباره بسازید",
- "Couldn't check GitHub for: %@": "بررسی GitHub ممکن نشد برای: %@",
  "None detected": "چیزی یافت نشد",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "منابع پنهان در فهرست، تعداد به‌روزرسانی‌ها و چراغ نوار منو نمی‌آیند. منابعی که چیزی در آن‌ها یافت نشده خاموش می‌مانند و وقتی چیزی پیدا شود خودکار روشن می‌شوند.",
  "Checking packages that depend on the updated ones…": "در حال بررسی بسته‌هایی که به بسته‌های به‌روزشده وابسته‌اند…",
@@ -238,7 +237,6 @@
  "Updated with macOS": "همراه macOS به‌روز می‌شود",
  "Updates itself inside the app; Stackvane can't check its version yet": "خودش به‌روز می‌شود؛ Stackvane هنوز نمی‌تواند نسخه را بررسی کند",
  "No update source found; downloaded from a website": "منبع به‌روزرسانی پیدا نشد؛ از وب‌سایت دانلود شده",
- "No source folder linked to GitHub, so Stackvane can't check it": "پوشه کد متصل به GitHub وجود ندارد، پس بررسی ممکن نیست",
  "App Store ID not found": "شناسه App Store پیدا نشد",
  "Stackvane has no update command for this": "Stackvane دستور به‌روزرسانی برای این مورد ندارد",
  "Download page": "صفحه دانلود",
@@ -251,5 +249,7 @@
  "mise check failed: %@": "بررسی mise ناموفق بود: %@",
  "MacPorts check failed: %@": "بررسی MacPorts ناموفق بود: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane هنوز نمی‌تواند نسخه‌های جدید Nix را بررسی کند؛ nix profile upgrade را اجرا کنید",
- "Stackvane can't check conda for new versions yet; run conda update": "Stackvane هنوز نمی‌تواند نسخه‌های جدید conda را بررسی کند؛ conda update را اجرا کنید"
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane هنوز نمی‌تواند نسخه‌های جدید conda را بررسی کند؛ conda update را اجرا کنید",
+ "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "پوشهٔ منبعی که به میزبان کد (GitHub، Gitee، Codeberg، GitLab…) وصل باشد وجود ندارد، پس Stackvane نمی‌تواند بررسی کند",
+ "Couldn't check the code host for: %@": "بررسی در میزبان کد ممکن نشد: %@"
 }

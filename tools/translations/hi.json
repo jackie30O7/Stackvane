@@ -225,7 +225,6 @@
  "Automatically updated %@ developer tools": "%@ डेवलपर टूल अपने-आप अपडेट हुए",
  "Failed: %@": "विफल: %@",
  "Rebuild Stackvane from its source folder": "Stackvane को उसके सोर्स फ़ोल्डर से फिर से बनाएँ",
- "Couldn't check GitHub for: %@": "इनके लिए GitHub जाँचा नहीं जा सका: %@",
  "None detected": "कुछ नहीं मिला",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "छिपे स्रोत सूची, अपडेट की संख्या और मेनू बार की बत्ती में नहीं गिने जाते। जिन स्रोतों में कुछ नहीं मिला वे बंद रहते हैं और कुछ मिलते ही अपने-आप चालू हो जाते हैं।",
  "Checking packages that depend on the updated ones…": "अपडेट किए गए पैकेज पर निर्भर पैकेज जाँचे जा रहे हैं…",
@@ -238,7 +237,6 @@
  "Updated with macOS": "macOS के साथ अपडेट होता है",
  "Updates itself inside the app; Stackvane can't check its version yet": "ऐप खुद अपडेट होता है; Stackvane अभी इसका संस्करण नहीं जाँच सकता",
  "No update source found; downloaded from a website": "अपडेट स्रोत नहीं मिला; वेबसाइट से डाउनलोड किया गया",
- "No source folder linked to GitHub, so Stackvane can't check it": "GitHub से जुड़ा सोर्स फ़ोल्डर नहीं है, इसलिए जाँच नहीं हो सकती",
  "App Store ID not found": "App Store ID नहीं मिली",
  "Stackvane has no update command for this": "Stackvane के पास इसके लिए अपडेट कमांड नहीं है",
  "Download page": "डाउनलोड पेज",
@@ -251,5 +249,7 @@
  "mise check failed: %@": "mise जाँच विफल: %@",
  "MacPorts check failed: %@": "MacPorts जाँच विफल: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane अभी Nix के नए संस्करण नहीं जाँच सकता; nix profile upgrade चलाएँ",
- "Stackvane can't check conda for new versions yet; run conda update": "Stackvane अभी conda के नए संस्करण नहीं जाँच सकता; conda update चलाएँ"
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane अभी conda के नए संस्करण नहीं जाँच सकता; conda update चलाएँ",
+ "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "कोड होस्ट (GitHub, Gitee, Codeberg, GitLab…) से जुड़ा कोई सोर्स फ़ोल्डर नहीं है, इसलिए Stackvane जाँच नहीं कर सकता",
+ "Couldn't check the code host for: %@": "कोड होस्ट पर जाँच नहीं हो सकी: %@"
 }

@@ -225,7 +225,6 @@
  "Automatically updated %@ developer tools": "Se actualizaron automáticamente %@ herramientas de desarrollo",
  "Failed: %@": "Error: %@",
  "Rebuild Stackvane from its source folder": "Vuelve a compilar Stackvane desde su carpeta de código",
- "Couldn't check GitHub for: %@": "No se pudo comprobar GitHub para: %@",
  "None detected": "Nada detectado",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Las fuentes ocultas no aparecen en la lista, en el número de actualizaciones ni en la luz de la barra de menús. Las fuentes sin nada detectado se quedan desactivadas y se activan solas en cuanto se encuentra algo.",
  "Checking packages that depend on the updated ones…": "Comprobando los paquetes que dependen de los actualizados…",
@@ -238,7 +237,6 @@
  "Updated with macOS": "Se actualiza con macOS",
  "Updates itself inside the app; Stackvane can't check its version yet": "Se actualiza sola; Stackvane aún no puede comprobar su versión",
  "No update source found; downloaded from a website": "No se encontró fuente de actualización; descargada de un sitio web",
- "No source folder linked to GitHub, so Stackvane can't check it": "No hay carpeta de código enlazada a GitHub, así que Stackvane no puede comprobarla",
  "App Store ID not found": "No se encontró el ID de App Store",
  "Stackvane has no update command for this": "Stackvane no tiene un comando de actualización para esto",
  "Download page": "Página de descarga",
@@ -251,5 +249,7 @@
  "mise check failed: %@": "Falló la comprobación de mise: %@",
  "MacPorts check failed: %@": "Falló la comprobación de MacPorts: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane aún no puede comprobar versiones nuevas de Nix; ejecuta nix profile upgrade",
- "Stackvane can't check conda for new versions yet; run conda update": "Stackvane aún no puede comprobar versiones nuevas de conda; ejecuta conda update"
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane aún no puede comprobar versiones nuevas de conda; ejecuta conda update",
+ "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "No hay una carpeta de código vinculada a un alojamiento de código (GitHub, Gitee, Codeberg, GitLab…), así que Stackvane no puede comprobarlo",
+ "Couldn't check the code host for: %@": "No se pudo comprobar en el alojamiento de código: %@"
 }

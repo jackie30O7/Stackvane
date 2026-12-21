@@ -226,7 +226,7 @@
 "Automatically updated %@ developer tools" = "Awtomatikong na-update ang %@ developer tool";
 "Failed: %@" = "Nabigo: %@";
 "Rebuild Stackvane from its source folder" = "I-rebuild ang Stackvane mula sa source folder nito";
-"Couldn't check GitHub for: %@" = "Hindi ma-check ang GitHub para sa: %@";
+"Couldn't check the code host for: %@" = "Hindi masuri sa code host: %@";
 "None detected" = "Walang nakita";
 "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Hindi lumalabas ang mga nakatagong source sa listahan, sa bilang ng update at sa ilaw sa menu bar. Nananatiling naka-off ang mga source na walang nakita, at kusang mag-o-on kapag may nakita na.";
 "Checking packages that depend on the updated ones…" = "Sinusuri ang mga package na umaasa sa mga na-update…";
@@ -239,7 +239,7 @@
 "Updated with macOS" = "Naa-update kasama ng macOS";
 "Updates itself inside the app; Stackvane can't check its version yet" = "Nag-a-update nang kusa; hindi pa masuri ng Stackvane ang bersyon nito";
 "No update source found; downloaded from a website" = "Walang nakitang source ng update; na-download mula sa website";
-"No source folder linked to GitHub, so Stackvane can't check it" = "Walang source folder na naka-link sa GitHub, kaya hindi masuri";
+"No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it" = "Walang source folder na naka-link sa code host (GitHub, Gitee, Codeberg, GitLab…), kaya hindi ito masuri ng Stackvane";
 "App Store ID not found" = "Hindi nakita ang App Store ID";
 "Stackvane has no update command for this" = "Walang update command ang Stackvane para dito";
 "Download page" = "Pahina ng download";

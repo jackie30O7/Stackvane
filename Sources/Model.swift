@@ -114,7 +114,7 @@ struct Item: Identifiable, Hashable {
     var isDependency = false        // 被其他套件拉進來的相依套件
     var managedBy: String? = nil    // 由別的工具管理時的說明（例如 Homebrew 管 pip 的套件）
     var update: Command? = nil      // 用哪個指令更新；nil 表示 Stackvane 不負責更新
-    var github: String? = nil       // 自製 App：GitHub 上的「擁有者/專案」
+    var repo: CodeRepo? = nil       // 自製 App：程式碼託管平台上的專案（GitHub、Gitee、Codeberg、GitLab…）
     var sourceDir: String? = nil    // 自製 App：本機原始碼資料夾
     var updatesItself = false       // App 內建自動更新（例如 Sparkle）
     var feed: AppFeeds.Feed? = nil  // 從網頁下載的 App：它自己的更新來源
@@ -132,7 +132,7 @@ struct Item: Identifiable, Hashable {
             return updatesItself ? L("Updates itself inside the app; Stackvane can't check its version yet")
                                  : L("No update source found; downloaded from a website")
         case .selfMade:
-            return L("No source folder linked to GitHub, so Stackvane can't check it")
+            return L("No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it")
         case .appStore:
             return L("App Store ID not found")
         default:

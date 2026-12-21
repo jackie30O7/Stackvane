@@ -226,7 +226,7 @@
 "Automatically updated %@ developer tools" = "%@ 個の開発ツールを自動でアップデートしました";
 "Failed: %@" = "失敗：%@";
 "Rebuild Stackvane from its source folder" = "Stackvane のソースフォルダで再ビルドしてください";
-"Couldn't check GitHub for: %@" = "GitHub を確認できませんでした：%@";
+"Couldn't check the code host for: %@" = "コードホスティングで確認できませんでした：%@";
 "None detected" = "検出なし";
 "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "非表示のソースはリスト、アップデート数、メニューバーのライトに含まれません。何も検出されていないソースはオフのままで、見つかると自動でオンになります。";
 "Checking packages that depend on the updated ones…" = "アップデートしたパッケージに依存するパッケージを確認中…";
@@ -239,7 +239,7 @@
 "Updated with macOS" = "macOS と一緒にアップデート";
 "Updates itself inside the app; Stackvane can't check its version yet" = "App 自身がアップデートします。Stackvane はまだバージョンを確認できません";
 "No update source found; downloaded from a website" = "アップデート元が見つかりません（Web からダウンロード）";
-"No source folder linked to GitHub, so Stackvane can't check it" = "GitHub に連携したソースフォルダがないため確認できません";
+"No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it" = "コードホスティング（GitHub、Gitee、Codeberg、GitLab…）に接続されたソースフォルダがないため、Stackvane は確認できません";
 "App Store ID not found" = "App Store ID が見つかりません";
 "Stackvane has no update command for this" = "Stackvane にはこの項目のアップデートコマンドがありません";
 "Download page" = "ダウンロードページ";

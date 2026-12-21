@@ -74,9 +74,9 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 - 失敗的項目這次執行期間不再自動重試。
 - 想先看會挑哪些：`Stackvane.app/Contents/MacOS/Stackvane --dump --check --auto`（只列出、不更新）。
 
-## 自製 App 的 GitHub 更新
+## 自製 App 的程式碼平台更新
 
-「自製小工具/<App 名稱>」資料夾有 `.git`、`build.sh`，而且 origin 指向 GitHub 時，Stackvane 會查那個專案最新的 GitHub Release。版本比較新就列進可更新清單；更新時會 `git pull`、執行專案的 `build.sh`，再換掉已安裝的 App，沿用本機簽章，權限不會跑掉。
+「自製小工具/<App 名稱>」資料夾有 `.git`、`build.sh`，而且 origin 指向程式碼託管平台時，Stackvane 會查那個專案最新的 Release。支援 GitHub、Gitee、Gitea/Forgejo（Codeberg、gitea.com 等）和 GitLab（gitlab.com、Framagit、極狐 JihuLab 等）；不在清單上的自架平台會自動試 Gitea 和 GitLab 的 API。測試：`Stackvane --repo <git remote 網址>`。版本比較新就列進可更新清單；更新時會 `git pull`、執行專案的 `build.sh`，再換掉已安裝的 App，沿用本機簽章，權限不會跑掉。
 
 ## 無法更新
 
@@ -86,7 +86,7 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 
 Setapp 的 App（放在 `/Applications/Setapp`）歸在「Setapp」來源，標示「由 Setapp 管理」，右鍵可以打開 Setapp。
 
-「手動安裝」的 App 會依序找它自己的更新來源：各家公司伺服器的食譜（`Resources/vendor-recipes.json`，取自 MIT 授權的 DuoUpdater，涵蓋微信、QQ、百度網盤、抖音、Claude 等 130 個 App）、Sparkle 更新網址、GitHub Release、Electron 的 `app-update.yml`。有新版時顯示「下載頁面」或「打開 App 更新」。
+「手動安裝」的 App 會依序找它自己的更新來源：各家公司伺服器的食譜（`Resources/vendor-recipes.json`，取自 MIT 授權的 DuoUpdater，涵蓋微信、QQ、百度網盤、抖音、Claude 等 130 個 App）、Sparkle 更新網址、GitHub Release、Electron（含 GitLab） 的 `app-update.yml`。有新版時顯示「下載頁面」或「打開 App 更新」。
 
 更新食譜：
 

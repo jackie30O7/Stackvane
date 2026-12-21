@@ -225,7 +225,6 @@
  "Automatically updated %@ developer tools": "개발 도구 %@개를 자동으로 업데이트함",
  "Failed: %@": "실패: %@",
  "Rebuild Stackvane from its source folder": "Stackvane 소스 폴더에서 다시 빌드하십시오",
- "Couldn't check GitHub for: %@": "GitHub를 확인할 수 없음: %@",
  "None detected": "감지되지 않음",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "가려진 소스는 목록, 업데이트 수, 메뉴 막대 표시등에 포함되지 않습니다. 감지된 항목이 없는 소스는 꺼진 상태로 유지되며, 항목이 발견되면 자동으로 켜집니다.",
  "Checking packages that depend on the updated ones…": "업데이트한 패키지에 의존하는 패키지 확인 중…",
@@ -238,7 +237,6 @@
  "Updated with macOS": "macOS와 함께 업데이트됨",
  "Updates itself inside the app; Stackvane can't check its version yet": "앱이 자체적으로 업데이트합니다. Stackvane은 아직 버전을 확인할 수 없습니다",
  "No update source found; downloaded from a website": "업데이트 출처를 찾을 수 없음(웹에서 다운로드함)",
- "No source folder linked to GitHub, so Stackvane can't check it": "GitHub에 연결된 소스 폴더가 없어 확인할 수 없음",
  "App Store ID not found": "App Store ID를 찾을 수 없음",
  "Stackvane has no update command for this": "Stackvane에 이 항목의 업데이트 명령이 없음",
  "Download page": "다운로드 페이지",
@@ -251,5 +249,7 @@
  "mise check failed: %@": "mise 확인 실패: %@",
  "MacPorts check failed: %@": "MacPorts 확인 실패: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane은 아직 Nix의 새 버전을 확인할 수 없습니다. nix profile upgrade를 실행하십시오",
- "Stackvane can't check conda for new versions yet; run conda update": "Stackvane은 아직 conda의 새 버전을 확인할 수 없습니다. conda update를 실행하십시오"
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane은 아직 conda의 새 버전을 확인할 수 없습니다. conda update를 실행하십시오",
+ "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "코드 호스팅(GitHub, Gitee, Codeberg, GitLab…)에 연결된 소스 폴더가 없어 Stackvane이 확인할 수 없습니다",
+ "Couldn't check the code host for: %@": "코드 호스팅에서 확인할 수 없음: %@"
 }
