@@ -1,0 +1,121 @@
+import Foundation
+
+/// 程式是從哪裡來、由誰管理。
+enum Source: String, CaseIterable, Identifiable, Hashable {
+    case appStore, brewCask, manual, selfMade, apple
+    case brewFormula, npm, pip, uv, cargo, go, rustup, vscode
+    case macOS
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .appStore: "App Store"
+        case .brewCask: "Homebrew App"
+        case .manual: "手動安裝"
+        case .selfMade: "自製"
+        case .apple: "Apple 內建"
+        case .brewFormula: "Homebrew 命令列"
+        case .npm: "npm 全域"
+        case .pip: "pip"
+        case .uv: "uv 工具"
+        case .cargo: "Cargo"
+        case .go: "Go"
+        case .rustup: "Rust 工具鏈"
+        case .vscode: "VS Code 擴充套件"
+        case .macOS: "macOS 系統"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .appStore: "bag"
+        case .brewCask: "mug"
+        case .manual: "arrow.down.app"
+        case .selfMade: "hammer"
+        case .apple: "apple.logo"
+        case .brewFormula: "terminal"
+        case .npm: "shippingbox"
+        case .pip: "p.circle"
+        case .uv: "bolt"
+        case .cargo: "cube"
+        case .go: "g.circle"
+        case .rustup: "gearshape.2"
+        case .vscode: "puzzlepiece.extension"
+        case .macOS: "desktopcomputer"
+        }
+    }
+
+    enum Group: String, CaseIterable { case apps = "App", dev = "開發工具", system = "系統" }
+
+    var group: Group {
+        switch self {
+        case .appStore, .brewCask, .manual, .selfMade, .apple: .apps
+        case .brewFormula, .npm, .pip, .uv, .cargo, .go, .rustup, .vscode: .dev
+        case .macOS: .system
+        }
+    }
+
+    /// 這個來源要用哪個指令檢查，用來判斷這台電腦有沒有裝。nil 表示一定存在。
+    var tool: String? {
+        switch self {
+        case .appStore: "mas"
+        case .brewCask, .brewFormula: "brew"
+        case .npm: "npm"
+        case .pip: "pip3"
+        case .uv: "uv"
+        case .cargo: "cargo"
+        case .go: "go"
+        case .rustup: "rustup"
+        case .vscode: "code"
+        default: nil
+        }
+    }
+}
+
+/// 一個已安裝的項目（App、套件、擴充套件…）。
+struct Item: Identifiable, Hashable {
+    var id: String { source.rawValue + ":" + key }
+    var name: String
+    var source: Source
+    var key: String                 // cask/formula 名稱、App Store ID、npm 套件名…
+    var version: String
+    var latest: String? = nil       // 有新版本時才有值
+    var vendor: String = ""
+    var path: String? = nil         // App 所在位置
+    var homepage: String? = nil
+    var detail: String = ""
+    var isDependency = false        // 被其他套件拉進來的相依套件
+    var managedBy: String? = nil    // 由別的工具管理時的說明（例如 Homebrew 管 pip 的套件）
+    var update: Command? = nil      // 用哪個指令更新；nil 表示主控不負責更新
+
+    var hasUpdate: Bool { latest != nil }
+
+    // 給表格排序用（都要是 String）
+    var sortName: String { name.lowercased() }
+    var sortSource: String { source.title }
+    var sortLatest: String { latest ?? "" }
+
+    /// 大版本號變了（例如 5.x → 6.x），付費軟體可能要重新買授權。
+    var isMajorUpdate: Bool {
+        guard let latest else { return false }
+        func major(_ v: String) -> String {
+            let s = v.hasPrefix("v") ? String(v.dropFirst()) : v
+            return String(s.prefix { $0.isNumber })
+        }
+        let a = major(version), b = major(latest)
+        return !a.isEmpty && !b.isEmpty && a != b
+    }
+}
+
+/// 一個要在終端機執行的指令。
+struct Command: Hashable {
+    var program: String
+    var args: [String]
+    var sudo = false
+
+    var shellLine: String {
+        let parts = ([program] + args).map(Shell.quote).joined(separator: " ")
+        return sudo ? "sudo " + parts : parts
+    }
+}

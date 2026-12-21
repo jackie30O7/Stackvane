@@ -1,0 +1,103 @@
+import Foundation
+
+/// 執行外部指令（brew、mas、npm…）。
+///
+/// 一律用「程式 + 參數陣列」直接啟動，不經過 /bin/sh，所以套件名稱之類的字串
+/// 永遠不會被 shell 解讀。這個做法，以及逾時先送 SIGTERM、1 秒後再 SIGKILL 的
+/// terminateThenKill，改寫自 Applite 的 Shell.swift（MIT，Copyright (c) 2023-2026
+/// Milán Várady），見 THIRD_PARTY_NOTICES.md。
+enum Shell {
+    struct Result {
+        var out: String
+        var err: String
+        var code: Int32
+        var timedOut: Bool
+        var ok: Bool { code == 0 && !timedOut }
+    }
+
+    static let home = FileManager.default.homeDirectoryForCurrentUser.path
+
+    /// GUI App 啟動時沒有終端機的 PATH，這裡補上各安裝管理工具的位置。
+    static let searchPath: [String] = [
+        "/opt/homebrew/bin", "/opt/homebrew/sbin",          // Homebrew（Apple 晶片）
+        "/opt/homebrew/opt/rustup/bin",                      // Homebrew 的 rustup
+        "/usr/local/bin", "/usr/local/sbin",                 // Homebrew（Intel）
+        home + "/.cargo/bin", home + "/go/bin", home + "/.local/bin",
+        "/usr/bin", "/bin", "/usr/sbin", "/sbin",
+    ]
+
+    static var environment: [String: String] {
+        var env = ProcessInfo.processInfo.environment
+        env["PATH"] = searchPath.joined(separator: ":")
+        env["HOMEBREW_NO_AUTO_UPDATE"] = "1"
+        env["HOMEBREW_NO_ENV_HINTS"] = "1"
+        env["NO_COLOR"] = "1"
+        env["LANG"] = "en_US.UTF-8"
+        return env
+    }
+
+    /// 在 searchPath 裡找可執行檔，找不到回傳 nil。
+    static func which(_ name: String) -> String? {
+        if name.hasPrefix("/") { return FileManager.default.isExecutableFile(atPath: name) ? name : nil }
+        for dir in searchPath {
+            let p = dir + "/" + name
+            if FileManager.default.isExecutableFile(atPath: p) { return p }
+        }
+        return nil
+    }
+
+    /// 同步執行（請在背景執行緒呼叫）。
+    static func run(_ program: String, _ args: [String], timeout: TimeInterval = 120,
+                    cwd: String? = nil, extraEnv: [String: String] = [:]) -> Result {
+        guard let exe = which(program) else {
+            return Result(out: "", err: "找不到 \(program)", code: 127, timedOut: false)
+        }
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: exe)
+        p.arguments = args
+        var env = environment
+        for (k, v) in extraEnv { env[k] = v }
+        p.environment = env
+        p.currentDirectoryURL = URL(fileURLWithPath: cwd ?? NSTemporaryDirectory())
+        p.standardInput = FileHandle.nullDevice
+        let outPipe = Pipe(), errPipe = Pipe()
+        p.standardOutput = outPipe
+        p.standardError = errPipe
+
+        // 兩個管道同時讀，避免輸出太多時塞住
+        var outData = Data(), errData = Data()
+        let group = DispatchGroup()
+        group.enter()
+        DispatchQueue.global().async { outData = outPipe.fileHandleForReading.readDataToEndOfFile(); group.leave() }
+        group.enter()
+        DispatchQueue.global().async { errData = errPipe.fileHandleForReading.readDataToEndOfFile(); group.leave() }
+
+        do { try p.run() } catch {
+            return Result(out: "", err: error.localizedDescription, code: 126, timedOut: false)
+        }
+        var timedOut = false
+        let timer = DispatchWorkItem { timedOut = true; terminateThenKill(p) }
+        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: timer)
+        p.waitUntilExit()
+        timer.cancel()
+        group.wait()
+        return Result(out: String(decoding: outData, as: UTF8.self),
+                      err: String(decoding: errData, as: UTF8.self),
+                      code: p.terminationStatus, timedOut: timedOut)
+    }
+
+    /// 先請程式結束（SIGTERM），1 秒後還在就強制結束（SIGKILL）。
+    static func terminateThenKill(_ p: Process) {
+        guard p.isRunning else { return }
+        p.terminate()
+        let pid = p.processIdentifier
+        DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+            if p.isRunning { kill(pid, SIGKILL) }
+        }
+    }
+
+    /// 把字串包成 shell 安全的單引號字串（只用在產生給終端機執行的更新腳本）。
+    static func quote(_ s: String) -> String {
+        "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+}

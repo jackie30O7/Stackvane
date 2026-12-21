@@ -1,0 +1,73 @@
+#!/bin/bash
+# 編譯「主控」.app（Apple 晶片 + Intel 通用版）
+#
+#   bash build.sh            → 在專案資料夾產生 主控.app
+#   bash build.sh --install  → 編好後放到 /Applications/自製小工具/主控.app 並重新啟動
+#
+# 需要 Xcode 命令列工具（xcode-select --install）。
+set -e
+cd "$(dirname "$0")"
+
+APP="主控.app"
+EXE="ZhuKong"
+VERSION="1.0.0"
+MIN_MACOS="14.0"
+BUILD_DIR=".build"
+INSTALL_DIR="/Applications/自製小工具"
+
+rm -rf "$APP" "$BUILD_DIR"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$BUILD_DIR"
+
+echo "編譯 Apple 晶片版…"
+swiftc -O -target "arm64-apple-macos$MIN_MACOS" Sources/*.swift -o "$BUILD_DIR/$EXE-arm64"
+echo "編譯 Intel 版…"
+swiftc -O -target "x86_64-apple-macos$MIN_MACOS" Sources/*.swift -o "$BUILD_DIR/$EXE-x86_64"
+lipo -create "$BUILD_DIR/$EXE-arm64" "$BUILD_DIR/$EXE-x86_64" -output "$APP/Contents/MacOS/$EXE"
+
+cat > "$APP/Contents/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.zhukong</string>
+    <key>CFBundleName</key><string>主控</string>
+    <key>CFBundleDisplayName</key><string>主控</string>
+    <key>CFBundleExecutable</key><string>$EXE</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>$VERSION</string>
+    <key>CFBundleVersion</key><string>$VERSION</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh-Hant</string>
+    <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHumanReadableCopyright</key><string>自製小工具</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key><string>local.zhukong</string>
+            <key>CFBundleURLSchemes</key><array><string>zhukong</string></array>
+        </dict>
+    </array>
+</dict>
+</plist>
+EOF
+
+# 用鑰匙圈裡的「Local Code Signing」簽章，每次編譯身分都一樣；沒有的話改用臨時簽章
+SIGN_IDENTITY="${ZHUKONG_SIGN_IDENTITY:-Local Code Signing}"
+if security find-certificate -c "$SIGN_IDENTITY" >/dev/null 2>&1; then
+    echo "用「$SIGN_IDENTITY」簽章…"
+    codesign --force --deep -s "$SIGN_IDENTITY" "$APP"
+else
+    echo "找不到「$SIGN_IDENTITY」憑證，改用臨時簽章。"
+    codesign --force --deep -s - "$APP"
+fi
+rm -rf "$BUILD_DIR"
+echo "完成：$APP（版本 $VERSION）"
+
+if [ "$1" = "--install" ]; then
+    pkill -x "$EXE" 2>/dev/null && sleep 1 || true
+    rm -rf "$INSTALL_DIR/$APP"
+    mv "$APP" "$INSTALL_DIR/$APP"
+    /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$INSTALL_DIR/$APP"
+    open "$INSTALL_DIR/$APP"
+    echo "已安裝並啟動：$INSTALL_DIR/$APP"
+fi

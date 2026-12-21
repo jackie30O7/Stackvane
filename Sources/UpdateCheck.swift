@@ -1,0 +1,239 @@
+import Foundation
+
+/// 第二階段：連網路檢查每個來源有沒有新版本。
+/// 回傳「項目 id → 最新版本」，以及每個來源的檢查結果說明。
+enum UpdateCheck {
+    struct Outcome {
+        var latest: [String: String] = [:]
+        var notes: [Source: String] = [:]    // 檢查失敗時的說明
+        var macOSUpdates: [String] = []      // softwareupdate 找到的系統更新名稱
+    }
+
+    static func run(items: [Item]) -> Outcome {
+        let checks: [(Source, () -> ([String: String], String?))] = [
+            (.brewFormula, brew),
+            (.appStore, mas),
+            (.npm, npm),
+            (.uv, uv),
+            (.cargo, { cargo(items) }),
+            (.go, { goModules(items) }),
+            (.rustup, rustup),
+            (.vscode, { vscode(items) }),
+        ]
+        var out = Outcome()
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: checks.count + 1) { i in
+            if i == checks.count {
+                let names = softwareUpdate()
+                lock.lock(); out.macOSUpdates = names; lock.unlock()
+                return
+            }
+            let (src, fn) = checks[i]
+            let (found, note) = fn()
+            lock.lock()
+            out.latest.merge(found) { a, _ in a }
+            if let note { out.notes[src] = note }
+            lock.unlock()
+        }
+        return out
+    }
+
+    // MARK: Homebrew（命令列 + App）
+
+    static func brew() -> ([String: String], String?) {
+        guard Shell.which("brew") != nil else { return ([:], nil) }
+        let up = Shell.run("brew", ["update", "--quiet"], timeout: 300)
+        let r = Shell.run("brew", ["outdated", "--json=v2", "--greedy-auto-updates"], timeout: 180)
+        guard let obj = Inventory.json(r.out) as? [String: Any] else {
+            return ([:], "Homebrew 檢查失敗：" + firstLine(r.err))
+        }
+        var m: [String: String] = [:]
+        for f in obj["formulae"] as? [[String: Any]] ?? [] {
+            if let n = f["name"] as? String, let v = f["current_version"] as? String { m["brewFormula:" + n] = v }
+        }
+        for c in obj["casks"] as? [[String: Any]] ?? [] {
+            // 「6.0.6,3247」逗號後面是建置編號，只顯示前面
+            if let n = c["name"] as? String, let v = c["current_version"] as? String {
+                m["brewCask:" + n] = v.split(separator: ",").first.map(String.init) ?? v
+            }
+        }
+        return (m, up.ok ? nil : "brew update 沒有成功，結果可能不是最新：" + firstLine(up.err))
+    }
+
+    // MARK: App Store
+
+    static func mas() -> ([String: String], String?) {
+        guard Shell.which("mas") != nil else { return ([:], "沒有安裝 mas，無法檢查 App Store（brew install mas）") }
+        let r = Shell.run("mas", ["outdated"], timeout: 180)
+        var m: [String: String] = [:]
+        // 「1627217996  Brother Transfer Express  (1.2.4  -> 1.2.6)」，版本後面可能有多個空格
+        let re = try! NSRegularExpression(pattern: #"^\s*(\d+)\s+.*\(\s*(\S+)\s+->\s+([^\s)]+)\s*\)\s*$"#)
+        for line in r.out.split(separator: "\n").map(String.init) {
+            let ns = line as NSString
+            if let g = re.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)) {
+                m["appStore:" + ns.substring(with: g.range(at: 1))] = ns.substring(with: g.range(at: 3))
+            }
+        }
+        return (m, r.ok || !m.isEmpty ? nil : "App Store 檢查失敗：" + firstLine(r.err))
+    }
+
+    // MARK: npm
+
+    static func npm() -> ([String: String], String?) {
+        guard Shell.which("npm") != nil else { return ([:], nil) }
+        // 有過期套件時 npm outdated 會回傳 1，這是正常的
+        let r = Shell.run("npm", ["outdated", "-g", "--json"], timeout: 120)
+        guard let obj = Inventory.json(r.out.isEmpty ? "{}" : r.out) as? [String: Any] else {
+            return ([:], "npm 檢查失敗：" + firstLine(r.err))
+        }
+        var m: [String: String] = [:]
+        for (name, v) in obj {
+            if let d = v as? [String: Any], let latest = d["latest"] as? String, latest != d["current"] as? String {
+                m["npm:" + name] = latest
+            }
+        }
+        return (m, nil)
+    }
+
+    // MARK: uv tool
+
+    static func uv() -> ([String: String], String?) {
+        guard Shell.which("uv") != nil else { return ([:], nil) }
+        let r = Shell.run("uv", ["tool", "list", "--outdated"], timeout: 120)
+        var m: [String: String] = [:]
+        // 「ruff v0.6.0 [latest: 0.7.1]」
+        let re = try! NSRegularExpression(pattern: #"^(\S+)\s+v\S+\s+\[latest:\s*v?([^\]\s]+)\]"#)
+        for line in r.out.split(separator: "\n").map(String.init) {
+            let ns = line as NSString
+            if let g = re.firstMatch(in: line, range: NSRange(location: 0, length: ns.length)) {
+                m["uv:" + ns.substring(with: g.range(at: 1))] = ns.substring(with: g.range(at: 2))
+            }
+        }
+        return (m, r.ok ? nil : "uv 檢查失敗：" + firstLine(r.err))
+    }
+
+    // MARK: cargo（用 cargo search 查 crates.io 最新版）
+
+    static func cargo(_ items: [Item]) -> ([String: String], String?) {
+        let list = items.filter { $0.source == .cargo }
+        var m: [String: String] = [:]
+        for it in list {
+            let r = Shell.run("cargo", ["search", it.key, "--limit", "1"], timeout: 60)
+            // 「ripgrep = "14.1.1"    # ...」
+            if let line = r.out.split(separator: "\n").first(where: { $0.hasPrefix(it.key + " = ") }),
+               let q1 = line.firstIndex(of: "\""), let q2 = line[line.index(after: q1)...].firstIndex(of: "\"") {
+                let v = String(line[line.index(after: q1)..<q2])
+                if v != it.version { m[it.id] = v }
+            }
+        }
+        return (m, nil)
+    }
+
+    // MARK: go（用 go list -m 查模組最新版）
+
+    static func goModules(_ items: [Item]) -> ([String: String], String?) {
+        var m: [String: String] = [:]
+        var failed = false
+        for it in items where it.source == .go {
+            let r = Shell.run("go", ["list", "-m", "-json", it.key + "@latest"], timeout: 60,
+                              extraEnv: ["GOFLAGS": "-mod=mod", "GO111MODULE": "on"])
+            guard let d = Inventory.json(r.out) as? [String: Any], var v = d["Version"] as? String else { failed = true; continue }
+            if v.hasPrefix("v") { v.removeFirst() }
+            if v != it.version { m[it.id] = v }
+        }
+        return (m, failed ? "部分 Go 程式查不到最新版本" : nil)
+    }
+
+    // MARK: rustup
+
+    static func rustup() -> ([String: String], String?) {
+        guard Shell.which("rustup") != nil else { return ([:], nil) }
+        let r = Shell.run("rustup", ["check"], timeout: 120)
+        var m: [String: String] = [:]
+        // 「stable-aarch64-apple-darwin - Update available : 1.100.1 (...) -> 1.101.0 (...)」
+        for line in r.out.split(separator: "\n").map(String.init) where line.lowercased().contains("update available") {
+            let tc = String(line.split(separator: " ").first ?? "")
+            if let arrow = line.range(of: "-> ") {
+                let v = line[arrow.upperBound...].split(separator: " ").first.map(String.init) ?? ""
+                if !tc.isEmpty, !v.isEmpty { m["rustup:" + tc] = v }
+            }
+        }
+        return (m, r.ok ? nil : "rustup 檢查失敗：" + firstLine(r.err))
+    }
+
+    // MARK: VS Code（向擴充套件市集查最新正式版）
+
+    static func vscode(_ items: [Item]) -> ([String: String], String?) {
+        let exts = items.filter { $0.source == .vscode }
+        guard !exts.isEmpty else { return ([:], nil) }
+        let criteria = exts.map { ["filterType": 7, "value": $0.key] as [String: Any] }
+        let body: [String: Any] = ["filters": [["criteria": criteria, "pageSize": 1000]], "flags": 0x1 | 0x10]
+        var req = URLRequest(url: URL(string: "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery")!)
+        req.httpMethod = "POST"
+        req.timeoutInterval = 60
+        req.setValue("application/json;api-version=3.0-preview.1", forHTTPHeaderField: "Accept")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+
+        var data: Data?
+        let sem = DispatchSemaphore(value: 0)
+        URLSession.shared.dataTask(with: req) { d, _, _ in data = d; sem.signal() }.resume()
+        sem.wait()
+        guard let data, let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let results = obj["results"] as? [[String: Any]] else { return ([:], "VS Code 擴充套件市集連不上") }
+
+        #if arch(arm64)
+        let platform = "darwin-arm64"
+        #else
+        let platform = "darwin-x64"
+        #endif
+        let installed = Dictionary(exts.map { ($0.key.lowercased(), $0) }, uniquingKeysWith: { a, _ in a })
+        var m: [String: String] = [:]
+        for r in results {
+            for e in r["extensions"] as? [[String: Any]] ?? [] {
+                guard let pub = (e["publisher"] as? [String: Any])?["publisherName"] as? String,
+                      let name = e["extensionName"] as? String,
+                      let it = installed["\(pub).\(name)".lowercased()] else { continue }
+                // 第一個「不是預先發行版、平台相符」的版本就是最新正式版
+                for v in e["versions"] as? [[String: Any]] ?? [] {
+                    let props = v["properties"] as? [[String: Any]] ?? []
+                    let pre = props.contains { $0["key"] as? String == "Microsoft.VisualStudio.Code.PreRelease" && $0["value"] as? String == "true" }
+                    let tp = v["targetPlatform"] as? String
+                    guard !pre, tp == nil || tp == platform || tp == "universal", let ver = v["version"] as? String else { continue }
+                    if ver != it.version, isNewer(ver, than: it.version) { m[it.id] = ver }
+                    break
+                }
+            }
+        }
+        return (m, nil)
+    }
+
+    // MARK: macOS 系統更新
+
+    static func softwareUpdate() -> [String] {
+        let r = Shell.run("/usr/sbin/softwareupdate", ["--list"], timeout: 300)
+        // 「* Label: macOS Golden Gate 27.1-...」下一行「Title: macOS Golden Gate 27.1, Version: 27.1, ...」
+        return (r.out + r.err).split(separator: "\n").compactMap { line in
+            let s = line.trimmingCharacters(in: .whitespaces)
+            guard s.hasPrefix("Title:") else { return nil }
+            return s.dropFirst(6).split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) }
+        }
+    }
+
+    // MARK: 小工具
+
+    static func firstLine(_ s: String) -> String {
+        s.split(separator: "\n").first.map(String.init) ?? "（沒有訊息）"
+    }
+
+    /// 簡單比較數字版本：1.10.0 比 1.9.9 新。
+    static func isNewer(_ a: String, than b: String) -> Bool {
+        let x = a.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+        let y = b.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
+        for i in 0..<max(x.count, y.count) {
+            let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
+            if p != q { return p > q }
+        }
+        return false
+    }
+}

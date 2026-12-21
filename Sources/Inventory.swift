@@ -1,0 +1,408 @@
+import AppKit
+import CoreServices
+import Security
+
+/// 第一階段：只讀本機資料，列出所有已安裝的項目（不連網路）。
+enum Inventory {
+    static let selfMadeFolder = "/Applications/自製小工具/"
+
+    static func collect() -> [Item] {
+        let brew = BrewInfo.load()
+        let jobs: [() -> [Item]] = [
+            {
+                let apps = apps(brew: brew)
+                // 對不到 App 的 cask（字型、命令列工具，或 App 不在預設位置）也列出來
+                let matched = Set(apps.filter { $0.source == .brewCask }.map(\.key))
+                return apps + (brew?.casks.filter { !matched.contains($0.token) }.map(\.item) ?? [])
+            },
+            { brew?.formulaItems ?? [] },
+            npm, pip, uvTools, cargo, goBinaries, rustup, vscode, macOS,
+        ]
+        return parallel(jobs)
+    }
+
+    static func parallel(_ jobs: [() -> [Item]]) -> [Item] {
+        var results = [[Item]](repeating: [], count: jobs.count)
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: jobs.count) { i in
+            let r = jobs[i]()
+            lock.lock(); results[i] = r; lock.unlock()
+        }
+        return results.flatMap { $0 }
+    }
+
+    // MARK: - App（/Applications 等）
+
+    static func apps(brew: BrewInfo?) -> [Item] {
+        let fm = FileManager.default
+        let roots = ["/Applications", Shell.home + "/Applications", "/System/Applications"]
+        var bundles: [String] = []
+        func walk(_ dir: String, depth: Int) {
+            guard let names = try? fm.contentsOfDirectory(atPath: dir) else { return }
+            for n in names where !n.hasPrefix(".") {
+                let p = dir + "/" + n
+                if n.hasSuffix(".app") { bundles.append(p) }
+                else if depth > 0 {
+                    var isDir: ObjCBool = false
+                    if fm.fileExists(atPath: p, isDirectory: &isDir), isDir.boolValue { walk(p, depth: depth - 1) }
+                }
+            }
+        }
+        for r in roots { walk(r, depth: 2) }
+
+        var seen = Set<String>()
+        let list = bundles.filter { seen.insert(URL(fileURLWithPath: $0).resolvingSymlinksInPath().path).inserted }
+        var items = [Item?](repeating: nil, count: list.count)
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: list.count) { i in
+            let it = appItem(list[i], brew: brew)
+            lock.lock(); items[i] = it; lock.unlock()
+        }
+        return items.compactMap { $0 }
+    }
+
+    static func appItem(_ path: String, brew: BrewInfo?) -> Item? {
+        guard let bundle = Bundle(path: path) else { return nil }
+        let info = bundle.infoDictionary ?? [:]
+        let version = (info["CFBundleShortVersionString"] as? String) ?? (info["CFBundleVersion"] as? String) ?? "—"
+        var name = FileManager.default.displayName(atPath: path)
+        if name.hasSuffix(".app") { name = String(name.dropLast(4)) }
+        let signer = Signing.signer(of: path)
+        let copyright = Signing.cleanCopyright(info["NSHumanReadableCopyright"] as? String)
+        let bundleID = bundle.bundleIdentifier ?? ""
+
+        var item = Item(name: name, source: .manual, key: path, version: version, path: path)
+        item.detail = bundleID
+
+        let realPath = URL(fileURLWithPath: path).resolvingSymlinksInPath().path
+        if let cask = brew?.caskByPath[path] ?? brew?.caskByBundleID[bundleID] {
+            item.source = .brewCask
+            item.key = cask.token
+            item.homepage = cask.homepage
+            item.detail = cask.desc
+            item.update = Command(program: "brew", args: ["upgrade", "--cask", "--greedy", cask.token])
+        } else if FileManager.default.fileExists(atPath: path + "/Contents/_MASReceipt/receipt") {
+            item.source = .appStore
+            if let id = appStoreID(path) {
+                item.key = String(id)
+                item.homepage = "https://apps.apple.com/app/id\(id)"
+                item.update = Command(program: "mas", args: ["upgrade", String(id)], sudo: true)
+            }
+        } else if realPath.hasPrefix("/System/") || (signer == .apple && bundleID.hasPrefix("com.apple.")) {
+            item.source = .apple
+        } else if path.hasPrefix(selfMadeFolder) || signer == .local {
+            item.source = .selfMade
+        } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
+            item.detail = "App 內建自動更新（Sparkle）"
+        }
+
+        switch signer {
+        case .developer(let name): item.vendor = name
+        case .apple: item.vendor = "Apple"
+        case .local: item.vendor = "自製（本機簽章）"
+        case .appStore, .unsigned: item.vendor = copyright ?? (signer == .unsigned ? "未簽章" : "")
+        }
+        if item.source == .appStore, let c = copyright { item.vendor = c }
+        return item
+    }
+
+    static func appStoreID(_ path: String) -> Int? {
+        guard let md = MDItemCreate(nil, path as CFString),
+              let v = MDItemCopyAttribute(md, "kMDItemAppStoreAdamID" as CFString) else { return nil }
+        return (v as? NSNumber)?.intValue
+    }
+
+    // MARK: - npm 全域
+
+    static func npm() -> [Item] {
+        guard Shell.which("npm") != nil else { return [] }
+        let r = Shell.run("npm", ["ls", "-g", "--depth=0", "--json"], timeout: 60)
+        guard let obj = json(r.out) as? [String: Any],
+              let deps = obj["dependencies"] as? [String: Any] else { return [] }
+        let root = Shell.run("npm", ["root", "-g"], timeout: 30).out.trimmingCharacters(in: .whitespacesAndNewlines)
+        return deps.compactMap { name, v in
+            guard let d = v as? [String: Any], let ver = d["version"] as? String else { return nil }
+            var it = Item(name: name, source: .npm, key: name, version: ver)
+            if let pkg = json(try? String(contentsOfFile: root + "/" + name + "/package.json", encoding: .utf8)) as? [String: Any] {
+                it.detail = pkg["description"] as? String ?? ""
+                it.homepage = pkg["homepage"] as? String
+                if let a = pkg["author"] as? String { it.vendor = a.replacingOccurrences(of: #"\s*[<(].*$"#, with: "", options: .regularExpression) }
+                else if let a = pkg["author"] as? [String: Any] { it.vendor = a["name"] as? String ?? "" }
+            }
+            if it.vendor.isEmpty { it.vendor = "npm 社群" }
+            it.path = root + "/" + name
+            it.update = Command(program: "npm", args: ["install", "-g", name + "@latest"])
+            return it
+        }
+    }
+
+    // MARK: - pip（Homebrew 的 Python）
+
+    static func pip() -> [Item] {
+        guard Shell.which("pip3") != nil else { return [] }
+        let r = Shell.run("pip3", ["list", "--format=json", "--disable-pip-version-check"], timeout: 60)
+        guard let arr = json(r.out) as? [[String: Any]] else { return [] }
+        let brewPython = Shell.which("pip3")?.hasPrefix("/opt/homebrew") == true || Shell.which("pip3")?.hasPrefix("/usr/local") == true
+        return arr.compactMap { d in
+            guard let name = d["name"] as? String, let ver = d["version"] as? String else { return nil }
+            var it = Item(name: name, source: .pip, key: name, version: ver, vendor: "PyPI")
+            it.homepage = "https://pypi.org/project/\(name)/"
+            if brewPython {
+                // Homebrew 的 Python 不允許直接用 pip 改全域套件（PEP 668），跟著 Homebrew 更新
+                it.managedBy = "由 Homebrew 的 Python 管理，跟著 Homebrew 一起更新"
+                it.detail = it.managedBy!
+            }
+            return it
+        }
+    }
+
+    // MARK: - uv tool
+
+    static func uvTools() -> [Item] {
+        guard Shell.which("uv") != nil else { return [] }
+        let r = Shell.run("uv", ["tool", "list"], timeout: 60)
+        return r.out.split(separator: "\n").compactMap { line in
+            guard !line.hasPrefix("-"), !line.hasPrefix(" ") else { return nil }
+            let parts = line.split(separator: " ")
+            guard parts.count >= 2, parts[1].hasPrefix("v") else { return nil }
+            let name = String(parts[0])
+            var it = Item(name: name, source: .uv, key: name, version: String(parts[1].dropFirst()), vendor: "PyPI")
+            it.homepage = "https://pypi.org/project/\(name)/"
+            it.update = Command(program: "uv", args: ["tool", "upgrade", name])
+            return it
+        }
+    }
+
+    // MARK: - cargo install
+
+    static func cargo() -> [Item] {
+        guard Shell.which("cargo") != nil else { return [] }
+        let r = Shell.run("cargo", ["install", "--list"], timeout: 60)
+        return r.out.split(separator: "\n").compactMap { line in
+            guard !line.hasPrefix(" "), line.hasSuffix(":") else { return nil }
+            let parts = line.dropLast().split(separator: " ")
+            guard parts.count >= 2, parts[1].hasPrefix("v") else { return nil }
+            let name = String(parts[0])
+            var it = Item(name: name, source: .cargo, key: name, version: String(parts[1].dropFirst()), vendor: "crates.io")
+            it.homepage = "https://crates.io/crates/\(name)"
+            it.update = Command(program: "cargo", args: ["install", name])
+            return it
+        }
+    }
+
+    // MARK: - go install
+
+    static func goBinaries() -> [Item] {
+        guard Shell.which("go") != nil else { return [] }
+        var dir = Shell.run("go", ["env", "GOBIN"], timeout: 30).out.trimmingCharacters(in: .whitespacesAndNewlines)
+        if dir.isEmpty {
+            let gopath = Shell.run("go", ["env", "GOPATH"], timeout: 30).out.trimmingCharacters(in: .whitespacesAndNewlines)
+            dir = (gopath.split(separator: ":").first.map(String.init) ?? Shell.home + "/go") + "/bin"
+        }
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: dir) else { return [] }
+        return Inventory.parallel(names.filter { !$0.hasPrefix(".") }.map { n in {
+            let r = Shell.run("go", ["version", "-m", dir + "/" + n], timeout: 30)
+            var pkg = "", module = "", ver = ""
+            for line in r.out.split(separator: "\n") {
+                let cols = line.trimmingCharacters(in: .whitespaces).split(separator: "\t").map(String.init)
+                if cols.first == "path", cols.count >= 2 { pkg = cols[1] }
+                if cols.first == "mod", cols.count >= 3 { module = cols[1]; ver = cols[2] }
+            }
+            guard !pkg.isEmpty else { return [] }
+            var it = Item(name: n, source: .go, key: module.isEmpty ? pkg : module, version: ver.hasPrefix("v") ? String(ver.dropFirst()) : ver)
+            it.detail = pkg
+            it.vendor = vendorFromModule(module.isEmpty ? pkg : module)
+            it.homepage = "https://pkg.go.dev/" + pkg
+            it.path = dir + "/" + n
+            it.update = Command(program: "go", args: ["install", pkg + "@latest"])
+            return [it]
+        } })
+    }
+
+    static func vendorFromModule(_ m: String) -> String {
+        let p = m.split(separator: "/").map(String.init)
+        if p.first == "github.com", p.count >= 2 { return p[1] }
+        if p.first == "golang.org" { return "Go 官方" }
+        return p.first ?? m
+    }
+
+    // MARK: - rustup
+
+    static func rustup() -> [Item] {
+        guard Shell.which("rustup") != nil else { return [] }
+        let r = Shell.run("rustup", ["toolchain", "list"], timeout: 30)
+        return r.out.split(separator: "\n").compactMap { line in
+            guard let tc = line.split(separator: " ").first.map(String.init), !tc.isEmpty,
+                  !line.lowercased().contains("no installed toolchains") else { return nil }
+            let v = Shell.run("rustup", ["run", tc, "rustc", "--version"], timeout: 30).out
+            let ver = v.split(separator: " ").dropFirst().first.map(String.init) ?? "—"
+            var it = Item(name: tc, source: .rustup, key: tc, version: ver, vendor: "Rust 官方")
+            it.detail = line.contains("default") ? "預設工具鏈" : ""
+            it.homepage = "https://www.rust-lang.org/"
+            it.update = Command(program: "rustup", args: ["update", tc])
+            return it
+        }
+    }
+
+    // MARK: - VS Code 擴充套件
+
+    static func vscode() -> [Item] {
+        let file = Shell.home + "/.vscode/extensions/extensions.json"
+        guard let arr = json(try? String(contentsOfFile: file, encoding: .utf8)) as? [[String: Any]] else { return [] }
+        return arr.compactMap { e in
+            guard let ident = e["identifier"] as? [String: Any], let id = ident["id"] as? String,
+                  let ver = e["version"] as? String else { return nil }
+            let meta = e["metadata"] as? [String: Any] ?? [:]
+            var it = Item(name: id, source: .vscode, key: id, version: ver)
+            it.vendor = meta["publisherDisplayName"] as? String ?? String(id.split(separator: ".").first ?? "")
+            it.homepage = "https://marketplace.visualstudio.com/items?itemName=\(id)"
+            if let loc = (e["location"] as? [String: Any])?["path"] as? String {
+                it.path = loc
+                if let pkg = json(try? String(contentsOfFile: loc + "/package.json", encoding: .utf8)) as? [String: Any] {
+                    if let dn = pkg["displayName"] as? String, !dn.hasPrefix("%") { it.name = dn }
+                    if let d = pkg["description"] as? String, !d.hasPrefix("%") { it.detail = d }
+                }
+            }
+            it.isDependency = false
+            it.update = Command(program: "code", args: ["--install-extension", id, "--force"])
+            return it
+        }
+    }
+
+    // MARK: - macOS 本身
+
+    static func macOS() -> [Item] {
+        let v = ProcessInfo.processInfo.operatingSystemVersion
+        let ver = "\(v.majorVersion).\(v.minorVersion)" + (v.patchVersion > 0 ? ".\(v.patchVersion)" : "")
+        var it = Item(name: "macOS", source: .macOS, key: "macOS", version: ver, vendor: "Apple")
+        it.detail = "系統更新請到「系統設定 › 一般 › 軟體更新」"
+        return [it]
+    }
+
+    static func json(_ s: String?) -> Any? {
+        guard let d = s?.data(using: .utf8) else { return nil }
+        return try? JSONSerialization.jsonObject(with: d)
+    }
+}
+
+// MARK: - Homebrew
+
+struct BrewInfo {
+    struct Cask {
+        var token, name, desc, version: String
+        var homepage: String?
+        /// 沒有對到任何 App 時，用 cask 本身的資料列一項
+        var item: Item {
+            var it = Item(name: name, source: .brewCask, key: token, version: version)
+            it.detail = desc; it.homepage = homepage; it.vendor = BrewInfo.host(homepage)
+            it.update = Command(program: "brew", args: ["upgrade", "--cask", "--greedy", token])
+            return it
+        }
+    }
+    var formulaItems: [Item] = []
+    var casks: [Cask] = []
+    var caskByPath: [String: Cask] = [:]
+    var caskByBundleID: [String: Cask] = [:]
+
+    static func load() -> BrewInfo? {
+        guard Shell.which("brew") != nil else { return nil }
+        let r = Shell.run("brew", ["info", "--json=v2", "--installed"], timeout: 180)
+        guard let obj = Inventory.json(r.out) as? [String: Any] else { return nil }
+        var info = BrewInfo()
+
+        for f in obj["formulae"] as? [[String: Any]] ?? [] {
+            guard let name = f["name"] as? String,
+                  let inst = (f["installed"] as? [[String: Any]])?.last else { continue }
+            var it = Item(name: name, source: .brewFormula, key: name, version: inst["version"] as? String ?? "—")
+            it.detail = f["desc"] as? String ?? ""
+            it.homepage = f["homepage"] as? String
+            it.vendor = host(it.homepage)
+            it.isDependency = !(inst["installed_on_request"] as? Bool ?? true)
+            it.update = Command(program: "brew", args: ["upgrade", "--formula", name])
+            info.formulaItems.append(it)
+        }
+
+        for c in obj["casks"] as? [[String: Any]] ?? [] {
+            guard let token = c["token"] as? String else { continue }
+            let cask = Cask(token: token, name: (c["name"] as? [String])?.first ?? token,
+                            desc: c["desc"] as? String ?? "", version: c["installed"] as? String ?? "—",
+                            homepage: c["homepage"] as? String)
+            info.casks.append(cask)
+            // 最新的 cask 定義可能已經換了 App 名稱（例如 Alfred 5 → Alfred 6），
+            // 所以也讀安裝當時的紀錄 INSTALL_RECEIPT.json
+            var artifacts = c["artifacts"] as? [[String: Any]] ?? []
+            artifacts += receiptArtifacts(token)
+            for a in artifacts {
+                if let target = a["target"] as? String, a["app"] != nil { info.caskByPath[target] = cask }
+                if let list = a["app"] as? [Any] {
+                    for x in list { if let s = x as? String { info.caskByPath["/Applications/" + s] = cask } }
+                }
+                // 用安裝程式（pkg）裝的 App 沒有路徑紀錄，改用解除安裝資訊裡的 App 識別碼對照
+                for u in a["uninstall"] as? [[String: Any]] ?? [] {
+                    if let q = u["quit"] as? String { info.caskByBundleID[q] = cask }
+                    for q in u["quit"] as? [String] ?? [] { info.caskByBundleID[q] = cask }
+                }
+            }
+        }
+        return info
+    }
+
+    static func receiptArtifacts(_ token: String) -> [[String: Any]] {
+        for prefix in ["/opt/homebrew", "/usr/local"] {
+            let f = "\(prefix)/Caskroom/\(token)/.metadata/INSTALL_RECEIPT.json"
+            if let d = Inventory.json(try? String(contentsOfFile: f, encoding: .utf8)) as? [String: Any] {
+                return d["uninstall_artifacts"] as? [[String: Any]] ?? []
+            }
+        }
+        return []
+    }
+
+    static func host(_ url: String?) -> String {
+        guard let url, let h = URL(string: url)?.host else { return "" }
+        return h.hasPrefix("www.") ? String(h.dropFirst(4)) : h
+    }
+}
+
+// MARK: - 程式簽章 → 提供商
+
+enum Signer: Equatable {
+    case developer(String), apple, appStore, local, unsigned
+}
+
+enum Signing {
+    static func signer(of path: String) -> Signer {
+        var code: SecStaticCode?
+        guard SecStaticCodeCreateWithPath(URL(fileURLWithPath: path) as CFURL, [], &code) == errSecSuccess,
+              let code else { return .unsigned }
+        var dict: CFDictionary?
+        guard SecCodeCopySigningInformation(code, SecCSFlags(rawValue: kSecCSSigningInformation), &dict) == errSecSuccess,
+              let info = dict as? [String: Any],
+              let certs = info[kSecCodeInfoCertificates as String] as? [SecCertificate],
+              let leaf = certs.first,
+              let summary = SecCertificateCopySubjectSummary(leaf) as String? else { return .unsigned }
+        switch summary {
+        case "Software Signing", "macOS Software Signing", "Apple Code Signing Certification Authority": return .apple
+        case "Apple Mac OS Application Signing": return .appStore
+        case "Local Code Signing": return .local
+        default:
+            // 「Developer ID Application: Docker Inc (9BNSXJN65R)」→「Docker Inc」
+            var s = summary
+            if let r = s.range(of: ": ") { s = String(s[r.upperBound...]) }
+            s = s.replacingOccurrences(of: #"\s*\([A-Z0-9]{10}\)$"#, with: "", options: .regularExpression)
+            return .developer(s)
+        }
+    }
+
+    /// 「Copyright © 2003–2025 Apple Inc. All rights reserved.」→「Apple Inc.」
+    static func cleanCopyright(_ s: String?) -> String? {
+        guard var s, !s.isEmpty else { return nil }
+        s = s.components(separatedBy: .newlines).first ?? s
+        for pattern in [#"(?i)all rights reserved\.?"#, #"(?i)copyright"#, "©", #"(?i)\(c\)"#,
+                        #"\d{4}\s*[-–~]\s*\d{4}"#, #"\d{4}"#] {
+            s = s.replacingOccurrences(of: pattern, with: "", options: .regularExpression)
+        }
+        s = s.trimmingCharacters(in: CharacterSet(charactersIn: " ,.;-–").union(.whitespaces))
+        if s.hasSuffix("Inc") || s.hasSuffix("Ltd") || s.hasSuffix("Co") { s += "." }
+        return s.isEmpty ? nil : s
+    }
+}
