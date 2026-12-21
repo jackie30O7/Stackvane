@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane अभी Nix के नए संस्करण नहीं जाँच सकता; nix profile upgrade चलाएँ",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane अभी conda के नए संस्करण नहीं जाँच सकता; conda update चलाएँ",
  "No source folder with git and build.sh found, so Stackvane can't check it": "git और build.sh वाला सोर्स फ़ोल्डर नहीं मिला, इसलिए Stackvane इसे जाँच नहीं सकता",
- "Couldn't check the code host for: %@": "कोड होस्ट पर जाँच नहीं हो सकी: %@"
+ "Couldn't check the code host for: %@": "कोड होस्ट पर जाँच नहीं हो सकी: %@",
+ "Community recipes": "कम्युनिटी रेसिपी",
+ "Sync Now": "अभी सिंक करें",
+ "%@ recipes from OpenUpdater, last synced %@": "OpenUpdater की %@ रेसिपी, पिछला सिंक: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "अभी सिंक नहीं हुआ; Stackvane के साथ आई रेसिपी इस्तेमाल हो रही हैं"
 }

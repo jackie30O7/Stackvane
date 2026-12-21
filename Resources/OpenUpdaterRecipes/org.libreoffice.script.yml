@@ -1,0 +1,26 @@
+id: org.libreoffice.script
+name: LibreOffice
+homepage: https://www.libreoffice.org
+
+check:
+  type: html
+  url: https://www.libreoffice.org/download/download-libreoffice/
+  pattern: 'value="latest" data-version-dir="(\d+\.\d+\.\d+)"'
+
+arch:
+  arm64: aarch64
+  x86_64: x86_64
+
+download:
+  url: https://download.documentfoundation.org/libreoffice/stable/{version}/mac/{arch}/LibreOffice_{version}_MacOS_{arch}.dmg
+  format: dmg
+
+channels:
+  - id: fresh
+    name: Fresh
+  - id: still
+    name: Still
+    check:
+      type: html
+      url: https://www.libreoffice.org/download/download-libreoffice/
+      pattern: 'value="previous" data-version-dir="(\d+\.\d+\.\d+)"'

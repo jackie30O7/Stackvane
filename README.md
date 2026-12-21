@@ -123,3 +123,9 @@ python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-re
 ### Homebrew Cask 的資料
 
 不是用 Homebrew 安裝的 App，如果自己、食譜和 Installomator 都找不到更新來源，會再查 Homebrew Cask 的公開資料（BSD-2，約 3,500 個 App）。App 檔名要相同；cask 有寫 bundle ID 時也要相同。資料一天最多下載一次（約 20 MB），壓成約 0.5 MB 的索引存在 `~/Library/Application Support/Stackvane/cask-index.json`。
+
+### 社群食譜同步（OpenUpdater）
+
+Stackvane 會讀 OpenUpdater（MIT）的社群食譜，用 bundle ID 對應「手動安裝」的 App，支援 GitHub Release、Sparkle、HTML、XML、JSON、YAML、跳轉網址七種查法。食譜一天最多同步一次：先比對 manifest 的 hash，只下載有變動的檔案，每個檔案都用 SHA-256 驗證。沒有網路時用 App 內附的那一份。「設定 › 更新檢查 › 社群食譜」可以看同步狀態、立即同步。
+
+食譜只會讓 Stackvane 讀網址、比對文字，不會執行任何指令。測試：`Stackvane --recipes [--sync]`。

@@ -252,3 +252,7 @@
 "MacPorts check failed: %@" = "MacPorts の確認に失敗しました：%@";
 "Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane はまだ Nix の新しいバージョンを確認できません。nix profile upgrade を実行してください";
 "Stackvane can't check conda for new versions yet; run conda update" = "Stackvane はまだ conda の新しいバージョンを確認できません。conda update を実行してください";
+"Community recipes" = "コミュニティレシピ";
+"Sync Now" = "今すぐ同期";
+"%@ recipes from OpenUpdater, last synced %@" = "OpenUpdater のレシピ %@ 件、最終同期：%@";
+"Not synced yet; using the recipes that come with Stackvane" = "まだ同期していません。Stackvane 付属のレシピを使用しています";

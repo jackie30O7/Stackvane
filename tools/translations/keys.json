@@ -250,5 +250,9 @@
  "mise check failed: %@",
  "MacPorts check failed: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade",
- "Stackvane can't check conda for new versions yet; run conda update"
+ "Stackvane can't check conda for new versions yet; run conda update",
+ "Community recipes",
+ "Sync Now",
+ "%@ recipes from OpenUpdater, last synced %@",
+ "Not synced yet; using the recipes that come with Stackvane"
 ]

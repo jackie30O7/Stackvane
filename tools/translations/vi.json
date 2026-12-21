@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane chưa kiểm tra được phiên bản mới của Nix; hãy chạy nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane chưa kiểm tra được phiên bản mới của conda; hãy chạy conda update",
  "No source folder with git and build.sh found, so Stackvane can't check it": "Không tìm thấy thư mục mã nguồn có git và build.sh, nên Stackvane không thể kiểm tra",
- "Couldn't check the code host for: %@": "Không kiểm tra được trên dịch vụ lưu trữ mã: %@"
+ "Couldn't check the code host for: %@": "Không kiểm tra được trên dịch vụ lưu trữ mã: %@",
+ "Community recipes": "Công thức cộng đồng",
+ "Sync Now": "Đồng bộ ngay",
+ "%@ recipes from OpenUpdater, last synced %@": "%@ công thức từ OpenUpdater, đồng bộ lần cuối: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "Chưa đồng bộ; đang dùng công thức đi kèm Stackvane"
 }

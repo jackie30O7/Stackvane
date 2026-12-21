@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane 还无法查询 Nix 的新版本，请运行 nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane 还无法查询 conda 的新版本，请运行 conda update",
  "No source folder with git and build.sh found, so Stackvane can't check it": "找不到包含 git 和 build.sh 的源代码文件夹，Stackvane 无法检查",
- "Couldn't check the code host for: %@": "无法从代码托管平台检查：%@"
+ "Couldn't check the code host for: %@": "无法从代码托管平台检查：%@",
+ "Community recipes": "社区配方",
+ "Sync Now": "立即同步",
+ "%@ recipes from OpenUpdater, last synced %@": "%@ 份来自 OpenUpdater 的配方，上次同步：%@",
+ "Not synced yet; using the recipes that come with Stackvane": "尚未同步，先使用 Stackvane 自带的配方"
 }

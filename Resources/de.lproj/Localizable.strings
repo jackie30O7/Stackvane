@@ -252,3 +252,7 @@
 "MacPorts check failed: %@" = "MacPorts-Prüfung fehlgeschlagen: %@";
 "Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane kann Nix noch nicht auf neue Versionen prüfen; führe nix profile upgrade aus";
 "Stackvane can't check conda for new versions yet; run conda update" = "Stackvane kann conda noch nicht auf neue Versionen prüfen; führe conda update aus";
+"Community recipes" = "Community-Rezepte";
+"Sync Now" = "Jetzt synchronisieren";
+"%@ recipes from OpenUpdater, last synced %@" = "%@ Rezepte von OpenUpdater, zuletzt synchronisiert: %@";
+"Not synced yet; using the recipes that come with Stackvane" = "Noch nicht synchronisiert; die mit Stackvane gelieferten Rezepte werden verwendet";

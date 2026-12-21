@@ -56,3 +56,15 @@ SOFTWARE.
 - 用到的部分：每個 cask 的名稱、版本、首頁、App 檔名和 uninstall 裡的 bundle ID。
   Stackvane 一天最多下載一次，壓成 `~/Library/Application Support/Stackvane/cask-index.json`，
   用來檢查「不是用 Homebrew 安裝」的 App 有沒有新版；不內含在 App 裡，也不改動原始資料。
+
+## OpenUpdater
+
+- 專案：https://github.com/chenasraf/OpenUpdater（Chen Asraf）
+- 授權：MIT（全文：`licenses/OpenUpdater-LICENSE.txt`）
+- 用到的部分：
+  - 社群食譜（`OpenUpdater/Recipes/*.yml`）：App 內附一份（`Resources/OpenUpdaterRecipes`，2026-12-22 的 135 份），
+    執行時再從 GitHub 同步到 `~/Library/Application Support/Stackvane/OpenUpdaterRecipes`。
+  - 同步做法參考 `OpenUpdater/Updating/RemoteRecipes.swift`：比對 `RecipeManifest.json` 的 hash，
+    只下載 SHA-256 有變動的食譜，並用 manifest 裡的 SHA-256 驗證。
+- 修改：Stackvane 用自己的程式（`Sources/RecipeSync.swift`）讀食譜，只支援查版本，不使用下載與安裝的部分；
+  需要執行 App 內程式（`installed_version.command`）或 `resolve` 的食譜不採用。

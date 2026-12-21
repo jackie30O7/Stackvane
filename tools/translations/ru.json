@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane пока не умеет проверять новые версии Nix; выполните nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane пока не умеет проверять новые версии conda; выполните conda update",
  "No source folder with git and build.sh found, so Stackvane can't check it": "Не найдена папка с исходным кодом, где есть git и build.sh, поэтому Stackvane не может проверить",
- "Couldn't check the code host for: %@": "Не удалось проверить на хостинге кода: %@"
+ "Couldn't check the code host for: %@": "Не удалось проверить на хостинге кода: %@",
+ "Community recipes": "Рецепты сообщества",
+ "Sync Now": "Синхронизировать",
+ "%@ recipes from OpenUpdater, last synced %@": "Рецептов из OpenUpdater: %@, последняя синхронизация: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "Ещё не синхронизировано; используются рецепты, встроенные в Stackvane"
 }

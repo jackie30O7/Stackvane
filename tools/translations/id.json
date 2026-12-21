@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane belum dapat memeriksa versi baru Nix; jalankan nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane belum dapat memeriksa versi baru conda; jalankan conda update",
  "No source folder with git and build.sh found, so Stackvane can't check it": "Folder sumber dengan git dan build.sh tidak ditemukan, jadi Stackvane tidak bisa memeriksanya",
- "Couldn't check the code host for: %@": "Tidak dapat memeriksa di layanan hosting kode: %@"
+ "Couldn't check the code host for: %@": "Tidak dapat memeriksa di layanan hosting kode: %@",
+ "Community recipes": "Resep komunitas",
+ "Sync Now": "Sinkronkan sekarang",
+ "%@ recipes from OpenUpdater, last synced %@": "%@ resep dari OpenUpdater, terakhir disinkronkan: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "Belum disinkronkan; memakai resep bawaan Stackvane"
 }

@@ -16,6 +16,7 @@ enum AppFeeds {
         case electron(String)        // latest-mac.yml 所在的網址
         case json(url: String, key: String)   // JSON 裡某個欄位（用「.」分隔的路徑）
         case cask(String)            // Homebrew Cask 的公開資料（App 不是用 Homebrew 裝的）
+        case recipe(CommunityRecipe)          // OpenUpdater 的社群食譜（從網路同步）
     }
 
     /// Installomator 的一條規則（tools/extract_installomator.py 轉出來、probe 驗證過的）
@@ -89,6 +90,7 @@ enum AppFeeds {
     /// 找出這個 App 的更新來源；找不到回傳 nil
     static func feed(bundleID: String?, appPath: String, plist: [String: Any]?) -> (Feed, download: String?)? {
         if let id = bundleID, let r = recipes[id] { return (.vendor(r), r.download) }
+        if let r = RecipeSync.recipe(bundleID: bundleID) { return (.recipe(r), r.downloadPage) }
         if let s = plist?["SUFeedURL"] as? String, s.hasPrefix("https://") { return (.sparkle(s), nil) }
         if let id = bundleID, let s = file?.sparkleFeeds[id] { return (.sparkle(s), nil) }
         if let id = bundleID, let g = file?.github.first(where: { $0.bundleID == id }) {
@@ -141,6 +143,8 @@ enum AppFeeds {
         case .repo(let repo):
             if case .version(let v) = repo.latest() { return v }
             return nil
+        case .recipe(let r):
+            return RecipeEngine.latest(r, installed: installed)
         case .cask(let token):
             return CaskIndex.version(token: token)
         case .json(let url, let key):

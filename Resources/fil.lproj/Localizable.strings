@@ -252,3 +252,7 @@
 "MacPorts check failed: %@" = "Nabigo ang pag-check sa MacPorts: %@";
 "Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Hindi pa masuri ng Stackvane ang bagong bersyon ng Nix; patakbuhin ang nix profile upgrade";
 "Stackvane can't check conda for new versions yet; run conda update" = "Hindi pa masuri ng Stackvane ang bagong bersyon ng conda; patakbuhin ang conda update";
+"Community recipes" = "Mga recipe ng komunidad";
+"Sync Now" = "I-sync ngayon";
+"%@ recipes from OpenUpdater, last synced %@" = "%@ recipe mula sa OpenUpdater, huling na-sync: %@";
+"Not synced yet; using the recipes that come with Stackvane" = "Hindi pa na-sync; ginagamit ang mga recipe na kasama ng Stackvane";

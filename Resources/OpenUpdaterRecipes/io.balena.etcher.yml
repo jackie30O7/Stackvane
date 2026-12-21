@@ -1,0 +1,19 @@
+id: io.balena.etcher
+name: balenaEtcher
+homepage: https://etcher.balena.io
+
+check:
+  type: github_releases
+  repo: balena-io/etcher
+  prereleases: false
+
+version:
+  strip_prefix: v
+
+arch:
+  arm64: arm64
+  x86_64: x64
+
+download:
+  url: https://github.com/balena-io/etcher/releases/download/{tag}/Etcher-{version}-{arch}.dmg
+  format: dmg

@@ -8,6 +8,7 @@ enum Inventory {
 
     static func collect() -> [Item] {
         CaskIndex.refreshIfNeeded()          // 一天最多下載一次 Homebrew Cask 的公開資料
+        RecipeSync.syncIfNeeded()            // 一天最多檢查一次 OpenUpdater 的社群食譜
         let brew = BrewInfo.load()
         let jobs: [() -> [Item]] = [
             {
@@ -242,6 +243,8 @@ enum Inventory {
         if item.source == .manual, let f = AppFeeds.feed(bundleID: bundleID, appPath: path, plist: info) {
             item.feed = f.0
             item.downloadPage = f.download ?? item.homepage
+            // 食譜指定了已安裝版本的讀法（例如 Info.plist 的版本格式跟上游不同）
+            if case .recipe(let r) = f.0, let v = r.installedVersion(plist: info) { item.version = v }
         }
         return item
     }

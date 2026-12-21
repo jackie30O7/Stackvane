@@ -29,6 +29,23 @@ final class SettingsModel: ObservableObject {
     @Published var autoUpdate = AutoUpdate.enabled {
         didSet { d.set(autoUpdate, forKey: "autoUpdateDevTools") }
     }
+    @Published var recipeState = RecipeSync.state
+    @Published var syncing = false
+
+    /// 立刻同步社群食譜（不管上次是什麼時候），同步完重新載入清單
+    func syncRecipes() {
+        guard !syncing else { return }
+        syncing = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let changed = RecipeSync.syncIfNeeded(force: true)
+            DispatchQueue.main.async {
+                self.syncing = false
+                self.recipeState = RecipeSync.state
+                if changed { Store.shared.refresh(checkUpdates: true) }
+            }
+        }
+    }
+
     @Published var hidden = Prefs.hiddenSources {
         didSet { d.set(hidden.map(\.rawValue).sorted().joined(separator: ","), forKey: "hiddenSources") }
     }
@@ -78,6 +95,18 @@ struct SettingsView: View {
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Toggle(L("Show Homebrew dependencies in the list"), isOn: $model.showDependencies)
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack {
+                        Text(L("Community recipes"))
+                        Spacer()
+                        if model.syncing { ProgressView().controlSize(.small) }
+                        Button(L("Sync Now")) { model.syncRecipes() }.controlSize(.small).disabled(model.syncing)
+                    }
+                    Text(model.recipeState.map { L("%@ recipes from OpenUpdater, last synced %@", String($0.count),
+                                                     $0.synced.formatted(date: .abbreviated, time: .shortened)) }
+                         ?? L("Not synced yet; using the recipes that come with Stackvane"))
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             Section {

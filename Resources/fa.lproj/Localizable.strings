@@ -252,3 +252,7 @@
 "MacPorts check failed: %@" = "بررسی MacPorts ناموفق بود: %@";
 "Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane هنوز نمی‌تواند نسخه‌های جدید Nix را بررسی کند؛ nix profile upgrade را اجرا کنید";
 "Stackvane can't check conda for new versions yet; run conda update" = "Stackvane هنوز نمی‌تواند نسخه‌های جدید conda را بررسی کند؛ conda update را اجرا کنید";
+"Community recipes" = "دستورهای جامعه";
+"Sync Now" = "همگام‌سازی اکنون";
+"%@ recipes from OpenUpdater, last synced %@" = "%@ دستور از OpenUpdater، آخرین همگام‌سازی: %@";
+"Not synced yet; using the recipes that come with Stackvane" = "هنوز همگام‌سازی نشده؛ از دستورهای همراه Stackvane استفاده می‌شود";

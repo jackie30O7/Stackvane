@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane henüz Nix’in yeni sürümlerini denetleyemiyor; nix profile upgrade çalıştırın",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane henüz conda’nın yeni sürümlerini denetleyemiyor; conda update çalıştırın",
  "No source folder with git and build.sh found, so Stackvane can't check it": "git ve build.sh içeren bir kaynak klasörü bulunamadı, bu yüzden Stackvane kontrol edemiyor",
- "Couldn't check the code host for: %@": "Kod barındırma hizmetinde denetlenemedi: %@"
+ "Couldn't check the code host for: %@": "Kod barındırma hizmetinde denetlenemedi: %@",
+ "Community recipes": "Topluluk tarifleri",
+ "Sync Now": "Şimdi eşzamanla",
+ "%@ recipes from OpenUpdater, last synced %@": "OpenUpdater’dan %@ tarif, son eşzamanlama: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "Henüz eşzamanlanmadı; Stackvane ile gelen tarifler kullanılıyor"
 }

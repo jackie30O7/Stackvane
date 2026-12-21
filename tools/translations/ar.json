@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "لا يستطيع ‏Stackvane بعد التحقق من إصدارات ‏Nix الجديدة؛ شغّل ‏nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "لا يستطيع ‏Stackvane بعد التحقق من إصدارات ‏conda الجديدة؛ شغّل ‏conda update",
  "No source folder with git and build.sh found, so Stackvane can't check it": "لم يُعثر على مجلد مصدر يحتوي على git و build.sh، لذا لا يستطيع Stackvane التحقق منه",
- "Couldn't check the code host for: %@": "تعذّر التحقق من منصة استضافة الشيفرة: ‏%@"
+ "Couldn't check the code host for: %@": "تعذّر التحقق من منصة استضافة الشيفرة: ‏%@",
+ "Community recipes": "وصفات المجتمع",
+ "Sync Now": "مزامنة الآن",
+ "%@ recipes from OpenUpdater, last synced %@": "‏%@ وصفة من ‏OpenUpdater، آخر مزامنة: ‏%@",
+ "Not synced yet; using the recipes that come with Stackvane": "لم تتم المزامنة بعد؛ تُستخدم الوصفات المضمّنة في ‏Stackvane"
 }

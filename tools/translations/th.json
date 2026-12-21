@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane ยังตรวจเวอร์ชันใหม่ของ Nix ไม่ได้ โปรดรัน nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane ยังตรวจเวอร์ชันใหม่ของ conda ไม่ได้ โปรดรัน conda update",
  "No source folder with git and build.sh found, so Stackvane can't check it": "ไม่พบโฟลเดอร์ซอร์สที่มี git และ build.sh จึงทำให้ Stackvane ตรวจสอบไม่ได้",
- "Couldn't check the code host for: %@": "ตรวจสอบจากแพลตฟอร์มโฮสต์โค้ดไม่ได้: %@"
+ "Couldn't check the code host for: %@": "ตรวจสอบจากแพลตฟอร์มโฮสต์โค้ดไม่ได้: %@",
+ "Community recipes": "สูตรจากชุมชน",
+ "Sync Now": "ซิงค์ตอนนี้",
+ "%@ recipes from OpenUpdater, last synced %@": "สูตรจาก OpenUpdater %@ รายการ ซิงค์ล่าสุด: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "ยังไม่ได้ซิงค์ กำลังใช้สูตรที่มากับ Stackvane"
 }

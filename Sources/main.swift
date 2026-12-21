@@ -406,6 +406,23 @@ if CommandLine.arguments.contains("--diagnose") {
     print(MainActor.assumeIsolated { Runner.Failure.diagnose(lines).text })
     exit(0)
 }
+// 測試用：Stackvane --recipes [--sync]，查每一份社群食譜的最新版本
+if CommandLine.arguments.contains("--recipes") {
+    if CommandLine.arguments.contains("--sync") { print("同步：\(RecipeSync.syncIfNeeded(force: true) ? "有變動" : "沒有變動")") }
+    let all = RecipeSync.all()
+    let unique = Dictionary(all.values.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }).values.sorted { $0.id < $1.id }
+    var ok = 0
+    let lock = NSLock()
+    var lines: [String] = []
+    DispatchQueue.concurrentPerform(iterations: unique.count) { i in
+        let r = unique[i], v = RecipeEngine.latest(r, installed: "0")
+        lock.lock(); if v != nil { ok += 1 }; lines.append("\(r.type)\t\(r.id)\t\(v ?? "查不到")"); lock.unlock()
+    }
+    for l in lines.sorted() { print(l) }
+    print("能讀的食譜 \(unique.count) 份，查到版本 \(ok) 份；狀態：\(RecipeSync.state.map { "\($0.count) 份，\($0.synced)" } ?? "還沒同步")")
+    exit(0)
+}
+
 // 測試用：Stackvane --feed <App 路徑>…，印出找到的更新來源和最新版本
 if let i = CommandLine.arguments.firstIndex(of: "--feed") {
     for p in CommandLine.arguments[(i + 1)...] {

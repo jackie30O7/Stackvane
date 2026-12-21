@@ -250,5 +250,9 @@
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane هنوز نمی‌تواند نسخه‌های جدید Nix را بررسی کند؛ nix profile upgrade را اجرا کنید",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane هنوز نمی‌تواند نسخه‌های جدید conda را بررسی کند؛ conda update را اجرا کنید",
  "No source folder with git and build.sh found, so Stackvane can't check it": "پوشهٔ کد منبع دارای git و build.sh پیدا نشد، بنابراین Stackvane نمی‌تواند آن را بررسی کند",
- "Couldn't check the code host for: %@": "بررسی در میزبان کد ممکن نشد: %@"
+ "Couldn't check the code host for: %@": "بررسی در میزبان کد ممکن نشد: %@",
+ "Community recipes": "دستورهای جامعه",
+ "Sync Now": "همگام‌سازی اکنون",
+ "%@ recipes from OpenUpdater, last synced %@": "%@ دستور از OpenUpdater، آخرین همگام‌سازی: %@",
+ "Not synced yet; using the recipes that come with Stackvane": "هنوز همگام‌سازی نشده؛ از دستورهای همراه Stackvane استفاده می‌شود"
 }

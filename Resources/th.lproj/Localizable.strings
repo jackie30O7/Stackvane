@@ -252,3 +252,7 @@
 "MacPorts check failed: %@" = "ตรวจ MacPorts ไม่สำเร็จ: %@";
 "Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane ยังตรวจเวอร์ชันใหม่ของ Nix ไม่ได้ โปรดรัน nix profile upgrade";
 "Stackvane can't check conda for new versions yet; run conda update" = "Stackvane ยังตรวจเวอร์ชันใหม่ของ conda ไม่ได้ โปรดรัน conda update";
+"Community recipes" = "สูตรจากชุมชน";
+"Sync Now" = "ซิงค์ตอนนี้";
+"%@ recipes from OpenUpdater, last synced %@" = "สูตรจาก OpenUpdater %@ รายการ ซิงค์ล่าสุด: %@";
+"Not synced yet; using the recipes that come with Stackvane" = "ยังไม่ได้ซิงค์ กำลังใช้สูตรที่มากับ Stackvane";
