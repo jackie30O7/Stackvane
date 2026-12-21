@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "بعد النقر على «سماح…»، سيسأل ‏macOS مرة واحدة لكل تطبيق. انقر على «موافق» في كل نافذة.";
 "Recommended" = "موصى به";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "يجب إنهاء بعض التطبيقات قبل تحديثها، ويقوم Homebrew بذلك عبر Stackvane. عند الحاجة، يطلب ‏macOS الإذن مرة واحدة لكل تطبيق.";
+"Skipped" = "تم التخطي";
+"Click to stop skipping this version" = "انقر لإلغاء تخطي هذا الإصدار";
+"Skip Version %@" = "تخطي الإصدار %@";
+"Stop Skipping %@" = "إلغاء تخطي %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "لا توجد إصدارات متخطاة. انقر بزر الماوس الأيمن على تحديث واختر \"تخطي الإصدار\" لإخفائه حتى يصدر إصدار أحدث.";
+"Stop Skipping" = "إلغاء التخطي";
+"Skipped Versions" = "الإصدارات المتخطاة";
+"Nothing has been updated with Stackvane yet." = "لم يتم تحديث أي شيء باستخدام Stackvane بعد.";
+"Update History" = "سجل التحديثات";
+"Clear History" = "مسح السجل";

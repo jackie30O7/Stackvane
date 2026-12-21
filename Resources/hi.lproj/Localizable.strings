@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "अनुमति दें… पर क्लिक करने के बाद macOS हर ऐप के लिए एक बार पूछेगा। हर संवाद में ठीक पर क्लिक करें।";
 "Recommended" = "अनुशंसित";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "कुछ ऐप्स को अपडेट से पहले बंद करना पड़ता है, और Homebrew यह Stackvane के ज़रिए करता है। ज़रूरत पड़ने पर macOS हर ऐप के लिए एक बार अनुमति माँगता है।";
+"Skipped" = "छोड़ा गया";
+"Click to stop skipping this version" = "इस संस्करण को छोड़ना बंद करने के लिए क्लिक करें";
+"Skip Version %@" = "संस्करण %@ छोड़ें";
+"Stop Skipping %@" = "%@ को छोड़ना बंद करें";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "कोई छोड़ा गया संस्करण नहीं। किसी अपडेट पर राइट-क्लिक करें और \"संस्करण छोड़ें\" चुनें, ताकि नया संस्करण आने तक वह छिपा रहे।";
+"Stop Skipping" = "छोड़ना बंद करें";
+"Skipped Versions" = "छोड़े गए संस्करण";
+"Nothing has been updated with Stackvane yet." = "अभी तक Stackvane से कुछ भी अपडेट नहीं किया गया है।";
+"Update History" = "अपडेट इतिहास";
+"Clear History" = "इतिहास साफ़ करें";

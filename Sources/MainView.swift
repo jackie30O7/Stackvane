@@ -516,6 +516,9 @@ struct ItemRow: View {
                 if let l = item.latest {
                     Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Theme.dim)
                     Text(l).foregroundStyle(item.isMajorUpdate ? Theme.orange : Theme.green)
+                } else if let s = item.skippedVersion {
+                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Theme.dim.opacity(0.6))
+                    Text(s).strikethrough().foregroundStyle(Theme.dim.opacity(0.7))
                 }
             }
             .font(Theme.mono(11.5)).lineLimit(1).minimumScaleFactor(0.8)
@@ -574,6 +577,12 @@ struct ItemRow: View {
             } else if let m = item.managedBy {
                 Text(m).font(.system(size: 10)).foregroundStyle(Theme.dim).lineLimit(2)
             }
+        } else if item.skippedVersion != nil {
+            Button { Skips.unskip(item.id) } label: {
+                Label(L("Skipped"), systemImage: "forward.end")
+            }
+            .buttonStyle(NeonButtonStyle(color: Theme.dim))
+            .help(L("Click to stop skipping this version"))
         } else {
             HStack(spacing: 5) {
                 Circle().fill(Theme.green.opacity(0.8)).frame(width: 6, height: 6)
@@ -588,6 +597,13 @@ struct ItemRow: View {
             Divider()
         } else if item.hasUpdate, item.source == .macOS {
             Button(L("Open Software Update")) { Updater.openSoftwareUpdate() }
+            Divider()
+        }
+        if item.hasUpdate, let l = item.latest {
+            Button(L("Skip Version %@", l)) { Skips.skip(item) }
+            Divider()
+        } else if let s = item.skippedVersion {
+            Button(L("Stop Skipping %@", s)) { Skips.unskip(item.id) }
             Divider()
         }
         if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }

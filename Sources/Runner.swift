@@ -194,15 +194,22 @@ final class Runner: ObservableObject {
             jobs[i].progress = 1
             jobs[i].phase = L("Done")
             if jobs[i].item.source == .brewCask { Permissions.record(caskUpdateSucceeded: true, blockedByAppManagement: false) }
+            record(jobs[i], ok: true)
         } else {
             let f = Failure.diagnose(jobs[i].lines)
             jobs[i].failure = f
             if f == .appManagement { Permissions.record(caskUpdateSucceeded: false, blockedByAppManagement: true) }
             jobs[i].status = .failed(f.text)
+            record(jobs[i], ok: false)
             jobs[i].phase = L("Failed")
             Log.info("update failed: \(jobs[i].item.id) code=\(code) reason=\(f.text)")
         }
         append(jobs[i].status == .done ? "✔ " + L("Done") : "✘ " + jobs[i].phase + (jobs[i].failure.map { "：" + $0.text } ?? ""))
+    }
+
+    private func record(_ j: Job, ok: Bool) {
+        UpdateHistory.shared.add(.init(date: j.ended ?? Date(), name: j.item.name, source: j.item.source.title,
+                                       from: j.item.version, to: j.item.latest ?? "", ok: ok, reason: j.failure?.text))
     }
 
     private func allDone() {

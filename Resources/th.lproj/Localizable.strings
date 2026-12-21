@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "หลังจากคลิก อนุญาต… macOS จะถามหนึ่งครั้งสำหรับแต่ละแอป ให้คลิก ตกลง ในทุกหน้าต่าง";
 "Recommended" = "แนะนำ";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "บางแอปต้องปิดก่อนจึงจะอัปเดตได้ และ Homebrew ทำสิ่งนี้ผ่าน Stackvane เมื่อจำเป็น macOS จะขออนุญาตหนึ่งครั้งสำหรับแต่ละแอป";
+"Skipped" = "ข้ามแล้ว";
+"Click to stop skipping this version" = "คลิกเพื่อเลิกข้ามเวอร์ชันนี้";
+"Skip Version %@" = "ข้ามเวอร์ชัน %@";
+"Stop Skipping %@" = "เลิกข้าม %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "ไม่มีเวอร์ชันที่ข้าม คลิกขวาที่อัพเดทแล้วเลือก “ข้ามเวอร์ชัน” เพื่อซ่อนไว้จนกว่าจะมีเวอร์ชันที่ใหม่กว่า";
+"Stop Skipping" = "เลิกข้าม";
+"Skipped Versions" = "เวอร์ชันที่ข้าม";
+"Nothing has been updated with Stackvane yet." = "ยังไม่มีการอัพเดทใดๆ ด้วย Stackvane";
+"Update History" = "ประวัติการอัพเดท";
+"Clear History" = "ล้างประวัติ";

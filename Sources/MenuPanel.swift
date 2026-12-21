@@ -254,6 +254,10 @@ struct MenuPanel: View {
             Button(L("Open Software Update")) { Updater.openSoftwareUpdate(); close() }
             Divider()
         }
+        if let l = it.latest {
+            Button(L("Skip Version %@", l)) { Skips.skip(it) }
+            Divider()
+        }
         if let p = it.path {
             Button(L("Show in Finder")) { close(); NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") }
         }

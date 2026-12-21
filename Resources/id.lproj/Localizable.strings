@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Setelah Anda mengeklik Izinkan…, macOS bertanya sekali untuk setiap app. Klik OKE di setiap dialog.";
 "Recommended" = "Disarankan";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Beberapa app harus ditutup sebelum diperbarui, dan Homebrew melakukannya melalui Stackvane. Saat diperlukan, macOS meminta izin sekali untuk setiap app.";
+"Skipped" = "Dilewati";
+"Click to stop skipping this version" = "Klik untuk berhenti melewati versi ini";
+"Skip Version %@" = "Lewati Versi %@";
+"Stop Skipping %@" = "Berhenti Melewati %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "Tidak ada versi yang dilewati. Klik kanan pembaruan dan pilih “Lewati Versi” untuk menyembunyikannya sampai versi yang lebih baru keluar.";
+"Stop Skipping" = "Berhenti Melewati";
+"Skipped Versions" = "Versi yang Dilewati";
+"Nothing has been updated with Stackvane yet." = "Belum ada yang diperbarui dengan Stackvane.";
+"Update History" = "Riwayat Pembaruan";
+"Clear History" = "Hapus Riwayat";

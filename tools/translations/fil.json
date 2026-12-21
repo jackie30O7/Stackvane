@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "Wala sa mga app na ito ang tumatakbo ngayon. Magtatanong ang macOS sa unang pagkakataong kailangang i-quit ang isa sa mga ito.",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "Pagkatapos i-click ang Payagan…, magtatanong ang macOS nang isang beses para sa bawat app. I-click ang OK sa bawat dialog.",
  "Recommended": "Inirerekomenda",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "May mga app na kailangang i-quit bago ma-update, at ginagawa ito ng Homebrew sa pamamagitan ng Stackvane. Kapag kailangan, hihingi ang macOS ng pahintulot nang isang beses para sa bawat app."
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "May mga app na kailangang i-quit bago ma-update, at ginagawa ito ng Homebrew sa pamamagitan ng Stackvane. Kapag kailangan, hihingi ang macOS ng pahintulot nang isang beses para sa bawat app.",
+ "Skipped": "Nilaktawan",
+ "Click to stop skipping this version": "I-click para hindi na laktawan ang bersyong ito",
+ "Skip Version %@": "Laktawan ang Bersyon %@",
+ "Stop Skipping %@": "Huwag Nang Laktawan ang %@",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "Walang nilaktawang bersyon. I-right-click ang isang update at piliin ang “Laktawan ang Bersyon” para itago ito hanggang may lumabas na mas bago.",
+ "Stop Skipping": "Huwag Nang Laktawan",
+ "Skipped Versions": "Mga Nilaktawang Bersyon",
+ "Nothing has been updated with Stackvane yet.": "Wala pang na-update gamit ang Stackvane.",
+ "Update History": "Kasaysayan ng Update",
+ "Clear History": "I-clear ang Kasaysayan"
 }

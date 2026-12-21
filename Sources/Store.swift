@@ -24,7 +24,7 @@ final class Store: ObservableObject {
     /// 扣掉在設定裡隱藏的來源
     var visibleItems: [Item] {
         let hidden = Prefs.hiddenSources
-        return hidden.isEmpty ? items : items.filter { !hidden.contains($0.source) }
+        return Skips.apply(hidden.isEmpty ? items : items.filter { !hidden.contains($0.source) })
     }
     var updatable: [Item] { visibleItems.filter { $0.hasUpdate && ($0.update != nil || $0.source == .macOS) } }
     var updateCount: Int { visibleItems.filter(\.hasUpdate).count }

@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "After you click Allow…, macOS asks once for each app. Click OK in each dialog.";
 "Recommended" = "Recommended";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.";
+"Skipped" = "Skipped";
+"Click to stop skipping this version" = "Click to stop skipping this version";
+"Skip Version %@" = "Skip Version %@";
+"Stop Skipping %@" = "Stop Skipping %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.";
+"Stop Skipping" = "Stop Skipping";
+"Skipped Versions" = "Skipped Versions";
+"Nothing has been updated with Stackvane yet." = "Nothing has been updated with Stackvane yet.";
+"Update History" = "Update History";
+"Clear History" = "Clear History";

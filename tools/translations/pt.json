@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "Nenhum destes apps está aberto agora. O macOS perguntará na primeira vez que for preciso encerrar um deles.",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "Depois de clicar em Permitir…, o macOS pergunta uma vez para cada app. Clique em OK em cada janela.",
  "Recommended": "Recomendado",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "Alguns apps precisam ser encerrados antes da atualização, e o Homebrew faz isso pelo Stackvane. Quando necessário, o macOS pede permissão uma vez para cada app."
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "Alguns apps precisam ser encerrados antes da atualização, e o Homebrew faz isso pelo Stackvane. Quando necessário, o macOS pede permissão uma vez para cada app.",
+ "Skipped": "Ignorada",
+ "Click to stop skipping this version": "Clique para deixar de ignorar esta versão",
+ "Skip Version %@": "Ignorar versão %@",
+ "Stop Skipping %@": "Deixar de ignorar %@",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "Nenhuma versão ignorada. Clique com o botão direito numa atualização e escolha “Ignorar versão” para ocultá‑la até sair uma mais recente.",
+ "Stop Skipping": "Deixar de ignorar",
+ "Skipped Versions": "Versões ignoradas",
+ "Nothing has been updated with Stackvane yet.": "Ainda não foi atualizado nada com o Stackvane.",
+ "Update History": "Histórico de atualizações",
+ "Clear History": "Limpar histórico"
 }

@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "Hiện không có ứng dụng nào trong số này đang chạy. macOS sẽ hỏi vào lần đầu cần thoát một ứng dụng.",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "Sau khi bấm Cho phép…, macOS sẽ hỏi một lần cho mỗi ứng dụng. Bấm OK trong từng hộp thoại.",
  "Recommended": "Nên bật",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "Một số ứng dụng phải được thoát trước khi cập nhật, và Homebrew làm việc này qua Stackvane. Khi cần, macOS sẽ xin phép một lần cho mỗi ứng dụng."
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "Một số ứng dụng phải được thoát trước khi cập nhật, và Homebrew làm việc này qua Stackvane. Khi cần, macOS sẽ xin phép một lần cho mỗi ứng dụng.",
+ "Skipped": "Đã bỏ qua",
+ "Click to stop skipping this version": "Bấm để thôi bỏ qua phiên bản này",
+ "Skip Version %@": "Bỏ qua phiên bản %@",
+ "Stop Skipping %@": "Thôi bỏ qua %@",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "Không có phiên bản nào bị bỏ qua. Bấm chuột phải vào một bản cập nhật và chọn “Bỏ qua phiên bản” để ẩn nó cho đến khi có phiên bản mới hơn.",
+ "Stop Skipping": "Thôi bỏ qua",
+ "Skipped Versions": "Phiên bản đã bỏ qua",
+ "Nothing has been updated with Stackvane yet.": "Chưa có gì được cập nhật bằng Stackvane.",
+ "Update History": "Lịch sử cập nhật",
+ "Clear History": "Xóa lịch sử"
 }

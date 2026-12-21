@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "이 앱들은 현재 실행 중이 아닙니다. 처음으로 종료해야 할 때 macOS가 물어봅니다.",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "허용…을 클릭하면 macOS가 앱마다 한 번씩 물어봅니다. 각 대화상자에서 확인을 클릭하십시오.",
  "Recommended": "권장",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "일부 앱은 업데이트 전에 종료해야 하며, Homebrew는 Stackvane을 통해 이를 종료합니다. 필요할 때 macOS가 앱마다 한 번씩 허용을 요청합니다."
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "일부 앱은 업데이트 전에 종료해야 하며, Homebrew는 Stackvane을 통해 이를 종료합니다. 필요할 때 macOS가 앱마다 한 번씩 허용을 요청합니다.",
+ "Skipped": "건너뜀",
+ "Click to stop skipping this version": "클릭하여 이 버전 건너뛰기 취소",
+ "Skip Version %@": "%@ 버전 건너뛰기",
+ "Stop Skipping %@": "%@ 건너뛰기 취소",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "건너뛴 버전이 없습니다. 업데이트를 오른쪽 클릭하고 '버전 건너뛰기'를 선택하면 더 새로운 버전이 나올 때까지 숨겨집니다.",
+ "Stop Skipping": "건너뛰기 취소",
+ "Skipped Versions": "건너뛴 버전",
+ "Nothing has been updated with Stackvane yet.": "아직 Stackvane으로 업데이트한 항목이 없습니다.",
+ "Update History": "업데이트 기록",
+ "Clear History": "기록 지우기"
 }

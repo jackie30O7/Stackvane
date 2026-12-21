@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "Keine dieser Apps läuft gerade. macOS fragt, wenn eine davon zum ersten Mal beendet werden muss.",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "Nach „Erlauben …“ fragt macOS für jede App einmal nach. Klicke in jedem Dialog auf „OK“.",
  "Recommended": "Empfohlen",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "Manche Apps müssen vor dem Update beendet werden. Homebrew erledigt das über Stackvane. Bei Bedarf bittet macOS einmal pro App um Erlaubnis."
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "Manche Apps müssen vor dem Update beendet werden. Homebrew erledigt das über Stackvane. Bei Bedarf bittet macOS einmal pro App um Erlaubnis.",
+ "Skipped": "Übersprungen",
+ "Click to stop skipping this version": "Klicken, um diese Version nicht mehr zu überspringen",
+ "Skip Version %@": "Version %@ überspringen",
+ "Stop Skipping %@": "%@ nicht mehr überspringen",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "Keine übersprungenen Versionen. Klicke mit der rechten Maustaste auf ein Update und wähle „Version überspringen“, um es bis zur nächsten neueren Version auszublenden.",
+ "Stop Skipping": "Nicht mehr überspringen",
+ "Skipped Versions": "Übersprungene Versionen",
+ "Nothing has been updated with Stackvane yet.": "Mit Stackvane wurde noch nichts aktualisiert.",
+ "Update History": "Updateverlauf",
+ "Clear History": "Verlauf löschen"
 }

@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Tras hacer clic en Permitir…, macOS preguntará una vez por cada app. Haz clic en Aceptar en cada cuadro.";
 "Recommended" = "Recomendado";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Algunas apps deben cerrarse antes de actualizarse, y Homebrew lo hace a través de Stackvane. Cuando haga falta, macOS pedirá permiso una vez por cada app.";
+"Skipped" = "Omitida";
+"Click to stop skipping this version" = "Haz clic para dejar de omitir esta versión";
+"Skip Version %@" = "Omitir versión %@";
+"Stop Skipping %@" = "Dejar de omitir %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "No hay versiones omitidas. Haz clic con el botón derecho en una actualización y elige «Omitir versión» para ocultarla hasta que salga una más reciente.";
+"Stop Skipping" = "Dejar de omitir";
+"Skipped Versions" = "Versiones omitidas";
+"Nothing has been updated with Stackvane yet." = "Todavía no se ha actualizado nada con Stackvane.";
+"Update History" = "Historial de actualizaciones";
+"Clear History" = "Borrar historial";

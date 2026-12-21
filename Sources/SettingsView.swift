@@ -33,6 +33,7 @@ final class SettingsModel: ObservableObject {
 struct SettingsView: View {
     @ObservedObject var model: SettingsModel
     @ObservedObject var store = Store.shared
+    @ObservedObject var history = UpdateHistory.shared
 
     private let intervals = [0, 1, 3, 6, 12, 24]
 
@@ -72,6 +73,54 @@ struct SettingsView: View {
             } footer: {
                 Text(L("Hidden sources are left out of the list, the update count and the menu bar light."))
                     .font(.caption).foregroundStyle(.secondary)
+            }
+
+            Section {
+                let skipped = store.visibleItems.filter { $0.skippedVersion != nil }.sorted { $0.sortName < $1.sortName }
+                if skipped.isEmpty {
+                    Text(L("No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out."))
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                ForEach(skipped) { it in
+                    HStack {
+                        Text(it.name)
+                        Text("\(it.version) → \(it.skippedVersion ?? "")").font(.system(.caption, design: .monospaced)).foregroundStyle(.secondary)
+                        Spacer()
+                        Button(L("Stop Skipping")) { Skips.unskip(it.id) }
+                    }
+                }
+            } header: {
+                Text(L("Skipped Versions"))
+            }
+
+            Section {
+                if history.entries.isEmpty {
+                    Text(L("Nothing has been updated with Stackvane yet.")).font(.caption).foregroundStyle(.secondary)
+                }
+                ForEach(history.entries.prefix(30)) { e in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Image(systemName: e.ok ? "checkmark.circle.fill" : "xmark.octagon.fill")
+                            .foregroundStyle(e.ok ? .green : .red)
+                        VStack(alignment: .leading, spacing: 1) {
+                            HStack(spacing: 6) {
+                                Text(e.name)
+                                Text(e.to.isEmpty ? e.from : "\(e.from) → \(e.to)")
+                                    .font(.system(.caption, design: .monospaced)).foregroundStyle(.secondary)
+                            }
+                            if let r = e.reason, !e.ok { Text(r).font(.caption).foregroundStyle(.red) }
+                        }
+                        Spacer()
+                        Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                HStack {
+                    Text(L("Update History"))
+                    Spacer()
+                    if !history.entries.isEmpty {
+                        Button(L("Clear History")) { history.clear() }.controlSize(.small)
+                    }
+                }
             }
 
             Section(L("Menu Bar Icon")) {

@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "אף אחת מהיישומים האלה לא פועלת כרגע. ‏macOS ישאל בפעם הראשונה שיהיה צורך לסגור אחת מהן.",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "לאחר לחיצה על ״אפשר…״, ‏macOS ישאל פעם אחת לכל יישום. לחץ על ״אישור״ בכל חלון.",
  "Recommended": "מומלץ",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "יש לסגור יישומים מסוימים לפני העדכון, ו-Homebrew עושה זאת דרך Stackvane. כשצריך, ‏macOS מבקש הרשאה פעם אחת לכל יישום."
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "יש לסגור יישומים מסוימים לפני העדכון, ו-Homebrew עושה זאת דרך Stackvane. כשצריך, ‏macOS מבקש הרשאה פעם אחת לכל יישום.",
+ "Skipped": "דולג",
+ "Click to stop skipping this version": "לחץ כדי להפסיק לדלג על גרסה זו",
+ "Skip Version %@": "דלג על גרסה %@",
+ "Stop Skipping %@": "הפסק לדלג על %@",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "אין גרסאות שדולגו. לחץ לחיצה ימנית על עדכון ובחר ״דלג על גרסה״ כדי להסתיר אותו עד שתצא גרסה חדשה יותר.",
+ "Stop Skipping": "הפסק לדלג",
+ "Skipped Versions": "גרסאות שדולגו",
+ "Nothing has been updated with Stackvane yet.": "עדיין לא עודכן דבר באמצעות Stackvane.",
+ "Update History": "היסטוריית עדכונים",
+ "Clear History": "נקה היסטוריה"
 }

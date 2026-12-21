@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "После нажатия «Разрешить…» macOS спросит один раз для каждого приложения. Нажмите «OK» в каждом окне.";
 "Recommended" = "Рекомендуется";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Некоторые приложения нужно закрыть перед обновлением, и Homebrew делает это через Stackvane. Когда это нужно, macOS один раз запрашивает разрешение для каждого приложения.";
+"Skipped" = "Пропущено";
+"Click to stop skipping this version" = "Нажмите, чтобы больше не пропускать эту версию";
+"Skip Version %@" = "Пропустить версию %@";
+"Stop Skipping %@" = "Не пропускать %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "Нет пропущенных версий. Нажмите правой кнопкой на обновление и выберите «Пропустить версию», чтобы скрыть его до выхода более новой версии.";
+"Stop Skipping" = "Не пропускать";
+"Skipped Versions" = "Пропущенные версии";
+"Nothing has been updated with Stackvane yet." = "С помощью Stackvane ещё ничего не обновлялось.";
+"Update History" = "История обновлений";
+"Clear History" = "Очистить историю";

@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "پس از کلیک روی «اجازه…»، macOS برای هر برنامه یک بار می‌پرسد. در هر پنجره روی «تأیید» کلیک کنید.";
 "Recommended" = "توصیه‌شده";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "برخی برنامه‌ها باید پیش از به‌روزرسانی بسته شوند و Homebrew این کار را از طریق Stackvane انجام می‌دهد. هر وقت لازم باشد، macOS برای هر برنامه یک بار اجازه می‌خواهد.";
+"Skipped" = "رد شده";
+"Click to stop skipping this version" = "برای لغو رد کردن این نسخه کلیک کنید";
+"Skip Version %@" = "رد کردن نسخهٔ %@";
+"Stop Skipping %@" = "لغو رد کردن %@";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "هیچ نسخهٔ رد شده‌ای وجود ندارد. روی یک به‌روزرسانی راست‌کلیک کنید و «رد کردن نسخه» را انتخاب کنید تا تا انتشار نسخهٔ جدیدتر پنهان شود.";
+"Stop Skipping" = "لغو رد کردن";
+"Skipped Versions" = "نسخه‌های رد شده";
+"Nothing has been updated with Stackvane yet." = "هنوز چیزی با Stackvane به‌روزرسانی نشده است.";
+"Update History" = "سابقهٔ به‌روزرسانی";
+"Clear History" = "پاک کردن سابقه";

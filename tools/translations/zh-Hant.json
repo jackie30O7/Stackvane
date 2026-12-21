@@ -200,5 +200,15 @@
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "這些 App 目前都沒有在執行。第一次需要結束其中一個時，macOS 才會詢問。",
  "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "按「允許…」後，macOS 會為每個 App 各問一次，請在每個視窗按「好」。",
  "Recommended": "建議開啟",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "有些 App 要先結束才能更新，Homebrew 會透過 Stackvane 讓它結束。需要時，macOS 會為每個 App 各索取一次權限。"
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "有些 App 要先結束才能更新，Homebrew 會透過 Stackvane 讓它結束。需要時，macOS 會為每個 App 各索取一次權限。",
+ "Skipped": "已略過",
+ "Click to stop skipping this version": "按一下取消略過這個版本",
+ "Skip Version %@": "略過 %@ 版",
+ "Stop Skipping %@": "取消略過 %@ 版",
+ "No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out.": "沒有略過的版本。在可更新的項目上按右鍵選「略過」，它就會隱藏到出了更新的版本為止。",
+ "Stop Skipping": "取消略過",
+ "Skipped Versions": "略過的版本",
+ "Nothing has been updated with Stackvane yet.": "還沒有用 Stackvane 更新過任何項目。",
+ "Update History": "更新紀錄",
+ "Clear History": "清除紀錄"
 }

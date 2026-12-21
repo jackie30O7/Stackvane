@@ -1,0 +1,84 @@
+import Foundation
+
+/// 「略過這個版本」：記住每個項目略過的新版本號。
+/// 略過的版本不算進可更新數量，也不會讓選單列亮紅燈；之後出了更新的版本會再出現。
+@MainActor
+enum Skips {
+    private static let key = "skippedVersions"
+
+    static var map: [String: String] { UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:] }
+
+    static func skip(_ it: Item) {
+        guard let l = it.latest else { return }
+        var m = map; m[it.id] = l
+        save(m)
+    }
+
+    static func unskip(_ id: String) {
+        var m = map; m[id] = nil
+        save(m)
+    }
+
+    private static func save(_ m: [String: String]) {
+        UserDefaults.standard.set(m, forKey: key)
+        Store.shared.objectWillChange.send()
+    }
+
+    /// 把略過的版本套到項目上：latest 清掉，改記在 skippedVersion
+    static func apply(_ items: [Item]) -> [Item] {
+        let m = map
+        guard !m.isEmpty else { return items }
+        return items.map { it in
+            guard let l = it.latest, m[it.id] == l else { return it }
+            var x = it
+            x.latest = nil
+            x.skippedVersion = l
+            return x
+        }
+    }
+}
+
+/// 更新紀錄：每更新完一項（成功或失敗）記一筆，存在 Application Support/Stackvane/history.json
+@MainActor
+final class UpdateHistory: ObservableObject {
+    static let shared = UpdateHistory()
+
+    struct Entry: Codable, Identifiable, Hashable {
+        var id = UUID()
+        var date: Date
+        var name: String
+        var source: String
+        var from: String
+        var to: String
+        var ok: Bool
+        var reason: String?
+    }
+
+    @Published private(set) var entries: [Entry] = []
+    private let url: URL = {
+        let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Stackvane", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d.appendingPathComponent("history.json")
+    }()
+
+    private init() {
+        if let d = try? Data(contentsOf: url) {
+            let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
+            entries = (try? dec.decode([Entry].self, from: d)) ?? []
+        }
+    }
+
+    func add(_ e: Entry) {
+        entries.insert(e, at: 0)
+        if entries.count > 300 { entries.removeLast(entries.count - 300) }
+        save()
+    }
+
+    func clear() { entries = []; save() }
+
+    private func save() {
+        let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601; enc.outputFormatting = .prettyPrinted
+        if let d = try? enc.encode(entries) { try? d.write(to: url, options: .atomic) }
+    }
+}

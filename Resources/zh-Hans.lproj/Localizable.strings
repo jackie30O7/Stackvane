@@ -202,3 +202,13 @@
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "点按“允许…”后，macOS 会为每个 App 各询问一次，请在每个窗口点按“好”。";
 "Recommended" = "建议开启";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "有些 App 需要先退出才能更新，Homebrew 会通过 Stackvane 来退出它们。需要时，macOS 会为每个 App 各请求一次权限。";
+"Skipped" = "已跳过";
+"Click to stop skipping this version" = "点按以取消跳过此版本";
+"Skip Version %@" = "跳过 %@ 版";
+"Stop Skipping %@" = "取消跳过 %@ 版";
+"No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out." = "没有跳过的版本。在可更新的项目上右键点按并选择“跳过”，它就会隐藏到有更新的版本为止。";
+"Stop Skipping" = "取消跳过";
+"Skipped Versions" = "跳过的版本";
+"Nothing has been updated with Stackvane yet." = "还没有用 Stackvane 更新过任何项目。";
+"Update History" = "更新记录";
+"Clear History" = "清除记录";
