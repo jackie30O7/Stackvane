@@ -44,7 +44,9 @@ enum Inventory {
                 if n.hasSuffix(".app") { bundles.append(p) }
                 else if depth > 0 {
                     var isDir: ObjCBool = false
-                    if fm.fileExists(atPath: p, isDirectory: &isDir), isDir.boolValue { walk(p, depth: depth - 1) }
+                    // 有 .git 的是程式原始碼資料夾，裡面的 .app 是編譯產物，不算已安裝的 App
+                    if fm.fileExists(atPath: p, isDirectory: &isDir), isDir.boolValue,
+                       !fm.fileExists(atPath: p + "/.git") { walk(p, depth: depth - 1) }
                 }
             }
         }
@@ -58,7 +60,17 @@ enum Inventory {
             let it = appItem(list[i], brew: brew)
             lock.lock(); items[i] = it; lock.unlock()
         }
-        return items.compactMap { $0 }
+        // 顯示名稱相同的 App（例如 Siri.app 和 Siri AI.app 都叫「Siri」）改用檔名，才分得出來
+        var result = items.compactMap { $0 }
+        let dupNames = Dictionary(grouping: result.indices, by: { result[$0].name }).filter { $0.value.count > 1 }
+        for (_, idx) in dupNames {
+            for i in idx {
+                guard let p = result[i].path else { continue }
+                let file = (p as NSString).lastPathComponent.replacingOccurrences(of: ".app", with: "")
+                if file != result[i].name { result[i].name = file }
+            }
+        }
+        return result
     }
 
     static func appItem(_ path: String, brew: BrewInfo?) -> Item? {
