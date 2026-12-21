@@ -152,7 +152,7 @@ struct PermissionsView: View {
                  steps: appOK ? nil : L("In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.")) {
                 if !appOK { appStatus }
             } action: {
-                if appOK { enabledBadge } else {
+                if appOK { enabledBadge { Permissions.openAppManagementSettings() } } else {
                     Button(L("Open System Settings…")) { Permissions.openAppManagementSettings() }
                         .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
                 }
@@ -168,7 +168,7 @@ struct PermissionsView: View {
                     status(L("Turned off for: %@", model.automationDenied.joined(separator: ", ")), Theme.orange, "exclamationmark.triangle.fill")
                 }
             } action: {
-                if model.automationDenied.isEmpty { enabledBadge } else {
+                if model.automationDenied.isEmpty { enabledBadge { Permissions.openAutomationSettings() } } else {
                     Button(L("Open System Settings…")) { Permissions.openAutomationSettings() }
                         .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
                 }
@@ -180,7 +180,7 @@ struct PermissionsView: View {
                  steps: model.login == .requiresApproval ? L("In the page that opens, turn on Stackvane.") : nil) {
                 if model.login != .enabled { loginStatus }
             } action: {
-                if model.login == .enabled { enabledBadge } else {
+                if model.login == .enabled { enabledBadge { SMAppService.openSystemSettingsLoginItems() } } else {
                     Button(L("Open System Settings…")) {
                         // 還沒開就先登記，這樣 Stackvane 才會出現在系統設定的清單裡
                         LoginItem.set(true)
@@ -223,15 +223,21 @@ struct PermissionsView: View {
 
     private var appOK: Bool { model.appManagement == .granted || model.appManagement == .notNeeded }
 
-    /// 權限已經打開時，取代「打開系統設定…」按鈕的綠色標示
-    private var enabledBadge: some View {
-        Label(L("Enabled"), systemImage: "checkmark.circle.fill")
-            .font(.system(size: 13, weight: .bold))
-            .foregroundStyle(Theme.green)
-            .padding(.horizontal, 14).padding(.vertical, 8)
-            .background(Capsule().fill(Theme.green.opacity(0.14)))
-            .overlay(Capsule().stroke(Theme.green.opacity(0.55), lineWidth: 1))
-            .shadow(color: Theme.green.opacity(0.35), radius: 6)
+    /// 權限已經打開時，取代「打開系統設定…」按鈕的綠色標示；按下去一樣會跳到系統設定的那一頁
+    private func enabledBadge(_ open: @escaping () -> Void) -> some View {
+        Button(action: open) {
+            Label(L("Enabled"), systemImage: "checkmark.circle.fill")
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(Theme.green)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .background(Capsule().fill(Theme.green.opacity(0.14)))
+                .overlay(Capsule().stroke(Theme.green.opacity(0.55), lineWidth: 1))
+                .shadow(color: Theme.green.opacity(0.35), radius: 6)
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .help(L("Open System Settings…"))
+        .onHover { inside in if inside { NSCursor.pointingHand.push() } else { NSCursor.pop() } }
     }
 
     @ViewBuilder private var appStatus: some View {
