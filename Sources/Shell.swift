@@ -86,6 +86,54 @@ enum Shell {
                       code: p.terminationStatus, timedOut: timedOut)
     }
 
+    /// 邊執行邊逐行回報輸出（stdout 和 stderr 都算），回傳結束代碼。
+    /// onStart 會拿到 Process，可以用來取消。請在背景執行緒呼叫。
+    static func stream(_ program: String, _ args: [String], extraEnv: [String: String] = [:],
+                       onStart: (Process) -> Void, onLine: @escaping (String) -> Void) -> Int32 {
+        guard let exe = which(program) else { onLine(L("%@ not found", program)); return 127 }
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: exe)
+        p.arguments = args
+        var env = environment
+        for (k, v) in extraEnv { env[k] = v }
+        p.environment = env
+        p.currentDirectoryURL = URL(fileURLWithPath: NSTemporaryDirectory())
+        p.standardInput = FileHandle.nullDevice
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = pipe
+
+        let lock = NSLock()
+        var buffer = Data()
+        func flush(_ final: Bool) {
+            lock.lock(); defer { lock.unlock() }
+            // 進度列常用 \r 覆寫同一行，所以 \r 和 \n 都當成換行
+            while let i = buffer.firstIndex(where: { $0 == 10 || $0 == 13 }) {
+                let line = String(decoding: buffer[buffer.startIndex..<i], as: UTF8.self)
+                buffer.removeSubrange(buffer.startIndex...i)
+                if !line.trimmingCharacters(in: .whitespaces).isEmpty { onLine(line) }
+            }
+            if final, !buffer.isEmpty { onLine(String(decoding: buffer, as: UTF8.self)); buffer.removeAll() }
+        }
+        let done = DispatchSemaphore(value: 0)
+        pipe.fileHandleForReading.readabilityHandler = { h in
+            let d = h.availableData
+            if d.isEmpty { h.readabilityHandler = nil; done.signal(); return }
+            lock.lock(); buffer.append(d); lock.unlock()
+            flush(false)
+        }
+        do { try p.run() } catch {
+            pipe.fileHandleForReading.readabilityHandler = nil
+            onLine(error.localizedDescription)
+            return 126
+        }
+        onStart(p)
+        p.waitUntilExit()
+        _ = done.wait(timeout: .now() + 2)
+        flush(true)
+        return p.terminationStatus
+    }
+
     /// 先請程式結束（SIGTERM），1 秒後還在就強制結束（SIGKILL）。
     static func terminateThenKill(_ p: Process) {
         guard p.isRunning else { return }

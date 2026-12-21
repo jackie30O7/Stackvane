@@ -15,14 +15,27 @@ enum Actions {
             .joined(separator: "\n")
         if items.count > 12 { text += "\n" + L("…and %@ more", items.count - 12) }
         if !major.isEmpty { text += "\n\n⚠️ " + L("%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version.", major.count) }
-        if items.contains(where: { $0.update?.sudo == true }) { text += "\n\n🔐 " + L("App Store items need your login password once.") }
+        if items.contains(where: { $0.update?.sudo == true || $0.source == .brewCask }) {
+            text += "\n\n🔐 " + L("Some items may ask for your login password.")
+        }
         if items.contains(where: { $0.source == .macOS }) { text += "\n\n" + L("macOS updates open Software Update settings.") }
-        text += "\n\n" + L("Updates run in Terminal, so you can follow every step.")
+        text += "\n\n" + L("Progress is shown in the ZhuKong window.")
         a.informativeText = text
         a.addButton(withTitle: L("Update"))
         a.addButton(withTitle: L("Cancel"))
         NSApp.activate(ignoringOtherApps: true)
-        if a.runModal() == .alertFirstButtonReturn { Updater.update(items) }
+        if a.runModal() == .alertFirstButtonReturn { run(items) }
+    }
+
+    /// 開始更新，並打開主視窗看進度
+    static func run(_ items: [Item]) {
+        AppDelegate.shared.openWindow()
+        Runner.shared.start(items)
+    }
+
+    /// 清單裡單一項目的「更新」按鈕：一般更新直接開始，大版本更新先確認
+    static func updateFromRow(_ item: Item) {
+        if item.isMajorUpdate { confirmAndUpdate([item]) } else { run([item]) }
     }
 
     static func showError(_ title: String, _ error: Error) {
@@ -129,13 +142,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             : store.lastChecked == nil ? L("ZhuKong") : (n > 0 ? L("ZhuKong: %@ updates available", n) : L("ZhuKong: everything is up to date"))
     }
 
-    /// 更新腳本跑完會打開 zhukong://refresh，讓主控重新整理。
+    /// zhukong:// 網址：refresh、open、settings、update/<id>，以及測試用的 snapshot。
     @objc private func handleURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
         guard let s = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
               let u = URL(string: s), u.scheme == "zhukong" else { return }
         if u.host == "refresh" { store.refresh(checkUpdates: true) }
         if u.host == "open" { openWindow() }
         if u.host == "settings" { openSettings() }
+        // zhukong://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
+        if u.host == "update", let it = store.items.first(where: { $0.id == String(u.path.dropFirst()) }),
+           it.hasUpdate, it.update?.sudo != true {
+            Actions.updateFromRow(it)
+        }
         // 測試用：把視窗畫成圖片，存到 ~/Library/Application Support/主控/snapshot.png
         if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : window)?.contentView,
            let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
@@ -247,16 +265,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     // MARK: 視窗
 
-    private func openWindow() {
+    func openWindow() {
         if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1100, height: 650),
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1240, height: 760),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                              backing: .buffered, defer: false)
             w.title = L("ZhuKong")
+            w.titleVisibility = .hidden
+            w.titlebarAppearsTransparent = true
+            w.isMovableByWindowBackground = true
+            w.appearance = NSAppearance(named: .darkAqua)
+            w.backgroundColor = NSColor(red: 0.035, green: 0.05, blue: 0.09, alpha: 1)
+            w.setContentSize(NSSize(width: 1240, height: 760))
             w.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
             w.isReleasedWhenClosed = false
-            w.setFrameAutosaveName("主控主視窗")
-            if !w.setFrameUsingName("主控主視窗") { w.center() }
+            w.setFrameAutosaveName("主控主視窗2")
+            if !w.setFrameUsingName("主控主視窗2") { w.center() }
             window = w
         }
         NSApp.activate(ignoringOtherApps: true)
@@ -278,6 +302,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
+// sudo 要密碼時會用 ZhuKong --askpass 叫出密碼視窗（見 Updater.swift）
+if CommandLine.arguments.contains("--askpass") {
+    MainActor.assumeIsolated { Updater.runAskpass() }
+}
+
 // ZhuKong --login on|off|status：設定開機自動啟動（跟設定裡的開關相同）
 if let i = CommandLine.arguments.firstIndex(of: "--login") {
     let arg = i + 1 < CommandLine.arguments.count ? CommandLine.arguments[i + 1] : "status"
@@ -294,7 +323,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--login") {
 if CommandLine.arguments.contains("--dump") {
     Localization.apply()
     var items = Inventory.collect()
-    if CommandLine.arguments.contains("--check") || CommandLine.arguments.contains("--script") {
+    if CommandLine.arguments.contains("--check") {
         let o = UpdateCheck.run(items: items)
         for i in items.indices { items[i].latest = o.latest[items[i].id] }
         for (s, n) in o.notes { print("注意[\(s.title)]：\(n)") }
@@ -303,10 +332,6 @@ if CommandLine.arguments.contains("--dump") {
     for it in items.sorted(by: { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }) {
         print([it.source.title, it.name, it.version, it.latest.map { "→ " + $0 } ?? "", it.vendor,
                it.isDependency ? "dep" : "", it.update?.shellLine ?? "-"].joined(separator: " | "))
-    }
-    if CommandLine.arguments.contains("--script") {
-        let ups = items.filter { $0.hasUpdate && $0.update != nil }
-        if let u = try? Updater.writeScript(for: ups) { print(u.path) }
     }
     exit(0)
 }

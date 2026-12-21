@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 APP="主控.app"
 EXE="ZhuKong"
-VERSION="1.2.0"
+VERSION="2.0.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"

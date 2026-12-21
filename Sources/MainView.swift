@@ -4,17 +4,30 @@ enum Filter: Hashable {
     case all, updates, source(Source)
 }
 
+enum SortOrder: String, CaseIterable {
+    case updatesFirst, name, source, vendor
+    var title: String {
+        switch self {
+        case .updatesFirst: L("Updates first")
+        case .name: L("Name")
+        case .source: L("Source")
+        case .vendor: L("Vendor")
+        }
+    }
+}
+
 /// 視窗的畫面狀態。命令列工具附的 Swift 沒有 SwiftUI 的 @State 巨集，所以改用 ObservableObject。
 @MainActor
 final class ViewState: ObservableObject {
-    @Published var filter: Filter? = .all
+    @Published var filter: Filter = .all
     @Published var search = ""
-    @Published var selection = Set<Item.ID>()
-    @Published var sortOrder = [KeyPathComparator(\Item.sortName)]
+    @Published var sort: SortOrder = .updatesFirst
+    @Published var showLog = false
 }
 
 struct MainView: View {
     @ObservedObject var store = Store.shared
+    @ObservedObject var runner = Runner.shared
     @ObservedObject var vs: ViewState
     @AppStorage("showDependencies") private var showDeps = false
     @AppStorage("hiddenSources") private var hiddenRaw = ""   // 讓隱藏來源一改就重畫
@@ -23,12 +36,12 @@ struct MainView: View {
 
     private var visible: [Item] {
         var list = base
-        switch vs.filter ?? .all {
-        case .all: if !showDeps { list = list.filter { !$0.isDependency } }
-        case .updates: list = list.filter(\.hasUpdate)   // 可更新的相依套件也列出，數字才對得上
+        switch vs.filter {
+        case .all: if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
+        case .updates: list = list.filter(\.hasUpdate)
         case .source(let s):
             list = list.filter { $0.source == s }
-            if !showDeps { list = list.filter { !$0.isDependency } }
+            if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
         }
         let q = vs.search.trimmingCharacters(in: .whitespaces)
         if !q.isEmpty {
@@ -37,175 +50,453 @@ struct MainView: View {
                     || $0.detail.localizedCaseInsensitiveContains(q) || $0.key.localizedCaseInsensitiveContains(q)
             }
         }
-        return list.sorted(using: vs.sortOrder)
+        switch vs.sort {
+        case .updatesFirst:
+            // 正在更新／排隊中的項目放最上面，才看得到它的進度條
+            func rank(_ i: Item) -> Int { runner.job(for: i.id).map { $0.status.finished ? 1 : 0 } ?? (i.hasUpdate ? 1 : 2) }
+            return list.sorted { (rank($0), $0.sortName) < (rank($1), $1.sortName) }
+        case .name: return list.sorted { $0.sortName < $1.sortName }
+        case .source: return list.sorted { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }
+        case .vendor: return list.sorted { ($0.vendor.lowercased(), $0.sortName) < ($1.vendor.lowercased(), $1.sortName) }
+        }
     }
 
-    private func count(_ s: Source) -> (all: Int, updates: Int) {
-        let l = base.filter { $0.source == s }
-        return (l.filter { showDeps || !$0.isDependency }.count, l.filter(\.hasUpdate).count)
+    private var filterTitle: String {
+        switch vs.filter {
+        case .all: L("All")
+        case .updates: L("Updates")
+        case .source(let s): s.title
+        }
     }
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: $vs.filter) {
-                Section {
-                    sidebarRow(L("All"), symbol: "square.grid.2x2",
-                               count: base.filter { showDeps || !$0.isDependency }.count, updates: 0)
-                        .tag(Filter.all)
-                    sidebarRow(L("Updates"), symbol: "arrow.down.circle", count: store.updateCount, updates: 0)
-                        .tag(Filter.updates)
+        ZStack {
+            TechBackground()
+            HStack(spacing: 0) {
+                Sidebar(store: store, vs: vs, base: base, showDeps: showDeps)
+                    .frame(width: 236)
+                Rectangle().fill(Theme.line).frame(width: 1)
+                VStack(spacing: 14) {
+                    header
+                    stats
+                    if !runner.jobs.isEmpty { RunnerPanel(runner: runner, vs: vs) }
+                    notesBanner
+                    list
                 }
-                ForEach(Source.Group.allCases, id: \.self) { g in
-                    let sources = store.availableSources.filter { $0.group == g && !Prefs.hiddenSources.contains($0) }
-                    if !sources.isEmpty {
-                        Section(g.title) {
-                            ForEach(sources) { s in
-                                let c = count(s)
-                                sidebarRow(s.title, symbol: s.symbol, count: c.all, updates: c.updates)
-                                    .tag(Filter.source(s))
-                            }
-                        }
-                    }
-                }
+                .padding(.horizontal, 22)
+                .padding(.top, 30)
+                .padding(.bottom, 16)
             }
-            .navigationSplitViewColumnWidth(min: 210, ideal: 230)
-        } detail: {
-            VStack(spacing: 0) {
-                notesBanner
-                table
-                Divider()
-                statusBar
-            }
-            .searchable(text: $vs.search, placement: .toolbar, prompt: L("Search name, vendor, description"))
-            .toolbar { toolbar }
         }
-        .frame(minWidth: 900, minHeight: 500)
+        .foregroundStyle(Theme.text)
+        .frame(minWidth: 1000, minHeight: 620)
+        .preferredColorScheme(.dark)
     }
 
-    // MARK: 側邊欄
+    // MARK: 標題列
 
-    private func sidebarRow(_ title: String, symbol: String, count: Int, updates: Int) -> some View {
-        HStack {
-            Label(title, systemImage: symbol)
+    private var header: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(filterTitle).font(.system(size: 24, weight: .bold))
+                Text(L("Showing %@ · %@ updates", visible.count, store.updateCount))
+                    .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(1).fixedSize()
+            }
             Spacer()
-            if updates > 0 {
-                Text(verbatim: "\(updates)")
-                    .font(.caption.bold()).foregroundStyle(.white)
-                    .padding(.horizontal, 6).padding(.vertical, 1)
-                    .background(Capsule().fill(.red))
-                    .help(L("%@ updates available", updates))
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass").foregroundStyle(Theme.dim)
+                TextField(L("Search name, vendor, description"), text: $vs.search)
+                    .textFieldStyle(.plain).frame(minWidth: 120, maxWidth: 220)
+                if !vs.search.isEmpty {
+                    Button { vs.search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
+                        .buttonStyle(.plain)
+                }
             }
-            Text(verbatim: "\(count)").foregroundStyle(.secondary).monospacedDigit()
+            .padding(.horizontal, 10).padding(.vertical, 7)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.35)))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 1))
+
+            Menu {
+                Picker(L("Sort by"), selection: $vs.sort) {
+                    ForEach(SortOrder.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.inline)
+                Divider()
+                Toggle(L("Show Dependencies"), isOn: $showDeps)
+            } label: {
+                Image(systemName: "line.3.horizontal.decrease.circle").font(.system(size: 16))
+            }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            .help(L("Sort and filter"))
+
+            Button { store.refresh(checkUpdates: true) } label: {
+                Label(L("Check for Updates"), systemImage: "arrow.clockwise")
+            }
+            .buttonStyle(NeonButtonStyle())
+            .disabled(store.loading || store.checking || runner.running)
+
+            Button { Actions.confirmAndUpdate(store.updatable) } label: {
+                Label(L("Update All"), systemImage: "bolt.fill")
+            }
+            .buttonStyle(NeonButtonStyle(color: Theme.green, filled: true))
+            .disabled(store.updatable.isEmpty || runner.running)
+
+            Button { AppDelegate.shared.openSettings() } label: { Image(systemName: "gearshape") }
+                .buttonStyle(NeonButtonStyle(color: Theme.dim))
+                .help(L("Settings…"))
         }
     }
 
-    // MARK: 表格
+    // MARK: 統計卡片
 
-    private var table: some View {
-        Table(visible, selection: $vs.selection, sortOrder: $vs.sortOrder) {
-            TableColumn(L("Name"), value: \.sortName) { item in
-                HStack(spacing: 6) {
-                    if let icon = store.icon(for: item) {
-                        Image(nsImage: icon)
-                    } else {
-                        Image(systemName: item.source.symbol).frame(width: 18).foregroundStyle(.secondary)
-                    }
-                    Text(item.name).lineLimit(1)
-                    if item.isDependency {
-                        Text(L("dependency")).font(.caption2).foregroundStyle(.secondary)
-                            .padding(.horizontal, 4).background(RoundedRectangle(cornerRadius: 3).stroke(.secondary.opacity(0.5)))
-                    }
-                }
-                .help(item.path ?? item.key)
-            }
-            .width(min: 180, ideal: 240)
-            TableColumn(L("Source"), value: \.sortSource) { Text($0.source.title).foregroundStyle(.secondary) }
-                .width(min: 90, ideal: 130)
-            TableColumn(L("Version"), value: \.version) { Text($0.version).monospacedDigit().lineLimit(1) }
-                .width(min: 70, ideal: 100)
-            TableColumn(L("Available"), value: \.sortLatest) { item in
-                if let l = item.latest {
-                    HStack(spacing: 3) {
-                        Text(l).monospacedDigit().lineLimit(1)
-                        if item.isMajorUpdate { Image(systemName: "exclamationmark.triangle.fill") }
-                    }
-                    .foregroundStyle(item.isMajorUpdate ? .orange : .green)
-                    .help(item.isMajorUpdate ? L("Major update: usually bigger changes; paid apps may need a new license") : L("A new version is available"))
-                }
-            }
-            .width(min: 80, ideal: 110)
-            TableColumn(L("Vendor"), value: \.vendor) { Text($0.vendor).lineLimit(1) }
-                .width(min: 100, ideal: 160)
-            TableColumn(L("Description"), value: \.detail) { Text($0.detail).foregroundStyle(.secondary).lineLimit(1).help($0.detail) }
-        }
-        .contextMenu(forSelectionType: Item.ID.self) { ids in
-            let chosen = store.items.filter { ids.contains($0.id) }
-            let canUpdate = chosen.filter { $0.hasUpdate && ($0.update != nil || $0.source == .macOS) }
-            Button(canUpdate.count > 1 ? L("Update These %@…", canUpdate.count) : L("Update…")) { Actions.confirmAndUpdate(canUpdate) }
-                .disabled(canUpdate.isEmpty)
-            Divider()
-            if chosen.count == 1, let it = chosen.first {
-                if let p = it.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }
-                if let h = it.homepage, let u = URL(string: h) { Button(L("Open Website")) { NSWorkspace.shared.open(u) } }
-                if let m = it.managedBy { Text(m) }
-            }
-            Button(L("Copy Name")) {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(chosen.map(\.name).joined(separator: "\n"), forType: .string)
-            }
-        } primaryAction: { ids in
-            guard let it = store.items.first(where: { ids.contains($0.id) }) else { return }
-            if let p = it.path, it.source.group == .apps { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") }
-            else if let h = it.homepage, let u = URL(string: h) { NSWorkspace.shared.open(u) }
-        }
-        .overlay {
-            if store.items.isEmpty && store.loading { ProgressView(L("Reading installed apps…")) }
-            else if visible.isEmpty {
-                Text(vs.search.isEmpty ? L("Nothing here") : L("Nothing matches “%@”", vs.search)).foregroundStyle(.secondary)
-            }
+    private var stats: some View {
+        let ups = base.filter(\.hasUpdate)
+        return HStack(spacing: 12) {
+            StatCard(title: L("Installed"), value: "\(base.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count)",
+                     symbol: "square.stack.3d.up", color: Theme.cyan)
+            StatCard(title: L("Updates"), value: "\(ups.count)", symbol: "arrow.down.circle",
+                     color: ups.isEmpty ? Theme.green : Theme.red)
+            StatCard(title: L("Major updates"), value: "\(ups.filter(\.isMajorUpdate).count)",
+                     symbol: "exclamationmark.triangle", color: Theme.orange)
+            StatCard(title: L("Last checked"),
+                     value: store.checking ? "…" : (store.lastChecked.map { Self.hhmm.string(from: $0) } ?? "—"),
+                     symbol: "clock", color: Theme.purple, busy: store.checking || store.loading)
         }
     }
 
-    // MARK: 上方提醒、下方狀態列、工具列
+    private static let hhmm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
 
     @ViewBuilder private var notesBanner: some View {
         let notes = store.notes.filter { !Prefs.hiddenSources.contains($0.key) }
         if !notes.isEmpty {
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 ForEach(notes.sorted { $0.key.title < $1.key.title }, id: \.key) { _, note in
-                    Label(note, systemImage: "exclamationmark.triangle").font(.callout)
+                    Label(note, systemImage: "exclamationmark.triangle").font(.system(size: 12)).foregroundStyle(Theme.orange)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(8)
-            .background(.yellow.opacity(0.15))
+            .padding(10)
+            .panel(glow: Theme.orange)
         }
     }
 
-    private var statusBar: some View {
-        HStack {
-            Text(L("Showing %@ · %@ updates", visible.count, store.updateCount))
-            Spacer()
-            if store.loading { ProgressView().controlSize(.small); Text(L("Reading…")) }
-            else if store.checking { ProgressView().controlSize(.small); Text(L("Checking for updates…")) }
-            else if let d = store.lastChecked { Text(L("Last checked: %@", d.formatted(date: .omitted, time: .shortened))) }
+    // MARK: 清單
+
+    private var list: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Text(L("Name")).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 42)
+                Text(L("Source")).frame(width: 130, alignment: .leading)
+                Text(L("Version")).frame(width: 170, alignment: .leading)
+                Text(L("Status")).frame(width: 150, alignment: .leading)
+            }
+            .font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim)
+            .textCase(.uppercase)
+            .padding(.horizontal, 14).padding(.vertical, 9)
+            Rectangle().fill(Theme.line).frame(height: 1)
+
+            if store.items.isEmpty && store.loading {
+                VStack(spacing: 10) {
+                    ProgressView().controlSize(.small)
+                    Text(L("Reading installed apps…")).foregroundStyle(Theme.dim)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if visible.isEmpty {
+                Text(vs.search.isEmpty ? L("Nothing here") : L("Nothing matches “%@”", vs.search))
+                    .foregroundStyle(Theme.dim).frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
+                            ItemRow(item: item, job: runner.job(for: item.id), icon: store.icon(for: item), striped: i % 2 == 1)
+                        }
+                    }
+                }
+            }
         }
-        .font(.callout).foregroundStyle(.secondary)
-        .padding(.horizontal, 10).padding(.vertical, 5)
+        .panel()
+    }
+}
+
+// MARK: - 側邊欄
+
+struct Sidebar: View {
+    @ObservedObject var store: Store
+    @ObservedObject var vs: ViewState
+    var base: [Item]
+    var showDeps: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 10) {
+                Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 38, height: 38)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(L("ZhuKong")).font(.system(size: 17, weight: .bold))
+                    Text("CONTROL CENTER").font(Theme.mono(9, .semibold)).foregroundStyle(Theme.cyan).tracking(1.5)
+                }
+            }
+            .padding(.horizontal, 18).padding(.top, 40).padding(.bottom, 18)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 2) {
+                    row(.all, L("All"), "square.grid.2x2", base.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count, 0, Theme.cyan)
+                    row(.updates, L("Updates"), "arrow.down.circle", store.updateCount, store.updateCount, Theme.red)
+                    ForEach(Source.Group.allCases, id: \.self) { g in
+                        let sources = store.availableSources.filter { $0.group == g && !Prefs.hiddenSources.contains($0) }
+                        if !sources.isEmpty {
+                            Text(g.title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase)
+                                .tracking(1).padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 4)
+                            ForEach(sources) { s in
+                                let l = base.filter { $0.source == s }
+                                row(.source(s), s.title, s.symbol, l.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count,
+                                    l.filter(\.hasUpdate).count, s.color)
+                            }
+                        }
+                    }
+                }
+                .padding(.bottom, 10)
+            }
+
+            Rectangle().fill(Theme.line).frame(height: 1)
+            HStack(spacing: 8) {
+                let busy = store.loading || store.checking
+                PulseDot(color: busy ? Theme.cyan : (store.updateCount > 0 ? Theme.red : Theme.green), pulsing: busy)
+                Text(busy ? L("Checking for updates…")
+                     : store.lastChecked == nil ? L("Not checked yet")
+                     : store.updateCount > 0 ? L("%@ updates available", store.updateCount) : L("Everything is up to date ✓"))
+                    .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(1)
+            }
+            .padding(14)
+        }
+        .background(Color.black.opacity(0.25))
     }
 
-    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        ToolbarItemGroup {
-            Toggle(isOn: $showDeps) { Label(L("Show Dependencies"), systemImage: "point.3.connected.trianglepath.dotted") }
-                .help(L("Show Homebrew packages that were installed only because another package needs them"))
-            Button { store.refresh(checkUpdates: true) } label: { Label(L("Check for Updates"), systemImage: "arrow.clockwise") }
-                .disabled(store.loading || store.checking)
-                .help(L("Reload the list and check for updates"))
-            Button { Actions.confirmAndUpdate(store.updatable) } label: { Label(L("Update All"), systemImage: "arrow.down.circle") }
-                .disabled(store.updatable.isEmpty)
-                .help(L("Update everything that has an update, in Terminal"))
-            Button { AppDelegate.shared.openSettings() } label: { Label(L("Settings"), systemImage: "gearshape") }
-                .help(L("Settings…"))
+    private func row(_ f: Filter, _ title: String, _ symbol: String, _ count: Int, _ updates: Int, _ color: Color) -> some View {
+        let selected = vs.filter == f
+        return Button { vs.filter = f } label: {
+            HStack(spacing: 10) {
+                Image(systemName: symbol).frame(width: 18).foregroundStyle(selected ? color : Theme.dim)
+                Text(title).lineLimit(1).foregroundStyle(selected ? Theme.text : Theme.text.opacity(0.8))
+                Spacer(minLength: 4)
+                if updates > 0 {
+                    Text("\(updates)").font(Theme.mono(10, .bold)).foregroundStyle(Theme.bg)
+                        .padding(.horizontal, 6).padding(.vertical, 1)
+                        .background(Capsule().fill(Theme.red)).shadow(color: Theme.red.opacity(0.6), radius: 4)
+                }
+                Text("\(count)").font(Theme.mono(11)).foregroundStyle(Theme.dim)
+            }
+            .font(.system(size: 13))
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(selected ? color.opacity(0.14) : .clear)
+                    .overlay(alignment: .leading) {
+                        if selected {
+                            Capsule().fill(color).frame(width: 3).padding(.vertical, 6).shadow(color: color, radius: 4)
+                        }
+                    }
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 8)
+    }
+}
+
+// MARK: - 統計卡片
+
+struct StatCard: View {
+    var title: String
+    var value: String
+    var symbol: String
+    var color: Color
+    var busy = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 9).fill(color.opacity(0.14))
+                Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(color)
+            }
+            .frame(width: 38, height: 38)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase).lineLimit(1)
+                HStack(spacing: 6) {
+                    Text(value).font(Theme.mono(22, .bold)).foregroundStyle(Theme.text).lineLimit(1)
+                    if busy { ProgressView().controlSize(.mini) }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity)
+        .panel(glow: color.opacity(0.6))
+    }
+}
+
+// MARK: - 更新進度面板
+
+struct RunnerPanel: View {
+    @ObservedObject var runner: Runner
+    @ObservedObject var vs: ViewState
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                PulseDot(color: runner.running ? Theme.cyan : (runner.failedCount > 0 ? Theme.red : Theme.green), pulsing: runner.running)
+                Text(runner.running ? L("Updating %@ of %@", min(runner.completedCount + 1, runner.jobs.count), runner.jobs.count)
+                     : L("Finished: %@ updated, %@ failed", runner.completedCount - runner.failedCount, runner.failedCount))
+                    .font(.system(size: 13, weight: .semibold))
+                if let j = runner.currentJob {
+                    Text("· \(j.item.name) · \(j.phase)").font(.system(size: 12)).foregroundStyle(Theme.dim).lineLimit(1)
+                }
+                Spacer()
+                Text("\(Int(runner.overall * 100))%").font(Theme.mono(13, .bold)).foregroundStyle(Theme.cyan)
+                Button { vs.showLog.toggle() } label: {
+                    Label(vs.showLog ? L("Hide Log") : L("Show Log"), systemImage: "text.alignleft")
+                }
+                .buttonStyle(NeonButtonStyle(color: Theme.dim))
+                if runner.running {
+                    Button { runner.cancel() } label: { Label(L("Stop"), systemImage: "stop.fill") }
+                        .buttonStyle(NeonButtonStyle(color: Theme.red))
+                } else {
+                    Button { runner.clear() } label: { Label(L("Clear"), systemImage: "xmark") }
+                        .buttonStyle(NeonButtonStyle(color: Theme.dim))
+                }
+            }
+            NeonProgress(value: runner.overall, color: runner.running ? Theme.cyan : (runner.failedCount > 0 ? Theme.orange : Theme.green),
+                         height: 8, scanning: runner.running)
+            if vs.showLog {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 1) {
+                            ForEach(Array(runner.log.enumerated()), id: \.offset) { i, line in
+                                Text(line).font(Theme.mono(10.5))
+                                    .foregroundStyle(line.hasPrefix("▶") ? Theme.cyan : line.hasPrefix("✘") ? Theme.red
+                                                     : line.hasPrefix("✔") ? Theme.green : Theme.dim)
+                                    .textSelection(.enabled)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .id(i)
+                            }
+                        }
+                        .padding(8)
+                    }
+                    .frame(height: 140)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.4)))
+                    .onChange(of: runner.log.count) { _, n in proxy.scrollTo(n - 1, anchor: .bottom) }
+                }
+            }
+        }
+        .padding(14)
+        .panel(glow: runner.running ? Theme.cyan : nil)
+    }
+}
+
+// MARK: - 一列
+
+struct ItemRow: View {
+    var item: Item
+    var job: Runner.Job?
+    var icon: NSImage?
+    var striped: Bool
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                if let icon {
+                    Image(nsImage: icon).resizable().frame(width: 26, height: 26)
+                } else {
+                    RoundedRectangle(cornerRadius: 7).fill(item.source.color.opacity(0.13)).frame(width: 26, height: 26)
+                    Image(systemName: item.source.symbol).font(.system(size: 12, weight: .semibold)).foregroundStyle(item.source.color)
+                }
+            }
+            .frame(width: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(item.name).font(.system(size: 13, weight: .medium)).lineLimit(1).layoutPriority(1)
+                    if item.isDependency { Chip(text: L("dependency")).fixedSize() }
+                }
+                Text(item.vendor.isEmpty ? item.detail : item.vendor)
+                    .font(.system(size: 11)).foregroundStyle(Theme.dim).lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .help(item.detail.isEmpty ? (item.path ?? item.key) : item.detail)
+
+            HStack { Chip(text: item.source.title, color: item.source.color); Spacer(minLength: 0) }
+                .frame(width: 130)
+
+            HStack(spacing: 5) {
+                Text(item.version).foregroundStyle(item.hasUpdate ? Theme.dim : Theme.text)
+                if let l = item.latest {
+                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Theme.dim)
+                    Text(l).foregroundStyle(item.isMajorUpdate ? Theme.orange : Theme.green)
+                }
+            }
+            .font(Theme.mono(11.5)).lineLimit(1).minimumScaleFactor(0.8)
+            .frame(width: 170, alignment: .leading)
+
+            status.frame(width: 150, alignment: .leading)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 8)
+        .background(striped ? Color.white.opacity(0.02) : .clear)
+        .contentShape(Rectangle())
+        .contextMenu { menu }
+    }
+
+    @ViewBuilder private var status: some View {
+        if let job {
+            switch job.status {
+            case .queued:
+                Chip(text: L("Queued"), color: Theme.dim)
+            case .running:
+                VStack(alignment: .leading, spacing: 4) {
+                    NeonProgress(value: job.progress, scanning: true)
+                    HStack {
+                        Text(job.phase).lineLimit(1)
+                        Spacer()
+                        Text("\(Int(job.progress * 100))%")
+                    }
+                    .font(Theme.mono(10)).foregroundStyle(Theme.cyan)
+                }
+            case .done:
+                Label(L("Updated"), systemImage: "checkmark.circle.fill").font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Theme.green)
+            case .failed(let why):
+                Label(L("Failed"), systemImage: "xmark.octagon.fill").font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Theme.red).help(why)
+            case .cancelled:
+                Chip(text: L("Cancelled"), color: Theme.dim)
+            }
+        } else if item.hasUpdate {
+            if item.source == .macOS {
+                Button(L("Open Software Update")) { Updater.openSoftwareUpdate() }
+                    .buttonStyle(NeonButtonStyle(color: Theme.orange))
+            } else if item.update != nil {
+                Button { Actions.updateFromRow(item) } label: {
+                    Label(L("Update"), systemImage: "arrow.down.circle")
+                }
+                .buttonStyle(NeonButtonStyle(color: item.isMajorUpdate ? Theme.orange : Theme.cyan))
+            } else if let m = item.managedBy {
+                Text(m).font(.system(size: 10)).foregroundStyle(Theme.dim).lineLimit(2)
+            }
+        } else {
+            HStack(spacing: 5) {
+                Circle().fill(Theme.green.opacity(0.8)).frame(width: 6, height: 6)
+                Text(L("Up to date")).font(.system(size: 11)).foregroundStyle(Theme.dim)
+            }
+        }
+    }
+
+    @ViewBuilder private var menu: some View {
+        if item.hasUpdate, item.update != nil {
+            Button(L("Update…")) { Actions.updateFromRow(item) }
+            Divider()
+        }
+        if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }
+        if let h = item.homepage, let u = URL(string: h) { Button(L("Open Website")) { NSWorkspace.shared.open(u) } }
+        Button(L("Copy Name")) {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(item.name, forType: .string)
         }
     }
 }
