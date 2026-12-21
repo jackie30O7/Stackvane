@@ -261,6 +261,9 @@ struct MenuPanel: View {
         } else if it.feed != nil {
             Button(it.downloadPage != nil ? L("Download page") : L("Open to update")) { Actions.openDownload(it); close() }
             Divider()
+        } else if it.source == .setapp {
+            Button(L("Open Setapp")) { Setapp.open(); close() }
+            Divider()
         }
         if let l = it.latest {
             Button(L("Skip Version %@", l)) { Skips.skip(it) }

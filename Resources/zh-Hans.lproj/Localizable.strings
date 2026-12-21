@@ -245,3 +245,5 @@
 "Download page" = "下载页面";
 "Open to update" = "打开 App 更新";
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane 无法自行安装这个 App，请到它的官方网站获取新版";
+"Managed by Setapp, which updates it by itself" = "由 Setapp 管理，Setapp 会自行更新";
+"Open Setapp" = "打开 Setapp";

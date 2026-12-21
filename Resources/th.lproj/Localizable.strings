@@ -245,3 +245,5 @@
 "Download page" = "หน้าดาวน์โหลด";
 "Open to update" = "เปิดเพื่ออัปเดต";
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane ติดตั้งแอปนี้เองไม่ได้ โปรดรับเวอร์ชันใหม่จากผู้ผลิต";
+"Managed by Setapp, which updates it by itself" = "จัดการโดย Setapp ซึ่งอัปเดตให้เอง";
+"Open Setapp" = "เปิด Setapp";

@@ -2,7 +2,7 @@ import Foundation
 
 /// 程式是從哪裡來、由誰管理。
 enum Source: String, CaseIterable, Identifiable, Hashable {
-    case appStore, brewCask, manual, selfMade, apple
+    case appStore, brewCask, setapp, manual, selfMade, apple
     case brewFormula, npm, pip, uv, cargo, go, rustup, vscode
     case macOS
 
@@ -12,6 +12,7 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .appStore: "App Store"
         case .brewCask: L("Homebrew Apps")
+        case .setapp: "Setapp"
         case .manual: L("Installed Manually")
         case .selfMade: L("Self-made")
         case .apple: L("Built-in Apple Apps")
@@ -31,6 +32,7 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .appStore: "bag"
         case .brewCask: "mug"
+        case .setapp: "square.grid.3x3.square"
         case .manual: "arrow.down.app"
         case .selfMade: "hammer"
         case .apple: "apple.logo"
@@ -53,7 +55,7 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
 
     var group: Group {
         switch self {
-        case .appStore, .brewCask, .manual, .selfMade, .apple: .apps
+        case .appStore, .brewCask, .setapp, .manual, .selfMade, .apple: .apps
         case .brewFormula, .npm, .pip, .uv, .cargo, .go, .rustup, .vscode: .dev
         case .macOS: .system
         }

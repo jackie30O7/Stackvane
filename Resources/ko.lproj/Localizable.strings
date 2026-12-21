@@ -245,3 +245,5 @@
 "Download page" = "다운로드 페이지";
 "Open to update" = "앱을 열어 업데이트";
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane은 이 앱을 직접 설치할 수 없습니다. 개발사에서 새 버전을 받으십시오";
+"Managed by Setapp, which updates it by itself" = "Setapp이 관리하며 자체적으로 업데이트합니다";
+"Open Setapp" = "Setapp 열기";

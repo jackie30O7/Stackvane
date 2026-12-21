@@ -245,3 +245,5 @@
 "Download page" = "Страница загрузки";
 "Open to update" = "Открыть для обновления";
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane не может сам установить это приложение; скачайте новую версию у разработчика";
+"Managed by Setapp, which updates it by itself" = "Управляется Setapp, который обновляет его сам";
+"Open Setapp" = "Открыть Setapp";

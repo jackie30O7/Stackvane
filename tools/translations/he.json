@@ -243,5 +243,7 @@
  "Stackvane has no update command for this": "ל-Stackvane אין פקודת עדכון עבור פריט זה",
  "Download page": "דף ההורדה",
  "Open to update": "פתח כדי לעדכן",
- "Stackvane can't install this app itself; get the new version from its maker": "Stackvane לא יכול להתקין את היישום הזה בעצמו; הורד את הגרסה החדשה מהיצרן"
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane לא יכול להתקין את היישום הזה בעצמו; הורד את הגרסה החדשה מהיצרן",
+ "Managed by Setapp, which updates it by itself": "מנוהל על ידי Setapp, שמעדכן אותו בעצמו",
+ "Open Setapp": "פתח את Setapp"
 }

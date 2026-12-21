@@ -639,6 +639,9 @@ struct ItemRow: View {
         } else if item.hasUpdate, item.feed != nil {
             Button(item.downloadPage != nil ? L("Download page") : L("Open to update")) { Actions.openDownload(item) }
             Divider()
+        } else if item.source == .setapp {
+            Button(L("Open Setapp")) { Setapp.open() }
+            Divider()
         }
         if item.hasUpdate, let l = item.latest {
             Button(L("Skip Version %@", l)) { Skips.skip(item) }

@@ -84,6 +84,8 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 
 ## 從網頁下載的 App
 
+Setapp 的 App（放在 `/Applications/Setapp`）歸在「Setapp」來源，標示「由 Setapp 管理」，右鍵可以打開 Setapp。
+
 「手動安裝」的 App 會依序找它自己的更新來源：各家公司伺服器的食譜（`Resources/vendor-recipes.json`，取自 MIT 授權的 DuoUpdater，涵蓋微信、QQ、百度網盤、抖音、Claude 等 130 個 App）、Sparkle 更新網址、GitHub Release、Electron 的 `app-update.yml`。有新版時顯示「下載頁面」或「打開 App 更新」。
 
 更新食譜：

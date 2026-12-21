@@ -243,5 +243,7 @@
  "Stackvane has no update command for this": "Stackvane 沒有這一項的更新指令",
  "Download page": "下載頁面",
  "Open to update": "打開 App 更新",
- "Stackvane can't install this app itself; get the new version from its maker": "Stackvane 無法自己安裝這個 App，請到它的官方網站取得新版"
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane 無法自己安裝這個 App，請到它的官方網站取得新版",
+ "Managed by Setapp, which updates it by itself": "由 Setapp 管理，Setapp 會自己更新",
+ "Open Setapp": "打開 Setapp"
 }

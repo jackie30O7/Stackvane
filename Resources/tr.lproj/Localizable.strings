@@ -245,3 +245,5 @@
 "Download page" = "İndirme sayfası";
 "Open to update" = "Güncellemek için aç";
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane bu uygulamayı kendisi kuramaz; yeni sürümü üreticisinden alın";
+"Managed by Setapp, which updates it by itself" = "Setapp tarafından yönetilir ve kendisi günceller";
+"Open Setapp" = "Setapp’i aç";

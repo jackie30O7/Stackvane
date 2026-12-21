@@ -138,7 +138,12 @@ enum Inventory {
         item.detail = bundleID
 
         let realPath = URL(fileURLWithPath: path).resolvingSymlinksInPath().path
-        if let cask = brew?.caskByPath[path] ?? brew?.caskByBundleID[bundleID] {
+        if Setapp.owns(path: path, bundleID: bundleID) {
+            // Setapp 的 App 由 Setapp 自己更新（預設每 30 分鐘檢查），Stackvane 不碰
+            item.source = .setapp
+            item.managedBy = L("Managed by Setapp, which updates it by itself")
+            item.homepage = "https://setapp.com"
+        } else if let cask = brew?.caskByPath[path] ?? brew?.caskByBundleID[bundleID] {
             item.source = .brewCask
             item.key = cask.token
             item.homepage = cask.homepage

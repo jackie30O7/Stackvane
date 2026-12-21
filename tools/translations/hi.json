@@ -243,5 +243,7 @@
  "Stackvane has no update command for this": "Stackvane के पास इसके लिए अपडेट कमांड नहीं है",
  "Download page": "डाउनलोड पेज",
  "Open to update": "अपडेट के लिए खोलें",
- "Stackvane can't install this app itself; get the new version from its maker": "Stackvane यह ऐप खुद इंस्टॉल नहीं कर सकता; नया संस्करण इसके निर्माता से लें"
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane यह ऐप खुद इंस्टॉल नहीं कर सकता; नया संस्करण इसके निर्माता से लें",
+ "Managed by Setapp, which updates it by itself": "Setapp इसे प्रबंधित करता है और खुद अपडेट करता है",
+ "Open Setapp": "Setapp खोलें"
 }

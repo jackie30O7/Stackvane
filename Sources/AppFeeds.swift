@@ -154,3 +154,21 @@ enum Version {
         }
     }
 }
+
+/// Setapp（MacPaw 的訂閱制 App 商店）
+enum Setapp {
+    /// Setapp 的 App 放在 /Applications/Setapp 或 ~/Applications/Setapp，
+    /// bundle ID 通常以 -setapp 結尾；Setapp 本身是 com.setapp.DesktopClient
+    static func owns(path: String, bundleID: String) -> Bool {
+        path.contains("/Applications/Setapp/") || bundleID.hasSuffix("-setapp")
+            || bundleID.hasPrefix("com.setapp.")
+    }
+
+    static func open() {
+        for p in ["/Applications/Setapp.app", Shell.home + "/Applications/Setapp.app"]
+        where FileManager.default.fileExists(atPath: p) {
+            NSWorkspace.shared.open(URL(fileURLWithPath: p)); return
+        }
+        NSWorkspace.shared.open(URL(string: "https://setapp.com")!)
+    }
+}
