@@ -193,6 +193,7 @@
  "Unknown error",
  "macOS blocked quitting the app: allow Stackvane in Automation.",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.",
- "Not allowed: the last Homebrew app update was blocked by macOS",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.",
+ "Enabled",
+ "Not enabled yet"
 ]

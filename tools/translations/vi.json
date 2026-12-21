@@ -193,6 +193,7 @@
  "Unknown error": "Lỗi không xác định",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS đã chặn việc thoát ứng dụng: hãy cho phép Stackvane trong Tự động hóa.",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS đã chặn việc thay thế ứng dụng: Stackvane cần quyền Quản lý ứng dụng.",
- "Not allowed: the last Homebrew app update was blocked by macOS": "Không được phép: macOS đã chặn lần cập nhật ứng dụng Homebrew gần nhất",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS không cho phép ứng dụng kiểm tra mục này. Hãy đảm bảo Stackvane đã được bật trong Cài đặt hệ thống."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS không cho phép ứng dụng kiểm tra mục này. Hãy đảm bảo Stackvane đã được bật trong Cài đặt hệ thống.",
+ "Enabled": "Đã bật",
+ "Not enabled yet": "Chưa bật"
 }

@@ -193,6 +193,7 @@
  "Unknown error": "Kesalahan tidak dikenal",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS memblokir penutupan app: izinkan Stackvane di Otomatisasi.",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS memblokir penggantian app: Stackvane memerlukan izin Manajemen App.",
- "Not allowed: the last Homebrew app update was blocked by macOS": "Tidak diizinkan: pembaruan app Homebrew terakhir diblokir oleh macOS",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS tidak mengizinkan app memeriksa ini. Pastikan Stackvane dinyalakan di Pengaturan Sistem."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS tidak mengizinkan app memeriksa ini. Pastikan Stackvane dinyalakan di Pengaturan Sistem.",
+ "Enabled": "Aktif",
+ "Not enabled yet": "Belum aktif"
 }

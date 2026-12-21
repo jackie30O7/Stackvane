@@ -193,6 +193,7 @@
  "Unknown error": "خطای ناشناخته",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS جلوی خروج از برنامه را گرفت: در خودکارسازی به Stackvane اجازه دهید.",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS جلوی جایگزینی برنامه را گرفت: Stackvane به مجوز مدیریت برنامه‌ها نیاز دارد.",
- "Not allowed: the last Homebrew app update was blocked by macOS": "مجاز نیست: macOS آخرین به‌روزرسانی برنامهٔ Homebrew را مسدود کرد",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS به برنامه‌ها اجازهٔ بررسی این مورد را نمی‌دهد. مطمئن شوید Stackvane در تنظیمات سیستم روشن است."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS به برنامه‌ها اجازهٔ بررسی این مورد را نمی‌دهد. مطمئن شوید Stackvane در تنظیمات سیستم روشن است.",
+ "Enabled": "فعال",
+ "Not enabled yet": "هنوز فعال نشده"
 }

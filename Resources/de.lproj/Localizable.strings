@@ -194,5 +194,6 @@
 "Unknown error" = "Unbekannter Fehler";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS hat das Beenden der App blockiert: Erlaube Stackvane unter „Automation“.";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS hat das Ersetzen der App blockiert: Stackvane benötigt die Berechtigung „App-Verwaltung“.";
-"Not allowed: the last Homebrew app update was blocked by macOS" = "Nicht erlaubt: Das letzte Update einer Homebrew-App wurde von macOS blockiert";
 "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS lässt Apps dies nicht prüfen. Stelle sicher, dass Stackvane in den Systemeinstellungen aktiviert ist.";
+"Enabled" = "Aktiviert";
+"Not enabled yet" = "Noch nicht aktiviert";

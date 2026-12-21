@@ -193,6 +193,7 @@
  "Unknown error": "Bilinmeyen hata",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS uygulamadan çıkılmasını engelledi: Otomasyon'da Stackvane'e izin verin.",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS uygulamanın değiştirilmesini engelledi: Stackvane'in Uygulama Yönetimi iznine ihtiyacı var.",
- "Not allowed: the last Homebrew app update was blocked by macOS": "İzin verilmedi: Son Homebrew uygulaması güncellemesi macOS tarafından engellendi",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS, uygulamaların bunu denetlemesine izin vermiyor. Sistem Ayarları’nda Stackvane’in açık olduğundan emin olun."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS, uygulamaların bunu denetlemesine izin vermiyor. Sistem Ayarları’nda Stackvane’in açık olduğundan emin olun.",
+ "Enabled": "Etkin",
+ "Not enabled yet": "Henüz etkin değil"
 }

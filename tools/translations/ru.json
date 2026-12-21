@@ -193,6 +193,7 @@
  "Unknown error": "Неизвестная ошибка",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS запретила завершить приложение: разрешите Stackvane в разделе «Автоматизация».",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS запретила заменить приложение: Stackvane требуется разрешение «Управление приложениями».",
- "Not allowed: the last Homebrew app update was blocked by macOS": "Не разрешено: macOS заблокировала последнее обновление приложения Homebrew",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS не позволяет приложениям проверить это. Убедитесь, что Stackvane включен в Системных настройках."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS не позволяет приложениям проверить это. Убедитесь, что Stackvane включен в Системных настройках.",
+ "Enabled": "Включено",
+ "Not enabled yet": "Ещё не включено"
 }

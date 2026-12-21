@@ -193,6 +193,7 @@
  "Unknown error": "שגיאה לא ידועה",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "‏macOS חסם את סגירת היישום: אשר את Stackvane באוטומציה.",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "‏macOS חסם את החלפת היישום: Stackvane זקוק להרשאת ניהול יישומים.",
- "Not allowed: the last Homebrew app update was blocked by macOS": "לא מותר: ‏macOS חסם את עדכון היישום האחרון של Homebrew",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "‏macOS אינו מאפשר ליישומים לבדוק זאת. ודא ש‑Stackvane מופעל ב״הגדרות המערכת״."
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "‏macOS אינו מאפשר ליישומים לבדוק זאת. ודא ש‑Stackvane מופעל ב״הגדרות המערכת״.",
+ "Enabled": "מופעל",
+ "Not enabled yet": "עדיין לא מופעל"
 }

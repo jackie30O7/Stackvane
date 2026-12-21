@@ -193,6 +193,7 @@
  "Unknown error": "未知的錯誤",
  "Cyan: updating": "青燈：正在更新",
  "Stackvane: updating %@ of %@ (%@%%)": "Stackvane：正在更新第 %@ 項，共 %@ 項（%@%%）",
- "Not allowed: the last Homebrew app update was blocked by macOS": "未允許：上一次更新 Homebrew App 被 macOS 擋下",
- "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS 不讓 App 查詢這個權限，請到「系統設定」確認 Stackvane 已打開。"
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS 不讓 App 查詢這個權限，請到「系統設定」確認 Stackvane 已打開。",
+ "Enabled": "已啟用",
+ "Not enabled yet": "尚未啟用"
 }

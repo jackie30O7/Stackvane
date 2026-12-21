@@ -14,17 +14,32 @@ enum Permissions {
     /// 「App 管理」：brew 更新 Homebrew App 時要換掉「應用程式」資料夾裡的 App，
     /// macOS 只允許有這個權限的 App 這麼做（否則會出現 Operation not permitted）。
     ///
-    /// macOS 沒有查詢這個權限的方法，而且不能用「試著寫進某個 App」來測：
-    /// 只要成功改過一次，macOS 就會把 Stackvane 記進那個 App 的允許清單（com.apple.macl），
-    /// 之後就算關掉權限也照樣寫得進去，測試結果就不準了。
-    /// 所以改看實際更新的結果：最近一次 Homebrew App 更新被 App 管理擋下 → 未允許；
-    /// 之後有 Homebrew App 更新成功 → 清掉這個記號。其他時候顯示「無法自動偵測」。
+    /// 用 macOS 權限系統（TCC）的 TCCAccessPreflight 直接問「Stackvane 自己有沒有這個權限」：
+    /// 只讀不寫，跟系統設定裡的開關一致。這是沒有公開文件的系統函式，所以用 dlopen 動態載入，
+    /// 找不到時才退回看最近的更新結果。
+    /// （不能用「試著寫進某個 App」來測：成功一次後 macOS 會把 Stackvane 記進那個 App 的
+    /// 允許清單 com.apple.macl，之後關掉權限也照樣寫得進去，結果會不準。）
     static let blockedKey = "appManagementBlocked"
 
     static func appManagement(items: [Item]) -> State {
-        guard items.contains(where: { $0.source == .brewCask }) else { return .notNeeded }
-        return UserDefaults.standard.bool(forKey: blockedKey) ? .denied : .unknown
+        switch tccPreflight("kTCCServiceSystemPolicyAppBundles") {
+        case 0: return .granted
+        case 1, 2: return .denied          // 1 = 已拒絕，2 = 還沒問過（系統設定裡是關的）
+        default:
+            guard items.contains(where: { $0.source == .brewCask }) else { return .notNeeded }
+            return UserDefaults.standard.bool(forKey: blockedKey) ? .denied : .unknown
+        }
     }
+
+    private typealias Preflight = @convention(c) (CFString, CFDictionary?) -> Int32
+    nonisolated(unsafe) private static let preflight: Preflight? = {
+        guard let h = dlopen("/System/Library/PrivateFrameworks/TCC.framework/TCC", RTLD_NOW),
+              let f = dlsym(h, "TCCAccessPreflight") else { return nil }
+        return unsafeBitCast(f, to: Preflight.self)
+    }()
+
+    /// 回傳 0 = 允許、1 = 拒絕、2 = 未決定；nil = 這台 Mac 沒有這個函式
+    static func tccPreflight(_ service: String) -> Int32? { preflight?(service as CFString, nil) }
 
     /// Runner 每更新完一個 Homebrew App 就呼叫一次
     static func record(caskUpdateSucceeded: Bool, blockedByAppManagement: Bool) {
@@ -134,11 +149,13 @@ struct PermissionsView: View {
             // 1. App 管理
             card(n: 1, title: L("App Management"), tag: L("Required"), tagColor: Theme.orange, symbol: "app.badge.checkmark",
                  detail: L("Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder."),
-                 steps: model.appManagement != .denied && model.appManagement != .unknown ? nil : L("In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.")) {
-                appStatus
+                 steps: appOK ? nil : L("In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.")) {
+                if !appOK { appStatus }
             } action: {
-                Button(L("Open System Settings…")) { Permissions.openAppManagementSettings() }
-                    .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: !appOK))
+                if appOK { enabledBadge } else {
+                    Button(L("Open System Settings…")) { Permissions.openAppManagementSettings() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                }
             }
 
             // 2. 自動化
@@ -146,28 +163,32 @@ struct PermissionsView: View {
                  detail: L("Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app."),
                  steps: model.automationDenied.isEmpty ? nil : L("In the page that opens, expand Stackvane and turn on the apps listed above.")) {
                 if model.automationDenied.isEmpty {
-                    status(L("macOS asks when needed"), Theme.green, "checkmark.circle.fill")
+                    status(L("macOS asks when needed"), Theme.dim, "info.circle")
                 } else {
                     status(L("Turned off for: %@", model.automationDenied.joined(separator: ", ")), Theme.orange, "exclamationmark.triangle.fill")
                 }
             } action: {
-                Button(L("Open System Settings…")) { Permissions.openAutomationSettings() }
-                    .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: !model.automationDenied.isEmpty))
+                if model.automationDenied.isEmpty { enabledBadge } else {
+                    Button(L("Open System Settings…")) { Permissions.openAutomationSettings() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                }
             }
 
             // 3. 開機時自動啟動
             card(n: 3, title: L("Launch at login"), tag: L("Optional"), tagColor: Theme.dim, symbol: "power",
                  detail: L("Optional: keeps the menu bar icon and automatic update checks running after you restart."),
                  steps: model.login == .requiresApproval ? L("In the page that opens, turn on Stackvane.") : nil) {
-                loginStatus
+                if model.login != .enabled { loginStatus }
             } action: {
-                Button(L("Open System Settings…")) {
-                    // 還沒開就先登記，這樣 Stackvane 才會出現在系統設定的清單裡
-                    if model.login != .enabled { LoginItem.set(true) }
-                    SMAppService.openSystemSettingsLoginItems()
-                    model.refresh()
+                if model.login == .enabled { enabledBadge } else {
+                    Button(L("Open System Settings…")) {
+                        // 還沒開就先登記，這樣 Stackvane 才會出現在系統設定的清單裡
+                        LoginItem.set(true)
+                        SMAppService.openSystemSettingsLoginItems()
+                        model.refresh()
+                    }
+                    .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
                 }
-                .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: model.login == .requiresApproval))
             }
 
             // 管理員密碼：不是系統權限，不用設定
@@ -202,11 +223,22 @@ struct PermissionsView: View {
 
     private var appOK: Bool { model.appManagement == .granted || model.appManagement == .notNeeded }
 
+    /// 權限已經打開時，取代「打開系統設定…」按鈕的綠色標示
+    private var enabledBadge: some View {
+        Label(L("Enabled"), systemImage: "checkmark.circle.fill")
+            .font(.system(size: 13, weight: .bold))
+            .foregroundStyle(Theme.green)
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(Capsule().fill(Theme.green.opacity(0.14)))
+            .overlay(Capsule().stroke(Theme.green.opacity(0.55), lineWidth: 1))
+            .shadow(color: Theme.green.opacity(0.35), radius: 6)
+    }
+
     @ViewBuilder private var appStatus: some View {
         switch model.appManagement {
         case .checking: status(L("Checking…"), Theme.cyan, "hourglass")
         case .granted: status(L("Allowed"), Theme.green, "checkmark.circle.fill")
-        case .denied: status(L("Not allowed: the last Homebrew app update was blocked by macOS"), Theme.orange, "exclamationmark.triangle.fill")
+        case .denied: status(L("Not enabled yet"), Theme.orange, "exclamationmark.triangle.fill")
         case .notNeeded: status(L("Not needed: no Homebrew apps installed"), Theme.dim, "minus.circle")
         case .unknown: status(L("macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings."), Theme.cyan, "info.circle")
         }
