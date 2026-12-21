@@ -409,6 +409,20 @@ if CommandLine.arguments.contains("--dump") {
         for (s, n) in o.notes { print("注意[\(s.title)]：\(n)") }
         print("macOS 更新：\(o.macOSUpdates)")
     }
+    // --auto：只列出「自動更新」會挑的項目，不更新（測試用；不會改設定）
+    if CommandLine.arguments.contains("--auto") {
+        let all = items
+        MainActor.assumeIsolated {
+            let ups = Skips.apply(all).filter(\.hasUpdate)
+            let picked = AutoUpdate.candidates(ups, force: true)
+            let ids = Set(picked.map(\.id))
+            for it in picked { print("自動更新會挑：\(it.source.title) | \(it.name) | \(it.version) → \(it.latest ?? "")") }
+            for it in ups where !ids.contains(it.id) {
+                print("不自動更新：\(it.source.title) | \(it.name) | \(it.version) → \(it.latest ?? "")\(it.isMajorUpdate ? "（大版本）" : "")\(it.update?.sudo == true ? "（要密碼）" : "")")
+            }
+        }
+        exit(0)
+    }
     for it in items.sorted(by: { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }) {
         print([it.source.title, it.name, it.version, it.latest.map { "→ " + $0 } ?? "", it.vendor,
                it.isDependency ? "dep" : "", it.update?.shellLine ?? "-"].joined(separator: " | "))

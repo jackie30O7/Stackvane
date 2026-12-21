@@ -222,3 +222,7 @@
 "%@ new updates" = "%@ yeni güncelleme";
 "%@ and %@ more" = "%@ ve %@ tane daha";
 "Major update" = "Büyük güncelleme";
+"Automatically install minor updates for developer tools" = "Geliştirici araçlarının küçük güncellemelerini otomatik yükle";
+"Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Homebrew komut satırı paketleri, npm, pip, uv, Cargo, Go, Rust ve VS Code uzantıları. Uygulamalar, büyük güncellemeler ve parolanızı gerektiren her şey asla otomatik güncellenmez.";
+"Automatically updated %@ developer tools" = "%@ geliştirici aracı otomatik güncellendi";
+"Failed: %@" = "Başarısız: %@";

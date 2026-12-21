@@ -222,3 +222,7 @@
 "%@ new updates" = "%@ nouvelles mises à jour";
 "%@ and %@ more" = "%@ et %@ de plus";
 "Major update" = "Mise à jour majeure";
+"Automatically install minor updates for developer tools" = "Installer automatiquement les mises à jour mineures des outils de développement";
+"Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Paquets en ligne de commande Homebrew, npm, pip, uv, Cargo, Go, Rust et extensions VS Code. Les apps, les mises à jour majeures et tout ce qui demande votre mot de passe ne sont jamais mis à jour automatiquement.";
+"Automatically updated %@ developer tools" = "%@ outils de développement mis à jour automatiquement";
+"Failed: %@" = "Échec : %@";

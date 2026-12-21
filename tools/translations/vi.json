@@ -220,5 +220,9 @@
  "New update: %@": "Bản cập nhật mới: %@",
  "%@ new updates": "%@ bản cập nhật mới",
  "%@ and %@ more": "%@ và %@ mục khác",
- "Major update": "Bản cập nhật lớn"
+ "Major update": "Bản cập nhật lớn",
+ "Automatically install minor updates for developer tools": "Tự động cài các bản cập nhật nhỏ cho công cụ phát triển",
+ "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Gói dòng lệnh Homebrew, npm, pip, uv, Cargo, Go, Rust và tiện ích VS Code. Ứng dụng, bản cập nhật lớn và mọi thứ cần mật khẩu sẽ không bao giờ được cập nhật tự động.",
+ "Automatically updated %@ developer tools": "Đã tự động cập nhật %@ công cụ phát triển",
+ "Failed: %@": "Thất bại: %@"
 }

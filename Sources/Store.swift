@@ -84,7 +84,11 @@ final class Store: ObservableObject {
         lastChecked = Date()
         checking = false
         Log.info("check done: \(updateCount) updates")
-        Notifier.shared.checkDone(visibleItems.filter(\.hasUpdate))
+        let ups = visibleItems.filter(\.hasUpdate)
+        let auto = AutoUpdate.candidates(ups)
+        // 要自動更新的就不另外通知「有新的更新」，做完後會發一則總結
+        Notifier.shared.checkDone(ups, quiet: Set(auto.map(\.id)))
+        AutoUpdate.start(auto)
         NotificationCenter.default.post(name: .storeDidCheck, object: nil)
     }
 }

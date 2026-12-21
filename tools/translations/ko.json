@@ -220,5 +220,9 @@
  "New update: %@": "새 업데이트: %@",
  "%@ new updates": "새 업데이트 %@개",
  "%@ and %@ more": "%@ 외 %@개",
- "Major update": "주요 업데이트"
+ "Major update": "주요 업데이트",
+ "Automatically install minor updates for developer tools": "개발 도구의 소규모 업데이트 자동 설치",
+ "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew 명령줄 패키지, npm, pip, uv, Cargo, Go, Rust 및 VS Code 확장 프로그램이 대상입니다. 앱, 주요 업데이트, 암호가 필요한 항목은 자동으로 업데이트되지 않습니다.",
+ "Automatically updated %@ developer tools": "개발 도구 %@개를 자동으로 업데이트함",
+ "Failed: %@": "실패: %@"
 }

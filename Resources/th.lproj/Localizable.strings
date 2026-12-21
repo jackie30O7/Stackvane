@@ -222,3 +222,7 @@
 "%@ new updates" = "อัพเดทใหม่ %@ รายการ";
 "%@ and %@ more" = "%@ และอีก %@ รายการ";
 "Major update" = "อัพเดทครั้งใหญ่";
+"Automatically install minor updates for developer tools" = "ติดตั้งอัปเดตย่อยของเครื่องมือนักพัฒนาโดยอัตโนมัติ";
+"Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "แพ็กเกจบรรทัดคำสั่งของ Homebrew, npm, pip, uv, Cargo, Go, Rust และส่วนขยาย VS Code แอป อัปเดตใหญ่ และสิ่งที่ต้องใช้รหัสผ่านจะไม่อัปเดตโดยอัตโนมัติ";
+"Automatically updated %@ developer tools" = "อัปเดตเครื่องมือนักพัฒนา %@ รายการโดยอัตโนมัติแล้ว";
+"Failed: %@" = "ล้มเหลว: %@";

@@ -222,3 +222,7 @@
 "%@ new updates" = "%@ bagong update";
 "%@ and %@ more" = "%@ at %@ pa";
 "Major update" = "Malaking update";
+"Automatically install minor updates for developer tools" = "Awtomatikong i-install ang maliliit na update ng mga developer tool";
+"Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Mga command-line package ng Homebrew, npm, pip, uv, Cargo, Go, Rust at mga extension ng VS Code. Hindi kailanman awtomatikong ina-update ang mga app, malalaking update at anumang nangangailangan ng password.";
+"Automatically updated %@ developer tools" = "Awtomatikong na-update ang %@ developer tool";
+"Failed: %@" = "Nabigo: %@";

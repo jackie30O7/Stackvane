@@ -222,3 +222,7 @@
 "%@ new updates" = "%@ به‌روزرسانی جدید";
 "%@ and %@ more" = "%@ و %@ مورد دیگر";
 "Major update" = "به‌روزرسانی اصلی";
+"Automatically install minor updates for developer tools" = "نصب خودکار به‌روزرسانی‌های کوچک ابزارهای توسعه";
+"Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "بسته‌های خط فرمان Homebrew، npm، pip، uv، Cargo، Go، Rust و افزونه‌های VS Code. برنامه‌ها، به‌روزرسانی‌های بزرگ و هر چیزی که به گذرواژه نیاز دارد هرگز خودکار به‌روز نمی‌شوند.";
+"Automatically updated %@ developer tools" = "%@ ابزار توسعه به‌طور خودکار به‌روز شد";
+"Failed: %@" = "ناموفق: %@";

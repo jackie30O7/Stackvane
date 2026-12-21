@@ -220,5 +220,9 @@
  "New update: %@": "नया अपडेट: %@",
  "%@ new updates": "%@ नए अपडेट",
  "%@ and %@ more": "%@ और %@ अन्य",
- "Major update": "बड़ा अपडेट"
+ "Major update": "बड़ा अपडेट",
+ "Automatically install minor updates for developer tools": "डेवलपर टूल के छोटे अपडेट अपने-आप इंस्टॉल करें",
+ "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew कमांड-लाइन पैकेज, npm, pip, uv, Cargo, Go, Rust और VS Code एक्सटेंशन। ऐप, बड़े अपडेट और पासवर्ड माँगने वाली चीज़ें कभी अपने-आप अपडेट नहीं होतीं।",
+ "Automatically updated %@ developer tools": "%@ डेवलपर टूल अपने-आप अपडेट हुए",
+ "Failed: %@": "विफल: %@"
 }

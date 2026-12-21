@@ -26,6 +26,9 @@ final class SettingsModel: ObservableObject {
             if notify { Task { await Notifier.request() } }   // 還沒問過時讓 macOS 詢問；已允許或已拒絕時不會再跳
         }
     }
+    @Published var autoUpdate = AutoUpdate.enabled {
+        didSet { d.set(autoUpdate, forKey: "autoUpdateDevTools") }
+    }
     @Published var hidden = Prefs.hiddenSources {
         didSet { d.set(hidden.map(\.rawValue).sorted().joined(separator: ","), forKey: "hiddenSources") }
     }
@@ -68,6 +71,11 @@ struct SettingsView: View {
                 }
                 Toggle(L("Check when Stackvane starts"), isOn: $model.checkAtLaunch)
                 Toggle(L("Notify me when new updates are found"), isOn: $model.notify)
+                VStack(alignment: .leading, spacing: 3) {
+                    Toggle(L("Automatically install minor updates for developer tools"), isOn: $model.autoUpdate)
+                    Text(L("Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically."))
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
                 Toggle(L("Show Homebrew dependencies in the list"), isOn: $model.showDependencies)
             }
 

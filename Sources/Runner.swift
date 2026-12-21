@@ -232,6 +232,7 @@ final class Runner: ObservableObject {
         finishedAt = Date()
         current = nil
         Log.info("updates finished: \(completedCount - failedCount) ok, \(failedCount) failed")
+        AutoUpdate.finished(jobs)
         Store.shared.refresh(checkUpdates: true)
     }
 

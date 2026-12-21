@@ -222,3 +222,7 @@
 "%@ new updates" = "%@ 個新的更新";
 "%@ and %@ more" = "%@，還有 %@ 個";
 "Major update" = "大版本更新";
+"Automatically install minor updates for developer tools" = "自動安裝開發工具的小更新";
+"Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Homebrew 命令列套件、npm、pip、uv、Cargo、Go、Rust 和 VS Code 擴充套件。App、大版本更新和需要密碼的項目一律不會自動更新。";
+"Automatically updated %@ developer tools" = "已自動更新 %@ 個開發工具";
+"Failed: %@" = "失敗：%@";

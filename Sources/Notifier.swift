@@ -17,7 +17,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     func setUp() { UNUserNotificationCenter.current().delegate = self }
 
     /// Store 每檢查完一次呼叫
-    func checkDone(_ ups: [Item]) {
+    func checkDone(_ ups: [Item], quiet: Set<String> = []) {
         func tag(_ i: Item) -> String { i.id + "@" + (i.latest ?? "") }
         let d = UserDefaults.standard
         let now = ups.map(tag)
@@ -26,7 +26,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
             return
         }
         let seen = Set(seenList)
-        let new = ups.filter { !seen.contains(tag($0)) }
+        let new = ups.filter { !seen.contains(tag($0)) && !quiet.contains($0.id) }
         d.set(now, forKey: seenKey)
         guard Self.enabled, !new.isEmpty else { return }
         post(new)
@@ -52,6 +52,24 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
             }
             try? await UNUserNotificationCenter.current().add(req)
             Log.info("notification posted: \(new.count) new")
+        }
+    }
+
+    /// 自動更新做完後的總結
+    func postAutoSummary(ok: [String], failed: [String]) {
+        guard Self.enabled else { return }
+        let c = UNMutableNotificationContent()
+        c.title = L("Automatically updated %@ developer tools", ok.count)
+        var body = ok.prefix(4).joined(separator: ", ")
+        if ok.count > 4 { body = L("%@ and %@ more", body, ok.count - 4) }
+        if !failed.isEmpty { body += (body.isEmpty ? "" : "\n") + L("Failed: %@", failed.joined(separator: ", ")) }
+        c.body = body
+        let req = UNNotificationRequest(identifier: "auto-update", content: c, trigger: nil)
+        Task {
+            let s = await UNUserNotificationCenter.current().notificationSettings()
+            guard s.authorizationStatus == .authorized || s.authorizationStatus == .provisional else { return }
+            try? await UNUserNotificationCenter.current().add(req)
+            Log.info("auto update notification: \(ok.count) ok, \(failed.count) failed")
         }
     }
 

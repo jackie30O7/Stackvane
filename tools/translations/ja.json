@@ -220,5 +220,9 @@
  "New update: %@": "新しいアップデート：%@",
  "%@ new updates": "%@ 件の新しいアップデート",
  "%@ and %@ more": "%@、ほか %@ 件",
- "Major update": "メジャーアップデート"
+ "Major update": "メジャーアップデート",
+ "Automatically install minor updates for developer tools": "開発ツールのマイナーアップデートを自動でインストール",
+ "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew のコマンドラインパッケージ、npm、pip、uv、Cargo、Go、Rust、VS Code 拡張機能が対象です。App、メジャーアップデート、パスワードが必要な項目は自動ではアップデートされません。",
+ "Automatically updated %@ developer tools": "%@ 個の開発ツールを自動でアップデートしました",
+ "Failed: %@": "失敗：%@"
 }
