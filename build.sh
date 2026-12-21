@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.19.0"
+VERSION="2.20.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"

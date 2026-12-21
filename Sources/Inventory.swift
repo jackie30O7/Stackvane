@@ -73,14 +73,15 @@ enum Inventory {
         return result
     }
 
-    /// 自製 App 的原始碼資料夾：「自製小工具/<App 名稱>」，要有 .git 和 build.sh，
-    /// 而且 .git/config 裡的 origin 指向 GitHub
-    static func sourceFolder(for appPath: String) -> (dir: String, repo: CodeRepo)? {
+    /// 自製 App 的原始碼資料夾：「自製小工具/<App 名稱>」，要有 .git 和 build.sh。
+    /// .git/config 裡的 origin 指向程式碼託管平台的話，也一併回傳（用來查 Release）；沒有也可以，
+    /// Stackvane 會直接比對本機原始碼裡 build.sh 的 VERSION。
+    static func sourceFolder(for appPath: String) -> (dir: String, repo: CodeRepo?)? {
         let fm = FileManager.default
         let name = ((appPath as NSString).lastPathComponent as NSString).deletingPathExtension
         let dir = selfMadeFolder + name
-        guard fm.fileExists(atPath: dir + "/.git"), fm.fileExists(atPath: dir + "/build.sh"),
-              let cfg = try? String(contentsOfFile: dir + "/.git/config", encoding: .utf8) else { return nil }
+        guard fm.fileExists(atPath: dir + "/.git"), fm.fileExists(atPath: dir + "/build.sh") else { return nil }
+        guard let cfg = try? String(contentsOfFile: dir + "/.git/config", encoding: .utf8) else { return (dir, nil) }
         var inOrigin = false
         for line in cfg.split(separator: "\n").map({ $0.trimmingCharacters(in: .whitespaces) }) {
             if line.hasPrefix("[") { inOrigin = line == "[remote \"origin\"]"; continue }
@@ -88,22 +89,84 @@ enum Inventory {
             let url = line.split(separator: "=", maxSplits: 1).last.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
             if let repo = CodeRepo.parse(remote: url) { return (dir, repo) }
         }
+        return (dir, nil)
+    }
+
+    /// 原始碼資料夾裡「已 commit」的版本：讀 HEAD 的 build.sh 裡 VERSION="…"。
+    /// 只看 commit 過的內容，還在改、沒 commit 的東西不算新版。
+    static func committedVersion(in dir: String) -> String? {
+        let r = Shell.run("git", ["-C", dir, "show", "HEAD:build.sh"], timeout: 15)
+        guard r.code == 0 else { return nil }
+        for line in r.out.split(separator: "\n") {
+            let t = line.trimmingCharacters(in: .whitespaces)
+            guard t.hasPrefix("VERSION=") else { continue }
+            let v = t.dropFirst(8).trimmingCharacters(in: CharacterSet(charactersIn: "\"' "))
+            if let f = v.first, f.isNumber { return v }
+        }
         return nil
     }
 
-    /// 更新自製 App：拉最新的程式碼 → 用專案自己的 build.sh 編譯 → 換掉已安裝的 App。
-    /// 沿用本機的簽章，所以給過的權限都會保留。參數：$1 = 已安裝的 App，$2 = 原始碼資料夾
+    /// 更新自製 App：用原始碼資料夾裡「已 commit」的最新程式碼重新編譯 → 換掉已安裝的 App。
+    /// - 有上游（origin）時先 git fetch；上游比本機新（本機沒有分岔）就用上游的版本。
+    /// - 不會動原始碼資料夾的工作區和分支：用 git archive 匯出到暫存資料夾，在那裡跑專案自己的 build.sh。
+    /// - 新編好的 App 必須跟已安裝的用同一張憑證簽名（例如本機的「Local Code Signing」），否則不換。
+    /// - 更新 Stackvane 自己時（$3 = self）：編好後交給一個背景小程式，等 Stackvane 結束再換掉並重新打開。
+    /// 參數：$1 = 已安裝的 App，$2 = 原始碼資料夾，$3 = self（只有 Stackvane 自己）
     static let selfMadeUpdateScript = #"""
     set -e
-    APP="$1"; SRC="$2"
+    APP="$1"; SRC="$2"; SELF="${3:-}"
+    export GIT_TERMINAL_PROMPT=0
     cd "$SRC"
-    echo "Pulling the latest code from GitHub…"
-    git pull --ff-only
+    REV=HEAD
+    if git rev-parse -q --verify '@{u}' >/dev/null 2>&1; then
+        echo "Fetching the latest code…"
+        if git fetch --quiet; then
+            if git merge-base --is-ancestor HEAD '@{u}'; then REV='@{u}'; fi
+        else
+            echo "warning: couldn't fetch; building the local code"
+        fi
+    fi
+    SHA=$(git rev-parse "$REV")
+    TMP=$(mktemp -d "${TMPDIR:-/tmp}/stackvane-build.XXXXXX")
+    trap 'rm -rf "$TMP"' EXIT
+    echo "Exporting commit $(git rev-parse --short "$SHA")…"
+    git archive "$SHA" | tar -x -C "$TMP"
+    cd "$TMP"
     echo "Compiling…"
     bash build.sh
-    NEW="$SRC/$(basename "$APP")"
-    [ -d "$NEW" ] || { echo "error: build.sh did not produce $NEW"; exit 1; }
-    EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$NEW/Contents/Info.plist")
+    NEW="$TMP/$(basename "$APP")"
+    [ -d "$NEW" ] || { echo "error: build.sh did not produce $(basename "$APP")"; exit 1; }
+    # 同一張憑證才換（跟 Hopsheet 內建更新程式的做法一樣），權限才不會掉
+    req() { codesign -d -r- "$1" 2>&1 | sed -n 's/^designated => //p'; }
+    OLDREQ=$(req "$APP"); NEWREQ=$(req "$NEW")
+    if printf '%s' "$OLDREQ" | grep -q 'certificate leaf' && [ "$OLDREQ" != "$NEWREQ" ]; then
+        echo "error: the new build is not signed with the same certificate as the installed app; not replacing it"
+        exit 1
+    fi
+    VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$NEW/Contents/Info.plist")
+    LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+    echo "Installing…"
+    rm -rf "$APP.stackvane-new"
+    ditto "$NEW" "$APP.stackvane-new"
+    if [ "$SELF" = self ]; then
+        PID=$PPID
+        case "$(ps -p "$PID" -o comm= 2>/dev/null)" in */Stackvane) ;; *) PID="";; esac
+        nohup /bin/bash -c '
+            APP="$1"; PID="$2"
+            sleep 2
+            if [ -n "$PID" ]; then
+                kill "$PID" 2>/dev/null || true
+                for i in $(seq 1 40); do kill -0 "$PID" 2>/dev/null || break; sleep 0.25; done
+            fi
+            rm -rf "$APP"
+            mv "$APP.stackvane-new" "$APP"
+            "$3" -f "$APP" 2>/dev/null || true
+            open "$APP"
+        ' stackvane-swap "$APP" "$PID" "$LSREG" >/dev/null 2>&1 </dev/null &
+        echo "Done: $VER (Stackvane restarts in a moment)"
+        exit 0
+    fi
+    EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP.stackvane-new/Contents/Info.plist")
     WAS=0
     if pgrep -x "$EXE" >/dev/null; then
         WAS=1
@@ -111,13 +174,11 @@ enum Inventory {
         pkill -x "$EXE" || true
         for i in $(seq 1 20); do pgrep -x "$EXE" >/dev/null || break; sleep 0.5; done
     fi
-    echo "Installing…"
-    rm -rf "$APP.stackvane-new"
-    ditto "$NEW" "$APP.stackvane-new"
     rm -rf "$APP"
     mv "$APP.stackvane-new" "$APP"
+    "$LSREG" -f "$APP" 2>/dev/null || true
     if [ "$WAS" = 1 ]; then open "$APP"; fi
-    echo "Done: $(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")"
+    echo "Done: $VER"
     """#
 
     static func appItem(_ path: String, brew: BrewInfo?) -> Item? {
@@ -159,13 +220,11 @@ enum Inventory {
             if let s = sourceFolder(for: path) {
                 item.sourceDir = s.dir
                 item.repo = s.repo
-                item.homepage = s.repo.web
-                if bundleID == "local.stackvane" {
-                    // Stackvane 不能在自己裡面重新編譯自己（安裝時會把自己結束掉）
-                    item.managedBy = L("Rebuild Stackvane from its source folder")
-                } else {
-                    item.update = Command(program: "/bin/bash", args: ["-c", selfMadeUpdateScript, "stackvane-update", path, s.dir])
-                }
+                if let r = s.repo { item.homepage = r.web }
+                // Stackvane 自己也可以：腳本編好後，等 Stackvane 結束再換掉並重新打開
+                var args = ["-c", selfMadeUpdateScript, "stackvane-update", path, s.dir]
+                if bundleID == "local.stackvane" { args.append("self") }
+                item.update = Command(program: "/bin/bash", args: args)
             }
         } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
             item.detail = L("Updates itself (Sparkle)")

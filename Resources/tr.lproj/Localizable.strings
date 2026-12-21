@@ -225,7 +225,6 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Homebrew komut satırı paketleri, npm, pip, uv, Cargo, Go, Rust ve VS Code uzantıları. Uygulamalar, büyük güncellemeler ve parolanızı gerektiren her şey asla otomatik güncellenmez.";
 "Automatically updated %@ developer tools" = "%@ geliştirici aracı otomatik güncellendi";
 "Failed: %@" = "Başarısız: %@";
-"Rebuild Stackvane from its source folder" = "Stackvane’i kaynak klasöründen yeniden derleyin";
 "Couldn't check the code host for: %@" = "Kod barındırma hizmetinde denetlenemedi: %@";
 "None detected" = "Bulunamadı";
 "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Gizlenen kaynaklar listede, güncelleme sayısında ve menü çubuğu ışığında yer almaz. Hiçbir şey bulunmayan kaynaklar kapalı kalır ve bir şey bulununca kendiliğinden açılır.";
@@ -239,7 +238,7 @@
 "Updated with macOS" = "macOS ile güncellenir";
 "Updates itself inside the app; Stackvane can't check its version yet" = "Kendini güncelliyor; Stackvane henüz sürümünü denetleyemiyor";
 "No update source found; downloaded from a website" = "Güncelleme kaynağı bulunamadı; bir web sitesinden indirildi";
-"No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it" = "Bir kod barındırma hizmetine (GitHub, Gitee, Codeberg, GitLab…) bağlı kaynak klasörü yok, bu yüzden Stackvane denetleyemiyor";
+"No source folder with git and build.sh found, so Stackvane can't check it" = "git ve build.sh içeren bir kaynak klasörü bulunamadı, bu yüzden Stackvane kontrol edemiyor";
 "App Store ID not found" = "App Store kimliği bulunamadı";
 "Stackvane has no update command for this" = "Stackvane’in bunun için güncelleme komutu yok";
 "Download page" = "İndirme sayfası";

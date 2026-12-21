@@ -224,7 +224,6 @@
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Пакеты командной строки Homebrew, npm, pip, uv, Cargo, Go, Rust и расширения VS Code. Приложения, крупные обновления и всё, что требует пароля, никогда не обновляются автоматически.",
  "Automatically updated %@ developer tools": "Автоматически обновлено инструментов разработчика: %@",
  "Failed: %@": "Ошибка: %@",
- "Rebuild Stackvane from its source folder": "Пересоберите Stackvane из папки с исходным кодом",
  "None detected": "Ничего не найдено",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Скрытые источники не показываются в списке, в числе обновлений и в индикаторе строки меню. Источники, в которых ничего не найдено, остаются выключенными и включаются сами, когда что-то появится.",
  "Checking packages that depend on the updated ones…": "Проверка пакетов, зависящих от обновлённых…",
@@ -250,6 +249,6 @@
  "MacPorts check failed: %@": "Ошибка проверки MacPorts: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane пока не умеет проверять новые версии Nix; выполните nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane пока не умеет проверять новые версии conda; выполните conda update",
- "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "Нет папки с исходным кодом, связанной с хостингом кода (GitHub, Gitee, Codeberg, GitLab…), поэтому Stackvane не может проверить",
+ "No source folder with git and build.sh found, so Stackvane can't check it": "Не найдена папка с исходным кодом, где есть git и build.sh, поэтому Stackvane не может проверить",
  "Couldn't check the code host for: %@": "Не удалось проверить на хостинге кода: %@"
 }

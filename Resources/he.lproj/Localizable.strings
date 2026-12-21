@@ -225,7 +225,6 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "חבילות שורת פקודה של Homebrew, ‏npm, ‏pip, ‏uv, ‏Cargo, ‏Go, ‏Rust והרחבות VS Code. יישומים, עדכונים גדולים וכל מה שדורש סיסמה לעולם אינם מתעדכנים אוטומטית.";
 "Automatically updated %@ developer tools" = "עודכנו אוטומטית %@ כלי מפתחים";
 "Failed: %@" = "נכשל: %@";
-"Rebuild Stackvane from its source folder" = "בנה מחדש את Stackvane מתיקיית קוד המקור";
 "Couldn't check the code host for: %@" = "לא ניתן היה לבדוק באירוח הקוד: %@";
 "None detected" = "לא זוהה דבר";
 "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "מקורות מוסתרים אינם מופיעים ברשימה, במספר העדכונים ובנורית בשורת התפריטים. מקורות שלא זוהה בהם דבר נשארים כבויים ונדלקים מעצמם ברגע שמשהו נמצא.";
@@ -239,7 +238,7 @@
 "Updated with macOS" = "מתעדכן יחד עם macOS";
 "Updates itself inside the app; Stackvane can't check its version yet" = "היישום מתעדכן בעצמו; Stackvane עדיין לא יכול לבדוק את הגרסה";
 "No update source found; downloaded from a website" = "לא נמצא מקור עדכונים; הורד מאתר אינטרנט";
-"No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it" = "אין תיקיית מקור שמקושרת לאירוח קוד (GitHub, Gitee, Codeberg, GitLab…), לכן Stackvane לא יכול לבדוק";
+"No source folder with git and build.sh found, so Stackvane can't check it" = "לא נמצאה תיקיית קוד מקור עם git ו-build.sh, ולכן Stackvane לא יכול לבדוק";
 "App Store ID not found" = "מזהה App Store לא נמצא";
 "Stackvane has no update command for this" = "ל-Stackvane אין פקודת עדכון עבור פריט זה";
 "Download page" = "דף ההורדה";

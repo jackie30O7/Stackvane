@@ -224,7 +224,6 @@
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Paket baris perintah Homebrew, npm, pip, uv, Cargo, Go, Rust, dan ekstensi VS Code. App, pembaruan besar, dan apa pun yang memerlukan kata sandi tidak pernah diperbarui otomatis.",
  "Automatically updated %@ developer tools": "%@ alat pengembang diperbarui otomatis",
  "Failed: %@": "Gagal: %@",
- "Rebuild Stackvane from its source folder": "Bangun ulang Stackvane dari folder kode sumbernya",
  "None detected": "Tidak terdeteksi",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Sumber yang disembunyikan tidak muncul di daftar, jumlah pembaruan, dan lampu bar menu. Sumber yang belum terdeteksi apa pun tetap mati dan menyala sendiri begitu ada yang ditemukan.",
  "Checking packages that depend on the updated ones…": "Memeriksa paket yang bergantung pada paket yang diperbarui…",
@@ -250,6 +249,6 @@
  "MacPorts check failed: %@": "Pemeriksaan MacPorts gagal: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane belum dapat memeriksa versi baru Nix; jalankan nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane belum dapat memeriksa versi baru conda; jalankan conda update",
- "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "Tidak ada folder sumber yang terhubung ke layanan hosting kode (GitHub, Gitee, Codeberg, GitLab…), jadi Stackvane tidak dapat memeriksa",
+ "No source folder with git and build.sh found, so Stackvane can't check it": "Folder sumber dengan git dan build.sh tidak ditemukan, jadi Stackvane tidak bisa memeriksanya",
  "Couldn't check the code host for: %@": "Tidak dapat memeriksa di layanan hosting kode: %@"
 }

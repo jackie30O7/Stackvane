@@ -132,7 +132,7 @@ struct Item: Identifiable, Hashable {
             return updatesItself ? L("Updates itself inside the app; Stackvane can't check its version yet")
                                  : L("No update source found; downloaded from a website")
         case .selfMade:
-            return L("No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it")
+            return L("No source folder with git and build.sh found, so Stackvane can't check it")
         case .appStore:
             return L("App Store ID not found")
         default:

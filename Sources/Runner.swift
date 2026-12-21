@@ -95,7 +95,10 @@ final class Runner: ObservableObject {
     /// 把項目加入佇列；正在跑的話接在後面。
     func start(_ items: [Item]) {
         if items.contains(where: { $0.source == .macOS && $0.hasUpdate }) { Updater.openSoftwareUpdate() }
-        let new = items.filter { $0.update != nil && $0.source != .macOS && job(for: $0.id).map { $0.status.finished } ?? true }
+        var new = items.filter { $0.update != nil && $0.source != .macOS && job(for: $0.id).map { $0.status.finished } ?? true }
+        // 更新 Stackvane 自己會在最後重新啟動 Stackvane，所以排在最後面
+        let isSelf: (Item) -> Bool = { $0.path == Bundle.main.bundlePath }
+        new = new.filter { !isSelf($0) } + new.filter(isSelf)
         guard !new.isEmpty else { return }
         if !running { jobs.removeAll { $0.status.finished }; log.removeAll(); finishedAt = nil }
         for it in new {

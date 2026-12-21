@@ -225,7 +225,6 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Homebrew 命令列套件、npm、pip、uv、Cargo、Go、Rust 和 VS Code 擴充套件。App、大版本更新和需要密碼的項目一律不會自動更新。";
 "Automatically updated %@ developer tools" = "已自動更新 %@ 個開發工具";
 "Failed: %@" = "失敗：%@";
-"Rebuild Stackvane from its source folder" = "請在 Stackvane 的原始碼資料夾重新編譯";
 "Couldn't check the code host for: %@" = "無法從程式碼託管平台檢查：%@";
 "None detected" = "未偵測到";
 "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "隱藏的來源不會出現在清單裡，也不算進可更新數量和選單列的燈號。沒偵測到任何項目的來源會維持關閉，偵測到後會自動打開。";
@@ -239,7 +238,7 @@
 "Updated with macOS" = "隨 macOS 更新";
 "Updates itself inside the app; Stackvane can't check its version yet" = "由 App 自己更新，Stackvane 還無法查它的版本";
 "No update source found; downloaded from a website" = "找不到更新來源，是從網頁下載的";
-"No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it" = "沒有連到程式碼託管平台（GitHub、Gitee、Codeberg、GitLab…）的原始碼資料夾，Stackvane 無法檢查";
+"No source folder with git and build.sh found, so Stackvane can't check it" = "找不到有 git 和 build.sh 的原始碼資料夾，Stackvane 無法檢查";
 "App Store ID not found" = "找不到 App Store ID";
 "Stackvane has no update command for this" = "Stackvane 沒有這一項的更新指令";
 "Download page" = "下載頁面";

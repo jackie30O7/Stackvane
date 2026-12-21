@@ -56,23 +56,34 @@ enum UpdateCheck {
 
     // MARK: 自製 App（GitHub、Gitee、Codeberg、GitLab… 的 Release）
 
-    /// 查每個自製 App 在程式碼託管平台上最新的 Release；版本比已安裝的新才算有更新
+    /// 自製 App 有兩個新版來源，取比較新的那個：
+    /// 1. 本機原始碼資料夾裡已 commit 的 build.sh 版本（不用連網路，沒有 remote 也能用）
+    /// 2. 程式碼託管平台上最新的 Release（origin 指向 GitHub、Gitee、Codeberg、GitLab… 時）
+    /// 版本比已安裝的新才算有更新
     static func codeHosts(_ items: [Item]) -> ([String: String], String?) {
-        let mine = items.filter { $0.source == .selfMade && $0.repo != nil }
+        let mine = items.filter { $0.source == .selfMade && $0.sourceDir != nil }
+        guard !mine.isEmpty else { return ([:], nil) }
+        var m: [String: String] = [:]
+        func offer(_ v: String, for it: Item) {
+            guard isNewer(v, than: it.version) else { return }
+            if let cur = m[it.id], !isNewer(v, than: cur) { return }
+            m[it.id] = v
+        }
+        for it in mine {
+            if let dir = it.sourceDir, let v = Inventory.committedVersion(in: dir) { offer(v, for: it) }
+        }
         let repos = Array(Set(mine.compactMap(\.repo)))
-        guard !repos.isEmpty else { return ([:], nil) }
         var results: [CodeRepo: CodeRepo.Latest] = [:]
         let lock = NSLock()
         DispatchQueue.concurrentPerform(iterations: repos.count) { i in
             let r = repos[i].latest()
             lock.lock(); results[repos[i]] = r; lock.unlock()
         }
-        var m: [String: String] = [:]
         var failed: [String] = []
         for (repo, r) in results {
             switch r {
             case .version(let v):
-                for it in mine where it.repo == repo && isNewer(v, than: it.version) { m[it.id] = v }
+                for it in mine where it.repo == repo { offer(v, for: it) }
             case .noRelease: break          // 還沒發布過 Release，不算錯誤
             case .failed: failed.append(repo.label)
             }

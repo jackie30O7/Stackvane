@@ -224,7 +224,6 @@
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew 명령줄 패키지, npm, pip, uv, Cargo, Go, Rust 및 VS Code 확장 프로그램이 대상입니다. 앱, 주요 업데이트, 암호가 필요한 항목은 자동으로 업데이트되지 않습니다.",
  "Automatically updated %@ developer tools": "개발 도구 %@개를 자동으로 업데이트함",
  "Failed: %@": "실패: %@",
- "Rebuild Stackvane from its source folder": "Stackvane 소스 폴더에서 다시 빌드하십시오",
  "None detected": "감지되지 않음",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "가려진 소스는 목록, 업데이트 수, 메뉴 막대 표시등에 포함되지 않습니다. 감지된 항목이 없는 소스는 꺼진 상태로 유지되며, 항목이 발견되면 자동으로 켜집니다.",
  "Checking packages that depend on the updated ones…": "업데이트한 패키지에 의존하는 패키지 확인 중…",
@@ -250,6 +249,6 @@
  "MacPorts check failed: %@": "MacPorts 확인 실패: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane은 아직 Nix의 새 버전을 확인할 수 없습니다. nix profile upgrade를 실행하십시오",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane은 아직 conda의 새 버전을 확인할 수 없습니다. conda update를 실행하십시오",
- "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "코드 호스팅(GitHub, Gitee, Codeberg, GitLab…)에 연결된 소스 폴더가 없어 Stackvane이 확인할 수 없습니다",
+ "No source folder with git and build.sh found, so Stackvane can't check it": "git과 build.sh가 있는 소스 폴더를 찾을 수 없어 Stackvane이 확인할 수 없습니다",
  "Couldn't check the code host for: %@": "코드 호스팅에서 확인할 수 없음: %@"
 }

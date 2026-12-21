@@ -224,7 +224,6 @@
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew कमांड-लाइन पैकेज, npm, pip, uv, Cargo, Go, Rust और VS Code एक्सटेंशन। ऐप, बड़े अपडेट और पासवर्ड माँगने वाली चीज़ें कभी अपने-आप अपडेट नहीं होतीं।",
  "Automatically updated %@ developer tools": "%@ डेवलपर टूल अपने-आप अपडेट हुए",
  "Failed: %@": "विफल: %@",
- "Rebuild Stackvane from its source folder": "Stackvane को उसके सोर्स फ़ोल्डर से फिर से बनाएँ",
  "None detected": "कुछ नहीं मिला",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "छिपे स्रोत सूची, अपडेट की संख्या और मेनू बार की बत्ती में नहीं गिने जाते। जिन स्रोतों में कुछ नहीं मिला वे बंद रहते हैं और कुछ मिलते ही अपने-आप चालू हो जाते हैं।",
  "Checking packages that depend on the updated ones…": "अपडेट किए गए पैकेज पर निर्भर पैकेज जाँचे जा रहे हैं…",
@@ -250,6 +249,6 @@
  "MacPorts check failed: %@": "MacPorts जाँच विफल: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane अभी Nix के नए संस्करण नहीं जाँच सकता; nix profile upgrade चलाएँ",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane अभी conda के नए संस्करण नहीं जाँच सकता; conda update चलाएँ",
- "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "कोड होस्ट (GitHub, Gitee, Codeberg, GitLab…) से जुड़ा कोई सोर्स फ़ोल्डर नहीं है, इसलिए Stackvane जाँच नहीं कर सकता",
+ "No source folder with git and build.sh found, so Stackvane can't check it": "git और build.sh वाला सोर्स फ़ोल्डर नहीं मिला, इसलिए Stackvane इसे जाँच नहीं सकता",
  "Couldn't check the code host for: %@": "कोड होस्ट पर जाँच नहीं हो सकी: %@"
 }

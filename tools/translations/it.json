@@ -224,7 +224,6 @@
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Pacchetti a riga di comando di Homebrew, npm, pip, uv, Cargo, Go, Rust ed estensioni di VS Code. App, aggiornamenti principali e tutto ciò che richiede la password non vengono mai aggiornati automaticamente.",
  "Automatically updated %@ developer tools": "%@ strumenti di sviluppo aggiornati automaticamente",
  "Failed: %@": "Non riuscito: %@",
- "Rebuild Stackvane from its source folder": "Ricompila Stackvane dalla sua cartella sorgente",
  "None detected": "Nessun elemento rilevato",
  "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Le fonti nascoste non compaiono nell’elenco, nel numero di aggiornamenti né nella spia della barra dei menu. Le fonti senza elementi rilevati restano disattivate e si attivano da sole appena viene trovato qualcosa.",
  "Checking packages that depend on the updated ones…": "Controllo dei pacchetti che dipendono da quelli aggiornati…",
@@ -250,6 +249,6 @@
  "MacPorts check failed: %@": "Controllo MacPorts non riuscito: %@",
  "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane non può ancora controllare le nuove versioni di Nix; esegui nix profile upgrade",
  "Stackvane can't check conda for new versions yet; run conda update": "Stackvane non può ancora controllare le nuove versioni di conda; esegui conda update",
- "No source folder linked to a code host (GitHub, Gitee, Codeberg, GitLab…), so Stackvane can't check it": "Nessuna cartella sorgente collegata a un hosting di codice (GitHub, Gitee, Codeberg, GitLab…), quindi Stackvane non può controllare",
+ "No source folder with git and build.sh found, so Stackvane can't check it": "Nessuna cartella sorgente con git e build.sh trovata, quindi Stackvane non può controllarla",
  "Couldn't check the code host for: %@": "Impossibile controllare sull’hosting di codice: %@"
 }
