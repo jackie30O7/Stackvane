@@ -1,0 +1,54 @@
+# Stackvane-Bedienungsanleitung
+
+*[All languages · 所有語言](README.md)*
+
+## Installation
+
+1. Lade `Stackvane.dmg` unter [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) herunter, öffne es und ziehe **Stackvane** auf die Verknüpfung „Programme“.
+2. Stackvane ist nicht von Apple notariell beglaubigt (selbst signiert), daher blockiert macOS es beim ersten Mal. Öffne es einmal und klicke dann unter **Systemeinstellungen → Datenschutz & Sicherheit** auf **Trotzdem öffnen**.
+3. In der Bildschirmmitte öffnet sich der Berechtigungsassistent. Arbeite ihn von oben nach unten durch.
+
+Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Mac mit Quelle, Version und Anbieter auf, sucht nach Updates und installiert sie für dich.
+
+## Das Licht in der Menüleiste
+- **Grün**: Alles ist aktuell. **Rot**: Updates sind verfügbar. **Cyan**: Es wird aktualisiert. **Hohl**: Wird geprüft oder wurde noch nicht geprüft.
+- Klicke auf das Licht, um das Fenster in der Menüleiste zu öffnen.
+
+## Das Menüleisten-Fenster
+- Zeigt alles, wofür es ein Update gibt. Tippe einfach, um zu suchen.
+- **↑ ↓** wählen ein Objekt aus, **Return** oder **Doppelklick** aktualisiert es, **Rechtsklick** zeigt weitere Aktionen, **⌘F** springt ins Suchfeld.
+- **Esc** hebt die Auswahl auf; erneut gedrückt schließt es das Fenster.
+- Hier gestartete Updates zeigen ihren Fortschritt direkt im Fenster, ohne das Hauptfenster zu öffnen.
+
+## Das Hauptfenster
+- Die Seitenleiste filtert nach Gruppe oder Quelle. Die Karten oben (Updates, große Updates usw.) lassen sich anklicken und zeigen ihre Objekte.
+- **⌘F**, **↑ ↓**, **Return**, **Doppelklick** und **Rechtsklick** funktionieren wie im Menüleisten-Fenster. **Esc** hebt die Auswahl auf, danach die Suche.
+- **Nicht aktualisierbar** listet Objekte, die Stackvane nicht aktualisieren kann. Wähle eines aus, um den Grund unten in der Statusleiste zu sehen.
+
+## Aktualisieren
+- Updates laufen in Stackvane mit einem Fortschrittsbalken.
+- Braucht ein Update dein Passwort, fragt Stackvane in einem eigenen Fenster. Das Passwort wird nie gespeichert.
+- Manche Apps müssen vor dem Update beendet werden. Stackvane fragt dich vorher.
+- Rechtsklicke auf ein Objekt und wähle **Version … überspringen**, um nicht mehr an diese Version erinnert zu werden.
+
+## Woher Updates kommen
+- **Paketmanager**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts und VS-Code-Erweiterungen. Apps aus Setapp, Nix und conda werden nur aufgelistet und ihren eigenen Werkzeugen überlassen.
+- **Aus dem Web geladene Apps**: der eigene Update-Feed der App (Sparkle oder Electron), der Server des Herstellers, Community-Rezepte von OpenUpdater (einmal täglich synchronisiert), Installomator-Regeln und Daten von Homebrew Cask.
+- **Selbst gebaute Apps** im Ordner, den du unter Einstellungen › Quellen › Ordner für eigene Apps festlegst: werden mit ihrem Quellordner und ihren Releases auf GitHub, Gitee, Codeberg, GitLab und ähnlichen Seiten verglichen und aus dem Quellcode neu gebaut.
+- Eine Quelle ohne installierte Objekte bleibt aus und schaltet sich ein, sobald etwas auftaucht.
+
+## Einstellungen
+- **Stil**: neun Looks für die Fenster von Stackvane. **Nativ** (Standard) folgt wie der Finder dem hellen oder dunklen Modus und der Akzentfarbe deines Mac.
+- **Allgemein**: Sprache, beim Anmelden starten und der Berechtigungsassistent.
+- **Updateprüfung**: wie oft geprüft wird, beim Start prüfen, Mitteilungen, automatische kleine Updates für Entwicklerwerkzeuge (standardmäßig aus), Homebrew-Abhängigkeiten und Synchronisation der Community-Rezepte.
+- **Quellen**: Schalte eine Quelle aus, um sie aus der Liste, der Update-Anzahl und dem Menüleisten-Licht zu entfernen.
+- **Updateverlauf**: was wann aktualisiert wurde.
+
+## Berechtigungen
+- Der Berechtigungsassistent öffnet sich beim ersten Start. Später öffnest du ihn über **Einstellungen › Allgemein › Berechtigungen …**.
+- **App-Verwaltung** erlaubt Stackvane, Apps beim Update zu ersetzen. **Automation** erlaubt, Apps vor dem Update zu beenden. **Mitteilungen** informieren dich über neue Updates.
+- Jede Taste öffnet die passende Seite in den Systemeinstellungen. Ist eine Berechtigung aktiv, steht dort ein grünes **Aktiviert**.
+
+## Tipps
+- Bist du in der GitHub-CLI (`gh`) angemeldet, nutzt Stackvane diese Anmeldung für GitHub-Prüfungen und kann so viel öfter pro Stunde prüfen.
+- Ein Problem gefunden? Nutze **Einstellungen › Hilfe & Support › Problem melden …**.

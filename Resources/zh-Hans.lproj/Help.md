@@ -26,7 +26,7 @@ Stackvane 常驻在菜单栏，列出你 Mac 上所有的 App 和软件包，以
 ## 更新来源
 - **软件包管理工具**：Homebrew、App Store、npm、pip、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 扩展。Setapp、Nix、conda 的项目只列出，交给它们自己的工具更新。
 - **从网页下载的 App**：App 自带的更新源（Sparkle 或 Electron）、开发商的服务器、OpenUpdater 社区配方（每天同步一次）、Installomator 规则，以及 Homebrew Cask 的数据。
-- **自制 App**（放在“自製小工具”文件夹）：对比本机源代码文件夹，以及 GitHub、Gitee、Codeberg、GitLab 等网站上的 Release，再从源代码重新编译。
+- **自制 App**（放在 设置 › 来源 › 自制 App 文件夹 指定的文件夹）：对比本机源代码文件夹，以及 GitHub、Gitee、Codeberg、GitLab 等网站上的 Release，再从源代码重新编译。
 - 没检测到任何项目的来源会先关闭，有了之后自动打开。
 
 ## 设置

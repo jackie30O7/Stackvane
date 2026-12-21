@@ -1,0 +1,20 @@
+name: Feature request / 建議新功能
+description: Suggest an idea or a new update source / 提出想法或新的更新來源
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? / 你想做到什麼？
+      description: Describe the situation, not only the button you want. / 請描述情境，而不只是想要的按鈕。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / 你的想法
+      description: For a new update source, say where the app comes from and where its newest version can be found. / 如果是新的更新來源，請說明 App 從哪裡下載、在哪裡查得到最新版本。
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead? / 目前怎麼處理？

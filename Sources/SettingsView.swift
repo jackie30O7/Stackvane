@@ -5,6 +5,20 @@ import SwiftUI
 final class SettingsModel: ObservableObject {
     private let d = UserDefaults.standard
 
+    @Published var selfMadeFolder = UserDefaults.standard.string(forKey: "selfMadeFolder") ?? "" {
+        didSet { d.set(selfMadeFolder, forKey: "selfMadeFolder"); Store.shared.refresh(checkUpdates: true) }
+    }
+
+    func chooseSelfMadeFolder() {
+        let p = NSOpenPanel()
+        p.canChooseFiles = false
+        p.canChooseDirectories = true
+        p.allowsMultipleSelection = false
+        p.prompt = L("Choose")
+        p.message = L("Pick the folder that holds your own apps and their source folders.")
+        if p.runModal() == .OK, let u = p.url { selfMadeFolder = u.path }
+    }
+
     @Published var language = Prefs.language {
         didSet { d.set(language, forKey: "language") }
     }
@@ -165,6 +179,16 @@ struct SettingsView: View {
                         }
                     }
                     .disabled(!has)
+                }
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("Self-made apps folder"))
+                        Text(model.selfMadeFolder.isEmpty ? L("Not set") : model.selfMadeFolder)
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                    }
+                    Spacer()
+                    if !model.selfMadeFolder.isEmpty { Button(L("Clear")) { model.selfMadeFolder = "" } }
+                    Button(L("Choose…")) { model.chooseSelfMadeFolder() }
                 }
             } header: {
                 Text(L("Sources"))

@@ -214,11 +214,12 @@ enum Version {
         func split(_ s: String) -> (nums: [Int], pre: [Int]?) {
             let l = s.lowercased()
             if let tag = AppFeeds.prereleaseTag(l), let r = l.range(of: tag) {
-                return (nums(String(l[..<r.lowerBound])), nums(String(l[r.lowerBound...])))
+                let rank = ["dev": 0, "nightly": 0, "alpha": 1, "preview": 2, "beta": 2, "rc": 3][tag] ?? 0
+                return (nums(String(l[..<r.lowerBound])), [rank] + nums(String(l[r.upperBound...])))
             }
             return (nums(l), nil)
         }
-        func nums(_ s: String) -> [Int] { s.split(whereSeparator: { !$0.isNumber }).map { Int($0) ?? 0 } }
+        func nums(_ s: String) -> [Int] { s.split(whereSeparator: { !$0.isASCII || !$0.isNumber }).map { Int($0.prefix(15)) ?? 0 } }
         func cmp(_ x: [Int], _ y: [Int]) -> Int {
             for i in 0..<max(x.count, y.count) {
                 let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
@@ -227,7 +228,7 @@ enum Version {
             return 0
         }
         let x = split(a), y = split(b)
-        guard !x.nums.isEmpty else { return false }
+        guard !x.nums.isEmpty, !y.nums.isEmpty else { return false }
         let c = cmp(x.nums, y.nums)
         if c != 0 { return c > 0 }
         switch (x.pre, y.pre) {

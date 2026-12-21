@@ -1,0 +1,44 @@
+name: Bug report / 回報問題
+description: Something doesn't work as expected / 有地方不正常
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! / 感謝回報！
+        Your Stackvane version is at the bottom of Settings (About Stackvane). / Stackvane 的版本在設定最下面的「關於 Stackvane」。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 發生了什麼事？
+      description: What did you expect, and what happened instead? / 你預期會怎樣，實際上發生了什麼？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 重現步驟
+      placeholder: |
+        1. Click the menu bar icon
+        2. Double-click "Docker"
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Which item and source? / 哪個項目、哪個來源？
+      placeholder: Docker (Homebrew App), Claude (Installed Manually)…
+  - type: input
+    id: version
+    attributes:
+      label: Stackvane and macOS version / Stackvane 和 macOS 版本
+      placeholder: Stackvane 2.30.0, macOS 26.2
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Update log / 更新紀錄
+      description: If an update failed, paste the text from "Show Log". Remove anything private first. / 如果更新失敗，請貼上「顯示紀錄」的文字，先刪掉私人資料。
+      render: text

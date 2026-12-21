@@ -651,7 +651,7 @@ struct ItemRow: View {
             Divider()
         }
         if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }
-        if let h = item.homepage, let u = URL(string: h) { Button(L("Open Website")) { NSWorkspace.shared.open(u) } }
+        if let h = item.homepage, Shell.isWebURL(h), let u = URL(string: h) { Button(L("Open Website")) { NSWorkspace.shared.open(u) } }
         Button(L("Copy Name")) {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(item.name, forType: .string)

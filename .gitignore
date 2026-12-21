@@ -1,2 +1,5 @@
+Stackvane.app/
 .build/
-主控.app/
+.DS_Store
+*.zip
+*.dmg

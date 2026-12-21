@@ -9,12 +9,14 @@ import SwiftUI
 enum Actions {
     /// 從網頁下載的 App 有新版：打開它的下載頁面；沒有下載頁面就打開 App，讓它自己的更新程式接手
     static func openDownload(_ it: Item) {
-        if let d = it.downloadPage, let u = URL(string: d) { NSWorkspace.shared.open(u) }
+        if let d = it.downloadPage, Shell.isWebURL(d), let u = URL(string: d) { NSWorkspace.shared.open(u) }
         else if let p = it.path { NSWorkspace.shared.open(URL(fileURLWithPath: p)) }
     }
 
     static func confirmAndUpdate(_ items: [Item], fromPanel: Bool = false) {
-        guard !items.isEmpty else { return }
+        // 換大版本要重新買授權的 App：先問要略過還是繼續
+        let items = Licenses.review(items)
+        guard !items.isEmpty else { if fromPanel { AppDelegate.shared.showPanel() }; return }
         let major = items.filter(\.isMajorUpdate)
         let a = NSAlert()
         a.messageText = items.count == 1 ? L("Update “%@”?", items[0].name) : L("Update these %@ items?", items.count)
@@ -219,11 +221,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func handleURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
         guard let s = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
               let u = URL(string: s), u.scheme == "stackvane" else { return }
+        // 測試用的網址（截圖、換風格、直接更新、填搜尋字）只在 defaults write local.stackvane testHooks -bool true 時有效
+        let test = UserDefaults.standard.bool(forKey: "testHooks")
+        if !test, ["style", "test-failures", "update", "snapshot", "snapshot-icon"].contains(u.host ?? "") { return }
         if u.host == "refresh" { store.refresh(checkUpdates: true, manual: true) }
         if u.host == "open" {
             openWindow()
             // 測試用：stackvane://open?q=brother 直接填入搜尋文字
-            if let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value {
+            if test, let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value {
                 viewState.search = q
             }
         }
@@ -450,6 +455,13 @@ if let i = CommandLine.arguments.firstIndex(of: "--feed") {
         }
         print("\(p)（\(ver)，Team ID \(Signing.teamID(of: p) ?? "—")）→ \(f.0) → \(AppFeeds.latest(f.0, installed: ver) ?? "查不到")")
     }
+    exit(0)
+}
+
+// 測試用：Stackvane --vercmp <新> <舊>…，印出前者是不是比較新
+if let i = CommandLine.arguments.firstIndex(of: "--vercmp") {
+    let a = Array(CommandLine.arguments[(i + 1)...])
+    for j in stride(from: 0, to: a.count - 1, by: 2) { print("\(a[j]) > \(a[j + 1]) : \(Version.newer(a[j], than: a[j + 1]))") }
     exit(0)
 }
 

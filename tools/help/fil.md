@@ -26,7 +26,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 ## Saan nanggagaling ang mga update
 - **Mga package manager**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts at mga extension ng VS Code. Ang mga app mula sa Setapp, Nix at conda ay nakalista lang at ipinauubaya sa sarili nilang mga tool.
 - **Mga app na na-download sa web**: ang sariling update feed ng app (Sparkle o Electron), ang server ng gumawa, mga recipe ng komunidad mula sa OpenUpdater (na-si-sync isang beses sa isang araw), mga patakaran ng Installomator at data ng Homebrew Cask.
-- **Mga app na ikaw ang gumawa** sa folder na 自製小工具: ikinukumpara sa kanilang source folder at sa mga release sa GitHub, Gitee, Codeberg, GitLab at mga katulad na site, saka binubuo muli mula sa source.
+- **Mga app na ikaw ang gumawa** sa folder na itinakda mo sa {{Settings}} › {{Sources}} › {{Self-made apps folder}}: ikinukumpara sa kanilang source folder at sa mga release sa GitHub, Gitee, Codeberg, GitLab at mga katulad na site, saka binubuo muli mula sa source.
 - Nananatiling naka-off ang pinagmulang walang naka-install, at kusang bumubukas kapag may lumitaw.
 
 ## Mga setting

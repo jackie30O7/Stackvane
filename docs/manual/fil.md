@@ -1,0 +1,54 @@
+# Gabay sa Paggamit ng Stackvane
+
+*[All languages · 所有語言](README.md)*
+
+## Pag-install
+
+1. I-download ang `Stackvane.dmg` mula sa [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), buksan ito at i-drag ang **Stackvane** sa shortcut ng Applications.
+2. Hindi notarized ng Apple ang Stackvane (self-signed na certificate), kaya hinaharangan ito ng macOS sa unang beses. Buksan ito nang isang beses, saka sa **System Settings → Privacy & Security** i-click ang **Open Anyway**.
+3. Bubukas ang permission wizard sa gitna ng screen. Sundan ito mula itaas pababa.
+
+Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyong Mac kasama ang pinagmulan, bersyon at gumawa, tumitingin ng mga update at ini-install ang mga ito para sa iyo.
+
+## Ang ilaw sa menu bar
+- **Berde**: updated na ang lahat. **Pula**: may mga update. **Cyan**: nag-a-update. **Butas**: tinitingnan pa, o hindi pa natitingnan.
+- I-click ang ilaw para buksan ang panel.
+
+## Ang panel sa menu bar
+- Ipinapakita ang lahat ng may update. Mag-type lang para maghanap.
+- **↑ ↓** para pumili, **Return** o **double-click** para i-update, **right-click** para sa iba pang aksyon, **⌘F** para pumunta sa search field.
+- **Esc** para alisin ang pagpili; pindutin ulit para isara ang panel.
+- Ang mga update na sinimulan dito ay nagpapakita ng progreso sa panel mismo, nang hindi binubuksan ang pangunahing window.
+
+## Ang pangunahing window
+- Sinasala ng sidebar ayon sa grupo o pinagmulan. Puwedeng i-click ang mga card sa itaas (mga update, malalaking update, at iba pa) para makita ang mga item nila.
+- Ang **⌘F**, **↑ ↓**, **Return**, **double-click** at **right-click** ay gumagana gaya ng sa panel. Inaalis ng **Esc** ang pagpili, tapos ang paghahanap.
+- Nasa **Hindi ma-update** ang mga item na hindi kayang i-update ng Stackvane. Pumili ng isa para makita ang dahilan sa status bar sa ibaba.
+
+## Pag-update
+- Tumatakbo ang mga update sa loob ng Stackvane na may progress bar.
+- Kapag kailangan ng update ang iyong password, hihingin ito ng Stackvane sa sarili nitong window. Hindi kailanman ito sine-save.
+- May mga app na kailangang isara bago i-update. Magtatanong muna ang Stackvane.
+- I-right-click ang isang item at piliin ang **Laktawan ang Bersyon …** para hindi ka na paalalahanan tungkol sa bersyong iyon.
+
+## Saan nanggagaling ang mga update
+- **Mga package manager**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts at mga extension ng VS Code. Ang mga app mula sa Setapp, Nix at conda ay nakalista lang at ipinauubaya sa sarili nilang mga tool.
+- **Mga app na na-download sa web**: ang sariling update feed ng app (Sparkle o Electron), ang server ng gumawa, mga recipe ng komunidad mula sa OpenUpdater (na-si-sync isang beses sa isang araw), mga patakaran ng Installomator at data ng Homebrew Cask.
+- **Mga app na ikaw ang gumawa** sa folder na itinakda mo sa Mga Setting › Mga Source › Folder ng mga app na ikaw ang gumawa: ikinukumpara sa kanilang source folder at sa mga release sa GitHub, Gitee, Codeberg, GitLab at mga katulad na site, saka binubuo muli mula sa source.
+- Nananatiling naka-off ang pinagmulang walang naka-install, at kusang bumubukas kapag may lumitaw.
+
+## Mga setting
+- **Estilo**: siyam hitsura para sa mga window ng Stackvane. Ang **Native** (default) ay sumusunod sa light o dark mode at accent color ng Mac, gaya ng Finder.
+- **Pangkalahatan**: wika, buksan sa pag-log in, at ang permission wizard.
+- **Pagsusuri ng Update**: gaano kadalas titingin, tumingin sa pagbukas, mga notification, awtomatikong pag-install ng maliliit na update ng mga developer tool (naka-off bilang default), mga dependency ng Homebrew, at pag-sync ng mga recipe ng komunidad.
+- **Mga Source**: i-off ang isang pinagmulan para alisin ito sa listahan, sa bilang ng update at sa ilaw.
+- **Kasaysayan ng Update**: ano ang na-update, at kailan.
+
+## Mga pahintulot
+- Bumubukas ang permission wizard sa unang pagbukas ng Stackvane. Sa susunod, buksan ito mula sa **Mga Setting › Pangkalahatan › Mga Pahintulot…**.
+- Pinapayagan ng **App Management** ang Stackvane na palitan ang mga app kapag nag-a-update. Pinapayagan ng **Automation** na isara ang mga app bago i-update. Sinasabi sa iyo ng **Notifications** ang mga bagong update.
+- Binubuksan ng bawat button ang tamang pahina sa System Settings. Kapag naka-on na ang pahintulot, may lalabas na berdeng **Naka-enable**.
+
+## Mga tip
+- Kung naka-sign in ka sa GitHub CLI (`gh`), gagamitin ng Stackvane ang sign-in na iyon sa pagtingin sa GitHub, kaya mas marami itong matitingnan bawat oras.
+- May nakitang problema? Gamitin ang **Mga Setting › Tulong at Suporta › Mag-ulat ng Problema…**.

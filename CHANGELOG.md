@@ -2,6 +2,14 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.30.0
+- The administrator password is asked once per round of updates, including Homebrew installers that ask on their own, and the window lists every app that needs it, with its icon.
+- Paid apps with a new major version (Alfred, Bartender…) get a warning first: Skip This Version (Recommended) or Update Anyway.
+- Installed from the .dmg: Stackvane updates itself from GitHub Releases, only with a download signed exactly like the installed copy.
+- New setting: Self-made apps folder (Settings › Sources), instead of a fixed folder.
+- Safer: web addresses from recipes must be http/https, test-only links are off by default, odd release tags can no longer freeze update checks.
+- Fixes: 1.0-rc now ranks above 1.0-beta, apps with an unknown version no longer show a false update, Homebrew clean-up no longer overlaps the next check.
+
 ## 2.29.0
 - Two more styles: Matcha Latte (cream and matcha green) and Sunset Drive (80s retro synthwave).
 
@@ -82,6 +90,14 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.30.0
+- 一輪更新只問一次管理員密碼（包含 Homebrew 安裝程式自己要的），密碼視窗會列出需要密碼的 App 和它們的圖示。
+- 要付費升級的大版本（Alfred、Bartender 等）更新前會先警示：「略過這個版本（建議）」或「繼續更新」。
+- 從 .dmg 安裝的 Stackvane 會從 GitHub Releases 更新自己，而且只安裝簽章跟已安裝那份一模一樣的下載檔。
+- 新設定：自製 App 資料夾（設定 › 來源），不再寫死資料夾位置。
+- 更安全：食譜裡的網址只接受 http/https、測試用的網址預設關閉、奇怪的版本標籤不會再讓檢查更新卡住。
+- 修正：1.0-rc 會被判斷為比 1.0-beta 新、版本不明的 App 不會誤報有更新、Homebrew 收尾不會跟下一次檢查同時跑。
 
 ## 2.29.0
 - 再加兩種介面風格：抹茶拿鐵（奶油白配抹茶綠）、夕陽公路（80 年代復古合成波）。

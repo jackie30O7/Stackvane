@@ -112,6 +112,7 @@ struct Item: Identifiable, Hashable {
     var homepage: String? = nil
     var detail: String = ""
     var isDependency = false        // 被其他套件拉進來的相依套件
+    var mayAskPassword = false      // 更新時可能要管理員密碼（安裝程式 pkg、系統服務等）
     var managedBy: String? = nil    // 由別的工具管理時的說明（例如 Homebrew 管 pip 的套件）
     var update: Command? = nil      // 用哪個指令更新；nil 表示 Stackvane 不負責更新
     var repo: CodeRepo? = nil       // 自製 App：程式碼託管平台上的專案（GitHub、Gitee、Codeberg、GitLab…）

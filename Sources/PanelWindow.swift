@@ -77,6 +77,8 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     func show() {
+        if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
+        if let m = keyMonitor { NSEvent.removeMonitor(m); keyMonitor = nil }
         reposition()
         panel.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -115,6 +117,10 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     func close() {
+        defer {
+            if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
+            if let m = keyMonitor { NSEvent.removeMonitor(m); keyMonitor = nil }
+        }
         guard panel.isVisible else { return }
         lastClosed = Date()
         panel.orderOut(nil)

@@ -26,7 +26,7 @@ Stackvane은 메뉴 막대에 상주하며, Mac에 있는 모든 앱과 패키�
 ## 업데이트 출처
 - **패키지 관리자**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust(rustup), RubyGems, mise, MacPorts, VS Code 확장 프로그램. Setapp, Nix, conda 항목은 목록에만 표시하고 각자의 도구에 맡깁니다.
 - **웹에서 다운로드한 앱**: 앱 자체의 업데이트 피드(Sparkle 또는 Electron), 개발사 서버, OpenUpdater 커뮤니티 레시피(하루 한 번 동기화), Installomator 규칙, Homebrew Cask 데이터.
-- **직접 만든 앱**('自製小工具' 폴더): 로컬 소스 폴더와 GitHub, Gitee, Codeberg, GitLab 등의 릴리스를 확인한 뒤 소스에서 다시 빌드합니다.
+- **직접 만든 앱**(설정 › 소스 › 직접 만든 앱 폴더에서 정한 폴더): 로컬 소스 폴더와 GitHub, Gitee, Codeberg, GitLab 등의 릴리스를 확인한 뒤 소스에서 다시 빌드합니다.
 - 설치된 항목이 없는 출처는 꺼져 있다가 항목이 생기면 자동으로 켜집니다.
 
 ## 설정

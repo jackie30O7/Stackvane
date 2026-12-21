@@ -296,5 +296,22 @@
  "Parthenon": "帕特农",
  "Follows your Mac's light or dark appearance and accent color, like Finder.": "与访达一样，颜色跟随 Mac 的浅色或深色模式和强调色。",
  "Matcha Latte": "抹茶拿铁",
- "Sunset Drive": "夕阳公路"
+ "Sunset Drive": "夕阳公路",
+ "Self-made apps folder": "自制 App 文件夹",
+ "Not set": "未设置",
+ "Choose…": "选择…",
+ "Choose": "选择",
+ "Pick the folder that holds your own apps and their source folders.": "选择存放你自制 App 及其源代码文件夹的位置。",
+ "This update needs your login password to install:": "这个更新需要你的登录密码才能安装：",
+ "These updates need your login password to install:": "这些更新需要你的登录密码才能安装：",
+ "You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.": "这一轮更新只会问一次。密码只会交给 macOS（sudo），不会保存，更新结束就忘掉。",
+ "This update needs your login password to install. It is passed only to macOS (sudo) and is not saved.": "这个更新需要你的登录密码才能安装。密码只会交给 macOS（sudo），不会保存。",
+ "The password was incorrect. Try again.": "密码不正确，请再试一次。",
+ "“%@” may need a new license": "“%@”可能需要重新购买授权",
+ "%@ updates may need a new license": "有 %@ 个更新可能需要重新购买授权",
+ "These are new major versions of paid apps. A license for the version you have usually doesn't cover them, and after updating the app may ask you to buy an upgrade.": "这些是付费软件的新大版本。你现有版本的授权通常不包含它们，更新后 App 可能会要求你购买升级。",
+ "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "略过会把这一版隐藏，直到出了更新的版本；之后可以在设置里取消。",
+ "Skip This Version (Recommended)": "略过这个版本（推荐）",
+ "Skip These Versions (Recommended)": "略过这些版本（推荐）",
+ "Update Anyway": "继续更新"
 }

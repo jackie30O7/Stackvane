@@ -296,5 +296,22 @@
  "Parthenon": "Partenon",
  "Follows your Mac's light or dark appearance and accent color, like Finder.": "Segue a aparência clara ou escura e a cor de destaque do Mac, como o Finder.",
  "Matcha Latte": "Matcha Latte",
- "Sunset Drive": "Sunset Drive"
+ "Sunset Drive": "Sunset Drive",
+ "Self-made apps folder": "Pasta de apps próprios",
+ "Not set": "Não definida",
+ "Choose…": "Escolher…",
+ "Choose": "Escolher",
+ "Pick the folder that holds your own apps and their source folders.": "Escolha a pasta com seus apps e as pastas de código.",
+ "This update needs your login password to install:": "Esta atualização precisa da sua senha de login:",
+ "These updates need your login password to install:": "Estas atualizações precisam da sua senha de login:",
+ "You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.": "Ela é pedida só uma vez nesta rodada. Vai apenas para o macOS (sudo), não é salva e é esquecida ao terminar.",
+ "This update needs your login password to install. It is passed only to macOS (sudo) and is not saved.": "Esta atualização precisa da sua senha de login. Ela vai apenas para o macOS (sudo) e não é salva.",
+ "The password was incorrect. Try again.": "Senha incorreta. Tente novamente.",
+ "“%@” may need a new license": "“%@” pode precisar de uma licença nova",
+ "%@ updates may need a new license": "%@ atualizações podem precisar de uma licença nova",
+ "These are new major versions of paid apps. A license for the version you have usually doesn't cover them, and after updating the app may ask you to buy an upgrade.": "São novas versões principais de apps pagos. Sua licença atual geralmente não as cobre e, depois de atualizar, o app pode pedir que você compre um upgrade.",
+ "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Pular oculta esta versão até sair uma mais nova. Dá para desfazer nos Ajustes.",
+ "Skip This Version (Recommended)": "Pular esta versão (recomendado)",
+ "Skip These Versions (Recommended)": "Pular estas versões (recomendado)",
+ "Update Anyway": "Atualizar mesmo assim"
 }

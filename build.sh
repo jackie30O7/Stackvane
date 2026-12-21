@@ -2,18 +2,26 @@
 # 編譯「Stackvane」.app（Apple 晶片 + Intel 通用版）
 #
 #   bash build.sh            → 在專案資料夾產生 Stackvane.app
-#   bash build.sh --install  → 編好後放到 /Applications/自製小工具/Stackvane.app 並重新啟動
+#   bash build.sh --release  → 另外做出 Stackvane.zip（給 App 內的更新用）和 Stackvane.dmg（給大家下載安裝）
+#   bash build.sh --install  → 編好後安裝並重新啟動（已安裝過就裝回原位置，否則 /Applications；STACKVANE_INSTALL_DIR 可指定）
 #
 # 需要 Xcode 命令列工具（xcode-select --install）。
 set -e
 cd "$(dirname "$0")"
+# 先檢查需要的工具（macOS 版本、Command Line Tools、Swift），缺少時會引導安裝
+source tools/preflight.sh
+preflight_build
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.29.0"
+VERSION="2.30.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
-INSTALL_DIR="/Applications/自製小工具"
+# 已經裝過就裝回原來的位置（不算專案資料夾裡剛編好的那份）
+HERE="$(cd "$(dirname "$0")" && pwd)"
+FOUND="$(mdfind "kMDItemCFBundleIdentifier == 'local.stackvane'" 2>/dev/null | grep -v "^$HERE/" | grep "/Stackvane.app$" | head -1)"
+INSTALL_DIR="${STACKVANE_INSTALL_DIR:-${FOUND:+$(dirname "$FOUND")}}"
+INSTALL_DIR="${INSTALL_DIR:-/Applications}"
 
 rm -rf "$APP" "$BUILD_DIR"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$BUILD_DIR"
@@ -58,7 +66,7 @@ ${LOCALIZATIONS}    </array>
     <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
     <key>LSUIElement</key><true/>
     <key>NSAppleEventsUsageDescription</key><string>Stackvane quits apps such as Alfred or Docker before Homebrew updates them, so they can be replaced safely.</string>
-    <key>NSHumanReadableCopyright</key><string>自製小工具</string>
+    <key>NSHumanReadableCopyright</key><string>© 2026 Stackvane contributors. MIT License.</string>
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
@@ -71,7 +79,7 @@ ${LOCALIZATIONS}    </array>
 EOF
 
 # 用鑰匙圈裡的「Local Code Signing」簽章，每次編譯身分都一樣；沒有的話改用臨時簽章
-SIGN_IDENTITY="${ZHUKONG_SIGN_IDENTITY:-Local Code Signing}"
+SIGN_IDENTITY="${STACKVANE_SIGN_IDENTITY:-${ZHUKONG_SIGN_IDENTITY:-Local Code Signing}}"
 if security find-certificate -c "$SIGN_IDENTITY" >/dev/null 2>&1; then
     echo "用「$SIGN_IDENTITY」簽章…"
     codesign --force --deep -s "$SIGN_IDENTITY" "$APP"
@@ -89,4 +97,20 @@ if [ "$1" = "--install" ]; then
     /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$INSTALL_DIR/$APP"
     open "$INSTALL_DIR/$APP"
     echo "已安裝並啟動：$INSTALL_DIR/$APP"
+fi
+
+if [ "$1" = "--release" ]; then
+    # zip：Stackvane 從 GitHub 更新自己時下載的檔案（不含 ._ 檔和延伸屬性）
+    rm -f Stackvane.zip
+    ditto -c -k --norsrc --noextattr --noqtn --keepParent "$APP" Stackvane.zip
+    echo "發佈用：Stackvane.zip"
+    # 磁碟映像檔：App 加上「應用程式」的捷徑，拖一下就裝好（做法同 Hopsheet）
+    rm -f Stackvane.dmg
+    STAGE=$(mktemp -d)
+    ditto --norsrc --noextattr --noqtn "$APP" "$STAGE/$APP"
+    ln -s /Applications "$STAGE/Applications"
+    hdiutil create -quiet -volname "Stackvane $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov Stackvane.dmg
+    rm -rf "$STAGE"
+    codesign --force --sign "$SIGN_IDENTITY" Stackvane.dmg 2>/dev/null || true
+    echo "發佈用：Stackvane.dmg"
 fi

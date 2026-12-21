@@ -1,0 +1,102 @@
+{
+ "en": [
+  "Stackvane User Guide",
+  "Install",
+  "1. Download `Stackvane.dmg` from [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), open it and drag **Stackvane** onto the Applications shortcut.\n2. Stackvane is not notarized by Apple (it is signed with a self-signed certificate), so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.\n3. The permission wizard opens in the middle of the screen. Work through it from top to bottom."
+ ],
+ "zh-Hant": [
+  "Stackvane 使用手冊",
+  "安裝",
+  "1. 從 [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) 下載 `Stackvane.dmg`，打開後把 **Stackvane** 拖到「應用程式」捷徑上。\n2. Stackvane 沒有經過 Apple 公證（用自簽憑證簽章），所以第一次打開時 macOS 會擋下來。先打開一次，再到 **系統設定 → 隱私權與安全性** 按 **強制打開**。\n3. 螢幕中央會出現權限精靈，從上到下依序完成。"
+ ],
+ "zh-Hans": [
+  "Stackvane 使用手册",
+  "安装",
+  "1. 从 [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) 下载 `Stackvane.dmg`，打开后把 **Stackvane** 拖到“应用程序”快捷方式上。\n2. Stackvane 没有经过 Apple 公证（使用自签名证书签名），所以第一次打开时 macOS 会拦截。先打开一次，再到 **系统设置 → 隐私与安全性** 点按 **仍要打开**。\n3. 屏幕中央会出现权限向导，从上到下依次完成。"
+ ],
+ "ja": [
+  "Stackvane 使い方ガイド",
+  "インストール",
+  "1. [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) から `Stackvane.dmg` をダウンロードして開き、**Stackvane** を「アプリケーション」のショートカットにドラッグします。\n2. Stackvane は Apple の公証を受けていない（自己署名証明書で署名）ため、最初は macOS にブロックされます。一度開いてから **システム設定 → プライバシーとセキュリティ** で **このまま開く** をクリックします。\n3. 画面中央に権限ウィザードが開くので、上から順に進めてください。"
+ ],
+ "ko": [
+  "Stackvane 사용 설명서",
+  "설치",
+  "1. [Releases](https://github.com/jackie30O7/Stackvane/releases/latest)에서 `Stackvane.dmg`를 내려받아 열고, **Stackvane**을 응용 프로그램 바로가기로 드래그합니다.\n2. Stackvane은 Apple 공증을 받지 않아(자체 서명 인증서로 서명) 처음 열 때 macOS가 막습니다. 한 번 연 다음 **시스템 설정 → 개인정보 보호 및 보안**에서 **그래도 열기**를 클릭하세요.\n3. 화면 가운데에 권한 마법사가 열리면 위에서부터 차례로 진행하세요."
+ ],
+ "de": [
+  "Stackvane-Bedienungsanleitung",
+  "Installation",
+  "1. Lade `Stackvane.dmg` unter [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) herunter, öffne es und ziehe **Stackvane** auf die Verknüpfung „Programme“.\n2. Stackvane ist nicht von Apple notariell beglaubigt (selbst signiert), daher blockiert macOS es beim ersten Mal. Öffne es einmal und klicke dann unter **Systemeinstellungen → Datenschutz & Sicherheit** auf **Trotzdem öffnen**.\n3. In der Bildschirmmitte öffnet sich der Berechtigungsassistent. Arbeite ihn von oben nach unten durch."
+ ],
+ "fr": [
+  "Guide d’utilisation de Stackvane",
+  "Installation",
+  "1. Téléchargez `Stackvane.dmg` depuis les [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), ouvrez-le et glissez **Stackvane** sur le raccourci Applications.\n2. Stackvane n’est pas notarié par Apple (certificat auto-signé) : macOS le bloque la première fois. Ouvrez-le une fois, puis dans **Réglages Système → Confidentialité et sécurité**, cliquez sur **Ouvrir quand même**.\n3. L’assistant d’autorisations s’ouvre au centre de l’écran. Suivez-le de haut en bas."
+ ],
+ "es": [
+  "Guía de uso de Stackvane",
+  "Instalación",
+  "1. Descarga `Stackvane.dmg` desde [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), ábrelo y arrastra **Stackvane** al acceso directo de Aplicaciones.\n2. Stackvane no está notarizado por Apple (usa un certificado autofirmado), así que macOS lo bloquea la primera vez. Ábrelo una vez y luego, en **Ajustes del Sistema → Privacidad y seguridad**, haz clic en **Abrir igualmente**.\n3. El asistente de permisos se abre en el centro de la pantalla. Complétalo de arriba abajo."
+ ],
+ "it": [
+  "Guida all’uso di Stackvane",
+  "Installazione",
+  "1. Scarica `Stackvane.dmg` dalle [Release](https://github.com/jackie30O7/Stackvane/releases/latest), aprilo e trascina **Stackvane** sul collegamento Applicazioni.\n2. Stackvane non è autenticato da Apple (certificato autofirmato), quindi macOS lo blocca la prima volta. Aprilo una volta, poi in **Impostazioni di Sistema → Privacy e sicurezza** fai clic su **Apri comunque**.\n3. Al centro dello schermo si apre l’assistente dei permessi. Seguilo dall’alto verso il basso."
+ ],
+ "pt": [
+  "Guia de uso do Stackvane",
+  "Instalação",
+  "1. Baixe `Stackvane.dmg` em [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), abra e arraste **Stackvane** para o atalho Aplicativos.\n2. O Stackvane não é autenticado pela Apple (usa um certificado autoassinado), então o macOS o bloqueia na primeira vez. Abra-o uma vez e depois, em **Ajustes do Sistema → Privacidade e Segurança**, clique em **Abrir Mesmo Assim**.\n3. O assistente de permissões abre no centro da tela. Siga de cima para baixo."
+ ],
+ "ru": [
+  "Руководство Stackvane",
+  "Установка",
+  "1. Скачайте `Stackvane.dmg` на странице [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), откройте его и перетащите **Stackvane** на ярлык «Программы».\n2. Stackvane не нотариально заверен Apple (подписан самоподписанным сертификатом), поэтому macOS блокирует его при первом запуске. Откройте его один раз, затем в **Системных настройках → Конфиденциальность и безопасность** нажмите **Всё равно открыть**.\n3. В центре экрана откроется мастер разрешений. Пройдите его сверху вниз."
+ ],
+ "tr": [
+  "Stackvane Kullanım Kılavuzu",
+  "Kurulum",
+  "1. `Stackvane.dmg` dosyasını [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) sayfasından indirip açın ve **Stackvane**’i Uygulamalar kısayoluna sürükleyin.\n2. Stackvane Apple tarafından onaylanmadığı için (kendinden imzalı sertifika) macOS ilk açılışta engeller. Bir kez açın, ardından **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünde **Yine de Aç**’a tıklayın.\n3. Ekranın ortasında izin sihirbazı açılır. Yukarıdan aşağıya tamamlayın."
+ ],
+ "ar": [
+  "دليل استخدام Stackvane",
+  "التثبيت",
+  "1. نزّل ‏`Stackvane.dmg` من [Releases](https://github.com/jackie30O7/Stackvane/releases/latest)، وافتحه واسحب **Stackvane** إلى اختصار التطبيقات.\n2. ‏Stackvane غير موثّق من Apple (موقّع بشهادة ذاتية)، لذلك يحظره macOS في المرة الأولى. افتحه مرة، ثم من **إعدادات النظام ← الخصوصية والأمن** انقر **فتح على أي حال**.\n3. يظهر معالج الأذونات في وسط الشاشة. أكمله من الأعلى إلى الأسفل."
+ ],
+ "he": [
+  "מדריך למשתמש של Stackvane",
+  "התקנה",
+  "1. הורד את ‏`Stackvane.dmg` מ-[Releases](https://github.com/jackie30O7/Stackvane/releases/latest), פתח אותו וגרור את **Stackvane** אל קיצור הדרך ליישומים.\n2. ‏Stackvane לא עבר אישור נוטריוני של Apple (חתום בתעודה עצמית), ולכן macOS חוסם אותו בפעם הראשונה. פתח אותו פעם אחת, ואז ב-**הגדרות המערכת ← פרטיות ואבטחה** לחץ **לפתוח בכל זאת**.\n3. אשף ההרשאות ייפתח במרכז המסך. עבור עליו מלמעלה למטה."
+ ],
+ "fa": [
+  "راهنمای استفاده از Stackvane",
+  "نصب",
+  "1. فایل ‏`Stackvane.dmg` را از [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) بارگیری کنید، بازش کنید و **Stackvane** را روی میان‌بر Applications بکشید.\n2. ‏Stackvane توسط Apple تأیید نشده (با گواهی خودامضا امضا شده)، پس macOS بار اول جلویش را می‌گیرد. یک بار بازش کنید، سپس در **تنظیمات سیستم ← حریم خصوصی و امنیت** روی **به‌هرحال باز کن** بزنید.\n3. جادوگر مجوزها در وسط صفحه باز می‌شود. از بالا به پایین کاملش کنید."
+ ],
+ "hi": [
+  "Stackvane उपयोगकर्ता गाइड",
+  "इंस्टॉल करना",
+  "1. [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) से `Stackvane.dmg` डाउनलोड करें, खोलें और **Stackvane** को Applications शॉर्टकट पर खींचें।\n2. Stackvane Apple से नोटराइज़ नहीं है (सेल्फ़-साइन्ड सर्टिफ़िकेट), इसलिए macOS पहली बार इसे रोकता है। इसे एक बार खोलें, फिर **System Settings → Privacy & Security** में **Open Anyway** पर क्लिक करें।\n3. स्क्रीन के बीच में अनुमति विज़र्ड खुलेगा। इसे ऊपर से नीचे पूरा करें।"
+ ],
+ "th": [
+  "คู่มือการใช้ Stackvane",
+  "การติดตั้ง",
+  "1. ดาวน์โหลด `Stackvane.dmg` จาก [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) เปิดไฟล์แล้วลาก **Stackvane** ไปที่ทางลัด Applications\n2. Stackvane ไม่ได้ผ่านการรับรองจาก Apple (เซ็นด้วยใบรับรองที่สร้างเอง) macOS จึงบล็อกในครั้งแรก ให้เปิดหนึ่งครั้ง แล้วไปที่ **การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย** คลิก **เปิดต่อไป**\n3. ตัวช่วยตั้งค่าสิทธิ์จะเปิดกลางจอ ทำตามจากบนลงล่าง"
+ ],
+ "vi": [
+  "Hướng dẫn sử dụng Stackvane",
+  "Cài đặt",
+  "1. Tải `Stackvane.dmg` từ [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), mở ra và kéo **Stackvane** vào lối tắt Applications.\n2. Stackvane chưa được Apple công chứng (ký bằng chứng chỉ tự ký), nên macOS chặn ở lần mở đầu. Mở một lần, rồi vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật** và bấm **Vẫn mở**.\n3. Trình hướng dẫn quyền mở ở giữa màn hình. Làm lần lượt từ trên xuống."
+ ],
+ "id": [
+  "Panduan Pengguna Stackvane",
+  "Instalasi",
+  "1. Unduh `Stackvane.dmg` dari [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), buka, lalu seret **Stackvane** ke pintasan Applications.\n2. Stackvane tidak dinotarisasi Apple (ditandatangani dengan sertifikat sendiri), jadi macOS memblokirnya pertama kali. Buka sekali, lalu di **Pengaturan Sistem → Privasi & Keamanan** klik **Tetap Buka**.\n3. Wizard izin terbuka di tengah layar. Selesaikan dari atas ke bawah."
+ ],
+ "fil": [
+  "Gabay sa Paggamit ng Stackvane",
+  "Pag-install",
+  "1. I-download ang `Stackvane.dmg` mula sa [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), buksan ito at i-drag ang **Stackvane** sa shortcut ng Applications.\n2. Hindi notarized ng Apple ang Stackvane (self-signed na certificate), kaya hinaharangan ito ng macOS sa unang beses. Buksan ito nang isang beses, saka sa **System Settings → Privacy & Security** i-click ang **Open Anyway**.\n3. Bubukas ang permission wizard sa gitna ng screen. Sundan ito mula itaas pababa."
+ ]
+}

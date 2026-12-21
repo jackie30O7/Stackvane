@@ -26,7 +26,7 @@ O Stackvane fica na barra de menus. Ele lista todos os apps e pacotes do seu Mac
 ## De onde vêm as atualizações
 - **Gerenciadores de pacotes**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts e extensões do VS Code. Apps do Setapp, Nix e conda são apenas listados e ficam com as próprias ferramentas.
 - **Apps baixados da web**: o canal de atualização do próprio app (Sparkle ou Electron), o servidor do fabricante, receitas da comunidade do OpenUpdater (sincronizadas uma vez por dia), regras do Installomator e dados do Homebrew Cask.
-- **Apps feitos por você** na pasta 自製小工具: comparados com a pasta do código-fonte e com as versões publicadas no GitHub, Gitee, Codeberg, GitLab e sites parecidos, e recompilados a partir do código.
+- **Apps feitos por você** na pasta escolhida em Ajustes › Origens › Pasta de apps próprios: comparados com a pasta do código-fonte e com as versões publicadas no GitHub, Gitee, Codeberg, GitLab e sites parecidos, e recompilados a partir do código.
 - Uma origem sem nada instalado fica desligada e liga sozinha quando algo aparece.
 
 ## Ajustes

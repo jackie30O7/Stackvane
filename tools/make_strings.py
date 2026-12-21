@@ -54,5 +54,25 @@ for lang in langs:
     with open(os.path.join(root, "Resources", lang + ".lproj", "Help.md"), "w", encoding="utf-8") as f:
         f.write(text)
 
+# 完整使用手冊（給 GitHub）：docs/manual/<語言>.md = 「安裝」段落 + App 裡同一份使用說明
+man = json.load(open(os.path.join(root, "tools", "manual", "install.json"), encoding="utf-8"))
+mdir = os.path.join(root, "docs", "manual")
+os.makedirs(mdir, exist_ok=True)
+index = ["# Stackvane User Guide · 使用手冊", "",
+         "The same guide that opens from Settings › Stackvane Help…, plus how to install, in every language Stackvane supports.", "",
+         "和「設定 › 使用說明…」相同的內容，再加上安裝方法，提供 Stackvane 支援的所有語言。", ""]
+order = ["en", "zh-Hant"] + sorted(l for l in langs if l not in ("en", "zh-Hant"))
+for lang in order:
+    if lang not in man:
+        ok = False; print(f"{lang}: 缺手冊的安裝段落 tools/manual/install.json"); continue
+    title, inst_h, inst = man[lang]
+    help_text = open(os.path.join(root, "Resources", lang + ".lproj", "Help.md"), encoding="utf-8").read()
+    body = help_text.split("\n", 1)[1] if help_text.startswith("# ") else help_text
+    with open(os.path.join(mdir, lang + ".md"), "w", encoding="utf-8") as f:
+        f.write(f"# {title}\n\n*[All languages · 所有語言](README.md)*\n\n## {inst_h}\n\n{inst}\n" + body)
+    index.append(f"- [{title}]({lang}.md) — `{lang}`")
+with open(os.path.join(mdir, "README.md"), "w", encoding="utf-8") as f:
+    f.write("\n".join(index) + "\n")
+
 print("OK" if ok else "有問題，請看上面")
 sys.exit(0 if ok else 1)

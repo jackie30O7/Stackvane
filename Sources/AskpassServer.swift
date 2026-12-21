@@ -1,0 +1,102 @@
+import Foundation
+import Darwin
+
+/// 讓一輪更新只問一次密碼。
+///
+/// Homebrew 安裝某些 App（例如用 pkg 安裝程式的）時，會自己叫 sudo，sudo 再透過 SUDO_ASKPASS 執行
+/// 「Stackvane --askpass」。那個小程式不是 Stackvane 本體，看不到本體記住的密碼，所以原本每次都要再問。
+/// 現在它會先透過只有你自己能用的本機 socket（權限 0600、檢查對方的使用者 ID、每一輪換一個隨機代碼）
+/// 問 Stackvane 本體：本體已經有這一輪的密碼就直接給；還沒有就由本體跳出唯一的一個密碼視窗。
+/// 密碼只在記憶體裡傳遞，不寫進任何檔案；這一輪結束 socket 就關掉。
+final class AskpassServer: @unchecked Sendable {
+    static let shared = AskpassServer()
+    private var fd: Int32 = -1
+    private(set) var token = ""
+    static var path: String { Updater.folder.appendingPathComponent("askpass.sock").path }
+
+    /// answer(sudo 的 pid) 在背景執行緒呼叫，回傳密碼；nil = 使用者取消
+    func start(answer: @escaping @Sendable (Int32) -> String?) {
+        stop()
+        let path = Self.path
+        unlink(path)
+        let s = socket(AF_UNIX, SOCK_STREAM, 0)
+        guard s >= 0, var addr = Self.address(path) else { if s >= 0 { close(s) }; return }
+        let bound = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(s, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) }
+        }
+        guard bound == 0 else { close(s); return }
+        chmod(path, 0o600)
+        guard listen(s, 4) == 0 else { close(s); unlink(path); return }
+        fd = s
+        let tok = UUID().uuidString
+        token = tok
+        Thread.detachNewThread {
+            while true {
+                let c = accept(s, nil, nil)
+                if c < 0 { break }   // socket 關掉了：這一輪結束
+                var uid: uid_t = 0, gid: gid_t = 0
+                guard getpeereid(c, &uid, &gid) == 0, uid == getuid() else { close(c); continue }
+                let line = Self.readLine(c)
+                let parts = line.split(separator: " ")
+                var reply = ""
+                if parts.count == 2, String(parts[0]) == tok, let ppid = Int32(parts[1]) { reply = answer(ppid) ?? "" }
+                if !reply.isEmpty { Self.writeAll(c, reply + "\n") }
+                close(c)
+            }
+        }
+    }
+
+    func stop() {
+        if fd >= 0 { close(fd); fd = -1 }
+        unlink(Self.path)
+        token = ""
+    }
+
+    /// --askpass 那一邊：向本體要密碼。回傳 nil = 連不到本體（改用自己的視窗）；"" = 使用者取消
+    static func request(token: String) -> String? {
+        let s = socket(AF_UNIX, SOCK_STREAM, 0)
+        guard s >= 0, var addr = address(path) else { return nil }
+        defer { close(s) }
+        let ok = withUnsafePointer(to: &addr) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(s, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) }
+        }
+        guard ok == 0 else { return nil }
+        writeAll(s, "\(token) \(getppid())\n")
+        var data = Data()
+        var buf = [UInt8](repeating: 0, count: 512)
+        while true {
+            let n = read(s, &buf, buf.count)
+            if n <= 0 { break }
+            data.append(contentsOf: buf[0..<n])
+        }
+        return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .newlines)
+    }
+
+    private static func address(_ path: String) -> sockaddr_un? {
+        var addr = sockaddr_un()
+        addr.sun_family = sa_family_t(AF_UNIX)
+        let bytes = Array(path.utf8)
+        guard bytes.count < MemoryLayout.size(ofValue: addr.sun_path) else { return nil }
+        withUnsafeMutableBytes(of: &addr.sun_path) { b in
+            for (i, x) in bytes.enumerated() { b[i] = x }
+            b[bytes.count] = 0
+        }
+        return addr
+    }
+
+    private static func readLine(_ c: Int32) -> String {
+        var buf = [UInt8](repeating: 0, count: 256)
+        let n = read(c, &buf, 255)
+        return n > 0 ? String(decoding: buf[0..<n], as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines) : ""
+    }
+
+    private static func writeAll(_ c: Int32, _ s: String) {
+        let b = Array(s.utf8)
+        var off = 0
+        while off < b.count {
+            let n = b[off...].withUnsafeBufferPointer { write(c, $0.baseAddress, $0.count) }
+            if n <= 0 { break }
+            off += n
+        }
+    }
+}

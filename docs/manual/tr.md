@@ -1,0 +1,54 @@
+# Stackvane Kullanım Kılavuzu
+
+*[All languages · 所有語言](README.md)*
+
+## Kurulum
+
+1. `Stackvane.dmg` dosyasını [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) sayfasından indirip açın ve **Stackvane**’i Uygulamalar kısayoluna sürükleyin.
+2. Stackvane Apple tarafından onaylanmadığı için (kendinden imzalı sertifika) macOS ilk açılışta engeller. Bir kez açın, ardından **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünde **Yine de Aç**’a tıklayın.
+3. Ekranın ortasında izin sihirbazı açılır. Yukarıdan aşağıya tamamlayın.
+
+Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketleri kaynağı, sürümü ve sağlayıcısıyla listeler, güncellemeleri denetler ve sizin için yükler.
+
+## Menü çubuğu ışığı
+- **Yeşil**: her şey güncel. **Kırmızı**: güncelleme var. **Camgöbeği**: güncelleniyor. **İçi boş**: denetleniyor ya da henüz denetlenmedi.
+- Paneli açmak için ışığa tıklayın.
+
+## Menü çubuğu paneli
+- Güncellemesi olan her şeyi listeler. Aramak için yazmaya başlayın.
+- **↑ ↓** öğe seçer, **Return** ya da **çift tıklama** günceller, **sağ tıklama** diğer işlemleri gösterir, **⌘F** arama alanına gider.
+- **Esc** seçimi kaldırır; yeniden basınca panel kapanır.
+- Buradan başlatılan güncellemeler ilerlemeyi ana pencereyi açmadan panelde gösterir.
+
+## Ana pencere
+- Kenar çubuğu gruba ya da kaynağa göre süzer. Üstteki kartlar (güncellemeler, büyük güncellemeler vb.) tıklanınca öğelerini gösterir.
+- **⌘F**, **↑ ↓**, **Return**, **çift tıklama** ve **sağ tıklama** paneldeki gibi çalışır. **Esc** önce seçimi, sonra aramayı temizler.
+- **Güncellenemez**, Stackvane’in güncelleyemediği öğeleri listeler. Birini seçince nedeni alttaki durum çubuğunda görünür.
+
+## Güncelleme
+- Güncellemeler Stackvane içinde ilerleme çubuğuyla çalışır.
+- Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola asla kaydedilmez.
+- Bazı uygulamaların güncellenmeden önce kapatılması gerekir. Stackvane önce size sorar.
+- Bir öğeye sağ tıklayıp **… Sürümünü Atla** seçeneğini seçerseniz o sürüm için artık hatırlatma almazsınız.
+
+## Güncellemeler nereden gelir
+- **Paket yöneticileri**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ve VS Code uzantıları. Setapp, Nix ve conda uygulamaları yalnızca listelenir ve kendi araçlarına bırakılır.
+- **Web’den indirilen uygulamalar**: uygulamanın kendi güncelleme kaynağı (Sparkle veya Electron), geliştiricinin sunucusu, OpenUpdater topluluk tarifleri (günde bir kez eşzamanlanır), Installomator kuralları ve Homebrew Cask verileri.
+- **Kendi yaptığınız uygulamalar** (Ayarlar › Kaynaklar › Kendi uygulamalarınızın klasörü bölümünde seçtiğiniz klasörde): kaynak klasörleri ve GitHub, Gitee, Codeberg, GitLab gibi sitelerdeki sürümleriyle karşılaştırılır, ardından kaynaktan yeniden derlenir.
+- Hiçbir şey kurulu olmayan bir kaynak kapalı kalır, bir şey belirince kendiliğinden açılır.
+
+## Ayarlar
+- **Stil**: Stackvane pencereleri için dokuz görünüm. Varsayılan **Yerel**, Finder gibi Mac’in açık veya koyu modunu ve vurgu rengini izler.
+- **Genel**: dil, oturum açılınca başlatma ve izin sihirbazı.
+- **Güncelleme Denetimi**: ne sıklıkla denetleneceği, açılışta denetleme, bildirimler, geliştirici araçlarının küçük güncellemelerini otomatik yükleme (varsayılan olarak kapalı), Homebrew bağımlılıkları ve topluluk tariflerinin eşzamanlanması.
+- **Kaynaklar**: bir kaynağı kapatarak listeden, güncelleme sayısından ve ışıktan çıkarın.
+- **Güncelleme Geçmişi**: neyin ne zaman güncellendiği.
+
+## İzinler
+- İzin sihirbazı Stackvane’i ilk açtığınızda açılır. Daha sonra **Ayarlar › Genel › İzinler…** ile açabilirsiniz.
+- **Uygulama Yönetimi**, Stackvane’in güncellerken uygulamaları değiştirmesini sağlar. **Otomasyon**, güncellemeden önce uygulamaları kapatmasını sağlar. **Bildirimler** yeni güncellemeleri bildirir.
+- Her düğme Sistem Ayarları’nda doğru sayfayı açar. İzin açıldığında yeşil **Etkin** görünür.
+
+## İpuçları
+- GitHub CLI’ye (`gh`) giriş yaptıysanız Stackvane, GitHub denetimlerinde bu girişi kullanır; saatte çok daha fazla denetim yapılabilir.
+- Bir sorun mu buldunuz? **Ayarlar › Yardım ve Destek › Sorun Bildir…** kullanın.

@@ -26,7 +26,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## Güncellemeler nereden gelir
 - **Paket yöneticileri**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ve VS Code uzantıları. Setapp, Nix ve conda uygulamaları yalnızca listelenir ve kendi araçlarına bırakılır.
 - **Web’den indirilen uygulamalar**: uygulamanın kendi güncelleme kaynağı (Sparkle veya Electron), geliştiricinin sunucusu, OpenUpdater topluluk tarifleri (günde bir kez eşzamanlanır), Installomator kuralları ve Homebrew Cask verileri.
-- **Kendi yaptığınız uygulamalar** (自製小工具 klasöründe): kaynak klasörleri ve GitHub, Gitee, Codeberg, GitLab gibi sitelerdeki sürümleriyle karşılaştırılır, ardından kaynaktan yeniden derlenir.
+- **Kendi yaptığınız uygulamalar** (Ayarlar › Kaynaklar › Kendi uygulamalarınızın klasörü bölümünde seçtiğiniz klasörde): kaynak klasörleri ve GitHub, Gitee, Codeberg, GitLab gibi sitelerdeki sürümleriyle karşılaştırılır, ardından kaynaktan yeniden derlenir.
 - Hiçbir şey kurulu olmayan bir kaynak kapalı kalır, bir şey belirince kendiliğinden açılır.
 
 ## Ayarlar

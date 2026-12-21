@@ -1,0 +1,43 @@
+# Builds Stackvane and runs quick checks on every push and pull request.
+# 每次推送和 pull request 都會編譯 Stackvane 並做基本檢查。
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Run on both kinds of Mac: Apple silicon and Intel.
+    # 兩種 Mac 都跑：Apple 晶片和 Intel。
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Apple silicon
+            runner: macos-latest
+          - name: Intel
+            runner: macos-26-intel
+    name: Build and test (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show the machine
+        run: echo "$(uname -m) · macOS $(sw_vers -productVersion)"
+      - name: Check translations and manuals
+        run: python3 tools/make_strings.py tools/translations && git diff --exit-code -- Resources docs
+      - name: Build (ad-hoc signed)
+        run: bash build.sh
+      - name: Check the app's signature
+        run: codesign --verify --deep --strict Stackvane.app
+      - name: Check the app runs on both kinds of Mac
+        run: lipo -archs Stackvane.app/Contents/MacOS/Stackvane | grep -q 'x86_64 arm64'
+      - name: Version comparison
+        run: |
+          out=$(Stackvane.app/Contents/MacOS/Stackvane --vercmp 1.0-rc 1.0-beta 1.2.0 1.2.0-beta.3 3.7 3.7.0)
+          echo "$out"
+          echo "$out" | grep -q "1.0-rc > 1.0-beta : true"

@@ -104,12 +104,12 @@ struct CodeRepo: Hashable {
 
     /// 「v1.2.3」「release-1.2.3」「MyApp-1.2.3」→「1.2.3」
     static func cleanTag(_ raw: String) -> String {
-        var tag = raw
+        var tag = String(raw.prefix(64))
         // 「INKSCAPE_1_4_2」這種用底線分隔的 tag：沒有點的話，把數字間的底線當成點
         if !tag.contains("."), tag.range(of: #"[0-9]_[0-9]"#, options: .regularExpression) != nil {
             tag = tag.replacingOccurrences(of: #"(?<=[0-9])_(?=[0-9])"#, with: ".", options: .regularExpression)
         }
-        if let r = tag.range(of: #"[0-9]+(\.[0-9]+)*([-+._]?[A-Za-z0-9.]+)*$"#, options: .regularExpression) {
+        if let r = tag.range(of: #"[0-9]+(?:\.[0-9]+)*(?:[-+_][A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"#, options: .regularExpression) {
             return String(tag[r])
         }
         return tag

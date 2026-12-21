@@ -26,7 +26,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 ## Bản cập nhật lấy từ đâu
 - **Trình quản lý gói**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts và tiện ích mở rộng VS Code. Ứng dụng từ Setapp, Nix và conda chỉ được liệt kê và để công cụ riêng của chúng xử lý.
 - **Ứng dụng tải từ web**: nguồn cập nhật của chính ứng dụng (Sparkle hoặc Electron), máy chủ của nhà phát triển, công thức cộng đồng OpenUpdater (đồng bộ mỗi ngày một lần), quy tắc Installomator và dữ liệu Homebrew Cask.
-- **Ứng dụng tự làm** trong thư mục 自製小工具: được so với thư mục mã nguồn và các bản phát hành trên GitHub, Gitee, Codeberg, GitLab và các trang tương tự, rồi biên dịch lại từ mã nguồn.
+- **Ứng dụng tự làm** trong thư mục bạn chọn ở Cài đặt › Nguồn › Thư mục ứng dụng tự làm: được so với thư mục mã nguồn và các bản phát hành trên GitHub, Gitee, Codeberg, GitLab và các trang tương tự, rồi biên dịch lại từ mã nguồn.
 - Nguồn chưa có gì được cài sẽ tắt, và tự bật khi có mục xuất hiện.
 
 ## Cài đặt

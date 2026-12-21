@@ -73,7 +73,7 @@ enum UpdateCheck {
     /// 2. 程式碼託管平台上最新的 Release（origin 指向 GitHub、Gitee、Codeberg、GitLab… 時）
     /// 版本比已安裝的新才算有更新
     static func codeHosts(_ items: [Item]) -> ([String: String], String?) {
-        let mine = items.filter { $0.source == .selfMade && $0.sourceDir != nil }
+        let mine = items.filter { $0.source == .selfMade && ($0.sourceDir != nil || $0.repo != nil) }
         let off = Channel.disabled
         guard !mine.isEmpty else { return ([:], nil) }
         var m: [String: String] = [:]
@@ -293,15 +293,7 @@ enum UpdateCheck {
     }
 
     /// 簡單比較數字版本：1.10.0 比 1.9.9 新。
-    static func isNewer(_ a: String, than b: String) -> Bool {
-        let x = a.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
-        let y = b.split(whereSeparator: { !$0.isNumber }).compactMap { Int($0) }
-        for i in 0..<max(x.count, y.count) {
-            let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
-            if p != q { return p > q }
-        }
-        return false
-    }
+    static func isNewer(_ a: String, than b: String) -> Bool { Version.newer(a, than: b) }
 }
 
 /// macOS 系統更新的檢查結果快取

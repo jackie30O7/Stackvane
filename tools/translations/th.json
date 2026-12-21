@@ -296,5 +296,22 @@
  "Parthenon": "พาร์เธนอน",
  "Follows your Mac's light or dark appearance and accent color, like Finder.": "เหมือน Finder คือเปลี่ยนตามโหมดสว่างหรือมืดและสีเน้นของ Mac",
  "Matcha Latte": "มัทฉะลาเต้",
- "Sunset Drive": "ซันเซ็ตไดรฟ์"
+ "Sunset Drive": "ซันเซ็ตไดรฟ์",
+ "Self-made apps folder": "โฟลเดอร์แอปที่สร้างเอง",
+ "Not set": "ยังไม่ได้ตั้ง",
+ "Choose…": "เลือก…",
+ "Choose": "เลือก",
+ "Pick the folder that holds your own apps and their source folders.": "เลือกโฟลเดอร์ที่เก็บแอปของคุณและโฟลเดอร์ซอร์สโค้ด",
+ "This update needs your login password to install:": "การอัปเดตนี้ต้องใช้รหัสผ่านเข้าสู่ระบบ:",
+ "These updates need your login password to install:": "การอัปเดตเหล่านี้ต้องใช้รหัสผ่านเข้าสู่ระบบ:",
+ "You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.": "รอบนี้จะถามเพียงครั้งเดียว รหัสผ่านส่งให้ macOS (sudo) เท่านั้น ไม่ถูกบันทึก และจะลืมเมื่ออัปเดตเสร็จ",
+ "This update needs your login password to install. It is passed only to macOS (sudo) and is not saved.": "การอัปเดตนี้ต้องใช้รหัสผ่านเข้าสู่ระบบ รหัสผ่านส่งให้ macOS (sudo) เท่านั้นและไม่ถูกบันทึก",
+ "The password was incorrect. Try again.": "รหัสผ่านไม่ถูกต้อง ลองอีกครั้ง",
+ "“%@” may need a new license": "“%@” อาจต้องซื้อไลเซนส์ใหม่",
+ "%@ updates may need a new license": "อัปเดต %@ รายการอาจต้องซื้อไลเซนส์ใหม่",
+ "These are new major versions of paid apps. A license for the version you have usually doesn't cover them, and after updating the app may ask you to buy an upgrade.": "นี่คือเวอร์ชันหลักใหม่ของแอปแบบเสียเงิน ไลเซนส์ที่คุณมีมักใช้ไม่ได้ และหลังอัปเดตแอปอาจขอให้ซื้ออัปเกรด",
+ "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "การข้ามจะซ่อนเวอร์ชันนี้จนกว่าจะมีเวอร์ชันที่ใหม่กว่า ยกเลิกได้ในการตั้งค่า",
+ "Skip This Version (Recommended)": "ข้ามเวอร์ชันนี้ (แนะนำ)",
+ "Skip These Versions (Recommended)": "ข้ามเวอร์ชันเหล่านี้ (แนะนำ)",
+ "Update Anyway": "อัปเดตต่อ"
 }

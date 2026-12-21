@@ -26,7 +26,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 ## Dari mana pembaruan berasal
 - **Pengelola paket**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts, dan ekstensi VS Code. Aplikasi dari Setapp, Nix, dan conda hanya ditampilkan dan diserahkan ke alatnya sendiri.
 - **Aplikasi yang diunduh dari web**: sumber pembaruan milik aplikasi (Sparkle atau Electron), server pembuatnya, resep komunitas OpenUpdater (disinkronkan sehari sekali), aturan Installomator, dan data Homebrew Cask.
-- **Aplikasi buatan sendiri** di folder 自製小工具: dibandingkan dengan folder kode sumbernya dan rilisnya di GitHub, Gitee, Codeberg, GitLab, dan situs serupa, lalu dibangun ulang dari kode sumber.
+- **Aplikasi buatan sendiri** di folder yang Anda atur di {{Settings}} › {{Sources}} › {{Self-made apps folder}}: dibandingkan dengan folder kode sumbernya dan rilisnya di GitHub, Gitee, Codeberg, GitLab, dan situs serupa, lalu dibangun ulang dari kode sumber.
 - Sumber yang belum berisi apa pun tetap mati, dan menyala sendiri begitu ada item.
 
 ## Pengaturan

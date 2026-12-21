@@ -272,7 +272,7 @@ struct MenuPanel: View {
         if let p = it.path {
             Button(L("Show in Finder")) { close(); NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") }
         }
-        if let h = it.homepage, let u = URL(string: h) {
+        if let h = it.homepage, Shell.isWebURL(h), let u = URL(string: h) {
             Button(L("Open Website")) { close(); NSWorkspace.shared.open(u) }
         }
         Button(L("Copy Name")) {

@@ -296,5 +296,22 @@
  "Parthenon": "پارتنون",
  "Follows your Mac's light or dark appearance and accent color, like Finder.": "مثل Finder، از حالت روشن یا تیره و رنگ تأکید Mac پیروی می‌کند.",
  "Matcha Latte": "ماچا لاته",
- "Sunset Drive": "جادهٔ غروب"
+ "Sunset Drive": "جادهٔ غروب",
+ "Self-made apps folder": "پوشهٔ برنامه‌های خودتان",
+ "Not set": "تنظیم نشده",
+ "Choose…": "انتخاب…",
+ "Choose": "انتخاب",
+ "Pick the folder that holds your own apps and their source folders.": "پوشه‌ای را که برنامه‌های خودتان و کد منبعشان در آن است انتخاب کنید.",
+ "This update needs your login password to install:": "این به‌روزرسانی به گذرواژهٔ ورود شما نیاز دارد:",
+ "These updates need your login password to install:": "این به‌روزرسانی‌ها به گذرواژهٔ ورود شما نیاز دارند:",
+ "You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.": "در این دور فقط یک بار پرسیده می‌شود. فقط به macOS ‏(sudo) داده می‌شود، ذخیره نمی‌شود و پس از پایان فراموش می‌شود.",
+ "This update needs your login password to install. It is passed only to macOS (sudo) and is not saved.": "این به‌روزرسانی به گذرواژهٔ ورود شما نیاز دارد. فقط به macOS ‏(sudo) داده می‌شود و ذخیره نمی‌شود.",
+ "The password was incorrect. Try again.": "گذرواژه نادرست بود. دوباره امتحان کنید.",
+ "“%@” may need a new license": "ممکن است “%@” مجوز تازه بخواهد",
+ "%@ updates may need a new license": "ممکن است %@ به‌روزرسانی مجوز تازه بخواهند",
+ "These are new major versions of paid apps. A license for the version you have usually doesn't cover them, and after updating the app may ask you to buy an upgrade.": "این‌ها نسخه‌های اصلی تازهٔ برنامه‌های پولی‌اند. مجوز فعلی شما معمولاً آن‌ها را پوشش نمی‌دهد و پس از به‌روزرسانی ممکن است خرید ارتقا خواسته شود.",
+ "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "رد کردن این نسخه را تا آمدن نسخهٔ تازه‌تر پنهان می‌کند. در تنظیمات می‌توانید برگردانید.",
+ "Skip This Version (Recommended)": "رد کردن این نسخه (پیشنهادی)",
+ "Skip These Versions (Recommended)": "رد کردن این نسخه‌ها (پیشنهادی)",
+ "Update Anyway": "به‌هرحال به‌روزرسانی کن"
 }

@@ -4,7 +4,11 @@ import Security
 
 /// 第一階段：只讀本機資料，列出所有已安裝的項目（不連網路）。
 enum Inventory {
-    static let selfMadeFolder = "/Applications/自製小工具/"
+    /// 放自製 App 的資料夾（設定 › 來源 › 自製 App 資料夾），結尾有「/」；沒設定就是空字串
+    static var selfMadeFolder: String {
+        guard let p = UserDefaults.standard.string(forKey: "selfMadeFolder"), !p.isEmpty else { return "" }
+        return p.hasSuffix("/") ? p : p + "/"
+    }
 
     static func collect() -> [Item] {
         CaskIndex.refreshIfNeeded()          // 一天最多下載一次 Homebrew Cask 的公開資料
@@ -81,7 +85,9 @@ enum Inventory {
     static func sourceFolder(for appPath: String) -> (dir: String, repo: CodeRepo?)? {
         let fm = FileManager.default
         let name = ((appPath as NSString).lastPathComponent as NSString).deletingPathExtension
-        let dir = selfMadeFolder + name
+        let base = selfMadeFolder
+        guard !base.isEmpty else { return nil }
+        let dir = base + name
         guard fm.fileExists(atPath: dir + "/.git"), fm.fileExists(atPath: dir + "/build.sh") else { return nil }
         guard let cfg = try? String(contentsOfFile: dir + "/.git/config", encoding: .utf8) else { return (dir, nil) }
         var inOrigin = false
@@ -114,10 +120,31 @@ enum Inventory {
     /// - 新編好的 App 必須跟已安裝的用同一張憑證簽名（例如本機的「Local Code Signing」），否則不換。
     /// - 更新 Stackvane 自己時（$3 = self）：編好後交給一個背景小程式，等 Stackvane 結束再換掉並重新打開。
     /// 參數：$1 = 已安裝的 App，$2 = 原始碼資料夾，$3 = self（只有 Stackvane 自己）
+    static let stackvaneRepo = "https://github.com/jackie30O7/Stackvane"
+
     static let selfMadeUpdateScript = #"""
     set -e
     APP="$1"; SRC="$2"; SELF="${3:-}"
     export GIT_TERMINAL_PROMPT=0
+    TMP=$(mktemp -d "${TMPDIR:-/tmp}/stackvane-build.XXXXXX")
+    trap 'rm -rf "$TMP"' EXIT
+    req() { codesign -d -r- "$1" 2>&1 | sed -n 's/^designated => //p'; }
+    case "$SRC" in
+    https://github.com/*.zip)
+        # 沒有原始碼（從 .dmg 安裝的）：下載 GitHub Release 的 zip，簽章要跟已安裝的一模一樣才換
+        echo "Downloading $SRC…"
+        curl -fsSL --proto =https --proto-redir =https -o "$TMP/app.zip" -- "$SRC"
+        mkdir "$TMP/x" && ditto -x -k "$TMP/app.zip" "$TMP/x"
+        NEW="$TMP/x/$(basename "$APP")"
+        [ -d "$NEW" ] || { echo "error: the download does not contain $(basename "$APP")"; exit 1; }
+        codesign --verify --deep --strict "$NEW" || { echo "error: the download's signature is broken; not replacing the app"; exit 1; }
+        OLDREQ=$(req "$APP"); NEWREQ=$(req "$NEW")
+        if [ -z "$OLDREQ" ] || [ "$OLDREQ" != "$NEWREQ" ]; then
+            echo "error: the download is not signed like the installed app; not replacing it"
+            exit 1
+        fi
+        ;;
+    *)
     cd "$SRC"
     REV=HEAD
     if git rev-parse -q --verify '@{u}' >/dev/null 2>&1; then
@@ -129,8 +156,6 @@ enum Inventory {
         fi
     fi
     SHA=$(git rev-parse "$REV")
-    TMP=$(mktemp -d "${TMPDIR:-/tmp}/stackvane-build.XXXXXX")
-    trap 'rm -rf "$TMP"' EXIT
     echo "Exporting commit $(git rev-parse --short "$SHA")…"
     git archive "$SHA" | tar -x -C "$TMP"
     cd "$TMP"
@@ -139,12 +164,13 @@ enum Inventory {
     NEW="$TMP/$(basename "$APP")"
     [ -d "$NEW" ] || { echo "error: build.sh did not produce $(basename "$APP")"; exit 1; }
     # 同一張憑證才換（跟 Hopsheet 內建更新程式的做法一樣），權限才不會掉
-    req() { codesign -d -r- "$1" 2>&1 | sed -n 's/^designated => //p'; }
     OLDREQ=$(req "$APP"); NEWREQ=$(req "$NEW")
     if printf '%s' "$OLDREQ" | grep -q 'certificate leaf' && [ "$OLDREQ" != "$NEWREQ" ]; then
         echo "error: the new build is not signed with the same certificate as the installed app; not replacing it"
         exit 1
     fi
+    ;;
+    esac
     VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$NEW/Contents/Info.plist")
     LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
     echo "Installing…"
@@ -204,6 +230,7 @@ enum Inventory {
             item.homepage = "https://setapp.com"
         } else if let cask = brew?.caskByPath[path] ?? brew?.caskByBundleID[bundleID] {
             item.source = .brewCask
+            item.mayAskPassword = cask.needsPassword
             item.key = cask.token
             item.homepage = cask.homepage
             item.detail = cask.desc
@@ -217,7 +244,7 @@ enum Inventory {
             }
         } else if realPath.hasPrefix("/System/") || (signer == .apple && bundleID.hasPrefix("com.apple.")) {
             item.source = .apple
-        } else if path.hasPrefix(selfMadeFolder) || signer == .local {
+        } else if (!selfMadeFolder.isEmpty && path.hasPrefix(selfMadeFolder)) || signer == .local {
             item.source = .selfMade
             if let s = sourceFolder(for: path) {
                 item.sourceDir = s.dir
@@ -227,6 +254,12 @@ enum Inventory {
                 var args = ["-c", selfMadeUpdateScript, "stackvane-update", path, s.dir]
                 if bundleID == "local.stackvane" { args.append("self") }
                 item.update = Command(program: "/bin/bash", args: args)
+            } else if bundleID == "local.stackvane", let repo = CodeRepo.parse(remote: Self.stackvaneRepo) {
+                // 從 .dmg 安裝、電腦上沒有原始碼：查 GitHub Release，下載 Stackvane.zip 來更新
+                item.repo = repo
+                item.homepage = repo.web
+                item.update = Command(program: "/bin/bash", args: ["-c", selfMadeUpdateScript, "stackvane-update", path,
+                                                                    Self.stackvaneRepo + "/releases/latest/download/Stackvane.zip", "self"])
             }
         } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
             item.detail = L("Updates itself (Sparkle)")
@@ -434,11 +467,13 @@ struct BrewInfo {
     struct Cask {
         var token, name, desc, version: String
         var homepage: String?
+        var needsPassword = false   // 用 pkg 安裝程式、或解除安裝要動到系統：Homebrew 會叫 sudo
         /// 沒有對到任何 App 時，用 cask 本身的資料列一項
         var item: Item {
             var it = Item(name: name, source: .brewCask, key: token, version: version)
             it.detail = desc; it.homepage = homepage; it.vendor = BrewInfo.host(homepage)
             it.update = Command(program: "brew", args: ["upgrade", "--cask", "--greedy", token])
+            it.mayAskPassword = needsPassword
             return it
         }
     }
@@ -467,25 +502,31 @@ struct BrewInfo {
 
         for c in obj["casks"] as? [[String: Any]] ?? [] {
             guard let token = c["token"] as? String else { continue }
-            let cask = Cask(token: token, name: (c["name"] as? [String])?.first ?? token,
+            var cask = Cask(token: token, name: (c["name"] as? [String])?.first ?? token,
                             desc: c["desc"] as? String ?? "", version: c["installed"] as? String ?? "—",
                             homepage: c["homepage"] as? String)
-            info.casks.append(cask)
             // 最新的 cask 定義可能已經換了 App 名稱（例如 Alfred 5 → Alfred 6），
             // 所以也讀安裝當時的紀錄 INSTALL_RECEIPT.json
             var artifacts = c["artifacts"] as? [[String: Any]] ?? []
             artifacts += receiptArtifacts(token)
             for a in artifacts {
-                if let target = a["target"] as? String, a["app"] != nil { info.caskByPath[target] = cask }
-                if let list = a["app"] as? [Any] {
-                    for x in list { if let s = x as? String { info.caskByPath["/Applications/" + s] = cask } }
+                // 用安裝程式（pkg）裝的 App 沒有路徑紀錄，下面改用解除安裝資訊裡的 App 識別碼對照
+                if a["pkg"] != nil { cask.needsPassword = true }
+                for u in a["uninstall"] as? [[String: Any]] ?? [] {
+                    if u["pkgutil"] != nil || u["launchctl"] != nil || u["kext"] != nil || u["early_script"] != nil { cask.needsPassword = true }
                 }
-                // 用安裝程式（pkg）裝的 App 沒有路徑紀錄，改用解除安裝資訊裡的 App 識別碼對照
+            }
+            for a in artifacts {
                 for u in a["uninstall"] as? [[String: Any]] ?? [] {
                     if let q = u["quit"] as? String { info.caskByBundleID[q] = cask }
                     for q in u["quit"] as? [String] ?? [] { info.caskByBundleID[q] = cask }
                 }
+                if let target = a["target"] as? String, a["app"] != nil { info.caskByPath[target] = cask }
+                if let list = a["app"] as? [Any] {
+                    for x in list { if let s = x as? String { info.caskByPath["/Applications/" + s] = cask } }
+                }
             }
+            info.casks.append(cask)
         }
         return info
     }

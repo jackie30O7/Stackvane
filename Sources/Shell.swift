@@ -19,8 +19,7 @@ enum Shell {
 
     /// GUI App 啟動時沒有終端機的 PATH，這裡補上各安裝管理工具的位置。
     /// 測試用：STACKVANE_TEST_PATH 裡的資料夾優先（用假的工具測試解析）
-    static let searchPath: [String] = (ProcessInfo.processInfo.environment["STACKVANE_TEST_PATH"]
-        .map { $0.split(separator: ":").map(String.init) } ?? []) + [
+    static let searchPath: [String] = testPath + [
         "/opt/homebrew/bin", "/opt/homebrew/sbin",          // Homebrew（Apple 晶片）
         "/opt/homebrew/opt/rustup/bin",                      // Homebrew 的 rustup
         "/usr/local/bin", "/usr/local/sbin",                 // Homebrew（Intel）
@@ -53,8 +52,29 @@ enum Shell {
     }
 
     /// 同步執行（請在背景執行緒呼叫）。
+    #if DEBUG
+    private static let testPath = ProcessInfo.processInfo.environment["STACKVANE_TEST_PATH"]
+        .map { $0.split(separator: ":").map(String.init) } ?? []
+    #else
+    private static let testPath: [String] = []
+    #endif
+
+    /// 網址只能是 http/https：curl 不接受 file://、ftp:// 等，跳轉也一樣；網址前加「--」，不會被當成選項
+    static func isWebURL(_ s: String) -> Bool {
+        let l = s.lowercased(); return l.hasPrefix("https://") || l.hasPrefix("http://")
+    }
+    private static func safeCurl(_ args: [String]) -> [String]? {
+        guard let url = args.last, isWebURL(url) else { return nil }
+        return ["--proto", "=http,https", "--proto-redir", "=http,https"] + Array(args.dropLast()) + ["--", url]
+    }
+
     static func run(_ program: String, _ args: [String], timeout: TimeInterval = 120,
                     cwd: String? = nil, extraEnv: [String: String] = [:]) -> Result {
+        var args = args
+        if program == "curl" {
+            guard let a = safeCurl(args) else { return Result(out: "", err: "blocked URL", code: 3, timedOut: false) }
+            args = a
+        }
         guard let exe = which(program) else {
             return Result(out: "", err: L("%@ not found", program), code: 127, timedOut: false)
         }
@@ -79,6 +99,8 @@ enum Shell {
         DispatchQueue.global().async { errData = errPipe.fileHandleForReading.readDataToEndOfFile(); group.leave() }
 
         do { try p.run() } catch {
+            try? outPipe.fileHandleForWriting.close(); try? errPipe.fileHandleForWriting.close()
+            group.wait()
             return Result(out: "", err: error.localizedDescription, code: 126, timedOut: false)
         }
         var timedOut = false
@@ -94,7 +116,8 @@ enum Shell {
 
     /// 邊執行邊逐行回報輸出（stdout 和 stderr 都算），回傳結束代碼。
     /// onStart 會拿到 Process，可以用來取消。請在背景執行緒呼叫。
-    static func stream(_ program: String, _ args: [String], extraEnv: [String: String] = [:],
+    /// input：要送進 stdin 的文字（例如給 sudo -S 的密碼），送完就關掉 stdin，不寫到任何檔案
+    static func stream(_ program: String, _ args: [String], extraEnv: [String: String] = [:], input: String? = nil,
                        onStart: (Process) -> Void, onLine: @escaping (String) -> Void) -> Int32 {
         guard let exe = which(program) else { onLine(L("%@ not found", program)); return 127 }
         let p = Process()
@@ -104,7 +127,8 @@ enum Shell {
         for (k, v) in extraEnv { env[k] = v }
         p.environment = env
         p.currentDirectoryURL = URL(fileURLWithPath: NSTemporaryDirectory())
-        p.standardInput = FileHandle.nullDevice
+        let inPipe = input == nil ? nil : Pipe()
+        p.standardInput = inPipe ?? FileHandle.nullDevice
         let pipe = Pipe()
         p.standardOutput = pipe
         p.standardError = pipe
@@ -132,6 +156,10 @@ enum Shell {
             pipe.fileHandleForReading.readabilityHandler = nil
             onLine(error.localizedDescription)
             return 126
+        }
+        if let inPipe, let input {
+            inPipe.fileHandleForWriting.write(Data((input + "\n").utf8))
+            try? inPipe.fileHandleForWriting.close()
         }
         onStart(p)
         p.waitUntilExit()

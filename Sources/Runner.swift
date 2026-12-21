@@ -76,6 +76,12 @@ final class Runner: ObservableObject {
 
     private var current: Process?
     private var cancelRequested = false
+    /// 這一輪更新的管理員密碼：只放在記憶體，這一輪結束就清掉；一輪只問一次
+    private var sudoPassword: String?
+    private var sudoDeclined = false
+    private var wrongPassword = false
+    private var currentJobID: String?
+    private var askpassPIDs = Set<Int32>()   // 同一個 sudo 又來要密碼 = 上一次的密碼錯了
     private var ticker: Timer?
 
     var completedCount: Int { jobs.filter { $0.status.finished }.count }
@@ -137,7 +143,10 @@ final class Runner: ObservableObject {
     private func runQueue() {
         running = true
         cancelRequested = false
-        Updater.prepareAskpass()
+        AskpassServer.shared.start { pid in
+            DispatchQueue.main.sync { MainActor.assumeIsolated { Runner.shared.passwordForAskpass(pid: pid) } }
+        }
+        Updater.prepareAskpass(token: AskpassServer.shared.token)
         ticker = Timer.scheduledTimer(withTimeInterval: 0.4, repeats: true) { _ in
             Task { @MainActor in Runner.shared.creep() }
         }
@@ -154,12 +163,36 @@ final class Runner: ObservableObject {
                 guard let job = next, let cmd = job.item.update else { break }
                 await MainActor.run { Runner.shared.append("▶ \(job.item.name)  \(job.item.version) → \(job.item.latest ?? L("latest"))") }
 
+                await MainActor.run { Runner.shared.currentJobID = job.id }
+                // 需要 sudo 的項目：這一輪第一次用到時問一次密碼（視窗會列出是哪些項目要用），之後沿用
+                var password: String? = nil
+                if cmd.sudo {
+                    password = await MainActor.run { Runner.shared.passwordForSudo(job) }
+                    if password == nil {
+                        await MainActor.run {
+                            Runner.shared.handle("sudo: no password was provided", for: job.id)
+                            Runner.shared.finish(job.id, code: 1)
+                        }
+                        continue
+                    }
+                }
+                // Homebrew App 安裝時，安裝程式自己可能會叫 sudo：密碼視窗要說是哪一個項目
+                await MainActor.run { Updater.setAskpassContext(job.item) }
                 let program = cmd.sudo ? "/usr/bin/sudo" : cmd.program
-                let args = cmd.sudo ? ["-A", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
-                let code = Shell.stream(program, args, extraEnv: Updater.askpassEnv,
+                let args = cmd.sudo ? ["-S", "-p", "", "--", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
+                let env = job.item.source == .brewCask ? Updater.askpassEnv : [:]
+                var sawWrongPassword = false
+                let code = Shell.stream(program, args, extraEnv: env, input: password,
                                         onStart: { p in DispatchQueue.main.async { Runner.shared.current = p } },
-                                        onLine: { line in DispatchQueue.main.async { Runner.shared.handle(line, for: job.id) } })
-                await MainActor.run { Runner.shared.finish(job.id, code: code) }
+                                        onLine: { line in
+                                            if line.localizedCaseInsensitiveContains("incorrect password") || line.localizedCaseInsensitiveContains("try again") { sawWrongPassword = true }
+                                            DispatchQueue.main.async { Runner.shared.handle(line, for: job.id) }
+                                        })
+                let wrong = sawWrongPassword
+                await MainActor.run {
+                    if cmd.sudo && code != 0 && wrong { Runner.shared.sudoPassword = nil; Runner.shared.wrongPassword = true }   // 密碼錯了：下一個項目再問一次
+                    Runner.shared.finish(job.id, code: code)
+                }
             }
             await MainActor.run { Runner.shared.allDone() }
         }
@@ -240,9 +273,53 @@ final class Runner: ObservableObject {
                                        from: j.item.version, to: j.item.latest ?? "", ok: ok, reason: j.failure?.text))
     }
 
+    /// 問管理員密碼。視窗會列出這一輪所有需要密碼的項目；按取消就這一輪都不再問
+    /// Homebrew 安裝程式透過 askpass 來要密碼
+    fileprivate func passwordForAskpass(pid: Int32) -> String? {
+        guard let id = currentJobID, let job = jobs.first(where: { $0.id == id }) else { return nil }
+        if askpassPIDs.contains(pid) { sudoPassword = nil; wrongPassword = true }
+        askpassPIDs.insert(pid)
+        return passwordForSudo(job)
+    }
+
+    private func passwordForSudo(_ job: Job) -> String? {
+        if let p = sudoPassword { return p }
+        if sudoDeclined { return nil }
+        let rows = jobs.filter { ($0.status == .queued || $0.id == job.id) && ($0.item.update?.sudo == true || $0.item.mayAskPassword) }
+            .map { (name: "\($0.item.name)（\($0.item.source.title)）", path: $0.item.path) }
+        let a = NSAlert()
+        a.messageText = L("Stackvane needs administrator rights")
+        a.informativeText = (wrongPassword ? L("The password was incorrect. Try again.") + "\n\n" : "") + L(rows.count == 1 ? "This update needs your login password to install:" : "These updates need your login password to install:")
+            + "\n" + L("You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.")
+        let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
+        field.placeholderString = L("Login password")
+        a.accessoryView = Updater.passwordAccessory(rows, field: field)
+        a.addButton(withTitle: L("OK"))
+        a.addButton(withTitle: L("Cancel"))
+        a.window.initialFirstResponder = field
+        NSApp.activate(ignoringOtherApps: true)
+        wrongPassword = false
+        guard a.runModal() == .alertFirstButtonReturn, !field.stringValue.isEmpty else { sudoDeclined = true; return nil }
+        sudoPassword = field.stringValue
+        return sudoPassword
+    }
+
     private func allDone() {
         ticker?.invalidate()
         ticker = nil
+        // 剛好在這一輪收尾時又加進來的項目：接著跑，不要當成取消
+        if !cancelRequested, jobs.contains(where: { $0.status == .queued }) {
+            ticker?.invalidate(); ticker = nil
+            runQueue()
+            return
+        }
+        sudoPassword = nil
+        sudoDeclined = false
+        wrongPassword = false
+        currentJobID = nil
+        askpassPIDs.removeAll()
+        AskpassServer.shared.stop()
+        Updater.setAskpassContext(nil)
         for i in jobs.indices where jobs[i].status == .queued {
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
@@ -260,8 +337,14 @@ final class Runner: ObservableObject {
                 let r = Shell.run("brew", ["cleanup", "--prune=30"], timeout: 600)
                 let last = (r.out + r.err).split(separator: "\n").last.map(String.init) ?? ""
                 await MainActor.run { if !last.isEmpty { Runner.shared.append(last) } }
+                await MainActor.run { Runner.shared.wrapUp() }   // Homebrew 收尾做完才重新檢查，避免兩個 brew 同時跑
             }
+            return
         }
+        wrapUp()
+    }
+
+    private func wrapUp() {
         running = false
         finishedAt = Date()
         current = nil
