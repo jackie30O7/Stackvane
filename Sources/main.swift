@@ -165,6 +165,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 測試用：把視窗畫成圖片，存到 ~/Library/Application Support/Stackvane/snapshot.png
         if u.host == "snapshot", u.path == "/panel" {
             if !panel.isShown { panel.show() }
+            if let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value {
+                PanelState.shared.query = q   // 測試用：stackvane://snapshot/panel?q=brother
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
                 guard let v = self?.panel.contentView,
                       let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return }

@@ -66,6 +66,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     func close() {
         guard panel.isVisible else { return }
         panel.orderOut(nil)
+        PanelState.shared.query = ""   // 下次打開從完整清單開始
         if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
     }
 

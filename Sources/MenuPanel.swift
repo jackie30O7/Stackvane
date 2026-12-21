@@ -1,12 +1,28 @@
 import SwiftUI
 
+/// 面板的搜尋文字（命令列工具附的 Swift 沒有 @State 巨集，所以用 ObservableObject）
+@MainActor
+final class PanelState: ObservableObject {
+    static let shared = PanelState()
+    @Published var query = ""
+}
+
 /// 點選單列圖示後跳出的科技風面板（取代系統選單）。
 struct MenuPanel: View {
     @ObservedObject var store = Store.shared
     @ObservedObject var runner = Runner.shared
+    @ObservedObject var ps = PanelState.shared
     var close: () -> Void
 
-    private var ups: [Item] { store.visibleItems.filter(\.hasUpdate).sorted { $0.sortName < $1.sortName } }
+    private var allUps: [Item] { store.visibleItems.filter(\.hasUpdate).sorted { $0.sortName < $1.sortName } }
+    private var q: String { ps.query.trimmingCharacters(in: .whitespaces) }
+    private var ups: [Item] {
+        guard !q.isEmpty else { return allUps }
+        return allUps.filter {
+            $0.name.localizedCaseInsensitiveContains(q) || $0.vendor.localizedCaseInsensitiveContains(q)
+                || $0.key.localizedCaseInsensitiveContains(q) || $0.source.title.localizedCaseInsensitiveContains(q)
+        }
+    }
     private var busy: Bool { store.loading || store.checking }
     private static let hhmm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
 
@@ -68,8 +84,28 @@ struct MenuPanel: View {
         .panel(glow: runner.running ? Theme.cyan : nil)
     }
 
+    private var search: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass").font(.system(size: 11)).foregroundStyle(Theme.dim)
+            TextField(L("Search name, vendor, description"), text: $ps.query)
+                .textFieldStyle(.plain).font(.system(size: 12))
+            if !ps.query.isEmpty {
+                Text("\(ups.count)/\(allUps.count)").font(Theme.mono(10)).foregroundStyle(Theme.dim)
+                Button { ps.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
+                    .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 9).padding(.vertical, 6)
+        .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.35)))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 1))
+    }
+
     @ViewBuilder private var list: some View {
-        if ups.isEmpty {
+        if !allUps.isEmpty { search }
+        if ups.isEmpty, !q.isEmpty {
+            Text(L("Nothing matches “%@”", q)).font(.system(size: 12)).foregroundStyle(Theme.dim)
+                .frame(maxWidth: .infinity).padding(.vertical, 18).panel()
+        } else if ups.isEmpty {
             HStack {
                 Spacer()
                 VStack(spacing: 6) {
@@ -136,12 +172,15 @@ struct MenuPanel: View {
 
     private var buttons: some View {
         HStack(spacing: 8) {
-            Button { Actions.confirmAndUpdate(store.updatable) } label: {
-                Label(store.updatable.isEmpty ? L("Update All…") : L("Update All (%@)…", store.updatable.count), systemImage: "bolt.fill")
+            // 搜尋中：只更新符合的項目
+            let targets = q.isEmpty ? store.updatable : ups.filter { $0.update != nil || $0.source == .macOS }
+            Button { Actions.confirmAndUpdate(targets) } label: {
+                Label(q.isEmpty ? (targets.isEmpty ? L("Update All…") : L("Update All (%@)…", targets.count))
+                      : L("Update These %@…", targets.count), systemImage: "bolt.fill")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(NeonButtonStyle(color: Theme.green, filled: true))
-            .disabled(store.updatable.isEmpty || runner.running)
+            .disabled(targets.isEmpty || runner.running)
             Button { store.refresh(checkUpdates: true) } label: { Image(systemName: "arrow.clockwise") }
                 .buttonStyle(NeonButtonStyle())
                 .disabled(busy || runner.running)
