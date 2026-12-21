@@ -161,11 +161,9 @@
 "Administrator password" = "管理員密碼";
 "Allowed" = "已允許";
 "App Management" = "App 管理";
-"Can't check right now" = "目前無法檢查";
 "Check Again" = "重新檢查";
 "Checking…" = "檢查中…";
 "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved." = "這不是系統權限：只有在更新需要時（例如 App Store 的更新）Stackvane 才會詢問。密碼直接交給 macOS，不會被儲存。";
-"Not allowed yet" = "尚未允許";
 "Not needed: no Homebrew apps installed" = "不需要：沒有安裝 Homebrew App";
 "On" = "已開啟";
 "Open System Settings…" = "打開系統設定…";
@@ -196,3 +194,5 @@
 "Unknown error" = "未知的錯誤";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS 擋下了結束 App：請在「自動化」裡允許 Stackvane。";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS 擋下了替換 App：Stackvane 需要「App 管理」權限。";
+"Not allowed: the last Homebrew app update was blocked by macOS" = "未允許：上一次更新 Homebrew App 被 macOS 擋下";
+"macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS 不讓 App 查詢這個權限，請到「系統設定」確認 Stackvane 已打開。";

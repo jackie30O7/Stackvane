@@ -160,11 +160,9 @@
  "Administrator password": "Kata sandi administrator",
  "Allowed": "Diizinkan",
  "App Management": "Manajemen App",
- "Can't check right now": "Tidak dapat memeriksa saat ini",
  "Check Again": "Periksa Lagi",
  "Checking…": "Memeriksa…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "Bukan izin: Stackvane hanya menanyakannya saat pembaruan memerlukannya (seperti pembaruan App Store). Kata sandi langsung diteruskan ke macOS dan tidak pernah disimpan.",
- "Not allowed yet": "Belum diizinkan",
  "Not needed: no Homebrew apps installed": "Tidak diperlukan: tidak ada app Homebrew yang diinstal",
  "On": "Nyala",
  "Open System Settings…": "Buka Pengaturan Sistem…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "Unduhan rusak. Coba lagi.",
  "Unknown error": "Kesalahan tidak dikenal",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS memblokir penutupan app: izinkan Stackvane di Otomatisasi.",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS memblokir penggantian app: Stackvane memerlukan izin Manajemen App."
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS memblokir penggantian app: Stackvane memerlukan izin Manajemen App.",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "Tidak diizinkan: pembaruan app Homebrew terakhir diblokir oleh macOS",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS tidak mengizinkan app memeriksa ini. Pastikan Stackvane dinyalakan di Pengaturan Sistem."
 }

@@ -161,11 +161,9 @@
 "Administrator password" = "관리자 암호";
 "Allowed" = "허용됨";
 "App Management" = "앱 관리";
-"Can't check right now" = "지금은 확인할 수 없음";
 "Check Again" = "다시 확인";
 "Checking…" = "확인 중…";
 "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved." = "권한이 아닙니다: Stackvane은 업데이트에 필요할 때만(예: App Store 업데이트) 암호를 요청합니다. 암호는 macOS로 바로 전달되며 저장되지 않습니다.";
-"Not allowed yet" = "아직 허용되지 않음";
 "Not needed: no Homebrew apps installed" = "필요 없음: 설치된 Homebrew 앱 없음";
 "On" = "켬";
 "Open System Settings…" = "시스템 설정 열기…";
@@ -196,3 +194,5 @@
 "Unknown error" = "알 수 없는 오류";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS가 앱 종료를 차단함: 자동화에서 Stackvane을 허용하십시오.";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS가 앱 교체를 차단함: Stackvane에 앱 관리 권한이 필요합니다.";
+"Not allowed: the last Homebrew app update was blocked by macOS" = "허용 안 됨: 마지막 Homebrew 앱 업데이트가 macOS에 의해 차단됨";
+"macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS에서는 앱이 이 항목을 확인할 수 없습니다. 시스템 설정에서 Stackvane이 켜져 있는지 확인하십시오.";

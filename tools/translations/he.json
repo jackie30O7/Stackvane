@@ -160,11 +160,9 @@
  "Administrator password": "סיסמת מנהל",
  "Allowed": "מותר",
  "App Management": "ניהול יישומים",
- "Can't check right now": "לא ניתן לבדוק כעת",
  "Check Again": "בדוק שוב",
  "Checking…": "בודק…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "זו אינה הרשאה: Stackvane מבקש אותה רק כאשר עדכון זקוק לה (כמו עדכוני App Store‏). היא מועברת ישירות ל‑macOS ולעולם אינה נשמרת.",
- "Not allowed yet": "עדיין לא מותר",
  "Not needed: no Homebrew apps installed": "לא נדרש: אין יישומי Homebrew מותקנים",
  "On": "מופעל",
  "Open System Settings…": "פתח את ״הגדרות המערכת״…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "ההורדה פגומה. נסה שוב.",
  "Unknown error": "שגיאה לא ידועה",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "‏macOS חסם את סגירת היישום: אשר את Stackvane באוטומציה.",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "‏macOS חסם את החלפת היישום: Stackvane זקוק להרשאת ניהול יישומים."
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "‏macOS חסם את החלפת היישום: Stackvane זקוק להרשאת ניהול יישומים.",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "לא מותר: ‏macOS חסם את עדכון היישום האחרון של Homebrew",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "‏macOS אינו מאפשר ליישומים לבדוק זאת. ודא ש‑Stackvane מופעל ב״הגדרות המערכת״."
 }

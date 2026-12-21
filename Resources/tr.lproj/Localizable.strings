@@ -161,11 +161,9 @@
 "Administrator password" = "Yönetici parolası";
 "Allowed" = "İzin verildi";
 "App Management" = "Uygulama Yönetimi";
-"Can't check right now" = "Şu anda denetlenemiyor";
 "Check Again" = "Yeniden Denetle";
 "Checking…" = "Denetleniyor…";
 "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved." = "Bu bir izin değildir: Stackvane parolayı yalnızca bir güncelleme gerektirdiğinde sorar (App Store güncellemeleri gibi). Parola doğrudan macOS'e iletilir ve asla kaydedilmez.";
-"Not allowed yet" = "Henüz izin verilmedi";
 "Not needed: no Homebrew apps installed" = "Gerekmiyor: yüklü Homebrew uygulaması yok";
 "On" = "Açık";
 "Open System Settings…" = "Sistem Ayarları'nı Aç…";
@@ -196,3 +194,5 @@
 "Unknown error" = "Bilinmeyen hata";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS uygulamadan çıkılmasını engelledi: Otomasyon'da Stackvane'e izin verin.";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS uygulamanın değiştirilmesini engelledi: Stackvane'in Uygulama Yönetimi iznine ihtiyacı var.";
+"Not allowed: the last Homebrew app update was blocked by macOS" = "İzin verilmedi: Son Homebrew uygulaması güncellemesi macOS tarafından engellendi";
+"macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS, uygulamaların bunu denetlemesine izin vermiyor. Sistem Ayarları’nda Stackvane’in açık olduğundan emin olun.";

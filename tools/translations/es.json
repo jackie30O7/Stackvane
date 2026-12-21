@@ -160,11 +160,9 @@
  "Administrator password": "Contraseña de administrador",
  "Allowed": "Permitido",
  "App Management": "Gestión de apps",
- "Can't check right now": "No se puede comprobar ahora",
  "Check Again": "Volver a comprobar",
  "Checking…": "Comprobando…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "No es un permiso: Stackvane solo la pide cuando una actualización la necesita (como las de App Store). Va directamente a macOS y nunca se guarda.",
- "Not allowed yet": "Aún no permitido",
  "Not needed: no Homebrew apps installed": "No necesario: no hay apps de Homebrew instaladas",
  "On": "Activado",
  "Open System Settings…": "Abrir Ajustes del Sistema…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "La descarga está dañada. Inténtalo de nuevo.",
  "Unknown error": "Error desconocido",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS ha impedido cerrar la app: permite Stackvane en Automatización.",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS ha impedido reemplazar la app: Stackvane necesita el permiso de Gestión de apps."
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS ha impedido reemplazar la app: Stackvane necesita el permiso de Gestión de apps.",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "No permitido: macOS bloqueó la última actualización de una app de Homebrew",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS no permite que las apps comprueben esto. Asegúrate de que Stackvane esté activado en Ajustes del Sistema."
 }

@@ -161,11 +161,9 @@
 "Administrator password" = "گذرواژهٔ مدیر";
 "Allowed" = "مجاز";
 "App Management" = "مدیریت برنامه‌ها";
-"Can't check right now" = "اکنون بررسی ممکن نیست";
 "Check Again" = "بررسی دوباره";
 "Checking…" = "در حال بررسی…";
 "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved." = "این یک مجوز نیست: Stackvane فقط زمانی آن را می‌پرسد که به‌روزرسانی‌ای به آن نیاز داشته باشد (مانند به‌روزرسانی‌های App Store‏). مستقیماً به macOS داده می‌شود و هرگز ذخیره نمی‌شود.";
-"Not allowed yet" = "هنوز مجاز نیست";
 "Not needed: no Homebrew apps installed" = "لازم نیست: هیچ برنامهٔ Homebrew نصب نشده است";
 "On" = "روشن";
 "Open System Settings…" = "باز کردن تنظیمات سیستم…";
@@ -196,3 +194,5 @@
 "Unknown error" = "خطای ناشناخته";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS جلوی خروج از برنامه را گرفت: در خودکارسازی به Stackvane اجازه دهید.";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS جلوی جایگزینی برنامه را گرفت: Stackvane به مجوز مدیریت برنامه‌ها نیاز دارد.";
+"Not allowed: the last Homebrew app update was blocked by macOS" = "مجاز نیست: macOS آخرین به‌روزرسانی برنامهٔ Homebrew را مسدود کرد";
+"macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS به برنامه‌ها اجازهٔ بررسی این مورد را نمی‌دهد. مطمئن شوید Stackvane در تنظیمات سیستم روشن است.";

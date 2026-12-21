@@ -161,11 +161,9 @@
 "Administrator password" = "รหัสผ่านผู้ดูแลระบบ";
 "Allowed" = "อนุญาตแล้ว";
 "App Management" = "การจัดการแอพ";
-"Can't check right now" = "ไม่สามารถตรวจสอบได้ในขณะนี้";
 "Check Again" = "ตรวจสอบอีกครั้ง";
 "Checking…" = "กำลังตรวจสอบ…";
 "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved." = "ไม่ใช่สิทธิ์: Stackvane จะถามเฉพาะเมื่อการอัพเดทต้องใช้เท่านั้น (เช่น การอัพเดท App Store) รหัสผ่านจะส่งให้ macOS โดยตรงและจะไม่ถูกบันทึก";
-"Not allowed yet" = "ยังไม่ได้รับอนุญาต";
 "Not needed: no Homebrew apps installed" = "ไม่จำเป็น: ไม่ได้ติดตั้งแอพ Homebrew";
 "On" = "เปิด";
 "Open System Settings…" = "เปิดการตั้งค่าระบบ…";
@@ -196,3 +194,5 @@
 "Unknown error" = "ข้อผิดพลาดที่ไม่รู้จัก";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS บล็อกการออกจากแอพ: อนุญาต Stackvane ในการทำงานอัตโนมัติ";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS บล็อกการแทนที่แอพ: Stackvane ต้องการสิทธิ์การจัดการแอพ";
+"Not allowed: the last Homebrew app update was blocked by macOS" = "ไม่ได้รับอนุญาต: macOS บล็อกการอัปเดตแอพ Homebrew ครั้งล่าสุด";
+"macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS ไม่อนุญาตให้แอพตรวจสอบสิ่งนี้ ตรวจสอบให้แน่ใจว่าเปิด Stackvane ในการตั้งค่าระบบแล้ว";

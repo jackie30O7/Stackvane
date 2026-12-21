@@ -160,11 +160,9 @@
  "Administrator password": "Пароль администратора",
  "Allowed": "Разрешено",
  "App Management": "Управление приложениями",
- "Can't check right now": "Сейчас не удается проверить",
  "Check Again": "Проверить снова",
  "Checking…": "Проверка…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "Это не разрешение: Stackvane запрашивает пароль, только когда он нужен для обновления (например, обновлений App Store). Он передается напрямую macOS и никогда не сохраняется.",
- "Not allowed yet": "Пока не разрешено",
  "Not needed: no Homebrew apps installed": "Не требуется: приложения Homebrew не установлены",
  "On": "Вкл.",
  "Open System Settings…": "Открыть Системные настройки…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "Загруженный файл повреждён. Повторите попытку.",
  "Unknown error": "Неизвестная ошибка",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS запретила завершить приложение: разрешите Stackvane в разделе «Автоматизация».",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS запретила заменить приложение: Stackvane требуется разрешение «Управление приложениями»."
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS запретила заменить приложение: Stackvane требуется разрешение «Управление приложениями».",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "Не разрешено: macOS заблокировала последнее обновление приложения Homebrew",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS не позволяет приложениям проверить это. Убедитесь, что Stackvane включен в Системных настройках."
 }

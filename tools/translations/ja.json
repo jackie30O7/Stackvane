@@ -160,11 +160,9 @@
  "Administrator password": "管理者パスワード",
  "Allowed": "許可済み",
  "App Management": "App管理",
- "Can't check right now": "現在確認できません",
  "Check Again": "再確認",
  "Checking…": "確認中…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "権限ではありません：Stackvane はアップデートに必要なとき（App Store のアップデートなど）にのみ入力を求めます。パスワードは直接 macOS に渡され、保存されることはありません。",
- "Not allowed yet": "まだ許可されていません",
  "Not needed: no Homebrew apps installed": "不要：Homebrew App がインストールされていません",
  "On": "オン",
  "Open System Settings…": "システム設定を開く…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "ダウンロードしたファイルが破損しています。もう一度お試しください。",
  "Unknown error": "不明なエラー",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOSによりAppの終了がブロックされました：「オートメーション」でStackvaneを許可してください。",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOSによりAppの置き換えがブロックされました：Stackvaneには「App管理」の許可が必要です。"
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOSによりAppの置き換えがブロックされました：Stackvaneには「App管理」の許可が必要です。",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "未許可：前回のHomebrew App のアップデートがmacOSによってブロックされました",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOSではAppがこれを確認できません。「システム設定」でStackvaneがオンになっていることを確認してください。"
 }

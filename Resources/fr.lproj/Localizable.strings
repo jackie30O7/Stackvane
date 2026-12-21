@@ -161,11 +161,9 @@
 "Administrator password" = "Mot de passe administrateur";
 "Allowed" = "Autorisé";
 "App Management" = "Gestion des apps";
-"Can't check right now" = "Vérification impossible pour le moment";
 "Check Again" = "Vérifier à nouveau";
 "Checking…" = "Vérification…";
 "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved." = "Ce n’est pas une autorisation : Stackvane le demande uniquement lorsqu’une mise à jour l’exige (comme les mises à jour App Store). Il est transmis directement à macOS et n’est jamais enregistré.";
-"Not allowed yet" = "Pas encore autorisé";
 "Not needed: no Homebrew apps installed" = "Inutile : aucune app Homebrew installée";
 "On" = "Activé";
 "Open System Settings…" = "Ouvrir Réglages Système…";
@@ -196,3 +194,5 @@
 "Unknown error" = "Erreur inconnue";
 "macOS blocked quitting the app: allow Stackvane in Automation." = "macOS a empêché de quitter l’app : autorisez Stackvane dans Automatisation.";
 "macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS a empêché de remplacer l’app : Stackvane a besoin de l’autorisation Gestion des apps.";
+"Not allowed: the last Homebrew app update was blocked by macOS" = "Non autorisé : la dernière mise à jour d’une app Homebrew a été bloquée par macOS";
+"macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "macOS ne permet pas aux apps de vérifier ce point. Assurez-vous que Stackvane est activé dans Réglages Système.";

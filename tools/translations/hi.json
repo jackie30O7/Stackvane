@@ -160,11 +160,9 @@
  "Administrator password": "व्यवस्थापक पासवर्ड",
  "Allowed": "अनुमति है",
  "App Management": "ऐप प्रबंधन",
- "Can't check right now": "अभी जाँच नहीं हो सकती",
  "Check Again": "फिर से जाँचें",
  "Checking…": "जाँच की जा रही है…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "यह अनुमति नहीं है: Stackvane केवल तब पूछता है जब किसी अपडेट को इसकी ज़रूरत हो (जैसे App Store अपडेट)। यह सीधे macOS को जाता है और कभी सहेजा नहीं जाता।",
- "Not allowed yet": "अभी अनुमति नहीं है",
  "Not needed: no Homebrew apps installed": "आवश्यक नहीं: कोई Homebrew ऐप इंस्टॉल नहीं है",
  "On": "चालू",
  "Open System Settings…": "सिस्टम सेटिंग्ज़ खोलें…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "डाउनलोड खराब हो गया है। फिर से कोशिश करें।",
  "Unknown error": "अज्ञात त्रुटि",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS ने ऐप को बंद होने से रोका: ऑटोमेशन में Stackvane को अनुमति दें।",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS ने ऐप को बदलने से रोका: Stackvane को ऐप प्रबंधन अनुमति चाहिए।"
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS ने ऐप को बदलने से रोका: Stackvane को ऐप प्रबंधन अनुमति चाहिए।",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "अनुमति नहीं है: पिछला Homebrew ऐप अपडेट macOS ने ब्लॉक कर दिया",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS ऐप्स को यह जाँचने नहीं देता। सुनिश्चित करें कि सिस्टम सेटिंग्ज़ में Stackvane चालू है।"
 }

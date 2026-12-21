@@ -160,11 +160,9 @@
  "Administrator password": "Mật khẩu quản trị viên",
  "Allowed": "Đã cho phép",
  "App Management": "Quản lý ứng dụng",
- "Can't check right now": "Không thể kiểm tra lúc này",
  "Check Again": "Kiểm tra lại",
  "Checking…": "Đang kiểm tra…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.": "Không phải là quyền: Stackvane chỉ hỏi khi một bản cập nhật cần đến (chẳng hạn bản cập nhật App Store). Mật khẩu được chuyển thẳng cho macOS và không bao giờ được lưu.",
- "Not allowed yet": "Chưa được cho phép",
  "Not needed: no Homebrew apps installed": "Không cần: chưa cài ứng dụng Homebrew nào",
  "On": "Bật",
  "Open System Settings…": "Mở Cài đặt hệ thống…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.": "Tệp tải về bị hỏng. Hãy thử lại.",
  "Unknown error": "Lỗi không xác định",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS đã chặn việc thoát ứng dụng: hãy cho phép Stackvane trong Tự động hóa.",
- "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS đã chặn việc thay thế ứng dụng: Stackvane cần quyền Quản lý ứng dụng."
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS đã chặn việc thay thế ứng dụng: Stackvane cần quyền Quản lý ứng dụng.",
+ "Not allowed: the last Homebrew app update was blocked by macOS": "Không được phép: macOS đã chặn lần cập nhật ứng dụng Homebrew gần nhất",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS không cho phép ứng dụng kiểm tra mục này. Hãy đảm bảo Stackvane đã được bật trong Cài đặt hệ thống."
 }

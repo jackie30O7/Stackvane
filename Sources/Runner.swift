@@ -193,9 +193,11 @@ final class Runner: ObservableObject {
             jobs[i].status = .done
             jobs[i].progress = 1
             jobs[i].phase = L("Done")
+            if jobs[i].item.source == .brewCask { Permissions.record(caskUpdateSucceeded: true, blockedByAppManagement: false) }
         } else {
             let f = Failure.diagnose(jobs[i].lines)
             jobs[i].failure = f
+            if f == .appManagement { Permissions.record(caskUpdateSucceeded: false, blockedByAppManagement: true) }
             jobs[i].status = .failed(f.text)
             jobs[i].phase = L("Failed")
             Log.info("update failed: \(jobs[i].item.id) code=\(code) reason=\(f.text)")

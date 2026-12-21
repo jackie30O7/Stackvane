@@ -13,25 +13,23 @@ enum Permissions {
 
     /// 「App 管理」：brew 更新 Homebrew App 時要換掉「應用程式」資料夾裡的 App，
     /// macOS 只允許有這個權限的 App 這麼做（否則會出現 Operation not permitted）。
-    /// 系統沒有可以直接查詢的 API，所以實際試一次：在一個 Homebrew App 裡建立一個空檔案再立刻刪掉，
-    /// 跟 brew 更新時做的事相同。被擋下時，macOS 也會把 Stackvane 加進設定裡的清單。
+    ///
+    /// macOS 沒有查詢這個權限的方法，而且不能用「試著寫進某個 App」來測：
+    /// 只要成功改過一次，macOS 就會把 Stackvane 記進那個 App 的允許清單（com.apple.macl），
+    /// 之後就算關掉權限也照樣寫得進去，測試結果就不準了。
+    /// 所以改看實際更新的結果：最近一次 Homebrew App 更新被 App 管理擋下 → 未允許；
+    /// 之後有 Homebrew App 更新成功 → 清掉這個記號。其他時候顯示「無法自動偵測」。
+    static let blockedKey = "appManagementBlocked"
+
     static func appManagement(items: [Item]) -> State {
-        let fm = FileManager.default
-        let apps = items.filter { $0.source == .brewCask }.compactMap(\.path).filter { $0.hasSuffix(".app") }
-        guard !apps.isEmpty else { return .notNeeded }
-        for app in apps where fm.isWritableFile(atPath: app + "/Contents") {
-            let probe = app + "/Contents/.stackvane-permission-check"
-            unlink(probe)
-            let fd = open(probe, O_CREAT | O_WRONLY | O_EXCL, 0o600)
-            if fd >= 0 {
-                close(fd)
-                unlink(probe)
-                return .granted
-            }
-            if errno == EPERM { return .denied }   // 被 App 管理擋下
-            // 其他錯誤（例如這個 App 的檔案權限不同）就換下一個 App 試
-        }
-        return .unknown
+        guard items.contains(where: { $0.source == .brewCask }) else { return .notNeeded }
+        return UserDefaults.standard.bool(forKey: blockedKey) ? .denied : .unknown
+    }
+
+    /// Runner 每更新完一個 Homebrew App 就呼叫一次
+    static func record(caskUpdateSucceeded: Bool, blockedByAppManagement: Bool) {
+        if blockedByAppManagement { UserDefaults.standard.set(true, forKey: blockedKey) }
+        else if caskUpdateSucceeded { UserDefaults.standard.removeObject(forKey: blockedKey) }
     }
 
     /// 「自動化」：檢查正在執行的 Homebrew App 裡，有哪些已經被拒絕讓 Stackvane 控制。
@@ -99,13 +97,8 @@ final class PermissionsModel: ObservableObject {
         let store = Store.shared
         if store.items.isEmpty && store.loading { appManagement = .checking; return }
         let items = store.items
-        // App 管理：很快，已經允許就不用一直試
-        if appManagement != .granted {
-            Task.detached(priority: .utility) {
-                let st = Permissions.appManagement(items: items)
-                await MainActor.run { AppDelegate.shared.permissionsModel.appManagement = st }
-            }
-        }
+        // App 管理：依最近的更新結果（見 Permissions.appManagement）
+        appManagement = Permissions.appManagement(items: items)
         // 自動化：可能要等，上一次還沒做完就不重複
         guard !automationRunning else { return }
         automationRunning = true
@@ -119,7 +112,7 @@ final class PermissionsModel: ObservableObject {
         }
     }
 
-    var allGood: Bool { (appManagement == .granted || appManagement == .notNeeded) && automationDenied.isEmpty }
+    var allGood: Bool { appManagement != .denied && automationDenied.isEmpty }
 }
 
 struct PermissionsView: View {
@@ -141,7 +134,7 @@ struct PermissionsView: View {
             // 1. App 管理
             card(n: 1, title: L("App Management"), tag: L("Required"), tagColor: Theme.orange, symbol: "app.badge.checkmark",
                  detail: L("Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder."),
-                 steps: !(model.appManagement == .denied || model.appManagement == .unknown) ? nil : L("In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.")) {
+                 steps: model.appManagement != .denied && model.appManagement != .unknown ? nil : L("In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.")) {
                 appStatus
             } action: {
                 Button(L("Open System Settings…")) { Permissions.openAppManagementSettings() }
@@ -213,9 +206,9 @@ struct PermissionsView: View {
         switch model.appManagement {
         case .checking: status(L("Checking…"), Theme.cyan, "hourglass")
         case .granted: status(L("Allowed"), Theme.green, "checkmark.circle.fill")
-        case .denied: status(L("Not allowed yet"), Theme.orange, "exclamationmark.triangle.fill")
+        case .denied: status(L("Not allowed: the last Homebrew app update was blocked by macOS"), Theme.orange, "exclamationmark.triangle.fill")
         case .notNeeded: status(L("Not needed: no Homebrew apps installed"), Theme.dim, "minus.circle")
-        case .unknown: status(L("Can't check right now"), Theme.dim, "questionmark.circle")
+        case .unknown: status(L("macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings."), Theme.cyan, "info.circle")
         }
     }
 

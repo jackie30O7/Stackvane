@@ -160,11 +160,9 @@
  "Administrator password",
  "Allowed",
  "App Management",
- "Can't check right now",
  "Check Again",
  "Checking…",
  "Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved.",
- "Not allowed yet",
  "Not needed: no Homebrew apps installed",
  "On",
  "Open System Settings…",
@@ -194,5 +192,7 @@
  "The download was damaged. Try again.",
  "Unknown error",
  "macOS blocked quitting the app: allow Stackvane in Automation.",
- "macOS blocked replacing the app: Stackvane needs the App Management permission."
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.",
+ "Not allowed: the last Homebrew app update was blocked by macOS",
+ "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings."
 ]
