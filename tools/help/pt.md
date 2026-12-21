@@ -30,6 +30,7 @@ O Stackvane fica na barra de menus. Ele lista todos os apps e pacotes do seu Mac
 - Uma origem sem nada instalado fica desligada e liga sozinha quando algo aparece.
 
 ## Ajustes
+- **{{Style}}**: sete visuais para as janelas do Stackvane. **{{Native}}** (o padrão) segue o modo claro ou escuro e a cor de destaque do Mac, como o Finder.
 - **{{General}}**: idioma, abrir ao iniciar sessão e assistente de permissões.
 - **{{Update Checks}}**: frequência, verificar ao abrir, notificações, instalação automática de pequenas atualizações de ferramentas de desenvolvimento (desligada por padrão), dependências do Homebrew e sincronização das receitas da comunidade.
 - **{{Sources}}**: desligue uma origem para tirá-la da lista, da contagem de atualizações e da luz.

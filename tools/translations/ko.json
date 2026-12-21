@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "앱 자체 업데이트 피드(Sparkle, Electron)",
  "Makers' servers": "개발사 서버",
  "OpenUpdater community recipes": "OpenUpdater 커뮤니티 레시피",
- "Homebrew Cask data": "Homebrew Cask 데이터"
+ "Homebrew Cask data": "Homebrew Cask 데이터",
+ "Style": "스타일",
+ "Native": "기본",
+ "Cyber Tide": "사이버 타이드",
+ "Crimson Core": "크림슨 코어",
+ "Sakura Soda": "사쿠라 소다",
+ "Cotton Sky": "코튼 스카이",
+ "Obsidian": "옵시디언",
+ "Parthenon": "파르테논",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "Finder처럼 Mac의 라이트/다크 모드와 강조 색상을 따릅니다."
 }

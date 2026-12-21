@@ -16,6 +16,8 @@ final class KeyPanel: NSPanel {
 @MainActor
 final class PanelController: NSObject, NSWindowDelegate {
     private let panel: KeyPanel
+
+    func applyStyle() { panel.appearance = Theme.palette.appearance }
     private let host: NSHostingView<AnyView>
     private weak var button: NSStatusBarButton?
     private var monitor: Any?
@@ -38,7 +40,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.hasShadow = true
         panel.hidesOnDeactivate = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        panel.appearance = NSAppearance(named: .darkAqua)
+        panel.appearance = Theme.palette.appearance
         panel.delegate = self
         // Esc：有選取時先取消選取，再按一次才關掉面板
         panel.onEscape = { [weak self] in

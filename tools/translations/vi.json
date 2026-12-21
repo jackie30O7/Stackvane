@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "Nguồn cập nhật của ứng dụng (Sparkle, Electron)",
  "Makers' servers": "Máy chủ của nhà phát triển",
  "OpenUpdater community recipes": "Công thức cộng đồng OpenUpdater",
- "Homebrew Cask data": "Dữ liệu Homebrew Cask"
+ "Homebrew Cask data": "Dữ liệu Homebrew Cask",
+ "Style": "Phong cách",
+ "Native": "Mặc định",
+ "Cyber Tide": "Thủy triều số",
+ "Crimson Core": "Lõi đỏ thẫm",
+ "Sakura Soda": "Soda anh đào",
+ "Cotton Sky": "Bầu trời bông",
+ "Obsidian": "Hắc diện thạch",
+ "Parthenon": "Parthenon",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "Giống Finder, theo giao diện sáng hoặc tối và màu nhấn của máy Mac."
 }

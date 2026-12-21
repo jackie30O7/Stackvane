@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "ऐप की अपनी अपडेट फ़ीड (Sparkle, Electron)",
  "Makers' servers": "निर्माताओं के सर्वर",
  "OpenUpdater community recipes": "OpenUpdater कम्युनिटी रेसिपी",
- "Homebrew Cask data": "Homebrew Cask डेटा"
+ "Homebrew Cask data": "Homebrew Cask डेटा",
+ "Style": "शैली",
+ "Native": "मूल",
+ "Cyber Tide": "साइबर टाइड",
+ "Crimson Core": "क्रिमसन कोर",
+ "Sakura Soda": "साकुरा सोडा",
+ "Cotton Sky": "कॉटन स्काई",
+ "Obsidian": "ऑब्सिडियन",
+ "Parthenon": "पार्थेनन",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "Finder की तरह, आपके Mac के लाइट या डार्क रूप और ऐक्सेंट रंग के अनुसार चलता है।"
 }

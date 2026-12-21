@@ -102,6 +102,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let store = Store.shared
 
     func applicationDidFinishLaunching(_ note: Notification) {
+        // 換風格時，視窗的深淺色外觀和底色跟著換（SwiftUI 的內容由 .themed() 重畫）
+        NotificationCenter.default.addObserver(forName: .styleDidChange, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                for w in [self?.window, self?.permissionsWindow].compactMap({ $0 }) {
+                    w.appearance = Theme.palette.appearance
+                    w.backgroundColor = Theme.windowBackground
+                }
+                self?.panel.applyStyle()
+            }
+        }
         Self.shared = self
         Localization.apply()
         Notifier.shared.setUp()
@@ -219,6 +229,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if u.host == "settings" { openSettings() }
         if u.host == "help" { DocWindow.showHelp() }
+        if u.host == "style", let s = UIStyle(rawValue: String(u.path.dropFirst())) { StyleStore.shared.current = s }   // 測試用：stackvane://style/obsidian
         if u.host == "changelog" { DocWindow.showChangelog() }
         if u.host == "permissions" { openPermissions() }
         if u.host == "test-failures" { Runner.shared.injectTestFailures(Array(store.updatable.prefix(2))) }
@@ -312,8 +323,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.isMovableByWindowBackground = true
-            w.appearance = NSAppearance(named: .darkAqua)
-            w.backgroundColor = NSColor(red: 0.035, green: 0.05, blue: 0.09, alpha: 1)
+            w.appearance = Theme.palette.appearance
+            w.backgroundColor = Theme.windowBackground
             w.setContentSize(NSSize(width: 1240, height: 760))
             w.contentViewController = NSHostingController(rootView: MainView(vs: viewState))
             w.isReleasedWhenClosed = false
@@ -342,8 +353,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.title = L("Stackvane Permissions")
             w.titlebarAppearsTransparent = true
             w.titleVisibility = .hidden
-            w.appearance = NSAppearance(named: .darkAqua)
-            w.backgroundColor = NSColor(red: 0.035, green: 0.05, blue: 0.09, alpha: 1)
+            w.appearance = Theme.palette.appearance
+            w.backgroundColor = Theme.windowBackground
             w.contentViewController = NSHostingController(rootView: PermissionsView(model: permissionsModel, done: { [weak w] in w?.performClose(nil) }))
             w.isReleasedWhenClosed = false
             permissionsWindow = w

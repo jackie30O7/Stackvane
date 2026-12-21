@@ -103,6 +103,12 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            Section {
+                StylePicker(store: StyleStore.shared)
+            } header: {
+                Text(L("Style"))
+            }
+
             Section(L("General")) {
                 Picker(L("Language"), selection: $model.language) {
                     Text(L("System Default")).tag("")
@@ -305,5 +311,56 @@ struct SettingsView: View {
             Image(nsImage: StatusIcon.image(s))
             Text(text)
         }
+    }
+}
+
+/// 風格選擇：每種風格一張小卡，用它自己的顏色畫出預覽
+struct StylePicker: View {
+    @ObservedObject var store: StyleStore
+    private let cols = [GridItem(.adaptive(minimum: 112), spacing: 10)]
+
+    var body: some View {
+        LazyVGrid(columns: cols, spacing: 10) {
+            ForEach(UIStyle.allCases) { s in card(s) }
+        }
+        .padding(.vertical, 4)
+        if store.current == .native {
+            Text(L("Follows your Mac's light or dark appearance and accent color, like Finder."))
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func card(_ s: UIStyle) -> some View {
+        let p = s.palette
+        let on = store.current == s
+        return Button { store.current = s } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                ZStack(alignment: .topLeading) {
+                    LinearGradient(colors: [p.bg2, p.bg], startPoint: .top, endPoint: .bottom)
+                    VStack(alignment: .leading, spacing: 4) {
+                        RoundedRectangle(cornerRadius: 2).fill(p.text.opacity(0.8)).frame(width: 46, height: 5)
+                        RoundedRectangle(cornerRadius: 2).fill(p.dim.opacity(0.7)).frame(width: 30, height: 4)
+                        HStack(spacing: 4) {
+                            Circle().fill(p.accent).frame(width: 9, height: 9)
+                            Circle().fill(p.green).frame(width: 9, height: 9)
+                            Circle().fill(p.red).frame(width: 9, height: 9)
+                            Spacer()
+                            RoundedRectangle(cornerRadius: 3).fill(p.accent).frame(width: 22, height: 9)
+                        }
+                    }
+                    .padding(8)
+                }
+                .frame(height: 52)
+                .clipShape(RoundedRectangle(cornerRadius: 7))
+                .overlay(RoundedRectangle(cornerRadius: 7).stroke(on ? Color.accentColor : Color.secondary.opacity(0.3), lineWidth: on ? 2.5 : 1))
+                .environment(\.colorScheme, p.scheme ?? .light)
+                HStack(spacing: 4) {
+                    if on { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor) }
+                    Text(s.title).font(.system(size: 11, weight: on ? .semibold : .regular)).lineLimit(1)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }

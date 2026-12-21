@@ -318,7 +318,7 @@ struct PermissionsView: View {
         .frame(width: 600)
         .background(TechBackground())
         .foregroundStyle(Theme.text)
-        .preferredColorScheme(.dark)
+        .themed()
     }
 
     @ViewBuilder private var automationStatus: some View {
@@ -401,7 +401,7 @@ struct PermissionsView: View {
                 Image(systemName: symbol).font(.system(size: 17, weight: .semibold)).foregroundStyle(Theme.cyan)
                     .frame(width: 40, height: 40)
                 // 排序編號
-                Text("\(n)").font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(.black)
+                Text("\(n)").font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(Theme.onAccent)
                     .frame(width: 16, height: 16).background(Circle().fill(Theme.cyan)).offset(x: -6, y: -6)
             }
             VStack(alignment: .leading, spacing: 6) {

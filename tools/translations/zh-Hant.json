@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "App 內建的更新來源（Sparkle、Electron）",
  "Makers' servers": "開發公司的伺服器",
  "OpenUpdater community recipes": "OpenUpdater 社群食譜",
- "Homebrew Cask data": "Homebrew Cask 資料"
+ "Homebrew Cask data": "Homebrew Cask 資料",
+ "Style": "介面風格",
+ "Native": "原生",
+ "Cyber Tide": "電光藍潮",
+ "Crimson Core": "赤紅核心",
+ "Sakura Soda": "櫻花汽水",
+ "Cotton Sky": "棉花糖天空",
+ "Obsidian": "黑曜石",
+ "Parthenon": "帕德嫩",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "跟 Finder 一樣，顏色跟著 Mac 的淺色或深色模式和強調色。"
 }

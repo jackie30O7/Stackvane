@@ -30,6 +30,7 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 - A source with nothing installed stays off and turns itself on when something appears.
 
 ## Settings
+- **{{Style}}**: seven looks for Stackvane's windows. **{{Native}}** (the default) follows your Mac's light or dark mode and accent color, like Finder.
 - **{{General}}**: language, launch at login, and the permission wizard.
 - **{{Update Checks}}**: how often to check, check at launch, notifications, automatic minor updates for developer tools (off by default), Homebrew dependencies, and community recipe sync.
 - **{{Sources}}**: turn off a source to hide it from the list, the update count and the menu bar light.

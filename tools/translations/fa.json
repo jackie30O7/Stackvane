@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "منبع به‌روزرسانی خود برنامه (Sparkle، Electron)",
  "Makers' servers": "سرورهای سازندگان",
  "OpenUpdater community recipes": "دستورهای جامعهٔ OpenUpdater",
- "Homebrew Cask data": "داده‌های Homebrew Cask"
+ "Homebrew Cask data": "داده‌های Homebrew Cask",
+ "Style": "سبک",
+ "Native": "بومی",
+ "Cyber Tide": "موج سایبری",
+ "Crimson Core": "هستهٔ ارغوانی",
+ "Sakura Soda": "نوشابهٔ ساکورا",
+ "Cotton Sky": "آسمان پنبه‌ای",
+ "Obsidian": "ابسیدین",
+ "Parthenon": "پارتنون",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "مثل Finder، از حالت روشن یا تیره و رنگ تأکید Mac پیروی می‌کند."
 }

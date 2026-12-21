@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "App 自身の更新フィード（Sparkle、Electron）",
  "Makers' servers": "開発元のサーバ",
  "OpenUpdater community recipes": "OpenUpdater コミュニティレシピ",
- "Homebrew Cask data": "Homebrew Cask のデータ"
+ "Homebrew Cask data": "Homebrew Cask のデータ",
+ "Style": "スタイル",
+ "Native": "ネイティブ",
+ "Cyber Tide": "サイバータイド",
+ "Crimson Core": "クリムゾンコア",
+ "Sakura Soda": "さくらソーダ",
+ "Cotton Sky": "コットンスカイ",
+ "Obsidian": "オブシディアン",
+ "Parthenon": "パルテノン",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "Finder と同じように、Mac のライト／ダークモードとアクセントカラーに合わせます。"
 }

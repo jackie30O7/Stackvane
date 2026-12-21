@@ -30,6 +30,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 - Un origen sin nada instalado queda desactivado y se activa solo cuando aparece algo.
 
 ## Ajustes
+- **{{Style}}**: siete aspectos para las ventanas de Stackvane. **{{Native}}** (el predeterminado) sigue el modo claro u oscuro y el color de realce del Mac, como el Finder.
 - **{{General}}**: idioma, abrir al iniciar sesión y asistente de permisos.
 - **{{Update Checks}}**: frecuencia, comprobar al abrir, notificaciones, instalación automática de actualizaciones menores de herramientas de desarrollo (desactivada por omisión), dependencias de Homebrew y sincronización de recetas de la comunidad.
 - **{{Sources}}**: desactiva un origen para quitarlo de la lista, del número de actualizaciones y de la luz.

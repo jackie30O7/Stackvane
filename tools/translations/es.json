@@ -285,5 +285,14 @@
  "The app's own update feed (Sparkle, Electron)": "Canal de actualización de la app (Sparkle, Electron)",
  "Makers' servers": "Servidores de los fabricantes",
  "OpenUpdater community recipes": "Recetas de la comunidad de OpenUpdater",
- "Homebrew Cask data": "Datos de Homebrew Cask"
+ "Homebrew Cask data": "Datos de Homebrew Cask",
+ "Style": "Estilo",
+ "Native": "Nativo",
+ "Cyber Tide": "Cyber Tide",
+ "Crimson Core": "Crimson Core",
+ "Sakura Soda": "Sakura Soda",
+ "Cotton Sky": "Cotton Sky",
+ "Obsidian": "Obsidiana",
+ "Parthenon": "Partenón",
+ "Follows your Mac's light or dark appearance and accent color, like Finder.": "Sigue el aspecto claro u oscuro y el color de realce de tu Mac, como el Finder."
 }

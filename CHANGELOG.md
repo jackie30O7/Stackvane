@@ -2,6 +2,9 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.28.0
+- Seven styles in Settings: Native (the default, follows your Mac's light or dark mode and accent color like Finder), Cyber Tide (the earlier tech look), Crimson Core, Sakura Soda, Cotton Sky, Obsidian and Parthenon.
+
 ## 2.27.0
 - New in Settings: Lookup Channels lists the code hosts (GitHub, Gitee, JihuLab, GitLab, Codeberg, self-hosted) and web sources (the app's own feed, makers' servers, OpenUpdater, Installomator, Homebrew Cask) used for self-made and downloaded apps, with how many items use each. Each can be turned off.
 
@@ -73,6 +76,9 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.28.0
+- 設定新增七種介面風格：原生（預設，跟 Finder 一樣顏色隨系統）、電光藍潮（原本的科技風）、赤紅核心、櫻花汽水、棉花糖天空、黑曜石、帕德嫩。
 
 ## 2.27.0
 - 設定新增「查詢管道」：列出自製 App 和網頁下載 App 用到的程式碼平台（GitHub、Gitee、極狐 GitLab、GitLab、Codeberg、自架平台）和版本資料來源（App 內建、開發公司伺服器、OpenUpdater、Installomator、Homebrew Cask），顯示各有幾個項目在用，每一個都可以關掉。

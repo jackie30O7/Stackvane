@@ -145,3 +145,7 @@ Stackvane 會讀 OpenUpdater（MIT）的社群食譜，用 bundle ID 對應「�
 ### 查詢管道
 
 「設定 › 查詢管道」列出自製 App 和從網頁下載的 App 用來查新版本的管道：程式碼平台（GitHub、Gitee、極狐 GitLab、GitLab、Codeberg/Gitea/Forgejo、自架平台）和網頁 App 的版本資料（App 內建更新來源、開發公司伺服器、OpenUpdater、Installomator、Homebrew Cask）。它們不是獨立的來源，項目仍算在「自製」和「手動安裝」底下；每個管道會顯示有幾個項目在用，也可以個別關掉，關掉後會改用下一個管道（存在 `disabledChannels`）。
+
+### 介面風格
+
+「設定 › 介面風格」有七種：原生（預設，像 Finder 一樣跟著系統的淺色／深色模式和強調色）、電光藍潮（原本的科技風）、赤紅核心、櫻花汽水、棉花糖天空、黑曜石、帕德嫩。顏色都定義在 `Sources/Theme.swift` 的 `Palette`，介面元件一律用 `Theme.xxx` 取色，換風格時 `.themed()` 會讓視窗整個重畫（存在 `uiStyle`）。測試：`open stackvane://style/obsidian`。

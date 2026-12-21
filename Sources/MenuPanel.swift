@@ -77,7 +77,7 @@ struct MenuPanel: View {
         .frame(width: 360)
         .background(TechBackground())
         .foregroundStyle(Theme.text)
-        .preferredColorScheme(.dark)
+        .themed()
     }
 
     private var header: some View {
@@ -140,7 +140,7 @@ struct MenuPanel: View {
             }
         }
         .padding(.horizontal, 9).padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.35)))
+        .background(RoundedRectangle(cornerRadius: 8).fill(Theme.well))
         .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 1))
     }
 

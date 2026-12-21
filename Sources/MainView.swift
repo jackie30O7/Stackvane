@@ -127,7 +127,7 @@ struct MainView: View {
         }
         .foregroundStyle(Theme.text)
         .frame(minWidth: 1000, minHeight: 620)
-        .preferredColorScheme(.dark)
+        .themed()
     }
 
     // MARK: 標題列
@@ -155,7 +155,7 @@ struct MainView: View {
                 }
             }
             .padding(.horizontal, 10).padding(.vertical, 7)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.35)))
+            .background(RoundedRectangle(cornerRadius: 8).fill(Theme.well))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.line, lineWidth: 1))
 
             Menu {
@@ -338,7 +338,7 @@ struct Sidebar: View {
             }
             .padding(14)
         }
-        .background(Color.black.opacity(0.25))
+        .background(Theme.well.opacity(0.7))
     }
 
     private func row(_ f: Filter, _ title: String, _ symbol: String, _ count: Int, _ updates: Int, _ color: Color) -> some View {
@@ -487,7 +487,7 @@ struct RunnerPanel: View {
                         .padding(8)
                     }
                     .frame(height: 140)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.4)))
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Theme.well))
                     .onChange(of: runner.log.count) { _, n in proxy.scrollTo(n - 1, anchor: .bottom) }
                 }
             }
@@ -547,7 +547,7 @@ struct ItemRow: View {
             status.frame(width: 150, alignment: .leading)
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
-        .background(striped ? Color.white.opacity(0.02) : .clear)
+        .background(striped ? Theme.stripe : .clear)
         .background {
             if selected {
                 RoundedRectangle(cornerRadius: 8).fill(Theme.cyan.opacity(0.13))
