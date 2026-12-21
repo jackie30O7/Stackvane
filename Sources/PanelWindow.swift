@@ -4,7 +4,10 @@ import SwiftUI
 
 /// 無邊框面板預設不能成為焦點視窗；改成可以，鍵盤和失焦關閉才正常
 final class KeyPanel: NSPanel {
+    var onEscape: (() -> Void)?
     override var canBecomeKey: Bool { true }
+    /// 按 Esc（在搜尋框裡也一樣）就關掉面板
+    override func cancelOperation(_ sender: Any?) { onEscape?() }
 }
 
 /// 選單列圖示下方的浮動面板。
@@ -12,7 +15,7 @@ final class KeyPanel: NSPanel {
 /// 這裡自己算位置：貼在圖示正下方、左右和上下都限制在螢幕可用範圍內，內容變了就重算。
 @MainActor
 final class PanelController: NSObject, NSWindowDelegate {
-    private let panel: NSPanel
+    private let panel: KeyPanel
     private let host: NSHostingView<AnyView>
     private weak var button: NSStatusBarButton?
     private var monitor: Any?
@@ -36,6 +39,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.delegate = self
+        panel.onEscape = { [weak self] in self?.close() }
         host.rootView = AnyView(
             MenuPanel(close: { [weak self] in self?.close() })
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
