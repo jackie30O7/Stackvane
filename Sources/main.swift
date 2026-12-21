@@ -10,62 +10,123 @@ enum Actions {
         guard !items.isEmpty else { return }
         let major = items.filter(\.isMajorUpdate)
         let a = NSAlert()
-        a.messageText = items.count == 1 ? "要更新「\(items[0].name)」嗎？" : "要更新這 \(items.count) 個項目嗎？"
-        var text = items.prefix(12).map { "• \($0.name)：\($0.version) → \($0.latest ?? "最新版")\($0.isMajorUpdate ? " ⚠️" : "")" }
+        a.messageText = items.count == 1 ? L("Update “%@”?", items[0].name) : L("Update these %@ items?", items.count)
+        var text = items.prefix(12).map { "• \($0.name): \($0.version) → \($0.latest ?? L("latest"))\($0.isMajorUpdate ? " ⚠️" : "")" }
             .joined(separator: "\n")
-        if items.count > 12 { text += "\n…還有 \(items.count - 12) 個" }
-        if !major.isEmpty {
-            text += "\n\n⚠️ 有 \(major.count) 個大版本更新：通常改動較大，少數付費軟體（例如 Alfred）換大版本要重新購買授權。"
-        }
-        if items.contains(where: { $0.update?.sudo == true }) { text += "\n\n🔐 App Store 的項目需要輸入一次開機密碼。" }
-        if items.contains(where: { $0.source == .macOS }) { text += "\n\nmacOS 系統更新會打開「軟體更新」設定。" }
-        text += "\n\n更新會在「終端機」進行，你可以看到每一步。"
+        if items.count > 12 { text += "\n" + L("…and %@ more", items.count - 12) }
+        if !major.isEmpty { text += "\n\n⚠️ " + L("%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version.", major.count) }
+        if items.contains(where: { $0.update?.sudo == true }) { text += "\n\n🔐 " + L("App Store items need your login password once.") }
+        if items.contains(where: { $0.source == .macOS }) { text += "\n\n" + L("macOS updates open Software Update settings.") }
+        text += "\n\n" + L("Updates run in Terminal, so you can follow every step.")
         a.informativeText = text
-        a.addButton(withTitle: "開始更新")
-        a.addButton(withTitle: "取消")
+        a.addButton(withTitle: L("Update"))
+        a.addButton(withTitle: L("Cancel"))
         NSApp.activate(ignoringOtherApps: true)
         if a.runModal() == .alertFirstButtonReturn { Updater.update(items) }
+    }
+
+    static func showError(_ title: String, _ error: Error) {
+        let a = NSAlert()
+        a.messageText = title
+        a.informativeText = error.localizedDescription
+        a.runModal()
+    }
+}
+
+@MainActor
+enum LoginItem {
+    static var isEnabled: Bool { SMAppService.mainApp.status == .enabled }
+    static func set(_ on: Bool) {
+        do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } }
+        catch { Actions.showError(L("Could not change launch at login"), error) }
+    }
+}
+
+@MainActor
+enum Relauncher {
+    static func relaunch() {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", Bundle.main.bundlePath]
+        try? task.run()
+        NSApp.terminate(nil)
     }
 }
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    static private(set) var shared: AppDelegate!
     private var statusItem: NSStatusItem!
     private var window: NSWindow?
+    private var settingsWindow: NSWindow?
     private var timer: Timer?
+    private var timerHours = -1
+    private var language = Prefs.language
     private var bag = Set<AnyCancellable>()
     private let store = Store.shared
-    private static let checkInterval: TimeInterval = 6 * 60 * 60   // 每 6 小時自動檢查一次
 
     func applicationDidFinishLaunching(_ note: Notification) {
+        Self.shared = self
+        Localization.apply()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "square.stack.3d.up", accessibilityDescription: "主控")
-        statusItem.button?.imagePosition = .imageLeading
+        statusItem.button?.imagePosition = .imageOnly
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
+        updateIcon()
 
-        // 項目或檢查狀態變了就更新選單列上的數字
+        // 項目或檢查狀態變了就更新選單列圖示
         store.objectWillChange
             .receive(on: RunLoop.main)
-            .sink { [weak self] in DispatchQueue.main.async { self?.updateBadge() } }
+            .sink { [weak self] in DispatchQueue.main.async { self?.updateIcon() } }
+            .store(in: &bag)
+        // 設定變了：重排計時器、換語言、更新圖示
+        NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.prefsChanged() }
             .store(in: &bag)
 
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURL(_:reply:)),
                                                      forEventClass: AEEventClass(kInternetEventClass),
                                                      andEventID: AEEventID(kAEGetURL))
-
         setUpMainMenu()
-        store.refresh(checkUpdates: true)
-        timer = Timer.scheduledTimer(withTimeInterval: Self.checkInterval, repeats: true) { _ in
+        scheduleTimer()
+        store.refresh(checkUpdates: Prefs.checkAtLaunch)
+    }
+
+    private func prefsChanged() {
+        scheduleTimer()
+        if Prefs.language != language {
+            language = Prefs.language
+            Localization.apply()
+            setUpMainMenu()
+            // 主視窗用新語言重建
+            window?.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
+            window?.title = L("ZhuKong")
+            settingsWindow?.title = L("ZhuKong Settings")
+        }
+        store.objectWillChange.send()
+    }
+
+    private func scheduleTimer() {
+        let h = Prefs.checkIntervalHours
+        guard h != timerHours else { return }
+        timerHours = h
+        timer?.invalidate()
+        timer = nil
+        guard h > 0 else { return }
+        timer = Timer.scheduledTimer(withTimeInterval: TimeInterval(h) * 3600, repeats: true) { _ in
             Task { @MainActor in Store.shared.refresh(checkUpdates: true) }
         }
     }
 
-    private func updateBadge() {
+    private func updateIcon() {
         let n = store.updateCount
-        statusItem.button?.title = n > 0 ? " \(n)" : ""
-        statusItem.button?.toolTip = store.checking ? "主控：正在檢查更新…" : (n > 0 ? "主控：\(n) 個可更新" : "主控：全部都是最新版")
+        let state: StatusIcon.State = store.lastChecked == nil || store.checking ? .unknown : (n > 0 ? .updates : .upToDate)
+        statusItem.button?.image = StatusIcon.image(state)
+        statusItem.button?.title = ""
+        statusItem.button?.toolTip = store.checking ? L("ZhuKong: checking for updates…")
+            : store.lastChecked == nil ? L("ZhuKong") : (n > 0 ? L("ZhuKong: %@ updates available", n) : L("ZhuKong: everything is up to date"))
     }
 
     /// 更新腳本跑完會打開 zhukong://refresh，讓主控重新整理。
@@ -74,10 +135,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
               let u = URL(string: s), u.scheme == "zhukong" else { return }
         if u.host == "refresh" { store.refresh(checkUpdates: true) }
         if u.host == "open" { openWindow() }
-        // 測試用：把主視窗畫成圖片，存到 ~/Library/Application Support/主控/snapshot.png
-        if u.host == "snapshot", let v = window?.contentView, let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+        if u.host == "settings" { openSettings() }
+        // 測試用：把視窗畫成圖片，存到 ~/Library/Application Support/主控/snapshot.png
+        if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : window)?.contentView,
+           let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
             v.cacheDisplay(in: v.bounds, to: rep)
             try? rep.representation(using: .png, properties: [:])?.write(to: Updater.folder.appendingPathComponent("snapshot.png"))
+        }
+        // 測試用：把選單列圖示畫成圖片
+        if u.host == "snapshot-icon", let b = statusItem.button, let rep = b.bitmapImageRepForCachingDisplay(in: b.bounds) {
+            b.cacheDisplay(in: b.bounds, to: rep)
+            try? rep.representation(using: .png, properties: [:])?.write(to: Updater.folder.appendingPathComponent("icon.png"))
         }
     }
 
@@ -87,20 +155,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.removeAllItems()
         let n = store.updateCount
         let header: String
-        if store.loading { header = "正在讀取清單…" }
-        else if store.checking { header = "正在檢查更新…（目前 \(n) 個可更新）" }
-        else { header = n > 0 ? "\(n) 個可更新" : "全部都是最新版 ✓" }
+        if store.loading { header = L("Reading installed apps…") }
+        else if store.checking { header = L("Checking for updates…") }
+        else if store.lastChecked == nil { header = L("Not checked yet") }
+        else { header = n > 0 ? L("%@ updates available", n) : L("Everything is up to date ✓") }
         let h = NSMenuItem(title: header, action: nil, keyEquivalent: "")
         h.isEnabled = false
         menu.addItem(h)
         if let d = store.lastChecked, !store.checking {
-            let t = NSMenuItem(title: "上次檢查：" + d.formatted(date: .omitted, time: .shortened), action: nil, keyEquivalent: "")
+            let t = NSMenuItem(title: L("Last checked: %@", d.formatted(date: .omitted, time: .shortened)), action: nil, keyEquivalent: "")
             t.isEnabled = false
             menu.addItem(t)
         }
 
         // 列出前 10 個可更新的項目，點了就更新那一個
-        let ups = store.items.filter(\.hasUpdate)
+        let ups = store.visibleItems.filter(\.hasUpdate)
         if !ups.isEmpty {
             menu.addItem(.separator())
             for it in ups.prefix(10) {
@@ -113,22 +182,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 menu.addItem(mi)
             }
             if ups.count > 10 {
-                let more = NSMenuItem(title: "…還有 \(ups.count - 10) 個，打開主控查看", action: #selector(openWindowAction), keyEquivalent: "")
-                more.target = self
-                menu.addItem(more)
+                add(menu, L("…and %@ more — open ZhuKong to see all", ups.count - 10), #selector(openWindowAction), "")
             }
         }
 
         menu.addItem(.separator())
-        add(menu, "打開主控…", #selector(openWindowAction), "o")
-        let all = add(menu, n > 0 ? "全部更新（\(store.updatable.count)）…" : "全部更新…", #selector(updateAll), "u")
+        add(menu, L("Open ZhuKong…"), #selector(openWindowAction), "o")
+        let all = add(menu, store.updatable.isEmpty ? L("Update All…") : L("Update All (%@)…", store.updatable.count), #selector(updateAll), "u")
         all.isEnabled = !store.updatable.isEmpty
-        let chk = add(menu, "立即檢查更新", #selector(checkNow), "r")
+        let chk = add(menu, L("Check for Updates Now"), #selector(checkNow), "r")
         chk.isEnabled = !store.loading && !store.checking
         menu.addItem(.separator())
-        let login = add(menu, "開機時自動啟動", #selector(toggleLogin), "")
-        login.state = SMAppService.mainApp.status == .enabled ? .on : .off
-        add(menu, "結束主控", #selector(NSApplication.terminate(_:)), "q").target = NSApp
+        add(menu, L("Settings…"), #selector(openSettingsAction), ",")
+        add(menu, L("Quit ZhuKong"), #selector(NSApplication.terminate(_:)), "q").target = NSApp
     }
 
     @discardableResult
@@ -146,55 +212,47 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func updateAll() { Actions.confirmAndUpdate(store.updatable) }
     @objc private func checkNow() { store.refresh(checkUpdates: true) }
     @objc private func openWindowAction() { openWindow() }
-
-    @objc private func toggleLogin() {
-        do {
-            if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() }
-            else { try SMAppService.mainApp.register() }
-        } catch {
-            let a = NSAlert()
-            a.messageText = "無法變更開機自動啟動"
-            a.informativeText = error.localizedDescription
-            a.runModal()
-        }
-    }
+    @objc private func openSettingsAction() { openSettings() }
 
     /// 只放在選單列的 App 沒有標準選單，視窗裡的 ⌘C、⌘V、⌘W、⌘F 要靠這個才能用。
     private func setUpMainMenu() {
         let main = NSMenu()
         let appItem = NSMenuItem(); main.addItem(appItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "結束主控", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let s = appMenu.addItem(withTitle: L("Settings…"), action: #selector(openSettingsAction), keyEquivalent: ",")
+        s.target = self
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: L("Quit ZhuKong"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
         let editItem = NSMenuItem(); main.addItem(editItem)
-        let edit = NSMenu(title: "編輯")
-        edit.addItem(withTitle: "還原", action: Selector(("undo:")), keyEquivalent: "z")
-        edit.addItem(withTitle: "剪下", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        edit.addItem(withTitle: "拷貝", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "貼上", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        edit.addItem(withTitle: "全選", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
-        let find = NSMenuItem(title: "搜尋", action: #selector(NSResponder.performTextFinderAction(_:)), keyEquivalent: "f")
+        let edit = NSMenu(title: L("Edit"))
+        edit.addItem(withTitle: L("Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        edit.addItem(withTitle: L("Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: L("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: L("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: L("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        let find = NSMenuItem(title: L("Find"), action: #selector(NSResponder.performTextFinderAction(_:)), keyEquivalent: "f")
         find.tag = Int(NSTextFinder.Action.showFindInterface.rawValue)
         edit.addItem(find)
         editItem.submenu = edit
 
         let winItem = NSMenuItem(); main.addItem(winItem)
-        let win = NSMenu(title: "視窗")
-        win.addItem(withTitle: "關閉視窗", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        win.addItem(withTitle: "縮到 Dock", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        let win = NSMenu(title: L("Window"))
+        win.addItem(withTitle: L("Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        win.addItem(withTitle: L("Minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         winItem.submenu = win
         NSApp.mainMenu = main
     }
 
-    // MARK: 主視窗
+    // MARK: 視窗
 
     private func openWindow() {
         if window == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1100, height: 650),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                              backing: .buffered, defer: false)
-            w.title = "主控"
+            w.title = L("ZhuKong")
             w.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
             w.isReleasedWhenClosed = false
             w.setFrameAutosaveName("主控主視窗")
@@ -204,9 +262,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }
+
+    func openSettings() {
+        if settingsWindow == nil {
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 560),
+                             styleMask: [.titled, .closable], backing: .buffered, defer: false)
+            w.title = L("ZhuKong Settings")
+            w.contentViewController = NSHostingController(rootView: SettingsView(model: SettingsModel()))
+            w.isReleasedWhenClosed = false
+            w.center()
+            settingsWindow = w
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
 }
 
-// ZhuKong --login on|off|status：設定開機自動啟動（跟選單裡的開關相同）
+// ZhuKong --login on|off|status：設定開機自動啟動（跟設定裡的開關相同）
 if let i = CommandLine.arguments.firstIndex(of: "--login") {
     let arg = i + 1 < CommandLine.arguments.count ? CommandLine.arguments[i + 1] : "status"
     do {
@@ -218,10 +290,11 @@ if let i = CommandLine.arguments.firstIndex(of: "--login") {
     exit(0)
 }
 
-// 測試用：ZhuKong --dump [--check] 直接印出清單（與更新檢查結果）後結束，不開介面
+// 測試用：ZhuKong --dump [--check] [--script] 直接印出清單後結束，不開介面
 if CommandLine.arguments.contains("--dump") {
+    Localization.apply()
     var items = Inventory.collect()
-    if CommandLine.arguments.contains("--check") {
+    if CommandLine.arguments.contains("--check") || CommandLine.arguments.contains("--script") {
         let o = UpdateCheck.run(items: items)
         for i in items.indices { items[i].latest = o.latest[items[i].id] }
         for (s, n) in o.notes { print("注意[\(s.title)]：\(n)") }
@@ -229,15 +302,11 @@ if CommandLine.arguments.contains("--dump") {
     }
     for it in items.sorted(by: { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }) {
         print([it.source.title, it.name, it.version, it.latest.map { "→ " + $0 } ?? "", it.vendor,
-               it.isDependency ? "相依" : "", it.update?.shellLine ?? "-"].joined(separator: " | "))
+               it.isDependency ? "dep" : "", it.update?.shellLine ?? "-"].joined(separator: " | "))
     }
-    // 測試用：--script 只產生更新腳本並印出路徑，不執行
     if CommandLine.arguments.contains("--script") {
-        let o = UpdateCheck.run(items: items)
-        for i in items.indices { items[i].latest = o.latest[items[i].id] }
         let ups = items.filter { $0.hasUpdate && $0.update != nil }
         if let u = try? Updater.writeScript(for: ups) { print(u.path) }
-        exit(0)
     }
     exit(0)
 }

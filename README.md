@@ -6,11 +6,12 @@
 App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App、Apple 內建 App、自製 App、npm 全域套件、pip、uv 工具、Cargo、Go（go install）、Rust 工具鏈（rustup）、VS Code 擴充套件、macOS 系統更新。沒有安裝的工具會自動略過。
 
 ## 使用
-- 選單列圖示旁的數字是可更新的數量；點開可以直接更新單一項目、全部更新或立即檢查。
+- 選單列圖示右上角的燈：綠燈 = 全部最新、紅燈 = 有更新、空心 = 檢查中或還沒檢查。點開可以直接更新單一項目、全部更新或立即檢查。
+- 「設定…」（⌘,）：語言（20 種，可不跟隨系統）、開機自動啟動、自動檢查間隔、啟動時檢查、顯示相依套件、要顯示哪些來源。
 - 「打開主控…」：可依來源瀏覽、搜尋、排序，右鍵可更新、在 Finder 中顯示或打開網頁。
 - 更新會在「終端機」執行，看得到每一步；App Store 項目需要輸入一次開機密碼。
 - 大版本更新（例如 5.x → 6.x）會標 ⚠️，付費軟體可能要重新購買授權。
-- 每 6 小時自動檢查一次；選單裡可以打開「開機時自動啟動」，或在終端機執行 `主控.app/Contents/MacOS/ZhuKong --login on`（off 關閉、status 查看）。
+- 預設每 6 小時自動檢查一次（可在設定調整）；開機自動啟動可在設定打開，或在終端機執行 `主控.app/Contents/MacOS/ZhuKong --login on`（off 關閉、status 查看）。
 
 ## 建置
     bash build.sh            # 在專案資料夾產生 主控.app
@@ -19,3 +20,8 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 測試用：`主控.app/Contents/MacOS/ZhuKong --dump [--check]` 印出清單與更新結果。
 
 紀錄：`/usr/bin/log show --predicate 'subsystem == "local.zhukong"' --info --last 1h`
+
+## 翻譯
+介面文字用英文原文當索引鍵（`L("...")`）。譯文放在 `tools/translations/<語言>.json`，改完執行
+    python3 tools/make_strings.py tools/translations
+會檢查缺漏與 `%@` 數量，並產生 `Resources/<語言>.lproj/Localizable.strings`。

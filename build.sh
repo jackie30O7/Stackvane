@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 APP="主控.app"
 EXE="ZhuKong"
-VERSION="1.0.0"
+VERSION="1.1.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"
@@ -24,6 +24,13 @@ echo "編譯 Intel 版…"
 swiftc -O -target "x86_64-apple-macos$MIN_MACOS" Sources/*.swift -o "$BUILD_DIR/$EXE-x86_64"
 lipo -create "$BUILD_DIR/$EXE-arm64" "$BUILD_DIR/$EXE-x86_64" -output "$APP/Contents/MacOS/$EXE"
 
+# 翻譯：Resources/<語言>.lproj 會自動放進 App
+cp -R Resources/*.lproj "$APP/Contents/Resources/"
+LOCALIZATIONS=""
+for dir in Resources/*.lproj; do
+    LOCALIZATIONS+="        <string>$(basename "$dir" .lproj)</string>"$'\n'
+done
+
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -36,7 +43,10 @@ cat > "$APP/Contents/Info.plist" <<EOF
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
-    <key>CFBundleDevelopmentRegion</key><string>zh-Hant</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+${LOCALIZATIONS}    </array>
     <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
     <key>LSUIElement</key><true/>
     <key>NSHumanReadableCopyright</key><string>自製小工具</string>

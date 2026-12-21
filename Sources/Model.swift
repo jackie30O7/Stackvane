@@ -11,19 +11,19 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
     var title: String {
         switch self {
         case .appStore: "App Store"
-        case .brewCask: "Homebrew App"
-        case .manual: "手動安裝"
-        case .selfMade: "自製"
-        case .apple: "Apple 內建"
-        case .brewFormula: "Homebrew 命令列"
-        case .npm: "npm 全域"
+        case .brewCask: L("Homebrew Apps")
+        case .manual: L("Installed Manually")
+        case .selfMade: L("Self-made")
+        case .apple: L("Built-in Apple Apps")
+        case .brewFormula: L("Homebrew Command Line")
+        case .npm: L("npm Global")
         case .pip: "pip"
-        case .uv: "uv 工具"
+        case .uv: L("uv Tools")
         case .cargo: "Cargo"
         case .go: "Go"
-        case .rustup: "Rust 工具鏈"
-        case .vscode: "VS Code 擴充套件"
-        case .macOS: "macOS 系統"
+        case .rustup: L("Rust Toolchains")
+        case .vscode: L("VS Code Extensions")
+        case .macOS: "macOS"
         }
     }
 
@@ -46,7 +46,10 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    enum Group: String, CaseIterable { case apps = "App", dev = "開發工具", system = "系統" }
+    enum Group: String, CaseIterable {
+        case apps, dev, system
+        var title: String { self == .apps ? L("Apps") : self == .dev ? L("Developer Tools") : L("System") }
+    }
 
     var group: Group {
         switch self {

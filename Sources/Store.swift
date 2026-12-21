@@ -21,8 +21,13 @@ final class Store: ObservableObject {
         }
     }
 
-    var updatable: [Item] { items.filter { $0.hasUpdate && $0.update != nil } }
-    var updateCount: Int { items.filter(\.hasUpdate).count }
+    /// 扣掉在設定裡隱藏的來源
+    var visibleItems: [Item] {
+        let hidden = Prefs.hiddenSources
+        return hidden.isEmpty ? items : items.filter { !hidden.contains($0.source) }
+    }
+    var updatable: [Item] { visibleItems.filter { $0.hasUpdate && ($0.update != nil || $0.source == .macOS) } }
+    var updateCount: Int { visibleItems.filter(\.hasUpdate).count }
 
     private var iconCache: [String: NSImage] = [:]
 
@@ -51,7 +56,7 @@ final class Store: ObservableObject {
             await MainActor.run {
                 self.items = list
                 self.loading = false
-                Log.info("清單：\(list.count) 項")
+                Log.info("items: \(list.count)")
                 if checkUpdates { self.checkForUpdates() }
             }
         }
@@ -78,7 +83,7 @@ final class Store: ObservableObject {
         notes = o.notes
         lastChecked = Date()
         checking = false
-        Log.info("檢查完成：\(updateCount) 個可更新")
+        Log.info("check done: \(updateCount) updates")
         NotificationCenter.default.post(name: .storeDidCheck, object: nil)
     }
 }

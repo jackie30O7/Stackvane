@@ -93,14 +93,14 @@ enum Inventory {
         } else if path.hasPrefix(selfMadeFolder) || signer == .local {
             item.source = .selfMade
         } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
-            item.detail = "App 內建自動更新（Sparkle）"
+            item.detail = L("Updates itself (Sparkle)")
         }
 
         switch signer {
         case .developer(let name): item.vendor = name
         case .apple: item.vendor = "Apple"
-        case .local: item.vendor = "自製（本機簽章）"
-        case .appStore, .unsigned: item.vendor = copyright ?? (signer == .unsigned ? "未簽章" : "")
+        case .local: item.vendor = L("Self-made (local signature)")
+        case .appStore, .unsigned: item.vendor = copyright ?? (signer == .unsigned ? L("Unsigned") : "")
         }
         if item.source == .appStore, let c = copyright { item.vendor = c }
         return item
@@ -129,7 +129,7 @@ enum Inventory {
                 if let a = pkg["author"] as? String { it.vendor = a.replacingOccurrences(of: #"\s*[<(].*$"#, with: "", options: .regularExpression) }
                 else if let a = pkg["author"] as? [String: Any] { it.vendor = a["name"] as? String ?? "" }
             }
-            if it.vendor.isEmpty { it.vendor = "npm 社群" }
+            if it.vendor.isEmpty { it.vendor = "npm" }
             it.path = root + "/" + name
             it.update = Command(program: "npm", args: ["install", "-g", name + "@latest"])
             return it
@@ -149,7 +149,7 @@ enum Inventory {
             it.homepage = "https://pypi.org/project/\(name)/"
             if brewPython {
                 // Homebrew 的 Python 不允許直接用 pip 改全域套件（PEP 668），跟著 Homebrew 更新
-                it.managedBy = "由 Homebrew 的 Python 管理，跟著 Homebrew 一起更新"
+                it.managedBy = L("Managed by Homebrew's Python; updated together with Homebrew")
                 it.detail = it.managedBy!
             }
             return it
@@ -222,7 +222,7 @@ enum Inventory {
     static func vendorFromModule(_ m: String) -> String {
         let p = m.split(separator: "/").map(String.init)
         if p.first == "github.com", p.count >= 2 { return p[1] }
-        if p.first == "golang.org" { return "Go 官方" }
+        if p.first == "golang.org" { return "The Go Authors" }
         return p.first ?? m
     }
 
@@ -236,8 +236,8 @@ enum Inventory {
                   !line.lowercased().contains("no installed toolchains") else { return nil }
             let v = Shell.run("rustup", ["run", tc, "rustc", "--version"], timeout: 30).out
             let ver = v.split(separator: " ").dropFirst().first.map(String.init) ?? "—"
-            var it = Item(name: tc, source: .rustup, key: tc, version: ver, vendor: "Rust 官方")
-            it.detail = line.contains("default") ? "預設工具鏈" : ""
+            var it = Item(name: tc, source: .rustup, key: tc, version: ver, vendor: "The Rust Project")
+            it.detail = line.contains("default") ? L("Default toolchain") : ""
             it.homepage = "https://www.rust-lang.org/"
             it.update = Command(program: "rustup", args: ["update", tc])
             return it
@@ -275,7 +275,7 @@ enum Inventory {
         let v = ProcessInfo.processInfo.operatingSystemVersion
         let ver = "\(v.majorVersion).\(v.minorVersion)" + (v.patchVersion > 0 ? ".\(v.patchVersion)" : "")
         var it = Item(name: "macOS", source: .macOS, key: "macOS", version: ver, vendor: "Apple")
-        it.detail = "系統更新請到「系統設定 › 一般 › 軟體更新」"
+        it.detail = L("System updates are installed in System Settings › General › Software Update")
         return [it]
     }
 

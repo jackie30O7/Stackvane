@@ -45,7 +45,7 @@ enum UpdateCheck {
         let up = Shell.run("brew", ["update", "--quiet"], timeout: 300)
         let r = Shell.run("brew", ["outdated", "--json=v2", "--greedy-auto-updates"], timeout: 180)
         guard let obj = Inventory.json(r.out) as? [String: Any] else {
-            return ([:], "Homebrew 檢查失敗：" + firstLine(r.err))
+            return ([:], L("Homebrew check failed: %@", firstLine(r.err)))
         }
         var m: [String: String] = [:]
         for f in obj["formulae"] as? [[String: Any]] ?? [] {
@@ -57,13 +57,13 @@ enum UpdateCheck {
                 m["brewCask:" + n] = v.split(separator: ",").first.map(String.init) ?? v
             }
         }
-        return (m, up.ok ? nil : "brew update 沒有成功，結果可能不是最新：" + firstLine(up.err))
+        return (m, up.ok ? nil : L("brew update failed, so results may be out of date: %@", firstLine(up.err)))
     }
 
     // MARK: App Store
 
     static func mas() -> ([String: String], String?) {
-        guard Shell.which("mas") != nil else { return ([:], "沒有安裝 mas，無法檢查 App Store（brew install mas）") }
+        guard Shell.which("mas") != nil else { return ([:], L("mas is not installed, so the App Store can't be checked (brew install mas)")) }
         let r = Shell.run("mas", ["outdated"], timeout: 180)
         var m: [String: String] = [:]
         // 「1627217996  Brother Transfer Express  (1.2.4  -> 1.2.6)」，版本後面可能有多個空格
@@ -74,7 +74,7 @@ enum UpdateCheck {
                 m["appStore:" + ns.substring(with: g.range(at: 1))] = ns.substring(with: g.range(at: 3))
             }
         }
-        return (m, r.ok || !m.isEmpty ? nil : "App Store 檢查失敗：" + firstLine(r.err))
+        return (m, r.ok || !m.isEmpty ? nil : L("App Store check failed: %@", firstLine(r.err)))
     }
 
     // MARK: npm
@@ -84,7 +84,7 @@ enum UpdateCheck {
         // 有過期套件時 npm outdated 會回傳 1，這是正常的
         let r = Shell.run("npm", ["outdated", "-g", "--json"], timeout: 120)
         guard let obj = Inventory.json(r.out.isEmpty ? "{}" : r.out) as? [String: Any] else {
-            return ([:], "npm 檢查失敗：" + firstLine(r.err))
+            return ([:], L("npm check failed: %@", firstLine(r.err)))
         }
         var m: [String: String] = [:]
         for (name, v) in obj {
@@ -109,7 +109,7 @@ enum UpdateCheck {
                 m["uv:" + ns.substring(with: g.range(at: 1))] = ns.substring(with: g.range(at: 2))
             }
         }
-        return (m, r.ok ? nil : "uv 檢查失敗：" + firstLine(r.err))
+        return (m, r.ok ? nil : L("uv check failed: %@", firstLine(r.err)))
     }
 
     // MARK: cargo（用 cargo search 查 crates.io 最新版）
@@ -141,7 +141,7 @@ enum UpdateCheck {
             if v.hasPrefix("v") { v.removeFirst() }
             if v != it.version { m[it.id] = v }
         }
-        return (m, failed ? "部分 Go 程式查不到最新版本" : nil)
+        return (m, failed ? L("The latest version of some Go programs could not be found") : nil)
     }
 
     // MARK: rustup
@@ -158,7 +158,7 @@ enum UpdateCheck {
                 if !tc.isEmpty, !v.isEmpty { m["rustup:" + tc] = v }
             }
         }
-        return (m, r.ok ? nil : "rustup 檢查失敗：" + firstLine(r.err))
+        return (m, r.ok ? nil : L("rustup check failed: %@", firstLine(r.err)))
     }
 
     // MARK: VS Code（向擴充套件市集查最新正式版）
@@ -180,7 +180,7 @@ enum UpdateCheck {
         URLSession.shared.dataTask(with: req) { d, _, _ in data = d; sem.signal() }.resume()
         sem.wait()
         guard let data, let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let results = obj["results"] as? [[String: Any]] else { return ([:], "VS Code 擴充套件市集連不上") }
+              let results = obj["results"] as? [[String: Any]] else { return ([:], L("Could not reach the VS Code Marketplace")) }
 
         #if arch(arm64)
         let platform = "darwin-arm64"
@@ -223,7 +223,7 @@ enum UpdateCheck {
     // MARK: 小工具
 
     static func firstLine(_ s: String) -> String {
-        s.split(separator: "\n").first.map(String.init) ?? "（沒有訊息）"
+        s.split(separator: "\n").first.map(String.init) ?? "—"
     }
 
     /// 簡單比較數字版本：1.10.0 比 1.9.9 新。

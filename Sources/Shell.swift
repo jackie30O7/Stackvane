@@ -50,7 +50,7 @@ enum Shell {
     static func run(_ program: String, _ args: [String], timeout: TimeInterval = 120,
                     cwd: String? = nil, extraEnv: [String: String] = [:]) -> Result {
         guard let exe = which(program) else {
-            return Result(out: "", err: "找不到 \(program)", code: 127, timedOut: false)
+            return Result(out: "", err: L("%@ not found", program), code: 127, timedOut: false)
         }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: exe)
