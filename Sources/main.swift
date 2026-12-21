@@ -70,7 +70,7 @@ enum Relauncher {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     static private(set) var shared: AppDelegate!
     private var statusItem: NSStatusItem!
-    private let popover = NSPopover()
+    private var panel: PanelController!
     private var clickMonitor: Any?
     private var window: NSWindow?
     private var settingsWindow: NSWindow?
@@ -87,10 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.button?.imagePosition = .imageOnly
         statusItem.button?.target = self
         statusItem.button?.action = #selector(togglePanel)
-        popover.behavior = .transient
-        popover.animates = true
-        popover.appearance = NSAppearance(named: .darkAqua)
-        popover.contentViewController = NSHostingController(rootView: MenuPanel(close: { [weak self] in self?.popover.performClose(nil) }))
+        panel = PanelController(button: statusItem.button)
         updateIcon()
 
         // 視窗全部關掉時，回到只在選單列（不佔 Dock、⌘Tab）
@@ -167,9 +164,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         // 測試用：把視窗畫成圖片，存到 ~/Library/Application Support/Stackvane/snapshot.png
         if u.host == "snapshot", u.path == "/panel" {
-            if !popover.isShown { togglePanel() }
+            if !panel.isShown { panel.show() }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
-                guard let v = self?.popover.contentViewController?.view,
+                guard let v = self?.panel.contentView,
                       let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return }
                 v.cacheDisplay(in: v.bounds, to: rep)
                 try? rep.representation(using: .png, properties: [:])?.write(to: Updater.folder.appendingPathComponent("snapshot.png"))
@@ -190,14 +187,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: 選單列面板
 
-    @objc private func togglePanel() {
-        guard let b = statusItem.button else { return }
-        if popover.isShown { popover.performClose(nil); return }
-        popover.contentViewController?.view.layoutSubtreeIfNeeded()
-        popover.show(relativeTo: b.bounds, of: b, preferredEdge: .minY)
-        popover.contentViewController?.view.window?.makeKey()
-        NSApp.activate(ignoringOtherApps: true)
-    }
+    @objc private func togglePanel() { panel.toggle() }
 
     @objc private func openWindowAction() { openWindow() }
     @objc private func openSettingsAction() { openSettings() }

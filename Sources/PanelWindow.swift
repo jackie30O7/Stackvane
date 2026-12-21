@@ -1,0 +1,94 @@
+import AppKit
+import Combine
+import SwiftUI
+
+/// 無邊框面板預設不能成為焦點視窗；改成可以，鍵盤和失焦關閉才正常
+final class KeyPanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+}
+
+/// 選單列圖示下方的浮動面板。
+/// 不用系統的 NSPopover：它在內容長大時會算錯位置，跑出螢幕上緣。
+/// 這裡自己算位置：貼在圖示正下方、左右和上下都限制在螢幕可用範圍內，內容變了就重算。
+@MainActor
+final class PanelController: NSObject, NSWindowDelegate {
+    private let panel: NSPanel
+    private let host: NSHostingView<AnyView>
+    private weak var button: NSStatusBarButton?
+    private var monitor: Any?
+    private var bag = Set<AnyCancellable>()
+
+    var isShown: Bool { panel.isVisible }
+    var contentView: NSView { host }
+
+    init(button: NSStatusBarButton?) {
+        self.button = button
+        panel = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 360, height: 400),
+                        styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
+        host = NSHostingView(rootView: AnyView(EmptyView()))
+        super.init()
+        panel.isFloatingPanel = true
+        panel.level = .popUpMenu
+        panel.backgroundColor = .clear
+        panel.isOpaque = false
+        panel.hasShadow = true
+        panel.hidesOnDeactivate = false
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
+        panel.appearance = NSAppearance(named: .darkAqua)
+        panel.delegate = self
+        host.rootView = AnyView(
+            MenuPanel(close: { [weak self] in self?.close() })
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.cyan.opacity(0.25), lineWidth: 1))
+        )
+        panel.contentView = host
+
+        // 內容變了（清單載入、開始更新）就重新算大小和位置
+        Store.shared.objectWillChange.merge(with: Runner.shared.objectWillChange)
+            .debounce(for: .milliseconds(30), scheduler: RunLoop.main)
+            .sink { [weak self] in self?.reposition() }
+            .store(in: &bag)
+    }
+
+    func toggle() { isShown ? close() : show() }
+
+    func show() {
+        reposition()
+        panel.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+        Log.info("panel frame \(panel.frame) screen \(panel.screen?.visibleFrame ?? .zero)")
+        // 點面板以外的地方就關掉
+        monitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            Task { @MainActor in self?.close() }
+        }
+    }
+
+    func close() {
+        guard panel.isVisible else { return }
+        panel.orderOut(nil)
+        if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
+    }
+
+    func windowDidResignKey(_ n: Notification) {
+        // 點到選單列圖示本身時，按鈕的 action 會處理開關，這裡不重複關
+        if let b = button, let w = b.window, w.frame.contains(NSEvent.mouseLocation) { return }
+        close()
+    }
+
+    /// 貼在選單列圖示正下方，並限制在螢幕可用範圍內
+    private func reposition() {
+        guard let b = button, let bw = b.window else { return }
+        let anchor = bw.convertToScreen(b.convert(b.bounds, to: nil))
+        let screen = bw.screen ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
+        host.layoutSubtreeIfNeeded()
+        var size = host.fittingSize
+        size.width = 360
+        size.height = min(size.height, visible.height - 12)
+        var x = anchor.midX - size.width / 2
+        x = min(max(x, visible.minX + 6), visible.maxX - size.width - 6)
+        let top = min(anchor.minY - 6, visible.maxY - 6)          // 不超過選單列下緣
+        let y = max(top - size.height, visible.minY + 6)
+        panel.setFrame(NSRect(x: x, y: y, width: size.width, height: size.height), display: true)
+    }
+}
