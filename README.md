@@ -21,6 +21,10 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 
 紀錄：`/usr/bin/log show --predicate 'subsystem == "local.zhukong"' --info --last 1h`
 
+## App 圖示
+`tools/make_icon.swift` 畫出圖示（跟選單列圖示同一套：2×2 方塊 + 右上綠燈），做成 `Icon/AppIcon.icns`：
+    swift tools/make_icon.swift /tmp/zk-icon && iconutil -c icns /tmp/zk-icon/AppIcon.iconset -o Icon/AppIcon.icns
+
 ## 翻譯
 介面文字用英文原文當索引鍵（`L("...")`）。譯文放在 `tools/translations/<語言>.json`，改完執行
     python3 tools/make_strings.py tools/translations

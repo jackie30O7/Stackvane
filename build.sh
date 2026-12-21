@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 APP="主控.app"
 EXE="ZhuKong"
-VERSION="1.1.0"
+VERSION="1.2.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"
@@ -23,6 +23,9 @@ swiftc -O -target "arm64-apple-macos$MIN_MACOS" Sources/*.swift -o "$BUILD_DIR/$
 echo "編譯 Intel 版…"
 swiftc -O -target "x86_64-apple-macos$MIN_MACOS" Sources/*.swift -o "$BUILD_DIR/$EXE-x86_64"
 lipo -create "$BUILD_DIR/$EXE-arm64" "$BUILD_DIR/$EXE-x86_64" -output "$APP/Contents/MacOS/$EXE"
+
+# App 圖示（重畫：swift tools/make_icon.swift /tmp/x && iconutil -c icns /tmp/x/AppIcon.iconset -o Icon/AppIcon.icns）
+cp Icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 # 翻譯：Resources/<語言>.lproj 會自動放進 App
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
@@ -41,6 +44,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
     <key>CFBundleDisplayName</key><string>主控</string>
     <key>CFBundleExecutable</key><string>$EXE</string>
     <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
