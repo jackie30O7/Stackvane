@@ -246,7 +246,12 @@ struct MainView: View {
                             ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
                                 ItemRow(item: item, job: runner.job(for: item.id), icon: store.icon(for: item),
                                         striped: i % 2 == 1, selected: vs.selected == item.id)
+                                    // 點一下選取、點兩下更新
                                     .onTapGesture { vs.selected = item.id }
+                                    .simultaneousGesture(TapGesture(count: 2).onEnded {
+                                        vs.selected = item.id
+                                        _ = vs.activate()
+                                    })
                             }
                         }
                     }
