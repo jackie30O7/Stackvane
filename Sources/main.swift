@@ -119,6 +119,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURL(_:reply:)),
                                                      forEventClass: AEEventClass(kInternetEventClass),
                                                      andEventID: AEEventID(kAEGetURL))
+        // 主視窗：↑ ↓ 選擇項目、Return 更新選到的項目（游標在搜尋框裡也可以）
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
+            guard let self, let w = self.window, e.window === w else { return e }
+            // 注音等輸入法正在選字時，方向鍵和 Return 交給輸入法
+            if let tv = w.firstResponder as? NSTextView, tv.hasMarkedText() { return e }
+            if !e.modifierFlags.intersection([.command, .option, .control]).isEmpty { return e }
+            switch e.keyCode {
+            case 125: self.viewState.move(1); return nil            // ↓
+            case 126: self.viewState.move(-1); return nil           // ↑
+            case 36, 76: return self.viewState.activate() ? nil : e // Return、數字鍵盤 Enter
+            default: return e
+            }
+        }
         setUpMainMenu()
         scheduleTimer()
         store.refresh(checkUpdates: Prefs.checkAtLaunch)

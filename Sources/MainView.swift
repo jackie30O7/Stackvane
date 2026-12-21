@@ -19,10 +19,64 @@ enum SortOrder: String, CaseIterable {
 /// 視窗的畫面狀態。命令列工具附的 Swift 沒有 SwiftUI 的 @State 巨集，所以改用 ObservableObject。
 @MainActor
 final class ViewState: ObservableObject {
-    @Published var filter: Filter = .all
-    @Published var search = ""
+    @Published var filter: Filter = .all { didSet { if filter != oldValue { selected = nil } } }
+    @Published var search = "" { didSet { if search != oldValue { selected = nil } } }
     @Published var sort: SortOrder = .updatesFirst
     @Published var showLog = false
+    /// 用上下鍵選到的項目（Item.id）
+    @Published var selected: String?
+
+    /// 目前清單（篩選、搜尋、排序後）。主視窗和上下鍵都用這個。
+    func items() -> [Item] {
+        let store = Store.shared, runner = Runner.shared
+        let showDeps = UserDefaults.standard.bool(forKey: "showDependencies")
+        var list = store.visibleItems
+        switch filter {
+        case .all: if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
+        case .updates: list = list.filter(\.hasUpdate)
+        case .source(let s):
+            list = list.filter { $0.source == s }
+            if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
+        }
+        let q = search.trimmingCharacters(in: .whitespaces)
+        if !q.isEmpty {
+            list = list.filter {
+                $0.name.localizedCaseInsensitiveContains(q) || $0.vendor.localizedCaseInsensitiveContains(q)
+                    || $0.detail.localizedCaseInsensitiveContains(q) || $0.key.localizedCaseInsensitiveContains(q)
+            }
+        }
+        switch sort {
+        case .updatesFirst:
+            // 正在更新／排隊中的項目放最上面，才看得到它的進度條
+            func rank(_ i: Item) -> Int { runner.job(for: i.id).map { $0.status.finished ? 1 : 0 } ?? (i.hasUpdate ? 1 : 2) }
+            return list.sorted { (rank($0), $0.sortName) < (rank($1), $1.sortName) }
+        case .name: return list.sorted { $0.sortName < $1.sortName }
+        case .source: return list.sorted { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }
+        case .vendor: return list.sorted { ($0.vendor.lowercased(), $0.sortName) < ($1.vendor.lowercased(), $1.sortName) }
+        }
+    }
+
+
+    /// ↑ ↓：移動選取（沒選時 ↓ 選第一個、↑ 選最後一個）
+    func move(_ d: Int) {
+        let list = items()
+        guard !list.isEmpty else { return }
+        if let s = selected, let i = list.firstIndex(where: { $0.id == s }) {
+            selected = list[min(max(i + d, 0), list.count - 1)].id
+        } else {
+            selected = (d > 0 ? list.first : list.last)?.id
+        }
+    }
+
+    /// Return：更新選到的項目。回傳 true 表示有處理
+    func activate() -> Bool {
+        guard let s = selected, let it = items().first(where: { $0.id == s }) else { return false }
+        guard it.hasUpdate else { return true }
+        if it.source == .macOS { Updater.openSoftwareUpdate(); return true }
+        guard it.update != nil, Runner.shared.job(for: it.id).map({ $0.status.finished }) ?? true else { return true }
+        Actions.updateFromRow(it)
+        return true
+    }
 }
 
 struct MainView: View {
@@ -35,32 +89,7 @@ struct MainView: View {
 
     private var base: [Item] { _ = hiddenRaw; return store.visibleItems }
 
-    private var visible: [Item] {
-        var list = base
-        switch vs.filter {
-        case .all: if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
-        case .updates: list = list.filter(\.hasUpdate)
-        case .source(let s):
-            list = list.filter { $0.source == s }
-            if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
-        }
-        let q = vs.search.trimmingCharacters(in: .whitespaces)
-        if !q.isEmpty {
-            list = list.filter {
-                $0.name.localizedCaseInsensitiveContains(q) || $0.vendor.localizedCaseInsensitiveContains(q)
-                    || $0.detail.localizedCaseInsensitiveContains(q) || $0.key.localizedCaseInsensitiveContains(q)
-            }
-        }
-        switch vs.sort {
-        case .updatesFirst:
-            // 正在更新／排隊中的項目放最上面，才看得到它的進度條
-            func rank(_ i: Item) -> Int { runner.job(for: i.id).map { $0.status.finished ? 1 : 0 } ?? (i.hasUpdate ? 1 : 2) }
-            return list.sorted { (rank($0), $0.sortName) < (rank($1), $1.sortName) }
-        case .name: return list.sorted { $0.sortName < $1.sortName }
-        case .source: return list.sorted { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }
-        case .vendor: return list.sorted { ($0.vendor.lowercased(), $0.sortName) < ($1.vendor.lowercased(), $1.sortName) }
-        }
-    }
+    private var visible: [Item] { _ = (hiddenRaw, showDeps); return vs.items() }
 
     private var filterTitle: String {
         switch vs.filter {
@@ -211,11 +240,18 @@ struct MainView: View {
                 Text(vs.search.isEmpty ? L("Nothing here") : L("Nothing matches “%@”", vs.search))
                     .foregroundStyle(Theme.dim).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ScrollView {
-                    LazyVStack(spacing: 0) {
-                        ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
-                            ItemRow(item: item, job: runner.job(for: item.id), icon: store.icon(for: item), striped: i % 2 == 1)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(spacing: 0) {
+                            ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
+                                ItemRow(item: item, job: runner.job(for: item.id), icon: store.icon(for: item),
+                                        striped: i % 2 == 1, selected: vs.selected == item.id)
+                                    .onTapGesture { vs.selected = item.id }
+                            }
                         }
+                    }
+                    .onChange(of: vs.selected) { _, id in
+                        if let id { withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(id) } }
                     }
                 }
             }
@@ -405,6 +441,7 @@ struct ItemRow: View {
     var job: Runner.Job?
     var icon: NSImage?
     var striped: Bool
+    var selected = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -445,6 +482,15 @@ struct ItemRow: View {
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
         .background(striped ? Color.white.opacity(0.02) : .clear)
+        .background {
+            if selected {
+                RoundedRectangle(cornerRadius: 8).fill(Theme.cyan.opacity(0.13))
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(Theme.cyan).frame(width: 3).padding(.vertical, 9).shadow(color: Theme.cyan, radius: 4)
+                    }
+                    .padding(.horizontal, 4)
+            }
+        }
         .contentShape(Rectangle())
         .contextMenu { menu }
     }
