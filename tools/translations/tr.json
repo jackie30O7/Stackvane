@@ -183,7 +183,6 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "En önemliden en az önemliye doğru sıralanmıştır. Her düğme sizi Sistem Ayarları'ndaki doğru sayfaya götürür.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Bazı uygulamaların güncellenmeden önce kapatılması gerekir ve Homebrew bunu Stackvane aracılığıyla yapar. macOS her uygulama için bir kez sorar.",
  "Turned off for: %@": "Şunlar için kapalı: %@",
- "macOS asks when needed": "macOS gerektiğinde sorar",
  "Could not connect to the download server. Check your internet connection and try again.": "İndirme sunucusuna bağlanılamadı. İnternet bağlantınızı denetleyip yeniden deneyin.",
  "Cyan: updating": "Camgöbeği: güncelleniyor",
  "Not enough disk space.": "Yeterli disk alanı yok.",
@@ -195,5 +194,11 @@
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS uygulamanın değiştirilmesini engelledi: Stackvane'in Uygulama Yönetimi iznine ihtiyacı var.",
  "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS, uygulamaların bunu denetlemesine izin vermiyor. Sistem Ayarları’nda Stackvane’in açık olduğundan emin olun.",
  "Enabled": "Etkin",
- "Not enabled yet": "Henüz etkin değil"
+ "Not enabled yet": "Henüz etkin değil",
+ "Allow…": "İzin Ver…",
+ "Waiting for your answer…": "Yanıtınız bekleniyor…",
+ "Allowed: %@": "İzin verildi: %@",
+ "Not allowed yet: %@": "Henüz izin verilmedi: %@",
+ "None of these apps are running right now. macOS asks the first time one needs to be quit.": "Bu uygulamaların hiçbiri şu anda açık değil. Birinin ilk kez kapatılması gerektiğinde macOS sorar.",
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "İzin Ver…’i tıkladıktan sonra macOS her uygulama için bir kez sorar. Her pencerede Tamam’ı tıklayın."
 }

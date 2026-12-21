@@ -183,7 +183,6 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "مرتبة من الأهم إلى الأقل أهمية. ينقلك كل زر إلى الصفحة المناسبة في إعدادات النظام.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "يجب إنهاء بعض التطبيقات قبل تحديثها، ويقوم Homebrew بذلك عبر Stackvane. يسأل macOS مرة واحدة لكل تطبيق.",
  "Turned off for: %@": "متوقف لـ: ‏%@",
- "macOS asks when needed": "يسأل macOS عند الحاجة",
  "Could not connect to the download server. Check your internet connection and try again.": "تعذّر الاتصال بخادم التنزيل. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
  "Cyan: updating": "سماوي: جارٍ التحديث",
  "Not enough disk space.": "لا توجد مساحة كافية على القرص.",
@@ -195,5 +194,11 @@
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "منع macOS استبدال التطبيق: يحتاج Stackvane إلى إذن إدارة التطبيقات.",
  "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "لا يسمح macOS للتطبيقات بالتحقق من ذلك. تأكد من تشغيل Stackvane في إعدادات النظام.",
  "Enabled": "مُفعّل",
- "Not enabled yet": "غير مُفعّل بعد"
+ "Not enabled yet": "غير مُفعّل بعد",
+ "Allow…": "سماح…",
+ "Waiting for your answer…": "في انتظار إجابتك…",
+ "Allowed: %@": "مسموح: ‏%@",
+ "Not allowed yet: %@": "غير مسموح بعد: ‏%@",
+ "None of these apps are running right now. macOS asks the first time one needs to be quit.": "لا يعمل أي من هذه التطبيقات الآن. سيسأل ‏macOS في أول مرة يلزم فيها إنهاء أحدها.",
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "بعد النقر على «سماح…»، سيسأل ‏macOS مرة واحدة لكل تطبيق. انقر على «موافق» في كل نافذة."
 }

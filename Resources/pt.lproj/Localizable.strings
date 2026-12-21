@@ -184,7 +184,6 @@
 "Listed from most to least important. Each button takes you to the right page in System Settings." = "Listadas da mais para a menos importante. Cada botão leva à página certa nos Ajustes do Sistema.";
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Alguns apps precisam ser encerrados antes de serem atualizados, e o Homebrew faz isso através do Stackvane. O macOS pergunta uma vez para cada app.";
 "Turned off for: %@" = "Desativado para: %@";
-"macOS asks when needed" = "O macOS pergunta quando necessário";
 "Could not connect to the download server. Check your internet connection and try again." = "Não foi possível conectar ao servidor de download. Verifique sua conexão com a Internet e tente novamente.";
 "Cyan: updating" = "Ciano: atualizando";
 "Not enough disk space." = "Espaço em disco insuficiente.";
@@ -197,3 +196,9 @@
 "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings." = "O macOS não permite que apps verifiquem isso. Certifique-se de que o Stackvane esteja ativado nos Ajustes do Sistema.";
 "Enabled" = "Ativado";
 "Not enabled yet" = "Ainda não ativado";
+"Allow…" = "Permitir…";
+"Waiting for your answer…" = "Aguardando sua resposta…";
+"Allowed: %@" = "Permitido: %@";
+"Not allowed yet: %@" = "Ainda não permitido: %@";
+"None of these apps are running right now. macOS asks the first time one needs to be quit." = "Nenhum destes apps está aberto agora. O macOS perguntará na primeira vez que for preciso encerrar um deles.";
+"After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Depois de clicar em Permitir…, o macOS pergunta uma vez para cada app. Clique em OK em cada janela.";

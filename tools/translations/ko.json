@@ -183,7 +183,6 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "중요한 순서대로 나열되어 있습니다. 각 버튼을 누르면 시스템 설정의 해당 페이지로 이동합니다.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "일부 앱은 업데이트하기 전에 종료해야 하며, Homebrew는 Stackvane을 통해 앱을 종료합니다. macOS는 앱마다 한 번씩 묻습니다.",
  "Turned off for: %@": "꺼짐: %@",
- "macOS asks when needed": "필요할 때 macOS가 묻습니다",
  "Could not connect to the download server. Check your internet connection and try again.": "다운로드 서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하십시오.",
  "Cyan: updating": "청록색: 업데이트 중",
  "Not enough disk space.": "디스크 공간이 부족합니다.",
@@ -195,5 +194,11 @@
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS가 앱 교체를 차단함: Stackvane에 앱 관리 권한이 필요합니다.",
  "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS에서는 앱이 이 항목을 확인할 수 없습니다. 시스템 설정에서 Stackvane이 켜져 있는지 확인하십시오.",
  "Enabled": "활성화됨",
- "Not enabled yet": "아직 활성화되지 않음"
+ "Not enabled yet": "아직 활성화되지 않음",
+ "Allow…": "허용…",
+ "Waiting for your answer…": "응답을 기다리는 중…",
+ "Allowed: %@": "허용됨: %@",
+ "Not allowed yet: %@": "아직 허용되지 않음: %@",
+ "None of these apps are running right now. macOS asks the first time one needs to be quit.": "이 앱들은 현재 실행 중이 아닙니다. 처음으로 종료해야 할 때 macOS가 물어봅니다.",
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "허용…을 클릭하면 macOS가 앱마다 한 번씩 물어봅니다. 각 대화상자에서 확인을 클릭하십시오."
 }

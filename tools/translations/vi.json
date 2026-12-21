@@ -183,7 +183,6 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "Được sắp xếp từ quan trọng nhất đến ít quan trọng nhất. Mỗi nút sẽ đưa bạn đến đúng trang trong Cài đặt hệ thống.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Một số ứng dụng phải được thoát trước khi có thể cập nhật và Homebrew làm việc này thông qua Stackvane. macOS hỏi một lần cho mỗi ứng dụng.",
  "Turned off for: %@": "Đã tắt cho: %@",
- "macOS asks when needed": "macOS sẽ hỏi khi cần",
  "Could not connect to the download server. Check your internet connection and try again.": "Không thể kết nối với máy chủ tải về. Hãy kiểm tra kết nối Internet và thử lại.",
  "Cyan: updating": "Xanh lơ: đang cập nhật",
  "Not enough disk space.": "Không đủ dung lượng ổ đĩa.",
@@ -195,5 +194,11 @@
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS đã chặn việc thay thế ứng dụng: Stackvane cần quyền Quản lý ứng dụng.",
  "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS không cho phép ứng dụng kiểm tra mục này. Hãy đảm bảo Stackvane đã được bật trong Cài đặt hệ thống.",
  "Enabled": "Đã bật",
- "Not enabled yet": "Chưa bật"
+ "Not enabled yet": "Chưa bật",
+ "Allow…": "Cho phép…",
+ "Waiting for your answer…": "Đang chờ bạn trả lời…",
+ "Allowed: %@": "Đã cho phép: %@",
+ "Not allowed yet: %@": "Chưa cho phép: %@",
+ "None of these apps are running right now. macOS asks the first time one needs to be quit.": "Hiện không có ứng dụng nào trong số này đang chạy. macOS sẽ hỏi vào lần đầu cần thoát một ứng dụng.",
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "Sau khi bấm Cho phép…, macOS sẽ hỏi một lần cho mỗi ứng dụng. Bấm OK trong từng hộp thoại."
 }

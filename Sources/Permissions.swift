@@ -47,33 +47,73 @@ enum Permissions {
         else if caskUpdateSucceeded { UserDefaults.standard.removeObject(forKey: blockedKey) }
     }
 
-    /// 「自動化」：檢查正在執行的 Homebrew App 裡，有哪些已經被拒絕讓 Stackvane 控制。
-    /// 不會跳出詢問視窗；沒被問過的 App，等 brew 第一次要結束它時 macOS 才會問。
-    /// 有些 App（例如 Thunderbird）不回應這個查詢，會一直卡住，所以每個 App 最多等 1.5 秒；
-    /// 沒回應的 App 記下來，這次執行期間不再問它。
-    static func automationDenied(items: [Item]) -> [String] {
-        let running = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
-        var denied: [String] = []
-        for it in items where it.source == .brewCask {
-            guard let p = it.path, let id = Bundle(path: p)?.bundleIdentifier, running.contains(id),
-                  !unresponsive.contains(id) else { continue }
-            if query(id) == OSStatus(errAEEventNotPermitted) { denied.append(it.name) }
+    /// 「自動化」：Homebrew 更新某些 App 前會用 AppleScript 叫它結束（cask 的 uninstall quit），
+    /// 這需要 Stackvane 有權控制那個 App。權限是「一個 App 一個」，而且只能查正在執行的 App。
+    struct AutomationReport: Equatable {
+        var granted: [String] = []     // 已允許
+        var denied: [String] = []      // 被拒絕（系統設定裡關著）
+        var notAsked: [String] = []    // 還沒問過（系統設定的清單裡還沒有 Stackvane）
+        var notAskedIDs: [String] = []
+    }
+
+    /// 更新前需要被結束的 App（bundle ID），從 brew info 讀出來，讀一次就記住
+    nonisolated(unsafe) private static var quitTargets: [String]?
+    static func loadQuitTargets() -> [String] {
+        if let q = quitTargets { return q }
+        let r = Shell.run("brew", ["info", "--cask", "--json=v2", "--installed"], timeout: 120)
+        var ids: [String] = []
+        if let d = r.out.data(using: .utf8), let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+           let casks = j["casks"] as? [[String: Any]] {
+            for c in casks {
+                for a in (c["artifacts"] as? [Any]) ?? [] {
+                    guard let a = a as? [String: Any], let un = a["uninstall"] as? [Any] else { continue }
+                    for u in un {
+                        guard let u = u as? [String: Any], let q = u["quit"] else { continue }
+                        if let s = q as? String { ids.append(s) } else if let l = q as? [String] { ids += l }
+                    }
+                }
+            }
         }
-        return denied.sorted()
+        quitTargets = Array(Set(ids))
+        return quitTargets!
+    }
+
+    /// 不會跳出詢問視窗。有些 App（例如 Thunderbird）不回應查詢，每個最多等 1.5 秒，沒回應的這次就不再問。
+    static func automationReport() -> AutomationReport {
+        let running = Dictionary(NSWorkspace.shared.runningApplications.compactMap { a in a.bundleIdentifier.map { ($0, a) } },
+                                 uniquingKeysWith: { a, _ in a })
+        var r = AutomationReport()
+        for id in loadQuitTargets() {
+            guard let app = running[id], !unresponsive.contains(id), let st = query(id, ask: false) else { continue }
+            let name = app.localizedName ?? id
+            switch st {
+            case noErr: r.granted.append(name)
+            case OSStatus(errAEEventNotPermitted): r.denied.append(name)
+            case OSStatus(errAEEventWouldRequireUserConsent): r.notAsked.append(name); r.notAskedIDs.append(id)
+            default: break
+            }
+        }
+        r.granted.sort(); r.denied.sort(); r.notAsked.sort()
+        return r
+    }
+
+    /// 「允許…」：對還沒問過的 App 逐一讓 macOS 跳出詢問（會等你回答，最多 2 分鐘一個）
+    static func requestAutomation(_ ids: [String]) {
+        for id in ids where !unresponsive.contains(id) { _ = query(id, ask: true, wait: 120) }
     }
 
     nonisolated(unsafe) private static var unresponsive = Set<String>()
 
-    private static func query(_ id: String) -> OSStatus? {
+    private static func query(_ id: String, ask: Bool, wait: Double = 1.5) -> OSStatus? {
         final class Box: @unchecked Sendable { var st: OSStatus? }
         let box = Box(), sem = DispatchSemaphore(value: 0)
         DispatchQueue.global(qos: .utility).async {
             if let desc = NSAppleEventDescriptor(bundleIdentifier: id).aeDesc {
-                box.st = AEDeterminePermissionToAutomateTarget(desc, typeWildCard, typeWildCard, false)
+                box.st = AEDeterminePermissionToAutomateTarget(desc, typeWildCard, typeWildCard, ask)
             }
             sem.signal()
         }
-        if sem.wait(timeout: .now() + 1.5) == .timedOut {
+        if sem.wait(timeout: .now() + wait) == .timedOut {
             unresponsive.insert(id)
             return nil
         }
@@ -89,7 +129,9 @@ enum Permissions {
 @MainActor
 final class PermissionsModel: ObservableObject {
     @Published var appManagement: Permissions.State = .checking
-    @Published var automationDenied: [String] = []
+    @Published var automation = Permissions.AutomationReport()
+    @Published var automationChecked = false
+    @Published var requesting = false
     @Published var login: SMAppService.Status = SMAppService.mainApp.status
     private var timer: Timer?
     private var automationRunning = false
@@ -118,16 +160,35 @@ final class PermissionsModel: ObservableObject {
         guard !automationRunning else { return }
         automationRunning = true
         Task.detached(priority: .utility) {
-            let denied = Permissions.automationDenied(items: items)
+            let rep = Permissions.automationReport()
             await MainActor.run {
                 let m = AppDelegate.shared.permissionsModel
-                m.automationDenied = denied
+                m.automation = rep
+                m.automationChecked = true
                 m.automationRunning = false
             }
         }
     }
 
-    var allGood: Bool { appManagement != .denied && automationDenied.isEmpty }
+    /// 「允許…」按鈕：讓 macOS 為還沒問過的 App 跳出詢問
+    func requestAutomation() {
+        guard !requesting else { return }
+        requesting = true
+        let ids = automation.notAskedIDs
+        Task.detached(priority: .userInitiated) {
+            Permissions.requestAutomation(ids)
+            await MainActor.run {
+                let m = AppDelegate.shared.permissionsModel
+                m.requesting = false
+                m.refresh()
+            }
+        }
+    }
+
+    /// 自動化真的打開了：有已允許的 App，而且沒有被拒絕或還沒問過的
+    var automationOK: Bool { !automation.granted.isEmpty && automation.denied.isEmpty && automation.notAsked.isEmpty }
+
+    var allGood: Bool { appManagement != .denied && automation.denied.isEmpty && automation.notAsked.isEmpty }
 }
 
 struct PermissionsView: View {
@@ -161,16 +222,22 @@ struct PermissionsView: View {
             // 2. 自動化
             card(n: 2, title: L("Automation"), tag: L("As needed"), tagColor: Theme.cyan, symbol: "gearshape.2",
                  detail: L("Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app."),
-                 steps: model.automationDenied.isEmpty ? nil : L("In the page that opens, expand Stackvane and turn on the apps listed above.")) {
-                if model.automationDenied.isEmpty {
-                    status(L("macOS asks when needed"), Theme.dim, "info.circle")
-                } else {
-                    status(L("Turned off for: %@", model.automationDenied.joined(separator: ", ")), Theme.orange, "exclamationmark.triangle.fill")
-                }
+                 steps: automationSteps) {
+                automationStatus
             } action: {
-                if model.automationDenied.isEmpty { enabledBadge { Permissions.openAutomationSettings() } } else {
+                let a = model.automation
+                if !a.denied.isEmpty {
                     Button(L("Open System Settings…")) { Permissions.openAutomationSettings() }
                         .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                } else if !a.notAsked.isEmpty {
+                    Button(model.requesting ? L("Waiting for your answer…") : L("Allow…")) { model.requestAutomation() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                        .disabled(model.requesting)
+                } else if model.automationOK {
+                    enabledBadge { Permissions.openAutomationSettings() }
+                } else {
+                    Button(L("Open System Settings…")) { Permissions.openAutomationSettings() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan))
                 }
             }
 
@@ -219,6 +286,28 @@ struct PermissionsView: View {
         .background(TechBackground())
         .foregroundStyle(Theme.text)
         .preferredColorScheme(.dark)
+    }
+
+    @ViewBuilder private var automationStatus: some View {
+        let a = model.automation
+        if !model.automationChecked {
+            status(L("Checking…"), Theme.cyan, "hourglass")
+        } else if !a.denied.isEmpty {
+            status(L("Turned off for: %@", a.denied.joined(separator: ", ")), Theme.orange, "exclamationmark.triangle.fill")
+        } else if !a.notAsked.isEmpty {
+            status(L("Not allowed yet: %@", a.notAsked.joined(separator: ", ")), Theme.orange, "exclamationmark.triangle.fill")
+        } else if !a.granted.isEmpty {
+            status(L("Allowed: %@", a.granted.joined(separator: ", ")), Theme.dim, "checkmark.circle")
+        } else {
+            status(L("None of these apps are running right now. macOS asks the first time one needs to be quit."), Theme.dim, "info.circle")
+        }
+    }
+
+    private var automationSteps: String? {
+        let a = model.automation
+        if !a.denied.isEmpty { return L("In the page that opens, expand Stackvane and turn on the apps listed above.") }
+        if !a.notAsked.isEmpty { return L("After you click Allow…, macOS asks once for each app. Click OK in each dialog.") }
+        return nil
     }
 
     private var appOK: Bool { model.appManagement == .granted || model.appManagement == .notNeeded }

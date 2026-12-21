@@ -183,7 +183,6 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "सबसे महत्वपूर्ण से कम महत्वपूर्ण के क्रम में सूचीबद्ध। प्रत्येक बटन आपको सिस्टम सेटिंग्ज़ में सही पेज पर ले जाता है।",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "कुछ ऐप्स को अपडेट करने से पहले बंद करना होता है, और Homebrew यह Stackvane के ज़रिए करता है। macOS हर ऐप के लिए एक बार पूछता है।",
  "Turned off for: %@": "इनके लिए बंद: %@",
- "macOS asks when needed": "आवश्यकता होने पर macOS पूछेगा",
  "Could not connect to the download server. Check your internet connection and try again.": "डाउनलोड सर्वर से कनेक्ट नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
  "Cyan: updating": "सियान: अपडेट हो रहा है",
  "Not enough disk space.": "डिस्क में पर्याप्त जगह नहीं है।",
@@ -195,5 +194,11 @@
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS ने ऐप को बदलने से रोका: Stackvane को ऐप प्रबंधन अनुमति चाहिए।",
  "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS ऐप्स को यह जाँचने नहीं देता। सुनिश्चित करें कि सिस्टम सेटिंग्ज़ में Stackvane चालू है।",
  "Enabled": "सक्षम",
- "Not enabled yet": "अभी सक्षम नहीं"
+ "Not enabled yet": "अभी सक्षम नहीं",
+ "Allow…": "अनुमति दें…",
+ "Waiting for your answer…": "आपके उत्तर की प्रतीक्षा…",
+ "Allowed: %@": "अनुमति है: %@",
+ "Not allowed yet: %@": "अभी अनुमति नहीं: %@",
+ "None of these apps are running right now. macOS asks the first time one needs to be quit.": "इनमें से कोई ऐप अभी नहीं चल रहा। जब पहली बार किसी को बंद करना होगा, तब macOS पूछेगा।",
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "अनुमति दें… पर क्लिक करने के बाद macOS हर ऐप के लिए एक बार पूछेगा। हर संवाद में ठीक पर क्लिक करें।"
 }

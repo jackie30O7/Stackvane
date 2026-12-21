@@ -183,7 +183,6 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "按重要程度从高到低排列。每个按钮都会带你前往“系统设置”中对应的页面。",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "有些 App 需要先退出才能更新，Homebrew 会通过 Stackvane 来退出它们。macOS 会为每个 App 询问一次。",
  "Turned off for: %@": "已关闭：%@",
- "macOS asks when needed": "需要时 macOS 会询问",
  "Could not connect to the download server. Check your internet connection and try again.": "无法连接到下载服务器。请检查互联网连接，然后重试。",
  "Cyan: updating": "青色：正在更新",
  "Not enough disk space.": "磁盘空间不足。",
@@ -195,5 +194,11 @@
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS 阻止了替换 App：Stackvane 需要“App 管理”权限。",
  "macOS doesn't let apps check this. Make sure Stackvane is turned on in System Settings.": "macOS 不允许 App 检查此项。请确保已在“系统设置”中打开 Stackvane。",
  "Enabled": "已启用",
- "Not enabled yet": "尚未启用"
+ "Not enabled yet": "尚未启用",
+ "Allow…": "允许…",
+ "Waiting for your answer…": "等待你回答…",
+ "Allowed: %@": "已允许：%@",
+ "Not allowed yet: %@": "尚未允许：%@",
+ "None of these apps are running right now. macOS asks the first time one needs to be quit.": "这些 App 目前都没有运行。第一次需要退出其中一个时，macOS 才会询问。",
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "点按“允许…”后，macOS 会为每个 App 各询问一次，请在每个窗口点按“好”。"
 }
