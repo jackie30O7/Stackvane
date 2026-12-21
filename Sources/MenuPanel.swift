@@ -4,7 +4,41 @@ import SwiftUI
 @MainActor
 final class PanelState: ObservableObject {
     static let shared = PanelState()
-    @Published var query = ""
+    @Published var query = "" { didSet { if query != oldValue { selected = nil } } }
+    /// 用上下鍵選到的項目（Item.id）
+    @Published var selected: String?
+
+    var trimmed: String { query.trimmingCharacters(in: .whitespaces) }
+    var allUpdates: [Item] { Store.shared.visibleItems.filter(\.hasUpdate).sorted { $0.sortName < $1.sortName } }
+    /// 面板清單：可更新的項目，套用搜尋
+    var items: [Item] {
+        let q = trimmed
+        guard !q.isEmpty else { return allUpdates }
+        return allUpdates.filter {
+            $0.name.localizedCaseInsensitiveContains(q) || $0.vendor.localizedCaseInsensitiveContains(q)
+                || $0.key.localizedCaseInsensitiveContains(q) || $0.source.title.localizedCaseInsensitiveContains(q)
+        }
+    }
+
+    /// ↑ ↓：移動選取（沒選時 ↓ 選第一個、↑ 選最後一個）
+    func move(_ d: Int) {
+        let list = items
+        guard !list.isEmpty else { return }
+        if let s = selected, let i = list.firstIndex(where: { $0.id == s }) {
+            selected = list[min(max(i + d, 0), list.count - 1)].id
+        } else {
+            selected = (d > 0 ? list.first : list.last)?.id
+        }
+    }
+
+    /// Return：更新選到的項目。回傳 true 表示有處理（沒選到就交給搜尋框）
+    func activate(close: () -> Void) -> Bool {
+        guard let s = selected, let it = items.first(where: { $0.id == s }) else { return false }
+        if it.source == .macOS { Updater.openSoftwareUpdate(); close(); return true }
+        guard it.update != nil, Runner.shared.job(for: it.id).map({ $0.status.finished }) ?? true else { return true }
+        Actions.updateFromRow(it)
+        return true
+    }
 }
 
 /// 點選單列圖示後跳出的科技風面板（取代系統選單）。
@@ -15,15 +49,9 @@ struct MenuPanel: View {
     @FocusState private var searchFocused: Bool
     var close: () -> Void
 
-    private var allUps: [Item] { store.visibleItems.filter(\.hasUpdate).sorted { $0.sortName < $1.sortName } }
-    private var q: String { ps.query.trimmingCharacters(in: .whitespaces) }
-    private var ups: [Item] {
-        guard !q.isEmpty else { return allUps }
-        return allUps.filter {
-            $0.name.localizedCaseInsensitiveContains(q) || $0.vendor.localizedCaseInsensitiveContains(q)
-                || $0.key.localizedCaseInsensitiveContains(q) || $0.source.title.localizedCaseInsensitiveContains(q)
-        }
-    }
+    private var allUps: [Item] { ps.allUpdates }
+    private var q: String { ps.trimmed }
+    private var ups: [Item] { ps.items }
     private var busy: Bool { store.loading || store.checking }
     private static let hhmm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
 
@@ -126,9 +154,14 @@ struct MenuPanel: View {
             .padding(.vertical, 18)
             .panel()
         } else {
-            ScrollView {
-                VStack(spacing: 0) {
-                    ForEach(ups) { it in row(it) }
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ForEach(ups) { it in row(it).id(it.id) }
+                    }
+                }
+                .onChange(of: ps.selected) { _, id in
+                    if let id { withAnimation(.easeOut(duration: 0.15)) { proxy.scrollTo(id) } }
                 }
             }
             .frame(height: min(CGFloat(ups.count) * 44, 286))
@@ -174,6 +207,17 @@ struct MenuPanel: View {
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
         .frame(height: 44)
+        .background {
+            if ps.selected == it.id {
+                RoundedRectangle(cornerRadius: 8).fill(Theme.cyan.opacity(0.14))
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(Theme.cyan).frame(width: 3).padding(.vertical, 8).shadow(color: Theme.cyan, radius: 4)
+                    }
+                    .padding(.horizontal, 3)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { ps.selected = it.id }
     }
 
     private var buttons: some View {

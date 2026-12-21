@@ -19,6 +19,7 @@ final class PanelController: NSObject, NSWindowDelegate {
     private let host: NSHostingView<AnyView>
     private weak var button: NSStatusBarButton?
     private var monitor: Any?
+    private var keyMonitor: Any?
     private var bag = Set<AnyCancellable>()
 
     var isShown: Bool { panel.isVisible }
@@ -61,6 +62,20 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         Log.info("panel frame \(panel.frame) screen \(panel.screen?.visibleFrame ?? .zero)")
+        // ↑ ↓ 選擇項目、Return 更新選到的項目（游標在搜尋框裡也可以）
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
+            guard let self, e.window === self.panel else { return e }
+            // 注音等輸入法正在選字時，方向鍵和 Return 交給輸入法
+            if let tv = self.panel.firstResponder as? NSTextView, tv.hasMarkedText() { return e }
+            if !e.modifierFlags.intersection([.command, .option, .control]).isEmpty { return e }
+            switch e.keyCode {
+            case 125: PanelState.shared.move(1); return nil          // ↓
+            case 126: PanelState.shared.move(-1); return nil         // ↑
+            case 36, 76:                                              // Return、數字鍵盤 Enter
+                return PanelState.shared.activate(close: { self.close() }) ? nil : e
+            default: return e
+            }
+        }
         // 點面板以外的地方就關掉
         monitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             Task { @MainActor in self?.close() }
@@ -71,7 +86,9 @@ final class PanelController: NSObject, NSWindowDelegate {
         guard panel.isVisible else { return }
         panel.orderOut(nil)
         PanelState.shared.query = ""   // 下次打開從完整清單開始
+        PanelState.shared.selected = nil
         if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
+        if let m = keyMonitor { NSEvent.removeMonitor(m); keyMonitor = nil }
     }
 
     func windowDidResignKey(_ n: Notification) {
