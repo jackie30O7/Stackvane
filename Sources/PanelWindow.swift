@@ -60,7 +60,21 @@ final class PanelController: NSObject, NSWindowDelegate {
             .store(in: &bag)
     }
 
-    func toggle() { isShown ? close() : show() }
+    /// 點選單列圖示：開著就關、關著就開。
+    /// 點圖示時，「點面板以外就關掉」可能先把面板關了，這時圖示的動作不能再把它打開
+    func toggle() {
+        if isShown { close(); return }
+        if Date().timeIntervalSince(lastClosed) < 0.4 && mouseOnButton { return }
+        show()
+    }
+
+    private var lastClosed = Date.distantPast
+
+    /// 滑鼠是不是在選單列圖示上
+    private var mouseOnButton: Bool {
+        guard let b = button, let w = b.window else { return false }
+        return w.convertToScreen(b.convert(b.bounds, to: nil)).insetBy(dx: -2, dy: -2).contains(NSEvent.mouseLocation)
+    }
 
     func show() {
         reposition()
@@ -93,12 +107,16 @@ final class PanelController: NSObject, NSWindowDelegate {
         }
         // 點面板以外的地方就關掉
         monitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
-            Task { @MainActor in self?.close() }
+            Task { @MainActor in
+                guard let self, !self.mouseOnButton else { return }   // 點的是圖示本身：交給 toggle
+                self.close()
+            }
         }
     }
 
     func close() {
         guard panel.isVisible else { return }
+        lastClosed = Date()
         panel.orderOut(nil)
         PanelState.shared.query = ""   // 下次打開從完整清單開始
         PanelState.shared.selected = nil
@@ -108,7 +126,7 @@ final class PanelController: NSObject, NSWindowDelegate {
 
     func windowDidResignKey(_ n: Notification) {
         // 點到選單列圖示本身時，按鈕的 action 會處理開關，這裡不重複關
-        if let b = button, let w = b.window, w.frame.contains(NSEvent.mouseLocation) { return }
+        if mouseOnButton { return }
         close()
     }
 

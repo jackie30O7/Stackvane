@@ -2,6 +2,9 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.28.1
+- Clicking the menu bar icon again now closes the panel.
+
 ## 2.28.0
 - Seven styles in Settings: Native (the default, follows your Mac's light or dark mode and accent color like Finder), Cyber Tide (the earlier tech look), Crimson Core, Sakura Soda, Cotton Sky, Obsidian and Parthenon.
 
@@ -76,6 +79,9 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.28.1
+- 再點一次選單列圖示會關掉面板。
 
 ## 2.28.0
 - 設定新增七種介面風格：原生（預設，跟 Finder 一樣顏色隨系統）、電光藍潮（原本的科技風）、赤紅核心、櫻花汽水、棉花糖天空、黑曜石、帕德嫩。
