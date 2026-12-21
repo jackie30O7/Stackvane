@@ -40,7 +40,10 @@ final class PanelController: NSObject, NSWindowDelegate {
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.appearance = NSAppearance(named: .darkAqua)
         panel.delegate = self
-        panel.onEscape = { [weak self] in self?.close() }
+        // Esc：有選取時先取消選取，再按一次才關掉面板
+        panel.onEscape = { [weak self] in
+            if PanelState.shared.selected != nil { PanelState.shared.selected = nil } else { self?.close() }
+        }
         host.rootView = AnyView(
             MenuPanel(close: { [weak self] in self?.close() })
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
