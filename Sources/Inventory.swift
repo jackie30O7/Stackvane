@@ -168,6 +168,7 @@ enum Inventory {
             }
         } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
             item.detail = L("Updates itself (Sparkle)")
+            item.updatesItself = true
         }
 
         switch signer {

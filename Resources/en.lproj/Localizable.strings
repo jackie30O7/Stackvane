@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "Broken after the update, repairing: %@";
 "Repaired: %@" = "Repaired: %@";
 "Still broken: %@" = "Still broken: %@";
+"Can't update" = "Can't update";
+"Show the items Stackvane can't update, and why" = "Show the items Stackvane can't update, and why";
+"Updated with macOS" = "Updated with macOS";
+"Updates itself inside the app; Stackvane can't check its version yet" = "Updates itself inside the app; Stackvane can't check its version yet";
+"No update source found; downloaded from a website" = "No update source found; downloaded from a website";
+"No source folder linked to GitHub, so Stackvane can't check it" = "No source folder linked to GitHub, so Stackvane can't check it";
+"App Store ID not found" = "App Store ID not found";
+"Stackvane has no update command for this" = "Stackvane has no update command for this";

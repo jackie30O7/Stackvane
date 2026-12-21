@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "アップデート後に壊れたため修復中：%@";
 "Repaired: %@" = "修復しました：%@";
 "Still broken: %@" = "まだ壊れています：%@";
+"Can't update" = "アップデート不可";
+"Show the items Stackvane can't update, and why" = "Stackvane がアップデートできない項目と理由を表示";
+"Updated with macOS" = "macOS と一緒にアップデート";
+"Updates itself inside the app; Stackvane can't check its version yet" = "App 自身がアップデートします。Stackvane はまだバージョンを確認できません";
+"No update source found; downloaded from a website" = "アップデート元が見つかりません（Web からダウンロード）";
+"No source folder linked to GitHub, so Stackvane can't check it" = "GitHub に連携したソースフォルダがないため確認できません";
+"App Store ID not found" = "App Store ID が見つかりません";
+"Stackvane has no update command for this" = "Stackvane にはこの項目のアップデートコマンドがありません";

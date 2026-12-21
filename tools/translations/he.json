@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "החבילות שתלויות בהן עדיין עובדות",
  "Broken after the update, repairing: %@": "נשבר לאחר העדכון, מתקן: %@",
  "Repaired: %@": "תוקן: %@",
- "Still broken: %@": "עדיין שבור: %@"
+ "Still broken: %@": "עדיין שבור: %@",
+ "Can't update": "לא ניתן לעדכן",
+ "Show the items Stackvane can't update, and why": "הצג מה Stackvane לא יכול לעדכן ומדוע",
+ "Updated with macOS": "מתעדכן יחד עם macOS",
+ "Updates itself inside the app; Stackvane can't check its version yet": "היישום מתעדכן בעצמו; Stackvane עדיין לא יכול לבדוק את הגרסה",
+ "No update source found; downloaded from a website": "לא נמצא מקור עדכונים; הורד מאתר אינטרנט",
+ "No source folder linked to GitHub, so Stackvane can't check it": "אין תיקיית קוד מקושרת ל-GitHub, ולכן אי אפשר לבדוק",
+ "App Store ID not found": "מזהה App Store לא נמצא",
+ "Stackvane has no update command for this": "ל-Stackvane אין פקודת עדכון עבור פריט זה"
 }

@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "الحزم التي تعتمد عليها ما زالت تعمل",
  "Broken after the update, repairing: %@": "تعطّلت بعد التحديث، جارٍ الإصلاح: ‏%@",
  "Repaired: %@": "تم الإصلاح: ‏%@",
- "Still broken: %@": "ما زالت معطّلة: ‏%@"
+ "Still broken: %@": "ما زالت معطّلة: ‏%@",
+ "Can't update": "لا يمكن التحديث",
+ "Show the items Stackvane can't update, and why": "عرض ما لا يستطيع ‏Stackvane تحديثه وسبب ذلك",
+ "Updated with macOS": "يُحدَّث مع ‏macOS",
+ "Updates itself inside the app; Stackvane can't check its version yet": "يحدّث التطبيق نفسه؛ لا يستطيع ‏Stackvane التحقق من إصداره بعد",
+ "No update source found; downloaded from a website": "لم يُعثر على مصدر للتحديث؛ نُزّل من موقع ويب",
+ "No source folder linked to GitHub, so Stackvane can't check it": "لا يوجد مجلد شيفرة مرتبط بـ ‏GitHub، لذا لا يمكن التحقق",
+ "App Store ID not found": "لم يُعثر على معرّف ‏App Store",
+ "Stackvane has no update command for this": "ليس لدى ‏Stackvane أمر تحديث لهذا العنصر"
 }

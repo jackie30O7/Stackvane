@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "उन पर निर्भर पैकेज अब भी ठीक चल रहे हैं",
  "Broken after the update, repairing: %@": "अपडेट के बाद टूट गया, ठीक किया जा रहा है: %@",
  "Repaired: %@": "ठीक हुआ: %@",
- "Still broken: %@": "अब भी टूटा है: %@"
+ "Still broken: %@": "अब भी टूटा है: %@",
+ "Can't update": "अपडेट नहीं हो सकता",
+ "Show the items Stackvane can't update, and why": "दिखाएँ कि Stackvane क्या अपडेट नहीं कर सकता और क्यों",
+ "Updated with macOS": "macOS के साथ अपडेट होता है",
+ "Updates itself inside the app; Stackvane can't check its version yet": "ऐप खुद अपडेट होता है; Stackvane अभी इसका संस्करण नहीं जाँच सकता",
+ "No update source found; downloaded from a website": "अपडेट स्रोत नहीं मिला; वेबसाइट से डाउनलोड किया गया",
+ "No source folder linked to GitHub, so Stackvane can't check it": "GitHub से जुड़ा सोर्स फ़ोल्डर नहीं है, इसलिए जाँच नहीं हो सकती",
+ "App Store ID not found": "App Store ID नहीं मिली",
+ "Stackvane has no update command for this": "Stackvane के पास इसके लिए अपडेट कमांड नहीं है"
 }

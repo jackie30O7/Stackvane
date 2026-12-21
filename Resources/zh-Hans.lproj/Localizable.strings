@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "更新后损坏，正在修复：%@";
 "Repaired: %@" = "已修复：%@";
 "Still broken: %@" = "仍然损坏：%@";
+"Can't update" = "无法更新";
+"Show the items Stackvane can't update, and why" = "显示 Stackvane 无法更新的项目及原因";
+"Updated with macOS" = "随 macOS 更新";
+"Updates itself inside the app; Stackvane can't check its version yet" = "由 App 自行更新，Stackvane 还无法查询它的版本";
+"No update source found; downloaded from a website" = "找不到更新来源，是从网页下载的";
+"No source folder linked to GitHub, so Stackvane can't check it" = "没有连接到 GitHub 的源代码文件夹，Stackvane 无法检查";
+"App Store ID not found" = "找不到 App Store ID";
+"Stackvane has no update command for this" = "Stackvane 没有这一项的更新命令";

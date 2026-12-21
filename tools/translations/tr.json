@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "Onlara bağlı paketler hâlâ çalışıyor",
  "Broken after the update, repairing: %@": "Güncellemeden sonra bozuldu, onarılıyor: %@",
  "Repaired: %@": "Onarıldı: %@",
- "Still broken: %@": "Hâlâ bozuk: %@"
+ "Still broken: %@": "Hâlâ bozuk: %@",
+ "Can't update": "Güncellenemez",
+ "Show the items Stackvane can't update, and why": "Stackvane’in güncelleyemediklerini ve nedenini göster",
+ "Updated with macOS": "macOS ile güncellenir",
+ "Updates itself inside the app; Stackvane can't check its version yet": "Kendini güncelliyor; Stackvane henüz sürümünü denetleyemiyor",
+ "No update source found; downloaded from a website": "Güncelleme kaynağı bulunamadı; bir web sitesinden indirildi",
+ "No source folder linked to GitHub, so Stackvane can't check it": "GitHub’a bağlı kaynak klasörü yok, Stackvane denetleyemiyor",
+ "App Store ID not found": "App Store kimliği bulunamadı",
+ "Stackvane has no update command for this": "Stackvane’in bunun için güncelleme komutu yok"
 }

@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "I pacchetti che ne dipendono funzionano ancora",
  "Broken after the update, repairing: %@": "Danneggiato dopo l’aggiornamento, riparazione: %@",
  "Repaired: %@": "Riparato: %@",
- "Still broken: %@": "Ancora danneggiato: %@"
+ "Still broken: %@": "Ancora danneggiato: %@",
+ "Can't update": "Non aggiornabile",
+ "Show the items Stackvane can't update, and why": "Mostra cosa Stackvane non può aggiornare e perché",
+ "Updated with macOS": "Aggiornato con macOS",
+ "Updates itself inside the app; Stackvane can't check its version yet": "Si aggiorna da sola; Stackvane non può ancora controllarne la versione",
+ "No update source found; downloaded from a website": "Nessuna fonte di aggiornamento trovata; scaricata da un sito web",
+ "No source folder linked to GitHub, so Stackvane can't check it": "Nessuna cartella sorgente collegata a GitHub, Stackvane non può controllarla",
+ "App Store ID not found": "ID App Store non trovato",
+ "Stackvane has no update command for this": "Stackvane non ha un comando di aggiornamento per questo elemento"
 }

@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "แพ็กเกจที่ขึ้นกับแพ็กเกจเหล่านี้ยังใช้งานได้",
  "Broken after the update, repairing: %@": "เสียหลังอัปเดต กำลังซ่อม: %@",
  "Repaired: %@": "ซ่อมแล้ว: %@",
- "Still broken: %@": "ยังเสียอยู่: %@"
+ "Still broken: %@": "ยังเสียอยู่: %@",
+ "Can't update": "อัปเดตไม่ได้",
+ "Show the items Stackvane can't update, and why": "แสดงรายการที่ Stackvane อัปเดตไม่ได้และเหตุผล",
+ "Updated with macOS": "อัปเดตพร้อม macOS",
+ "Updates itself inside the app; Stackvane can't check its version yet": "แอปอัปเดตตัวเอง Stackvane ยังตรวจเวอร์ชันไม่ได้",
+ "No update source found; downloaded from a website": "ไม่พบแหล่งอัปเดต ดาวน์โหลดจากเว็บไซต์",
+ "No source folder linked to GitHub, so Stackvane can't check it": "ไม่มีโฟลเดอร์ซอร์สที่เชื่อมกับ GitHub จึงตรวจไม่ได้",
+ "App Store ID not found": "ไม่พบ App Store ID",
+ "Stackvane has no update command for this": "Stackvane ไม่มีคำสั่งอัปเดตสำหรับรายการนี้"
 }

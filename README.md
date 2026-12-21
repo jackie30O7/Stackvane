@@ -73,3 +73,11 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 - 自動更新的項目不另外通知「有新的更新」，做完後發一則總結通知（成功幾個、哪些失敗）。
 - 失敗的項目這次執行期間不再自動重試。
 - 想先看會挑哪些：`Stackvane.app/Contents/MacOS/Stackvane --dump --check --auto`（只列出、不更新）。
+
+## 自製 App 的 GitHub 更新
+
+「自製小工具/<App 名稱>」資料夾有 `.git`、`build.sh`，而且 origin 指向 GitHub 時，Stackvane 會查那個專案最新的 GitHub Release。版本比較新就列進可更新清單；更新時會 `git pull`、執行專案的 `build.sh`，再換掉已安裝的 App，沿用本機簽章，權限不會跑掉。
+
+## 無法更新
+
+左側「無法更新」和統計卡列出 Stackvane 沒辦法更新的項目，狀態欄寫出原因（找不到更新來源、由 App 自己更新、由 Homebrew 管理等）。沒偵測到任何項目的來源在設定裡預設關閉，偵測到後會自動打開。

@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "Bị hỏng sau khi cập nhật, đang sửa: %@";
 "Repaired: %@" = "Đã sửa: %@";
 "Still broken: %@" = "Vẫn bị hỏng: %@";
+"Can't update" = "Không cập nhật được";
+"Show the items Stackvane can't update, and why" = "Hiện những mục Stackvane không cập nhật được và lý do";
+"Updated with macOS" = "Cập nhật cùng macOS";
+"Updates itself inside the app; Stackvane can't check its version yet" = "Ứng dụng tự cập nhật; Stackvane chưa kiểm tra được phiên bản";
+"No update source found; downloaded from a website" = "Không tìm thấy nguồn cập nhật; tải từ trang web";
+"No source folder linked to GitHub, so Stackvane can't check it" = "Không có thư mục mã nguồn liên kết GitHub nên không kiểm tra được";
+"App Store ID not found" = "Không tìm thấy ID App Store";
+"Stackvane has no update command for this" = "Stackvane không có lệnh cập nhật cho mục này";

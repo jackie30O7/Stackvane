@@ -94,8 +94,26 @@ struct Item: Identifiable, Hashable {
     var update: Command? = nil      // 用哪個指令更新；nil 表示 Stackvane 不負責更新
     var github: String? = nil       // 自製 App：GitHub 上的「擁有者/專案」
     var sourceDir: String? = nil    // 自製 App：本機原始碼資料夾
+    var updatesItself = false       // App 內建自動更新（例如 Sparkle）
 
     var hasUpdate: Bool { latest != nil }
+
+    /// Stackvane 沒辦法更新這一項的原因；nil 表示可以更新（或隨 macOS 更新的 Apple App）
+    var cantUpdateReason: String? {
+        if update != nil || source == .macOS || source == .apple { return nil }
+        if let m = managedBy { return m }
+        switch source {
+        case .manual:
+            return updatesItself ? L("Updates itself inside the app; Stackvane can't check its version yet")
+                                 : L("No update source found; downloaded from a website")
+        case .selfMade:
+            return L("No source folder linked to GitHub, so Stackvane can't check it")
+        case .appStore:
+            return L("App Store ID not found")
+        default:
+            return L("Stackvane has no update command for this")
+        }
+    }
 
     // 給表格排序用（都要是 String）
     var sortName: String { name.lowercased() }

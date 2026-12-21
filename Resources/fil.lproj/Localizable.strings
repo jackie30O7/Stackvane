@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "Nasira pagkatapos ng update, inaayos: %@";
 "Repaired: %@" = "Naayos: %@";
 "Still broken: %@" = "Sira pa rin: %@";
+"Can't update" = "Hindi ma-update";
+"Show the items Stackvane can't update, and why" = "Ipakita ang hindi ma-update ng Stackvane at kung bakit";
+"Updated with macOS" = "Naa-update kasama ng macOS";
+"Updates itself inside the app; Stackvane can't check its version yet" = "Nag-a-update nang kusa; hindi pa masuri ng Stackvane ang bersyon nito";
+"No update source found; downloaded from a website" = "Walang nakitang source ng update; na-download mula sa website";
+"No source folder linked to GitHub, so Stackvane can't check it" = "Walang source folder na naka-link sa GitHub, kaya hindi masuri";
+"App Store ID not found" = "Hindi nakita ang App Store ID";
+"Stackvane has no update command for this" = "Walang update command ang Stackvane para dito";

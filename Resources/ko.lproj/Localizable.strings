@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "업데이트 후 손상되어 복구 중: %@";
 "Repaired: %@" = "복구됨: %@";
 "Still broken: %@" = "여전히 손상됨: %@";
+"Can't update" = "업데이트 불가";
+"Show the items Stackvane can't update, and why" = "Stackvane이 업데이트할 수 없는 항목과 이유 보기";
+"Updated with macOS" = "macOS와 함께 업데이트됨";
+"Updates itself inside the app; Stackvane can't check its version yet" = "앱이 자체적으로 업데이트합니다. Stackvane은 아직 버전을 확인할 수 없습니다";
+"No update source found; downloaded from a website" = "업데이트 출처를 찾을 수 없음(웹에서 다운로드함)";
+"No source folder linked to GitHub, so Stackvane can't check it" = "GitHub에 연결된 소스 폴더가 없어 확인할 수 없음";
+"App Store ID not found" = "App Store ID를 찾을 수 없음";
+"Stackvane has no update command for this" = "Stackvane에 이 항목의 업데이트 명령이 없음";

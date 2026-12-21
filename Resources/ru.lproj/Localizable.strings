@@ -234,3 +234,11 @@
 "Broken after the update, repairing: %@" = "Сломано после обновления, исправление: %@";
 "Repaired: %@" = "Исправлено: %@";
 "Still broken: %@" = "Всё ещё сломано: %@";
+"Can't update" = "Нельзя обновить";
+"Show the items Stackvane can't update, and why" = "Показать, что Stackvane не может обновить и почему";
+"Updated with macOS" = "Обновляется вместе с macOS";
+"Updates itself inside the app; Stackvane can't check its version yet" = "Обновляется само; Stackvane пока не может проверить версию";
+"No update source found; downloaded from a website" = "Источник обновлений не найден; скачано с сайта";
+"No source folder linked to GitHub, so Stackvane can't check it" = "Нет папки с исходным кодом, связанной с GitHub, поэтому проверить нельзя";
+"App Store ID not found" = "Идентификатор App Store не найден";
+"Stackvane has no update command for this" = "У Stackvane нет команды обновления для этого";

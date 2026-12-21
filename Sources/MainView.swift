@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Filter: Hashable {
-    case all, updates, source(Source)
+    case all, updates, cantUpdate, source(Source)
 }
 
 enum SortOrder: String, CaseIterable {
@@ -36,6 +36,7 @@ final class ViewState: ObservableObject {
         switch filter {
         case .all: if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
         case .updates: list = list.filter(\.hasUpdate)
+        case .cantUpdate: list = list.filter { $0.cantUpdateReason != nil }
         case .source(let s):
             list = list.filter { $0.source == s }
             if !showDeps { list = list.filter { !$0.isDependency || $0.hasUpdate } }
@@ -97,6 +98,7 @@ struct MainView: View {
         switch vs.filter {
         case .all: L("All")
         case .updates: L("Updates")
+        case .cantUpdate: L("Can't update")
         case .source(let s): s.title
         }
     }
@@ -195,6 +197,11 @@ struct MainView: View {
                      color: ups.isEmpty ? Theme.green : Theme.red)
             StatCard(title: L("Major updates"), value: "\(ups.filter(\.isMajorUpdate).count)",
                      symbol: "exclamationmark.triangle", color: Theme.orange)
+            StatCard(title: L("Can't update"), value: "\(base.filter { $0.cantUpdateReason != nil }.count)",
+                     symbol: "nosign", color: Theme.dim)
+                .contentShape(Rectangle())
+                .onTapGesture { vs.filter = .cantUpdate }
+                .help(L("Show the items Stackvane can't update, and why"))
             StatCard(title: L("Last checked"),
                      value: store.checking ? "…" : (store.lastChecked.map { Self.hhmm.string(from: $0) } ?? "—"),
                      symbol: "clock", color: Theme.purple, busy: store.checking || store.loading)
@@ -293,6 +300,7 @@ struct Sidebar: View {
                 VStack(alignment: .leading, spacing: 2) {
                     row(.all, L("All"), "square.grid.2x2", base.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count, 0, Theme.cyan)
                     row(.updates, L("Updates"), "arrow.down.circle", store.updateCount, store.updateCount, Theme.red)
+                    row(.cantUpdate, L("Can't update"), "nosign", base.filter { $0.cantUpdateReason != nil }.count, 0, Theme.orange)
                     ForEach(Source.Group.allCases, id: \.self) { g in
                         let sources = store.availableSources.filter { $0.group == g && !Prefs.hiddenSources.contains($0) }
                         if !sources.isEmpty {
@@ -365,22 +373,24 @@ struct StatCard: View {
     var busy = false
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             ZStack {
                 RoundedRectangle(cornerRadius: 9).fill(color.opacity(0.14))
-                Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundStyle(color)
+                Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundStyle(color)
             }
-            .frame(width: 38, height: 38)
+            .frame(width: 34, height: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase).lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 HStack(spacing: 6) {
                     Text(value).font(Theme.mono(22, .bold)).foregroundStyle(Theme.text).lineLimit(1)
+                        .minimumScaleFactor(0.6)
                     if busy { ProgressView().controlSize(.mini) }
                 }
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
+        .padding(.horizontal, 10).padding(.vertical, 12)
         .frame(maxWidth: .infinity)
         .panel(glow: color.opacity(0.6))
     }
@@ -583,6 +593,18 @@ struct ItemRow: View {
             }
             .buttonStyle(NeonButtonStyle(color: Theme.dim))
             .help(L("Click to stop skipping this version"))
+        } else if let why = item.cantUpdateReason {
+            HStack(alignment: .top, spacing: 5) {
+                Image(systemName: "nosign").font(.system(size: 10)).foregroundStyle(Theme.orange.opacity(0.8)).padding(.top, 1)
+                Text(why).font(.system(size: 10)).foregroundStyle(Theme.dim).lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .help(why)
+        } else if item.source == .apple {
+            HStack(spacing: 5) {
+                Image(systemName: "apple.logo").font(.system(size: 10)).foregroundStyle(Theme.dim)
+                Text(L("Updated with macOS")).font(.system(size: 11)).foregroundStyle(Theme.dim)
+            }
         } else {
             HStack(spacing: 5) {
                 Circle().fill(Theme.green.opacity(0.8)).frame(width: 6, height: 6)

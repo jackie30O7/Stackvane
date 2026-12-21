@@ -232,5 +232,13 @@
  "Packages that depend on them still work": "بسته‌های وابسته هنوز کار می‌کنند",
  "Broken after the update, repairing: %@": "پس از به‌روزرسانی خراب شد، در حال تعمیر: %@",
  "Repaired: %@": "تعمیر شد: %@",
- "Still broken: %@": "هنوز خراب است: %@"
+ "Still broken: %@": "هنوز خراب است: %@",
+ "Can't update": "به‌روزرسانی‌نشدنی",
+ "Show the items Stackvane can't update, and why": "نمایش مواردی که Stackvane نمی‌تواند به‌روز کند و دلیل آن",
+ "Updated with macOS": "همراه macOS به‌روز می‌شود",
+ "Updates itself inside the app; Stackvane can't check its version yet": "خودش به‌روز می‌شود؛ Stackvane هنوز نمی‌تواند نسخه را بررسی کند",
+ "No update source found; downloaded from a website": "منبع به‌روزرسانی پیدا نشد؛ از وب‌سایت دانلود شده",
+ "No source folder linked to GitHub, so Stackvane can't check it": "پوشه کد متصل به GitHub وجود ندارد، پس بررسی ممکن نیست",
+ "App Store ID not found": "شناسه App Store پیدا نشد",
+ "Stackvane has no update command for this": "Stackvane دستور به‌روزرسانی برای این مورد ندارد"
 }
