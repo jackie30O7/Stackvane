@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 主控的科技風主題：深色底、細格線、霓虹強調色、等寬數字。
+/// Stackvane 的科技風主題：深色底、細格線、霓虹強調色、等寬數字。
 enum Theme {
     static let bg = Color(red: 0.035, green: 0.050, blue: 0.090)
     static let bg2 = Color(red: 0.055, green: 0.075, blue: 0.130)

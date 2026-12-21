@@ -1,4 +1,4 @@
-/* ZhuKong — ja */
+/* Stackvane — ja */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@件のメジャーアップデート：通常は大きな変更を伴い、一部の有料App（Alfredなど）は新しいメジャーバージョンに新しいライセンスが必要です。";
 "%@ not found" = "%@が見つかりません";
@@ -16,7 +16,7 @@
 "Check automatically" = "自動的に確認";
 "Check for Updates" = "アップデートを確認";
 "Check for Updates Now" = "今すぐアップデートを確認";
-"Check when ZhuKong starts" = "ZhuKongの起動時に確認";
+"Check when Stackvane starts" = "Stackvane の起動時に確認";
 "Checking for updates…" = "アップデートを確認中…";
 "Cleaning up…" = "クリーンアップ中…";
 "Clear" = "消去";
@@ -72,12 +72,12 @@
 "OK" = "OK";
 "Off" = "オフ";
 "Open Software Update" = "ソフトウェアアップデートを開く";
+"Open Stackvane…" = "Stackvane を開く…";
 "Open Website" = "Webサイトを開く";
-"Open ZhuKong…" = "ZhuKongを開く…";
 "Paste" = "ペースト";
-"Progress is shown in the ZhuKong window." = "進行状況はZhuKongウインドウに表示されます。";
+"Progress is shown in the Stackvane window." = "進行状況は Stackvane ウインドウに表示されます。";
 "Queued" = "待機中";
-"Quit ZhuKong" = "ZhuKongを終了";
+"Quit Stackvane" = "Stackvane を終了";
 "Reading installed apps…" = "インストール済みのAppを読み込み中…";
 "Reading…" = "読み込み中…";
 "Red: updates are available" = "赤：アップデートあり";
@@ -105,6 +105,13 @@
 "Sort by" = "並べ替え";
 "Source" = "ソース";
 "Sources" = "ソース";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Stackvane の設定";
+"Stackvane needs administrator rights" = "Stackvane には管理者権限が必要です";
+"Stackvane: %@ updates available" = "Stackvane：%@件のアップデートがあります";
+"Stackvane: checking for updates…" = "Stackvane：アップデートを確認中…";
+"Stackvane: everything is up to date" = "Stackvane：すべて最新です";
+"Stackvane: updating %@ items" = "Stackvane：%@件の項目をアップデート中";
 "Starting…" = "開始中…";
 "Status" = "状況";
 "Stop" = "停止";
@@ -139,13 +146,6 @@
 "Version" = "バージョン";
 "Window" = "ウインドウ";
 "You can close this window now." = "このウインドウを閉じても構いません。";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "ZhuKongの設定";
-"ZhuKong needs administrator rights" = "ZhuKongには管理者権限が必要です";
-"ZhuKong: %@ updates available" = "ZhuKong：%@件のアップデートがあります";
-"ZhuKong: checking for updates…" = "ZhuKong：アップデートを確認中…";
-"ZhuKong: everything is up to date" = "ZhuKong：すべて最新です";
-"ZhuKong: updating %@ items" = "ZhuKong：%@件の項目をアップデート中";
 "brew update failed, so results may be out of date: %@" = "brew updateに失敗したため、結果が古い可能性があります：%@";
 "dependency" = "依存関係";
 "latest" = "最新";
@@ -157,4 +157,4 @@
 "uv Tools" = "uvツール";
 "uv check failed: %@" = "uvの確認に失敗しました：%@";
 "…and %@ more" = "…ほか%@件";
-"…and %@ more — open ZhuKong to see all" = "…ほか%@件 — すべて見るにはZhuKongを開いてください";
+"…and %@ more — open Stackvane to see all" = "…ほか%@件 — すべて見るには Stackvane を開いてください";

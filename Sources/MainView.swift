@@ -231,7 +231,7 @@ struct Sidebar: View {
             HStack(spacing: 10) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 38, height: 38)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(L("ZhuKong")).font(.system(size: 17, weight: .bold))
+                    Text(L("Stackvane")).font(.system(size: 17, weight: .bold))
                     Text("CONTROL CENTER").font(Theme.mono(9, .semibold)).foregroundStyle(Theme.cyan).tracking(1.5)
                 }
             }

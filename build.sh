@@ -1,16 +1,16 @@
 #!/bin/bash
-# 編譯「主控」.app（Apple 晶片 + Intel 通用版）
+# 編譯「Stackvane」.app（Apple 晶片 + Intel 通用版）
 #
-#   bash build.sh            → 在專案資料夾產生 主控.app
-#   bash build.sh --install  → 編好後放到 /Applications/自製小工具/主控.app 並重新啟動
+#   bash build.sh            → 在專案資料夾產生 Stackvane.app
+#   bash build.sh --install  → 編好後放到 /Applications/自製小工具/Stackvane.app 並重新啟動
 #
 # 需要 Xcode 命令列工具（xcode-select --install）。
 set -e
 cd "$(dirname "$0")"
 
-APP="主控.app"
-EXE="ZhuKong"
-VERSION="2.0.0"
+APP="Stackvane.app"
+EXE="Stackvane"
+VERSION="2.1.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"
@@ -39,9 +39,9 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleIdentifier</key><string>local.zhukong</string>
-    <key>CFBundleName</key><string>主控</string>
-    <key>CFBundleDisplayName</key><string>主控</string>
+    <key>CFBundleIdentifier</key><string>local.stackvane</string>
+    <key>CFBundleName</key><string>Stackvane</string>
+    <key>CFBundleDisplayName</key><string>Stackvane</string>
     <key>CFBundleExecutable</key><string>$EXE</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
@@ -57,8 +57,8 @@ ${LOCALIZATIONS}    </array>
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
-            <key>CFBundleURLName</key><string>local.zhukong</string>
-            <key>CFBundleURLSchemes</key><array><string>zhukong</string></array>
+            <key>CFBundleURLName</key><string>local.stackvane</string>
+            <key>CFBundleURLSchemes</key><array><string>stackvane</string></array>
         </dict>
     </array>
 </dict>

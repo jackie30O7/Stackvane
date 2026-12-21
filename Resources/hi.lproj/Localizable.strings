@@ -1,4 +1,4 @@
-/* ZhuKong — hi */
+/* Stackvane — hi */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ बड़े अपडेट: इनमें आमतौर पर बड़े बदलाव होते हैं, और कुछ सशुल्क ऐप्स (जैसे Alfred) को नए मुख्य संस्करण के लिए नए लाइसेंस की ज़रूरत होती है।";
 "%@ not found" = "%@ नहीं मिला";
@@ -16,7 +16,7 @@
 "Check automatically" = "स्वचालित रूप से जाँचें";
 "Check for Updates" = "अपडेट जाँचें";
 "Check for Updates Now" = "अभी अपडेट जाँचें";
-"Check when ZhuKong starts" = "ZhuKong शुरू होने पर जाँचें";
+"Check when Stackvane starts" = "Stackvane शुरू होने पर जाँचें";
 "Checking for updates…" = "अपडेट जाँचे जा रहे हैं…";
 "Cleaning up…" = "साफ़ किया जा रहा है…";
 "Clear" = "साफ़ करें";
@@ -72,12 +72,12 @@
 "OK" = "ठीक है";
 "Off" = "बंद";
 "Open Software Update" = "सॉफ़्टवेयर अपडेट खोलें";
+"Open Stackvane…" = "Stackvane खोलें…";
 "Open Website" = "वेबसाइट खोलें";
-"Open ZhuKong…" = "ZhuKong खोलें…";
 "Paste" = "पेस्ट करें";
-"Progress is shown in the ZhuKong window." = "प्रगति ZhuKong विंडो में दिखाई जाती है।";
+"Progress is shown in the Stackvane window." = "प्रगति Stackvane विंडो में दिखाई जाती है।";
 "Queued" = "कतार में";
-"Quit ZhuKong" = "ZhuKong छोड़ें";
+"Quit Stackvane" = "Stackvane छोड़ें";
 "Reading installed apps…" = "इंस्टॉल किए गए ऐप्स पढ़े जा रहे हैं…";
 "Reading…" = "पढ़ा जा रहा है…";
 "Red: updates are available" = "लाल: अपडेट उपलब्ध हैं";
@@ -105,6 +105,13 @@
 "Sort by" = "इसके अनुसार क्रमबद्ध करें";
 "Source" = "स्रोत";
 "Sources" = "स्रोत";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Stackvane सेटिंग्ज़";
+"Stackvane needs administrator rights" = "Stackvane को व्यवस्थापक अधिकार चाहिए";
+"Stackvane: %@ updates available" = "Stackvane: %@ अपडेट उपलब्ध";
+"Stackvane: checking for updates…" = "Stackvane: अपडेट जाँचे जा रहे हैं…";
+"Stackvane: everything is up to date" = "Stackvane: सब कुछ अप टू डेट है";
+"Stackvane: updating %@ items" = "Stackvane: %@ आइटम अपडेट हो रहे हैं";
 "Starting…" = "शुरू हो रहा है…";
 "Status" = "स्थिति";
 "Stop" = "रोकें";
@@ -139,13 +146,6 @@
 "Version" = "संस्करण";
 "Window" = "विंडो";
 "You can close this window now." = "अब आप यह विंडो बंद कर सकते हैं।";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "ZhuKong सेटिंग्ज़";
-"ZhuKong needs administrator rights" = "ZhuKong को व्यवस्थापक अधिकार चाहिए";
-"ZhuKong: %@ updates available" = "ZhuKong: %@ अपडेट उपलब्ध";
-"ZhuKong: checking for updates…" = "ZhuKong: अपडेट जाँचे जा रहे हैं…";
-"ZhuKong: everything is up to date" = "ZhuKong: सब कुछ अप टू डेट है";
-"ZhuKong: updating %@ items" = "ZhuKong: %@ आइटम अपडेट हो रहे हैं";
 "brew update failed, so results may be out of date: %@" = "brew update विफल रहा, इसलिए परिणाम पुराने हो सकते हैं: %@";
 "dependency" = "निर्भरता";
 "latest" = "नवीनतम";
@@ -157,4 +157,4 @@
 "uv Tools" = "uv टूल्स";
 "uv check failed: %@" = "uv जाँच विफल: %@";
 "…and %@ more" = "…और %@ अन्य";
-"…and %@ more — open ZhuKong to see all" = "…और %@ अन्य — सभी देखने के लिए ZhuKong खोलें";
+"…and %@ more — open Stackvane to see all" = "…और %@ अन्य — सभी देखने के लिए Stackvane खोलें";

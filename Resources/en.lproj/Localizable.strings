@@ -1,4 +1,4 @@
-/* ZhuKong — en */
+/* Stackvane — en */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version.";
 "%@ not found" = "%@ not found";
@@ -16,7 +16,7 @@
 "Check automatically" = "Check automatically";
 "Check for Updates" = "Check for Updates";
 "Check for Updates Now" = "Check for Updates Now";
-"Check when ZhuKong starts" = "Check when ZhuKong starts";
+"Check when Stackvane starts" = "Check when Stackvane starts";
 "Checking for updates…" = "Checking for updates…";
 "Cleaning up…" = "Cleaning up…";
 "Clear" = "Clear";
@@ -72,12 +72,12 @@
 "OK" = "OK";
 "Off" = "Off";
 "Open Software Update" = "Open Software Update";
+"Open Stackvane…" = "Open Stackvane…";
 "Open Website" = "Open Website";
-"Open ZhuKong…" = "Open ZhuKong…";
 "Paste" = "Paste";
-"Progress is shown in the ZhuKong window." = "Progress is shown in the ZhuKong window.";
+"Progress is shown in the Stackvane window." = "Progress is shown in the Stackvane window.";
 "Queued" = "Queued";
-"Quit ZhuKong" = "Quit ZhuKong";
+"Quit Stackvane" = "Quit Stackvane";
 "Reading installed apps…" = "Reading installed apps…";
 "Reading…" = "Reading…";
 "Red: updates are available" = "Red: updates are available";
@@ -105,6 +105,13 @@
 "Sort by" = "Sort by";
 "Source" = "Source";
 "Sources" = "Sources";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Stackvane Settings";
+"Stackvane needs administrator rights" = "Stackvane needs administrator rights";
+"Stackvane: %@ updates available" = "Stackvane: %@ updates available";
+"Stackvane: checking for updates…" = "Stackvane: checking for updates…";
+"Stackvane: everything is up to date" = "Stackvane: everything is up to date";
+"Stackvane: updating %@ items" = "Stackvane: updating %@ items";
 "Starting…" = "Starting…";
 "Status" = "Status";
 "Stop" = "Stop";
@@ -139,13 +146,6 @@
 "Version" = "Version";
 "Window" = "Window";
 "You can close this window now." = "You can close this window now.";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "ZhuKong Settings";
-"ZhuKong needs administrator rights" = "ZhuKong needs administrator rights";
-"ZhuKong: %@ updates available" = "ZhuKong: %@ updates available";
-"ZhuKong: checking for updates…" = "ZhuKong: checking for updates…";
-"ZhuKong: everything is up to date" = "ZhuKong: everything is up to date";
-"ZhuKong: updating %@ items" = "ZhuKong: updating %@ items";
 "brew update failed, so results may be out of date: %@" = "brew update failed, so results may be out of date: %@";
 "dependency" = "dependency";
 "latest" = "latest";
@@ -157,4 +157,4 @@
 "uv Tools" = "uv Tools";
 "uv check failed: %@" = "uv check failed: %@";
 "…and %@ more" = "…and %@ more";
-"…and %@ more — open ZhuKong to see all" = "…and %@ more — open ZhuKong to see all";
+"…and %@ more — open Stackvane to see all" = "…and %@ more — open Stackvane to see all";

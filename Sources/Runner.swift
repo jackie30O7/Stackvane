@@ -1,7 +1,7 @@
 import AppKit
 import Combine
 
-/// 在主控視窗裡依序執行更新，提供每一項和整體的進度。
+/// 在 Stackvane 視窗裡依序執行更新，提供每一項和整體的進度。
 @MainActor
 final class Runner: ObservableObject {
     static let shared = Runner()

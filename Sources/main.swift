@@ -19,7 +19,7 @@ enum Actions {
             text += "\n\n🔐 " + L("Some items may ask for your login password.")
         }
         if items.contains(where: { $0.source == .macOS }) { text += "\n\n" + L("macOS updates open Software Update settings.") }
-        text += "\n\n" + L("Progress is shown in the ZhuKong window.")
+        text += "\n\n" + L("Progress is shown in the Stackvane window.")
         a.informativeText = text
         a.addButton(withTitle: L("Update"))
         a.addButton(withTitle: L("Cancel"))
@@ -67,9 +67,11 @@ enum Relauncher {
 }
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate {
     static private(set) var shared: AppDelegate!
     private var statusItem: NSStatusItem!
+    private let popover = NSPopover()
+    private var clickMonitor: Any?
     private var window: NSWindow?
     private var settingsWindow: NSWindow?
     private var timer: Timer?
@@ -83,10 +85,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Localization.apply()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.imagePosition = .imageOnly
-        let menu = NSMenu()
-        menu.delegate = self
-        statusItem.menu = menu
+        statusItem.button?.target = self
+        statusItem.button?.action = #selector(togglePanel)
+        popover.behavior = .transient
+        popover.animates = true
+        popover.appearance = NSAppearance(named: .darkAqua)
+        popover.contentViewController = NSHostingController(rootView: MenuPanel(close: { [weak self] in self?.popover.performClose(nil) }))
         updateIcon()
+
+        // 視窗全部關掉時，回到只在選單列（不佔 Dock、⌘Tab）
+        NotificationCenter.default.publisher(for: NSWindow.willCloseNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in DispatchQueue.main.async { self?.updateActivationPolicy() } }
+            .store(in: &bag)
 
         // 項目或檢查狀態變了就更新選單列圖示
         store.objectWillChange
@@ -115,8 +126,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             setUpMainMenu()
             // 主視窗用新語言重建
             window?.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
-            window?.title = L("ZhuKong")
-            settingsWindow?.title = L("ZhuKong Settings")
+            window?.title = L("Stackvane")
+            settingsWindow?.title = L("Stackvane Settings")
         }
         store.objectWillChange.send()
     }
@@ -138,23 +149,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let state: StatusIcon.State = store.lastChecked == nil || store.checking ? .unknown : (n > 0 ? .updates : .upToDate)
         statusItem.button?.image = StatusIcon.image(state)
         statusItem.button?.title = ""
-        statusItem.button?.toolTip = store.checking ? L("ZhuKong: checking for updates…")
-            : store.lastChecked == nil ? L("ZhuKong") : (n > 0 ? L("ZhuKong: %@ updates available", n) : L("ZhuKong: everything is up to date"))
+        statusItem.button?.toolTip = store.checking ? L("Stackvane: checking for updates…")
+            : store.lastChecked == nil ? L("Stackvane") : (n > 0 ? L("Stackvane: %@ updates available", n) : L("Stackvane: everything is up to date"))
     }
 
-    /// zhukong:// 網址：refresh、open、settings、update/<id>，以及測試用的 snapshot。
+    /// stackvane:// 網址：refresh、open、settings、update/<id>，以及測試用的 snapshot。
     @objc private func handleURL(_ event: NSAppleEventDescriptor, reply: NSAppleEventDescriptor) {
         guard let s = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
-              let u = URL(string: s), u.scheme == "zhukong" else { return }
+              let u = URL(string: s), u.scheme == "stackvane" else { return }
         if u.host == "refresh" { store.refresh(checkUpdates: true) }
         if u.host == "open" { openWindow() }
         if u.host == "settings" { openSettings() }
-        // zhukong://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
+        // stackvane://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
         if u.host == "update", let it = store.items.first(where: { $0.id == String(u.path.dropFirst()) }),
            it.hasUpdate, it.update?.sudo != true {
             Actions.updateFromRow(it)
         }
-        // 測試用：把視窗畫成圖片，存到 ~/Library/Application Support/主控/snapshot.png
+        // 測試用：把視窗畫成圖片，存到 ~/Library/Application Support/Stackvane/snapshot.png
+        if u.host == "snapshot", u.path == "/panel" {
+            if !popover.isShown { togglePanel() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+                guard let v = self?.popover.contentViewController?.view,
+                      let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else { return }
+                v.cacheDisplay(in: v.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: Updater.folder.appendingPathComponent("snapshot.png"))
+            }
+            return
+        }
         if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : window)?.contentView,
            let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
             v.cacheDisplay(in: v.bounds, to: rep)
@@ -167,70 +188,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    // MARK: 選單（每次打開時重建，數字才會是最新的）
+    // MARK: 選單列面板
 
-    func menuNeedsUpdate(_ menu: NSMenu) {
-        menu.removeAllItems()
-        let n = store.updateCount
-        let header: String
-        if store.loading { header = L("Reading installed apps…") }
-        else if store.checking { header = L("Checking for updates…") }
-        else if store.lastChecked == nil { header = L("Not checked yet") }
-        else { header = n > 0 ? L("%@ updates available", n) : L("Everything is up to date ✓") }
-        let h = NSMenuItem(title: header, action: nil, keyEquivalent: "")
-        h.isEnabled = false
-        menu.addItem(h)
-        if let d = store.lastChecked, !store.checking {
-            let t = NSMenuItem(title: L("Last checked: %@", d.formatted(date: .omitted, time: .shortened)), action: nil, keyEquivalent: "")
-            t.isEnabled = false
-            menu.addItem(t)
-        }
-
-        // 列出前 10 個可更新的項目，點了就更新那一個
-        let ups = store.visibleItems.filter(\.hasUpdate)
-        if !ups.isEmpty {
-            menu.addItem(.separator())
-            for it in ups.prefix(10) {
-                let mi = NSMenuItem(title: "\(it.name)  \(it.version) → \(it.latest ?? "")\(it.isMajorUpdate ? " ⚠️" : "")",
-                                    action: #selector(updateOne(_:)), keyEquivalent: "")
-                mi.target = self
-                mi.representedObject = it.id
-                mi.image = store.icon(for: it) ?? NSImage(systemSymbolName: it.source.symbol, accessibilityDescription: nil)
-                mi.toolTip = it.source.title
-                menu.addItem(mi)
-            }
-            if ups.count > 10 {
-                add(menu, L("…and %@ more — open ZhuKong to see all", ups.count - 10), #selector(openWindowAction), "")
-            }
-        }
-
-        menu.addItem(.separator())
-        add(menu, L("Open ZhuKong…"), #selector(openWindowAction), "o")
-        let all = add(menu, store.updatable.isEmpty ? L("Update All…") : L("Update All (%@)…", store.updatable.count), #selector(updateAll), "u")
-        all.isEnabled = !store.updatable.isEmpty
-        let chk = add(menu, L("Check for Updates Now"), #selector(checkNow), "r")
-        chk.isEnabled = !store.loading && !store.checking
-        menu.addItem(.separator())
-        add(menu, L("Settings…"), #selector(openSettingsAction), ",")
-        add(menu, L("Quit ZhuKong"), #selector(NSApplication.terminate(_:)), "q").target = NSApp
+    @objc private func togglePanel() {
+        guard let b = statusItem.button else { return }
+        if popover.isShown { popover.performClose(nil); return }
+        popover.contentViewController?.view.layoutSubtreeIfNeeded()
+        popover.show(relativeTo: b.bounds, of: b, preferredEdge: .minY)
+        popover.contentViewController?.view.window?.makeKey()
+        NSApp.activate(ignoringOtherApps: true)
     }
 
-    @discardableResult
-    private func add(_ menu: NSMenu, _ title: String, _ sel: Selector, _ key: String) -> NSMenuItem {
-        let mi = NSMenuItem(title: title, action: sel, keyEquivalent: key)
-        mi.target = self
-        menu.addItem(mi)
-        return mi
-    }
-
-    @objc private func updateOne(_ sender: NSMenuItem) {
-        guard let id = sender.representedObject as? String, let it = store.items.first(where: { $0.id == id }) else { return }
-        Actions.confirmAndUpdate([it])
-    }
-    @objc private func updateAll() { Actions.confirmAndUpdate(store.updatable) }
-    @objc private func checkNow() { store.refresh(checkUpdates: true) }
     @objc private func openWindowAction() { openWindow() }
     @objc private func openSettingsAction() { openSettings() }
+
+    /// 有視窗開著時當一般 App（出現在 ⌘Tab 和 Dock），全部關掉就回到只在選單列。
+    private func updateActivationPolicy() {
+        let open = [window, settingsWindow].contains { $0?.isVisible == true }
+        let want: NSApplication.ActivationPolicy = open ? .regular : .accessory
+        if NSApp.activationPolicy() != want {
+            NSApp.setActivationPolicy(want)
+            if open { NSApp.activate(ignoringOtherApps: true) }
+        }
+    }
 
     /// 只放在選單列的 App 沒有標準選單，視窗裡的 ⌘C、⌘V、⌘W、⌘F 要靠這個才能用。
     private func setUpMainMenu() {
@@ -240,7 +220,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = appMenu.addItem(withTitle: L("Settings…"), action: #selector(openSettingsAction), keyEquivalent: ",")
         s.target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: L("Quit ZhuKong"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: L("Quit Stackvane"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
 
         let editItem = NSMenuItem(); main.addItem(editItem)
@@ -270,7 +250,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1240, height: 760),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                              backing: .buffered, defer: false)
-            w.title = L("ZhuKong")
+            w.title = L("Stackvane")
             w.titleVisibility = .hidden
             w.titlebarAppearsTransparent = true
             w.isMovableByWindowBackground = true
@@ -279,35 +259,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             w.setContentSize(NSSize(width: 1240, height: 760))
             w.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
             w.isReleasedWhenClosed = false
-            w.setFrameAutosaveName("主控主視窗2")
-            if !w.setFrameUsingName("主控主視窗2") { w.center() }
+            w.setFrameAutosaveName("Stackvane Main")
+            if !w.setFrameUsingName("Stackvane Main") { w.center() }
             window = w
         }
-        NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
+        updateActivationPolicy()
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     func openSettings() {
         if settingsWindow == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 560),
                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            w.title = L("ZhuKong Settings")
+            w.title = L("Stackvane Settings")
             w.contentViewController = NSHostingController(rootView: SettingsView(model: SettingsModel()))
             w.isReleasedWhenClosed = false
             w.center()
             settingsWindow = w
         }
-        NSApp.activate(ignoringOtherApps: true)
         settingsWindow?.makeKeyAndOrderFront(nil)
+        updateActivationPolicy()
+        NSApp.activate(ignoringOtherApps: true)
     }
 }
 
-// sudo 要密碼時會用 ZhuKong --askpass 叫出密碼視窗（見 Updater.swift）
+// sudo 要密碼時會用 Stackvane --askpass 叫出密碼視窗（見 Updater.swift）
 if CommandLine.arguments.contains("--askpass") {
     MainActor.assumeIsolated { Updater.runAskpass() }
 }
 
-// ZhuKong --login on|off|status：設定開機自動啟動（跟設定裡的開關相同）
+// Stackvane --login on|off|status：設定開機自動啟動（跟設定裡的開關相同）
 if let i = CommandLine.arguments.firstIndex(of: "--login") {
     let arg = i + 1 < CommandLine.arguments.count ? CommandLine.arguments[i + 1] : "status"
     do {
@@ -319,7 +301,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--login") {
     exit(0)
 }
 
-// 測試用：ZhuKong --dump [--check] [--script] 直接印出清單後結束，不開介面
+// 測試用：Stackvane --dump [--check] [--script] 直接印出清單後結束，不開介面
 if CommandLine.arguments.contains("--dump") {
     Localization.apply()
     var items = Inventory.collect()

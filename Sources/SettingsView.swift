@@ -58,7 +58,7 @@ struct SettingsView: View {
                         Text(h == 0 ? L("Off") : h == 1 ? L("Every hour") : L("Every %@ hours", h)).tag(h)
                     }
                 }
-                Toggle(L("Check when ZhuKong starts"), isOn: $model.checkAtLaunch)
+                Toggle(L("Check when Stackvane starts"), isOn: $model.checkAtLaunch)
                 Toggle(L("Show Homebrew dependencies in the list"), isOn: $model.showDependencies)
             }
 

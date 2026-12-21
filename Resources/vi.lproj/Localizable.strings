@@ -1,4 +1,4 @@
-/* ZhuKong — vi */
+/* Stackvane — vi */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ bản cập nhật lớn: thường có nhiều thay đổi, và một số ứng dụng trả phí (như Alfred) cần giấy phép mới cho phiên bản chính mới.";
 "%@ not found" = "Không tìm thấy %@";
@@ -16,7 +16,7 @@
 "Check automatically" = "Tự động kiểm tra";
 "Check for Updates" = "Kiểm tra bản cập nhật";
 "Check for Updates Now" = "Kiểm tra bản cập nhật ngay";
-"Check when ZhuKong starts" = "Kiểm tra khi ZhuKong khởi động";
+"Check when Stackvane starts" = "Kiểm tra khi Stackvane khởi động";
 "Checking for updates…" = "Đang kiểm tra bản cập nhật…";
 "Cleaning up…" = "Đang dọn dẹp…";
 "Clear" = "Xóa";
@@ -72,12 +72,12 @@
 "OK" = "OK";
 "Off" = "Tắt";
 "Open Software Update" = "Mở Cập nhật phần mềm";
+"Open Stackvane…" = "Mở Stackvane…";
 "Open Website" = "Mở trang web";
-"Open ZhuKong…" = "Mở ZhuKong…";
 "Paste" = "Dán";
-"Progress is shown in the ZhuKong window." = "Tiến trình được hiển thị trong cửa sổ ZhuKong.";
+"Progress is shown in the Stackvane window." = "Tiến trình được hiển thị trong cửa sổ Stackvane.";
 "Queued" = "Đang chờ";
-"Quit ZhuKong" = "Thoát ZhuKong";
+"Quit Stackvane" = "Thoát Stackvane";
 "Reading installed apps…" = "Đang đọc các ứng dụng đã cài đặt…";
 "Reading…" = "Đang đọc…";
 "Red: updates are available" = "Đỏ: có bản cập nhật";
@@ -105,6 +105,13 @@
 "Sort by" = "Sắp xếp theo";
 "Source" = "Nguồn";
 "Sources" = "Nguồn";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Cài đặt Stackvane";
+"Stackvane needs administrator rights" = "Stackvane cần quyền quản trị viên";
+"Stackvane: %@ updates available" = "Stackvane: có %@ bản cập nhật";
+"Stackvane: checking for updates…" = "Stackvane: đang kiểm tra bản cập nhật…";
+"Stackvane: everything is up to date" = "Stackvane: mọi thứ đều đã được cập nhật";
+"Stackvane: updating %@ items" = "Stackvane: đang cập nhật %@ mục";
 "Starting…" = "Đang bắt đầu…";
 "Status" = "Trạng thái";
 "Stop" = "Dừng";
@@ -139,13 +146,6 @@
 "Version" = "Phiên bản";
 "Window" = "Cửa sổ";
 "You can close this window now." = "Bây giờ bạn có thể đóng cửa sổ này.";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "Cài đặt ZhuKong";
-"ZhuKong needs administrator rights" = "ZhuKong cần quyền quản trị viên";
-"ZhuKong: %@ updates available" = "ZhuKong: có %@ bản cập nhật";
-"ZhuKong: checking for updates…" = "ZhuKong: đang kiểm tra bản cập nhật…";
-"ZhuKong: everything is up to date" = "ZhuKong: mọi thứ đều đã được cập nhật";
-"ZhuKong: updating %@ items" = "ZhuKong: đang cập nhật %@ mục";
 "brew update failed, so results may be out of date: %@" = "brew update thất bại nên kết quả có thể đã cũ: %@";
 "dependency" = "phụ thuộc";
 "latest" = "mới nhất";
@@ -157,4 +157,4 @@
 "uv Tools" = "Công cụ uv";
 "uv check failed: %@" = "Kiểm tra uv thất bại: %@";
 "…and %@ more" = "…và %@ mục khác";
-"…and %@ more — open ZhuKong to see all" = "…và %@ mục khác — mở ZhuKong để xem tất cả";
+"…and %@ more — open Stackvane to see all" = "…và %@ mục khác — mở Stackvane để xem tất cả";

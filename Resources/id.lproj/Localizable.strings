@@ -1,4 +1,4 @@
-/* ZhuKong — id */
+/* Stackvane — id */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ pembaruan besar: biasanya membawa perubahan besar, dan beberapa app berbayar (seperti Alfred) memerlukan lisensi baru untuk versi utama yang baru.";
 "%@ not found" = "%@ tidak ditemukan";
@@ -16,7 +16,7 @@
 "Check automatically" = "Periksa secara otomatis";
 "Check for Updates" = "Periksa Pembaruan";
 "Check for Updates Now" = "Periksa Pembaruan Sekarang";
-"Check when ZhuKong starts" = "Periksa saat ZhuKong dibuka";
+"Check when Stackvane starts" = "Periksa saat Stackvane dibuka";
 "Checking for updates…" = "Memeriksa pembaruan…";
 "Cleaning up…" = "Membersihkan…";
 "Clear" = "Bersihkan";
@@ -72,12 +72,12 @@
 "OK" = "OK";
 "Off" = "Mati";
 "Open Software Update" = "Buka Pembaruan Perangkat Lunak";
+"Open Stackvane…" = "Buka Stackvane…";
 "Open Website" = "Buka Situs Web";
-"Open ZhuKong…" = "Buka ZhuKong…";
 "Paste" = "Tempel";
-"Progress is shown in the ZhuKong window." = "Kemajuan ditampilkan di jendela ZhuKong.";
+"Progress is shown in the Stackvane window." = "Kemajuan ditampilkan di jendela Stackvane.";
 "Queued" = "Dalam antrean";
-"Quit ZhuKong" = "Keluar dari ZhuKong";
+"Quit Stackvane" = "Keluar dari Stackvane";
 "Reading installed apps…" = "Membaca app yang terinstal…";
 "Reading…" = "Membaca…";
 "Red: updates are available" = "Merah: pembaruan tersedia";
@@ -105,6 +105,13 @@
 "Sort by" = "Urutkan menurut";
 "Source" = "Sumber";
 "Sources" = "Sumber";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Pengaturan Stackvane";
+"Stackvane needs administrator rights" = "Stackvane memerlukan hak administrator";
+"Stackvane: %@ updates available" = "Stackvane: %@ pembaruan tersedia";
+"Stackvane: checking for updates…" = "Stackvane: memeriksa pembaruan…";
+"Stackvane: everything is up to date" = "Stackvane: semuanya sudah terbaru";
+"Stackvane: updating %@ items" = "Stackvane: memperbarui %@ item";
 "Starting…" = "Memulai…";
 "Status" = "Status";
 "Stop" = "Hentikan";
@@ -139,13 +146,6 @@
 "Version" = "Versi";
 "Window" = "Jendela";
 "You can close this window now." = "Anda dapat menutup jendela ini sekarang.";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "Pengaturan ZhuKong";
-"ZhuKong needs administrator rights" = "ZhuKong memerlukan hak administrator";
-"ZhuKong: %@ updates available" = "ZhuKong: %@ pembaruan tersedia";
-"ZhuKong: checking for updates…" = "ZhuKong: memeriksa pembaruan…";
-"ZhuKong: everything is up to date" = "ZhuKong: semuanya sudah terbaru";
-"ZhuKong: updating %@ items" = "ZhuKong: memperbarui %@ item";
 "brew update failed, so results may be out of date: %@" = "brew update gagal, jadi hasil mungkin tidak terbaru: %@";
 "dependency" = "dependensi";
 "latest" = "terbaru";
@@ -157,4 +157,4 @@
 "uv Tools" = "Alat uv";
 "uv check failed: %@" = "Pemeriksaan uv gagal: %@";
 "…and %@ more" = "…dan %@ lainnya";
-"…and %@ more — open ZhuKong to see all" = "…dan %@ lainnya — buka ZhuKong untuk melihat semua";
+"…and %@ more — open Stackvane to see all" = "…dan %@ lainnya — buka Stackvane untuk melihat semua";

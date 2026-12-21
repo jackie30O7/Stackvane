@@ -1,4 +1,4 @@
-/* ZhuKong — zh-Hans */
+/* Stackvane — zh-Hans */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ 个大版本更新：通常改动较大，部分付费 App（如 Alfred）升级大版本需要购买新授权。";
 "%@ not found" = "未找到 %@";
@@ -16,7 +16,7 @@
 "Check automatically" = "自动检查";
 "Check for Updates" = "检查更新";
 "Check for Updates Now" = "立即检查更新";
-"Check when ZhuKong starts" = "主控启动时检查";
+"Check when Stackvane starts" = "Stackvane 启动时检查";
 "Checking for updates…" = "正在检查更新…";
 "Cleaning up…" = "正在清理…";
 "Clear" = "清除";
@@ -72,12 +72,12 @@
 "OK" = "好";
 "Off" = "关闭";
 "Open Software Update" = "打开软件更新";
+"Open Stackvane…" = "打开 Stackvane…";
 "Open Website" = "打开网站";
-"Open ZhuKong…" = "打开主控…";
 "Paste" = "粘贴";
-"Progress is shown in the ZhuKong window." = "进度显示在主控窗口中。";
+"Progress is shown in the Stackvane window." = "进度显示在 Stackvane 窗口中。";
 "Queued" = "排队中";
-"Quit ZhuKong" = "退出主控";
+"Quit Stackvane" = "退出 Stackvane";
 "Reading installed apps…" = "正在读取已安装的 App…";
 "Reading…" = "正在读取…";
 "Red: updates are available" = "红色：有可用更新";
@@ -105,6 +105,13 @@
 "Sort by" = "排序方式";
 "Source" = "来源";
 "Sources" = "来源";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Stackvane 设置";
+"Stackvane needs administrator rights" = "Stackvane 需要管理员权限";
+"Stackvane: %@ updates available" = "Stackvane：%@ 个可用更新";
+"Stackvane: checking for updates…" = "Stackvane：正在检查更新…";
+"Stackvane: everything is up to date" = "Stackvane：全部已是最新";
+"Stackvane: updating %@ items" = "Stackvane：正在更新 %@ 个项目";
 "Starting…" = "正在启动…";
 "Status" = "状态";
 "Stop" = "停止";
@@ -139,13 +146,6 @@
 "Version" = "版本";
 "Window" = "窗口";
 "You can close this window now." = "现在可以关闭此窗口。";
-"ZhuKong" = "主控";
-"ZhuKong Settings" = "主控设置";
-"ZhuKong needs administrator rights" = "主控需要管理员权限";
-"ZhuKong: %@ updates available" = "主控：%@ 个可用更新";
-"ZhuKong: checking for updates…" = "主控：正在检查更新…";
-"ZhuKong: everything is up to date" = "主控：全部已是最新";
-"ZhuKong: updating %@ items" = "主控：正在更新 %@ 个项目";
 "brew update failed, so results may be out of date: %@" = "brew update 失败，结果可能不是最新：%@";
 "dependency" = "依赖项";
 "latest" = "最新";
@@ -157,4 +157,4 @@
 "uv Tools" = "uv 工具";
 "uv check failed: %@" = "uv 检查失败：%@";
 "…and %@ more" = "…还有 %@ 项";
-"…and %@ more — open ZhuKong to see all" = "…还有 %@ 项，打开主控查看全部";
+"…and %@ more — open Stackvane to see all" = "…还有 %@ 项，打开 Stackvane 查看全部";

@@ -1,7 +1,7 @@
 import AppKit
 import Combine
 
-/// 主控的資料中心：所有項目、檢查狀態。Menu Bar 和主視窗都看這裡。
+/// Stackvane 的資料中心：所有項目、檢查狀態。Menu Bar 和主視窗都看這裡。
 @MainActor
 final class Store: ObservableObject {
     static let shared = Store()

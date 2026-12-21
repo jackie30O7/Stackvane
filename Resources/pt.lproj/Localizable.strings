@@ -1,4 +1,4 @@
-/* ZhuKong — pt */
+/* Stackvane — pt */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ atualizações principais: costumam trazer mudanças maiores, e alguns apps pagos (como o Alfred) exigem uma nova licença para uma nova versão principal.";
 "%@ not found" = "%@ não encontrado";
@@ -16,7 +16,7 @@
 "Check automatically" = "Verificar automaticamente";
 "Check for Updates" = "Buscar Atualizações";
 "Check for Updates Now" = "Buscar Atualizações Agora";
-"Check when ZhuKong starts" = "Verificar ao abrir o ZhuKong";
+"Check when Stackvane starts" = "Verificar ao abrir o Stackvane";
 "Checking for updates…" = "Buscando atualizações…";
 "Cleaning up…" = "Limpando…";
 "Clear" = "Limpar";
@@ -72,12 +72,12 @@
 "OK" = "OK";
 "Off" = "Desativado";
 "Open Software Update" = "Abrir Atualização de Software";
+"Open Stackvane…" = "Abrir Stackvane…";
 "Open Website" = "Abrir Site";
-"Open ZhuKong…" = "Abrir ZhuKong…";
 "Paste" = "Colar";
-"Progress is shown in the ZhuKong window." = "O progresso é mostrado na janela do ZhuKong.";
+"Progress is shown in the Stackvane window." = "O progresso é mostrado na janela do Stackvane.";
 "Queued" = "Na fila";
-"Quit ZhuKong" = "Encerrar ZhuKong";
+"Quit Stackvane" = "Encerrar Stackvane";
 "Reading installed apps…" = "Lendo apps instalados…";
 "Reading…" = "Lendo…";
 "Red: updates are available" = "Vermelho: há atualizações disponíveis";
@@ -105,6 +105,13 @@
 "Sort by" = "Ordenar por";
 "Source" = "Origem";
 "Sources" = "Origens";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Ajustes do Stackvane";
+"Stackvane needs administrator rights" = "O Stackvane precisa de privilégios de administrador";
+"Stackvane: %@ updates available" = "Stackvane: %@ atualizações disponíveis";
+"Stackvane: checking for updates…" = "Stackvane: buscando atualizações…";
+"Stackvane: everything is up to date" = "Stackvane: tudo atualizado";
+"Stackvane: updating %@ items" = "Stackvane: atualizando %@ itens";
 "Starting…" = "Iniciando…";
 "Status" = "Estado";
 "Stop" = "Parar";
@@ -139,13 +146,6 @@
 "Version" = "Versão";
 "Window" = "Janela";
 "You can close this window now." = "Você já pode fechar esta janela.";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "Ajustes do ZhuKong";
-"ZhuKong needs administrator rights" = "O ZhuKong precisa de privilégios de administrador";
-"ZhuKong: %@ updates available" = "ZhuKong: %@ atualizações disponíveis";
-"ZhuKong: checking for updates…" = "ZhuKong: buscando atualizações…";
-"ZhuKong: everything is up to date" = "ZhuKong: tudo atualizado";
-"ZhuKong: updating %@ items" = "ZhuKong: atualizando %@ itens";
 "brew update failed, so results may be out of date: %@" = "brew update falhou, os resultados podem estar desatualizados: %@";
 "dependency" = "dependência";
 "latest" = "mais recente";
@@ -157,4 +157,4 @@
 "uv Tools" = "Ferramentas uv";
 "uv check failed: %@" = "Falha ao verificar o uv: %@";
 "…and %@ more" = "…e mais %@";
-"…and %@ more — open ZhuKong to see all" = "…e mais %@ — abra o ZhuKong para ver tudo";
+"…and %@ more — open Stackvane to see all" = "…e mais %@ — abra o Stackvane para ver tudo";

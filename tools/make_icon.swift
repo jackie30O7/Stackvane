@@ -1,9 +1,31 @@
-// 產生主控的 App 圖示：swift tools/make_icon.swift <輸出資料夾>
+// 產生 StackPilot 的 App 圖示：swift tools/make_icon.swift <輸出資料夾>
 // 會輸出 icon_1024.png 和 AppIcon.iconset（再用 iconutil 做成 AppIcon.icns）。
-// 設計跟選單列圖示同一套：2×2 的 App 方塊，右上角那格是綠色狀態燈。
+// 設計：淺藍色漸層底板，三層半透明玻璃「堆疊」（Stack），最上面一個發光的向上箭頭（Pilot）。
 import AppKit
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "."
+
+func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1) -> NSColor {
+    NSColor(srgbRed: r / 255, green: g / 255, blue: b / 255, alpha: a)
+}
+
+/// 一層「菱形板」：等角視角的圓角方塊
+func layerPath(center c: NSPoint, w: CGFloat, h: CGFloat) -> NSBezierPath {
+    let p = NSBezierPath()
+    let top = NSPoint(x: c.x, y: c.y + h / 2), right = NSPoint(x: c.x + w / 2, y: c.y)
+    let bottom = NSPoint(x: c.x, y: c.y - h / 2), left = NSPoint(x: c.x - w / 2, y: c.y)
+    let r: CGFloat = 0.16   // 圓角程度
+    func lerp(_ a: NSPoint, _ b: NSPoint, _ t: CGFloat) -> NSPoint { NSPoint(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t) }
+    let pts = [top, right, bottom, left]
+    p.move(to: lerp(pts[0], pts[1], r))
+    for i in 0..<4 {
+        let a = pts[i], b = pts[(i + 1) % 4], n = pts[(i + 2) % 4]
+        p.line(to: lerp(a, b, 1 - r))
+        p.curve(to: lerp(b, n, r), controlPoint1: b, controlPoint2: b)
+    }
+    p.close()
+    return p
+}
 
 func draw(_ size: CGFloat) -> NSBitmapImageRep {
     let px = Int(size)
@@ -12,66 +34,78 @@ func draw(_ size: CGFloat) -> NSBitmapImageRep {
                                colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    let ctx = NSGraphicsContext.current!.cgContext
-    ctx.scaleBy(x: size / 1024, y: size / 1024)
+    NSGraphicsContext.current!.cgContext.scaleBy(x: size / 1024, y: size / 1024)
 
-    // 底板：照 macOS 圖示格線，留 100 的邊，圓角 185
+    // 底板：macOS 圖示格線（留 100 邊、圓角 185）
     let body = NSRect(x: 100, y: 100, width: 824, height: 824)
     let bodyPath = NSBezierPath(roundedRect: body, xRadius: 185, yRadius: 185)
     NSGraphicsContext.saveGraphicsState()
-    let shadow = NSShadow()
-    shadow.shadowColor = NSColor.black.withAlphaComponent(0.35)
-    shadow.shadowOffset = NSSize(width: 0, height: -12)
-    shadow.shadowBlurRadius = 28
-    shadow.set()
-    NSColor(red: 0.12, green: 0.18, blue: 0.45, alpha: 1).setFill()
-    bodyPath.fill()
+    let sh = NSShadow()
+    sh.shadowColor = rgb(10, 60, 120, 0.35); sh.shadowOffset = NSSize(width: 0, height: -14); sh.shadowBlurRadius = 30
+    sh.set()
+    rgb(90, 180, 255).setFill(); bodyPath.fill()
     NSGraphicsContext.restoreGraphicsState()
 
     NSGraphicsContext.saveGraphicsState()
     bodyPath.addClip()
-    NSGradient(colors: [NSColor(red: 0.30, green: 0.50, blue: 1.00, alpha: 1),
-                        NSColor(red: 0.20, green: 0.27, blue: 0.80, alpha: 1),
-                        NSColor(red: 0.11, green: 0.13, blue: 0.42, alpha: 1)])!
-        .draw(in: body, angle: -90)
-    // 上方一層淡淡的反光
-    NSGradient(starting: NSColor.white.withAlphaComponent(0.22), ending: NSColor.white.withAlphaComponent(0))!
-        .draw(in: NSRect(x: 100, y: 560, width: 824, height: 364), angle: -90)
+    NSGradient(colors: [rgb(178, 232, 255), rgb(110, 196, 255), rgb(52, 140, 240)])!.draw(in: body, angle: -90)
+    // 左上的光、右下的冷色
+    NSGradient(colors: [rgb(255, 255, 255, 0.55), rgb(255, 255, 255, 0)])!
+        .draw(fromCenter: NSPoint(x: 260, y: 880), radius: 0, toCenter: NSPoint(x: 260, y: 880), radius: 520, options: [])
+    NSGradient(colors: [rgb(40, 90, 230, 0.45), rgb(40, 90, 230, 0)])!
+        .draw(fromCenter: NSPoint(x: 860, y: 140), radius: 0, toCenter: NSPoint(x: 860, y: 140), radius: 520, options: [])
+    // 細網格線，帶一點科技感
+    let grid = NSBezierPath()
+    var g: CGFloat = 100
+    while g <= 924 { grid.move(to: NSPoint(x: g, y: 100)); grid.line(to: NSPoint(x: g, y: 924))
+                     grid.move(to: NSPoint(x: 100, y: g)); grid.line(to: NSPoint(x: 924, y: g)); g += 64 }
+    rgb(255, 255, 255, 0.08).setStroke(); grid.lineWidth = 2; grid.stroke()
     NSGraphicsContext.restoreGraphicsState()
 
-    // 2×2 方塊
-    let tile: CGFloat = 248, gap: CGFloat = 64
-    let x0 = (1024 - (tile * 2 + gap)) / 2, y0 = x0
-    for (cx, cy) in [(0, 0), (1, 0), (0, 1)] {
-        let r = NSRect(x: x0 + CGFloat(cx) * (tile + gap), y: y0 + CGFloat(cy) * (tile + gap), width: tile, height: tile)
-        let p = NSBezierPath(roundedRect: r, xRadius: 62, yRadius: 62)
+    // 三層堆疊（由下往上畫）
+    let cx: CGFloat = 512, w: CGFloat = 560, h: CGFloat = 300
+    let ys: [CGFloat] = [330, 432, 534]
+    for (i, y) in ys.enumerated() {
+        let c = NSPoint(x: cx, y: y)
+        // 厚度：往下偏移一份深色
+        let thick = layerPath(center: NSPoint(x: c.x, y: c.y - 26), w: w, h: h)
         NSGraphicsContext.saveGraphicsState()
-        let s = NSShadow()
-        s.shadowColor = NSColor.black.withAlphaComponent(0.28)
-        s.shadowOffset = NSSize(width: 0, height: -8)
-        s.shadowBlurRadius = 18
-        s.set()
-        NSColor.white.setFill()
-        p.fill()
+        let s = NSShadow(); s.shadowColor = rgb(10, 50, 130, 0.30); s.shadowOffset = NSSize(width: 0, height: -16); s.shadowBlurRadius = 26; s.set()
+        rgb(30, 100, 200, i == 2 ? 0.85 : 0.55).setFill(); thick.fill()
         NSGraphicsContext.restoreGraphicsState()
-        NSGradient(starting: NSColor.white, ending: NSColor(red: 0.85, green: 0.89, blue: 0.98, alpha: 1))!
-            .draw(in: p, angle: -90)
+        let top = layerPath(center: c, w: w, h: h)
+        let alpha: CGFloat = i == 2 ? 1 : 0.72
+        NSGradient(colors: [rgb(255, 255, 255, alpha), rgb(214, 238, 255, alpha)])!.draw(in: top, angle: -90)
+        rgb(255, 255, 255, 0.9).setStroke(); top.lineWidth = 4; top.stroke()
     }
 
-    // 右上：綠色狀態燈（外圈光暈 + 立體漸層 + 高光）
-    let c = NSPoint(x: x0 + tile + gap + tile / 2, y: y0 + tile + gap + tile / 2)
-    let glowR: CGFloat = 190
-    NSGradient(colors: [NSColor(red: 0.35, green: 1, blue: 0.55, alpha: 0.55), NSColor(red: 0.35, green: 1, blue: 0.55, alpha: 0)])!
-        .draw(fromCenter: c, radius: 0, toCenter: c, radius: glowR, options: [])
-    let d: CGFloat = 236
-    let dot = NSBezierPath(ovalIn: NSRect(x: c.x - d / 2, y: c.y - d / 2, width: d, height: d))
-    NSGradient(colors: [NSColor(red: 0.62, green: 1.00, blue: 0.62, alpha: 1),
-                        NSColor(red: 0.20, green: 0.84, blue: 0.40, alpha: 1),
-                        NSColor(red: 0.06, green: 0.56, blue: 0.26, alpha: 1)])!
-        .draw(in: dot, relativeCenterPosition: NSPoint(x: -0.25, y: 0.35))
-    let hl = NSBezierPath(ovalIn: NSRect(x: c.x - 70, y: c.y + 30, width: 104, height: 62))
-    NSColor.white.withAlphaComponent(0.45).setFill()
-    hl.fill()
+    // 最上層：發光的向上箭頭（V 形）
+    let tip = NSPoint(x: 512, y: 610)
+    let arrow = NSBezierPath()
+    arrow.move(to: NSPoint(x: tip.x - 120, y: tip.y - 70))
+    arrow.line(to: tip)
+    arrow.line(to: NSPoint(x: tip.x + 120, y: tip.y - 70))
+    arrow.lineWidth = 46
+    arrow.lineCapStyle = .round
+    arrow.lineJoinStyle = .round
+    NSGraphicsContext.saveGraphicsState()
+    let glow = NSShadow(); glow.shadowColor = rgb(0, 200, 255, 0.9); glow.shadowBlurRadius = 30; glow.shadowOffset = .zero; glow.set()
+    rgb(20, 150, 255).setStroke(); arrow.stroke()
+    NSGraphicsContext.restoreGraphicsState()
+    // 箭頭上的亮線
+    let shine = arrow.copy() as! NSBezierPath
+    shine.lineWidth = 14
+    rgb(150, 230, 255, 0.9).setStroke()
+    shine.transform(using: AffineTransform(translationByX: 0, byY: 8))
+    shine.stroke()
+
+    // 底板上緣的亮邊
+    NSGraphicsContext.saveGraphicsState()
+    bodyPath.addClip()
+    let rim = NSBezierPath(roundedRect: body.insetBy(dx: 3, dy: 3), xRadius: 182, yRadius: 182)
+    rim.lineWidth = 6
+    rgb(255, 255, 255, 0.45).setStroke(); rim.stroke()
+    NSGraphicsContext.restoreGraphicsState()
 
     NSGraphicsContext.restoreGraphicsState()
     return rep

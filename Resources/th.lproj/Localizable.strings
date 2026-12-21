@@ -1,4 +1,4 @@
-/* ZhuKong — th */
+/* Stackvane — th */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "รายการอัพเดทหลัก %@ รายการ: มักมีการเปลี่ยนแปลงมาก และแอพแบบชำระเงินบางแอพ (เช่น Alfred) ต้องซื้อสิทธิ์ใช้งานใหม่สำหรับเวอร์ชันหลักใหม่";
 "%@ not found" = "ไม่พบ %@";
@@ -16,7 +16,7 @@
 "Check automatically" = "ตรวจสอบอัตโนมัติ";
 "Check for Updates" = "ตรวจหารายการอัพเดท";
 "Check for Updates Now" = "ตรวจหารายการอัพเดทตอนนี้";
-"Check when ZhuKong starts" = "ตรวจสอบเมื่อเปิด ZhuKong";
+"Check when Stackvane starts" = "ตรวจสอบเมื่อเปิด Stackvane";
 "Checking for updates…" = "กำลังตรวจหารายการอัพเดท…";
 "Cleaning up…" = "กำลังล้างข้อมูล…";
 "Clear" = "ล้าง";
@@ -72,12 +72,12 @@
 "OK" = "ตกลง";
 "Off" = "ปิด";
 "Open Software Update" = "เปิดรายการอัพเดทซอฟต์แวร์";
+"Open Stackvane…" = "เปิด Stackvane…";
 "Open Website" = "เปิดเว็บไซต์";
-"Open ZhuKong…" = "เปิด ZhuKong…";
 "Paste" = "วาง";
-"Progress is shown in the ZhuKong window." = "ความคืบหน้าจะแสดงในหน้าต่าง ZhuKong";
+"Progress is shown in the Stackvane window." = "ความคืบหน้าจะแสดงในหน้าต่าง Stackvane";
 "Queued" = "อยู่ในคิว";
-"Quit ZhuKong" = "ออกจาก ZhuKong";
+"Quit Stackvane" = "ออกจาก Stackvane";
 "Reading installed apps…" = "กำลังอ่านแอพที่ติดตั้งไว้…";
 "Reading…" = "กำลังอ่าน…";
 "Red: updates are available" = "สีแดง: มีรายการอัพเดท";
@@ -105,6 +105,13 @@
 "Sort by" = "เรียงตาม";
 "Source" = "แหล่งที่มา";
 "Sources" = "แหล่งที่มา";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "การตั้งค่า Stackvane";
+"Stackvane needs administrator rights" = "Stackvane ต้องใช้สิทธิ์ผู้ดูแลระบบ";
+"Stackvane: %@ updates available" = "Stackvane: มีรายการอัพเดท %@ รายการ";
+"Stackvane: checking for updates…" = "Stackvane: กำลังตรวจหารายการอัพเดท…";
+"Stackvane: everything is up to date" = "Stackvane: ทุกอย่างเป็นปัจจุบันแล้ว";
+"Stackvane: updating %@ items" = "Stackvane: กำลังอัพเดท %@ รายการ";
 "Starting…" = "กำลังเริ่ม…";
 "Status" = "สถานะ";
 "Stop" = "หยุด";
@@ -139,13 +146,6 @@
 "Version" = "เวอร์ชัน";
 "Window" = "หน้าต่าง";
 "You can close this window now." = "คุณสามารถปิดหน้าต่างนี้ได้แล้ว";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "การตั้งค่า ZhuKong";
-"ZhuKong needs administrator rights" = "ZhuKong ต้องใช้สิทธิ์ผู้ดูแลระบบ";
-"ZhuKong: %@ updates available" = "ZhuKong: มีรายการอัพเดท %@ รายการ";
-"ZhuKong: checking for updates…" = "ZhuKong: กำลังตรวจหารายการอัพเดท…";
-"ZhuKong: everything is up to date" = "ZhuKong: ทุกอย่างเป็นปัจจุบันแล้ว";
-"ZhuKong: updating %@ items" = "ZhuKong: กำลังอัพเดท %@ รายการ";
 "brew update failed, so results may be out of date: %@" = "brew update ล้มเหลว ผลลัพธ์อาจไม่เป็นปัจจุบัน: %@";
 "dependency" = "ส่วนที่ต้องพึ่งพา";
 "latest" = "ล่าสุด";
@@ -157,4 +157,4 @@
 "uv Tools" = "เครื่องมือ uv";
 "uv check failed: %@" = "ตรวจสอบ uv ไม่สำเร็จ: %@";
 "…and %@ more" = "…และอีก %@ รายการ";
-"…and %@ more — open ZhuKong to see all" = "…และอีก %@ รายการ — เปิด ZhuKong เพื่อดูทั้งหมด";
+"…and %@ more — open Stackvane to see all" = "…และอีก %@ รายการ — เปิด Stackvane เพื่อดูทั้งหมด";

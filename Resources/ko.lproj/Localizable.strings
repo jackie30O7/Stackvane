@@ -1,4 +1,4 @@
-/* ZhuKong — ko */
+/* Stackvane — ko */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "주요 업데이트 %@개: 대개 변경 사항이 크며, 일부 유료 앱(예: Alfred)은 새 주요 버전에 새 라이선스가 필요합니다.";
 "%@ not found" = "%@을(를) 찾을 수 없음";
@@ -16,7 +16,7 @@
 "Check automatically" = "자동으로 확인";
 "Check for Updates" = "업데이트 확인";
 "Check for Updates Now" = "지금 업데이트 확인";
-"Check when ZhuKong starts" = "ZhuKong 시작 시 확인";
+"Check when Stackvane starts" = "Stackvane 시작 시 확인";
 "Checking for updates…" = "업데이트 확인 중…";
 "Cleaning up…" = "정리 중…";
 "Clear" = "지우기";
@@ -72,12 +72,12 @@
 "OK" = "확인";
 "Off" = "끔";
 "Open Software Update" = "소프트웨어 업데이트 열기";
+"Open Stackvane…" = "Stackvane 열기…";
 "Open Website" = "웹 사이트 열기";
-"Open ZhuKong…" = "ZhuKong 열기…";
 "Paste" = "붙여넣기";
-"Progress is shown in the ZhuKong window." = "진행 상황은 ZhuKong 윈도우에 표시됩니다.";
+"Progress is shown in the Stackvane window." = "진행 상황은 Stackvane 윈도우에 표시됩니다.";
 "Queued" = "대기 중";
-"Quit ZhuKong" = "ZhuKong 종료";
+"Quit Stackvane" = "Stackvane 종료";
 "Reading installed apps…" = "설치된 앱을 읽는 중…";
 "Reading…" = "읽는 중…";
 "Red: updates are available" = "빨간색: 업데이트 있음";
@@ -105,6 +105,13 @@
 "Sort by" = "정렬 기준";
 "Source" = "소스";
 "Sources" = "소스";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Stackvane 설정";
+"Stackvane needs administrator rights" = "Stackvane 에 관리자 권한이 필요합니다";
+"Stackvane: %@ updates available" = "Stackvane: %@개의 업데이트 사용 가능";
+"Stackvane: checking for updates…" = "Stackvane: 업데이트 확인 중…";
+"Stackvane: everything is up to date" = "Stackvane: 모두 최신 상태";
+"Stackvane: updating %@ items" = "Stackvane: %@개 항목 업데이트 중";
 "Starting…" = "시작 중…";
 "Status" = "상태";
 "Stop" = "중단";
@@ -139,13 +146,6 @@
 "Version" = "버전";
 "Window" = "윈도우";
 "You can close this window now." = "이제 이 윈도우를 닫아도 됩니다.";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "ZhuKong 설정";
-"ZhuKong needs administrator rights" = "ZhuKong에 관리자 권한이 필요합니다";
-"ZhuKong: %@ updates available" = "ZhuKong: %@개의 업데이트 사용 가능";
-"ZhuKong: checking for updates…" = "ZhuKong: 업데이트 확인 중…";
-"ZhuKong: everything is up to date" = "ZhuKong: 모두 최신 상태";
-"ZhuKong: updating %@ items" = "ZhuKong: %@개 항목 업데이트 중";
 "brew update failed, so results may be out of date: %@" = "brew update에 실패하여 결과가 최신이 아닐 수 있음: %@";
 "dependency" = "의존성";
 "latest" = "최신";
@@ -157,4 +157,4 @@
 "uv Tools" = "uv 도구";
 "uv check failed: %@" = "uv 확인 실패: %@";
 "…and %@ more" = "…외 %@개";
-"…and %@ more — open ZhuKong to see all" = "…외 %@개 — 전체를 보려면 ZhuKong을 여십시오";
+"…and %@ more — open Stackvane to see all" = "…외 %@개 — 전체를 보려면 Stackvane 을 여십시오";

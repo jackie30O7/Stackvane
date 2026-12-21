@@ -26,7 +26,7 @@ for lang in langs:
     d = os.path.join(root, "Resources", lang + ".lproj")
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "Localizable.strings"), "w", encoding="utf-8") as f:
-        f.write(f"/* ZhuKong — {lang} */\n\n")
+        f.write(f"/* Stackvane — {lang} */\n\n")
         for k in keys:
             f.write(f'"{esc(k)}" = "{esc(tr.get(k, k))}";\n')
 print("OK" if ok else "有問題，請看上面")

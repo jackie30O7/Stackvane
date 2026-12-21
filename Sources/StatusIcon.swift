@@ -35,7 +35,7 @@ enum StatusIcon {
             return true
         }
         img.isTemplate = false
-        img.accessibilityDescription = L("ZhuKong")
+        img.accessibilityDescription = L("Stackvane")
         return img
     }
 }

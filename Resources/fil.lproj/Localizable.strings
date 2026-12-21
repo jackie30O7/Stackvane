@@ -1,4 +1,4 @@
-/* ZhuKong — fil */
+/* Stackvane — fil */
 
 "%@ major updates: these usually bring bigger changes, and a few paid apps (such as Alfred) need a new license for a new major version." = "%@ major update: kadalasang may malalaking pagbabago ang mga ito, at ang ilang bayad na app (gaya ng Alfred) ay nangangailangan ng bagong lisensya para sa bagong major version.";
 "%@ not found" = "Hindi nakita ang %@";
@@ -16,7 +16,7 @@
 "Check automatically" = "Awtomatikong suriin";
 "Check for Updates" = "Tingnan ang mga Update";
 "Check for Updates Now" = "Tingnan ang mga Update Ngayon";
-"Check when ZhuKong starts" = "Suriin kapag nagsimula ang ZhuKong";
+"Check when Stackvane starts" = "Suriin kapag nagsimula ang Stackvane";
 "Checking for updates…" = "Tinitingnan ang mga update…";
 "Cleaning up…" = "Naglilinis…";
 "Clear" = "I-clear";
@@ -72,12 +72,12 @@
 "OK" = "OK";
 "Off" = "Naka-off";
 "Open Software Update" = "Buksan ang Software Update";
+"Open Stackvane…" = "Buksan ang Stackvane…";
 "Open Website" = "Buksan ang Website";
-"Open ZhuKong…" = "Buksan ang ZhuKong…";
 "Paste" = "I-paste";
-"Progress is shown in the ZhuKong window." = "Ipinapakita ang progreso sa window ng ZhuKong.";
+"Progress is shown in the Stackvane window." = "Ipinapakita ang progreso sa window ng Stackvane.";
 "Queued" = "Nakapila";
-"Quit ZhuKong" = "Ihinto ang ZhuKong";
+"Quit Stackvane" = "Ihinto ang Stackvane";
 "Reading installed apps…" = "Binabasa ang mga naka-install na app…";
 "Reading…" = "Binabasa…";
 "Red: updates are available" = "Pula: may mga update na available";
@@ -105,6 +105,13 @@
 "Sort by" = "I-sort ayon sa";
 "Source" = "Source";
 "Sources" = "Mga Source";
+"Stackvane" = "Stackvane";
+"Stackvane Settings" = "Mga Setting ng Stackvane";
+"Stackvane needs administrator rights" = "Kailangan ng Stackvane ng administrator rights";
+"Stackvane: %@ updates available" = "Stackvane: %@ update ang available";
+"Stackvane: checking for updates…" = "Stackvane: tinitingnan ang mga update…";
+"Stackvane: everything is up to date" = "Stackvane: up to date na ang lahat";
+"Stackvane: updating %@ items" = "Stackvane: ina-update ang %@ item";
 "Starting…" = "Sinisimulan…";
 "Status" = "Status";
 "Stop" = "Ihinto";
@@ -139,13 +146,6 @@
 "Version" = "Bersyon";
 "Window" = "Window";
 "You can close this window now." = "Maaari mo nang isara ang window na ito.";
-"ZhuKong" = "ZhuKong";
-"ZhuKong Settings" = "Mga Setting ng ZhuKong";
-"ZhuKong needs administrator rights" = "Kailangan ng ZhuKong ng administrator rights";
-"ZhuKong: %@ updates available" = "ZhuKong: %@ update ang available";
-"ZhuKong: checking for updates…" = "ZhuKong: tinitingnan ang mga update…";
-"ZhuKong: everything is up to date" = "ZhuKong: up to date na ang lahat";
-"ZhuKong: updating %@ items" = "ZhuKong: ina-update ang %@ item";
 "brew update failed, so results may be out of date: %@" = "Nabigo ang brew update, kaya maaaring luma na ang mga resulta: %@";
 "dependency" = "dependency";
 "latest" = "pinakabago";
@@ -157,4 +157,4 @@
 "uv Tools" = "Mga uv Tool";
 "uv check failed: %@" = "Nabigo ang pagsuri sa uv: %@";
 "…and %@ more" = "…at %@ pa";
-"…and %@ more — open ZhuKong to see all" = "…at %@ pa — buksan ang ZhuKong para makita lahat";
+"…and %@ more — open Stackvane to see all" = "…at %@ pa — buksan ang Stackvane para makita lahat";
