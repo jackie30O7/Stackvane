@@ -31,6 +31,7 @@ struct MainView: View {
     @ObservedObject var vs: ViewState
     @AppStorage("showDependencies") private var showDeps = false
     @AppStorage("hiddenSources") private var hiddenRaw = ""   // 讓隱藏來源一改就重畫
+    @FocusState private var searchFocused: Bool
 
     private var base: [Item] { _ = hiddenRaw; return store.visibleItems }
 
@@ -107,6 +108,11 @@ struct MainView: View {
                 Image(systemName: "magnifyingglass").foregroundStyle(Theme.dim)
                 TextField(L("Search name, vendor, description"), text: $vs.search)
                     .textFieldStyle(.plain).frame(minWidth: 120, maxWidth: 220)
+                    .focused($searchFocused)
+                // ⌘F：跳到搜尋框
+                Button("") { searchFocused = true }
+                    .keyboardShortcut("f", modifiers: .command)
+                    .frame(width: 0, height: 0).opacity(0).accessibilityHidden(true)
                 if !vs.search.isEmpty {
                     Button { vs.search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
                         .buttonStyle(.plain)

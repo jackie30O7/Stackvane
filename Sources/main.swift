@@ -66,6 +66,14 @@ enum Relauncher {
     }
 }
 
+/// 主視窗：按 Esc 時先交給 onEscape（清除搜尋）
+final class MainWindow: NSWindow {
+    var onEscape: (() -> Bool)?
+    override func cancelOperation(_ sender: Any?) {
+        if onEscape?() != true { super.cancelOperation(sender) }
+    }
+}
+
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     static private(set) var shared: AppDelegate!
@@ -74,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var clickMonitor: Any?
     private var window: NSWindow?
     private var settingsWindow: NSWindow?
+    private let viewState = ViewState()
     private var timer: Timer?
     private var timerHours = -1
     private var language = Prefs.language
@@ -122,7 +131,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Localization.apply()
             setUpMainMenu()
             // 主視窗用新語言重建
-            window?.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
+            window?.contentViewController = NSHostingController(rootView: MainView(vs: viewState))
             window?.title = L("Stackvane")
             settingsWindow?.title = L("Stackvane Settings")
         }
@@ -155,7 +164,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let s = event.paramDescriptor(forKeyword: keyDirectObject)?.stringValue,
               let u = URL(string: s), u.scheme == "stackvane" else { return }
         if u.host == "refresh" { store.refresh(checkUpdates: true) }
-        if u.host == "open" { openWindow() }
+        if u.host == "open" {
+            openWindow()
+            // 測試用：stackvane://open?q=brother 直接填入搜尋文字
+            if let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value {
+                viewState.search = q
+            }
+        }
         if u.host == "settings" { openSettings() }
         // stackvane://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
         if u.host == "update", let it = store.items.first(where: { $0.id == String(u.path.dropFirst()) }),
@@ -223,9 +238,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         edit.addItem(withTitle: L("Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
         edit.addItem(withTitle: L("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
         edit.addItem(withTitle: L("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
-        let find = NSMenuItem(title: L("Find"), action: #selector(NSResponder.performTextFinderAction(_:)), keyEquivalent: "f")
-        find.tag = Int(NSTextFinder.Action.showFindInterface.rawValue)
-        edit.addItem(find)
         editItem.submenu = edit
 
         let winItem = NSMenuItem(); main.addItem(winItem)
@@ -240,7 +252,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func openWindow() {
         if window == nil {
-            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1240, height: 760),
+            let w = MainWindow(contentRect: NSRect(x: 0, y: 0, width: 1240, height: 760),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                              backing: .buffered, defer: false)
             w.title = L("Stackvane")
@@ -250,8 +262,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.appearance = NSAppearance(named: .darkAqua)
             w.backgroundColor = NSColor(red: 0.035, green: 0.05, blue: 0.09, alpha: 1)
             w.setContentSize(NSSize(width: 1240, height: 760))
-            w.contentViewController = NSHostingController(rootView: MainView(vs: ViewState()))
+            w.contentViewController = NSHostingController(rootView: MainView(vs: viewState))
             w.isReleasedWhenClosed = false
+            // Esc：清除搜尋（游標在搜尋框裡也一樣）
+            w.onEscape = { [weak self] in
+                guard let self, !self.viewState.search.isEmpty else { return false }
+                self.viewState.search = ""
+                return true
+            }
             w.setFrameAutosaveName("Stackvane Main")
             if !w.setFrameUsingName("Stackvane Main") { w.center() }
             window = w
