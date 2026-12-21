@@ -210,5 +210,15 @@
  "Skipped Versions": "略過的版本",
  "Nothing has been updated with Stackvane yet.": "還沒有用 Stackvane 更新過任何項目。",
  "Update History": "更新紀錄",
- "Clear History": "清除紀錄"
+ "Clear History": "清除紀錄",
+ "Notifications": "通知",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "選用：發現新的更新時跳出 macOS 通知，面板沒打開也看得到。",
+ "In the page that opens, turn on Allow Notifications.": "在打開的頁面打開「允許通知」。",
+ "Turned off in System Settings": "已在系統設定中關閉",
+ "Not allowed yet": "尚未允許",
+ "Notify me when new updates are found": "發現新的更新時通知我",
+ "New update: %@": "有新的更新：%@",
+ "%@ new updates": "%@ 個新的更新",
+ "%@ and %@ more": "%@，還有 %@ 個",
+ "Major update": "大版本更新"
 }

@@ -210,5 +210,15 @@
  "Skipped Versions": "Mga Nilaktawang Bersyon",
  "Nothing has been updated with Stackvane yet.": "Wala pang na-update gamit ang Stackvane.",
  "Update History": "Kasaysayan ng Update",
- "Clear History": "I-clear ang Kasaysayan"
+ "Clear History": "I-clear ang Kasaysayan",
+ "Notifications": "Notifications",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "Opsyonal: makatanggap ng notification ng macOS kapag may nakitang bagong update, kahit nakasara ang panel.",
+ "In the page that opens, turn on Allow Notifications.": "Sa page na magbubukas, i-on ang Allow Notifications.",
+ "Turned off in System Settings": "Naka-off sa System Settings",
+ "Not allowed yet": "Hindi pa pinapayagan",
+ "Notify me when new updates are found": "Abisuhan ako kapag may nakitang bagong update",
+ "New update: %@": "Bagong update: %@",
+ "%@ new updates": "%@ bagong update",
+ "%@ and %@ more": "%@ at %@ pa",
+ "Major update": "Malaking update"
 }

@@ -210,5 +210,15 @@
  "Skipped Versions": "Atlanan Sürümler",
  "Nothing has been updated with Stackvane yet.": "Stackvane ile henüz hiçbir şey güncellenmedi.",
  "Update History": "Güncelleme Geçmişi",
- "Clear History": "Geçmişi Temizle"
+ "Clear History": "Geçmişi Temizle",
+ "Notifications": "Bildirimler",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "İsteğe bağlı: panel kapalıyken bile yeni güncellemeler bulunduğunda macOS bildirimi alın.",
+ "In the page that opens, turn on Allow Notifications.": "Açılan sayfada Bildirimlere İzin Ver'i açın.",
+ "Turned off in System Settings": "Sistem Ayarları'nda kapalı",
+ "Not allowed yet": "Henüz izin verilmedi",
+ "Notify me when new updates are found": "Yeni güncellemeler bulunduğunda bana bildir",
+ "New update: %@": "Yeni güncelleme: %@",
+ "%@ new updates": "%@ yeni güncelleme",
+ "%@ and %@ more": "%@ ve %@ tane daha",
+ "Major update": "Büyük güncelleme"
 }

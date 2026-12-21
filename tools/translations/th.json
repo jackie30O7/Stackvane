@@ -210,5 +210,15 @@
  "Skipped Versions": "เวอร์ชันที่ข้าม",
  "Nothing has been updated with Stackvane yet.": "ยังไม่มีการอัพเดทใดๆ ด้วย Stackvane",
  "Update History": "ประวัติการอัพเดท",
- "Clear History": "ล้างประวัติ"
+ "Clear History": "ล้างประวัติ",
+ "Notifications": "การแจ้งเตือน",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "ไม่บังคับ: รับการแจ้งเตือนของ macOS เมื่อพบอัพเดทใหม่ แม้ว่าแผงจะปิดอยู่",
+ "In the page that opens, turn on Allow Notifications.": "ในหน้าที่เปิดขึ้น ให้เปิด “อนุญาตการแจ้งเตือน”",
+ "Turned off in System Settings": "ปิดอยู่ในการตั้งค่าระบบ",
+ "Not allowed yet": "ยังไม่ได้อนุญาต",
+ "Notify me when new updates are found": "แจ้งเตือนฉันเมื่อพบอัพเดทใหม่",
+ "New update: %@": "อัพเดทใหม่: %@",
+ "%@ new updates": "อัพเดทใหม่ %@ รายการ",
+ "%@ and %@ more": "%@ และอีก %@ รายการ",
+ "Major update": "อัพเดทครั้งใหญ่"
 }

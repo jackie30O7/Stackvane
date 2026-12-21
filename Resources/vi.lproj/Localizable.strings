@@ -212,3 +212,13 @@
 "Nothing has been updated with Stackvane yet." = "Chưa có gì được cập nhật bằng Stackvane.";
 "Update History" = "Lịch sử cập nhật";
 "Clear History" = "Xóa lịch sử";
+"Notifications" = "Thông báo";
+"Optional: get a macOS notification when new updates are found, even when the panel is closed." = "Tùy chọn: nhận thông báo macOS khi tìm thấy bản cập nhật mới, ngay cả khi bảng đã đóng.";
+"In the page that opens, turn on Allow Notifications." = "Trong trang được mở, hãy bật Cho phép thông báo.";
+"Turned off in System Settings" = "Đã tắt trong Cài đặt hệ thống";
+"Not allowed yet" = "Chưa được cho phép";
+"Notify me when new updates are found" = "Thông báo cho tôi khi tìm thấy bản cập nhật mới";
+"New update: %@" = "Bản cập nhật mới: %@";
+"%@ new updates" = "%@ bản cập nhật mới";
+"%@ and %@ more" = "%@ và %@ mục khác";
+"Major update" = "Bản cập nhật lớn";

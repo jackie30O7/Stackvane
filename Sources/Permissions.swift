@@ -1,6 +1,7 @@
 import AppKit
 import ServiceManagement
 import SwiftUI
+import UserNotifications
 
 /// Stackvane 需要的權限，以及怎麼檢查。（做法參考 Hopsheet 的權限精靈）
 /// 依照「Stackvane 有多依賴它」由上到下排列：
@@ -140,6 +141,7 @@ final class PermissionsModel: ObservableObject {
     @Published var automationChecked = false
     @Published var requesting = false
     @Published var login: SMAppService.Status = SMAppService.mainApp.status
+    @Published var notifications: UNAuthorizationStatus = .notDetermined
     private var timer: Timer?
     private var automationRunning = false
 
@@ -158,6 +160,10 @@ final class PermissionsModel: ObservableObject {
 
     func refresh() {
         login = SMAppService.mainApp.status
+        Task { @MainActor in
+            let s = await Notifier.status()
+            if s != self.notifications { self.notifications = s }
+        }
         let store = Store.shared
         if store.items.isEmpty && store.loading { appManagement = .checking; return }
         let items = store.items
@@ -265,6 +271,26 @@ struct PermissionsView: View {
                 }
             }
 
+            // 4. 通知
+            card(n: 4, title: L("Notifications"), tag: L("Optional"), tagColor: Theme.dim, symbol: "bell.badge",
+                 detail: L("Optional: get a macOS notification when new updates are found, even when the panel is closed."),
+                 steps: model.notifications == .denied ? L("In the page that opens, turn on Allow Notifications.") : nil) {
+                if model.notifications != .authorized && model.notifications != .provisional { notificationStatus }
+            } action: {
+                switch model.notifications {
+                case .authorized, .provisional:
+                    enabledBadge { Notifier.openSettings() }
+                case .notDetermined:
+                    Button(L("Allow…")) {
+                        Task { @MainActor in await Notifier.request(); model.refresh() }
+                    }
+                    .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                default:
+                    Button(L("Open System Settings…")) { Notifier.openSettings() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                }
+            }
+
             // 管理員密碼：不是系統權限，不用設定
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "key").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.dim)
@@ -351,6 +377,14 @@ struct PermissionsView: View {
         case .enabled: status(L("On"), Theme.green, "checkmark.circle.fill")
         case .requiresApproval: status(L("Waiting for approval in System Settings"), Theme.orange, "clock")
         default: status(L("Off"), Theme.dim, "circle")
+        }
+    }
+
+    @ViewBuilder private var notificationStatus: some View {
+        if model.notifications == .denied {
+            status(L("Turned off in System Settings"), Theme.orange, "exclamationmark.triangle.fill")
+        } else {
+            status(L("Not allowed yet"), Theme.dim, "circle")
         }
     }
 

@@ -210,5 +210,15 @@
  "Skipped Versions": "छोड़े गए संस्करण",
  "Nothing has been updated with Stackvane yet.": "अभी तक Stackvane से कुछ भी अपडेट नहीं किया गया है।",
  "Update History": "अपडेट इतिहास",
- "Clear History": "इतिहास साफ़ करें"
+ "Clear History": "इतिहास साफ़ करें",
+ "Notifications": "सूचनाएँ",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "वैकल्पिक: पैनल बंद होने पर भी, नए अपडेट मिलने पर macOS सूचना पाएँ।",
+ "In the page that opens, turn on Allow Notifications.": "खुलने वाले पेज में 'सूचनाओं को अनुमति दें' चालू करें।",
+ "Turned off in System Settings": "सिस्टम सेटिंग्ज़ में बंद है",
+ "Not allowed yet": "अभी अनुमति नहीं है",
+ "Notify me when new updates are found": "नए अपडेट मिलने पर मुझे सूचित करें",
+ "New update: %@": "नया अपडेट: %@",
+ "%@ new updates": "%@ नए अपडेट",
+ "%@ and %@ more": "%@ और %@ अन्य",
+ "Major update": "बड़ा अपडेट"
 }

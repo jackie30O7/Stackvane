@@ -212,3 +212,13 @@
 "Nothing has been updated with Stackvane yet." = "С помощью Stackvane ещё ничего не обновлялось.";
 "Update History" = "История обновлений";
 "Clear History" = "Очистить историю";
+"Notifications" = "Уведомления";
+"Optional: get a macOS notification when new updates are found, even when the panel is closed." = "Необязательно: получайте уведомление macOS о найденных обновлениях, даже когда панель закрыта.";
+"In the page that opens, turn on Allow Notifications." = "На открывшейся странице включите «Разрешить уведомления».";
+"Turned off in System Settings" = "Выключено в Системных настройках";
+"Not allowed yet" = "Ещё не разрешено";
+"Notify me when new updates are found" = "Уведомлять о найденных обновлениях";
+"New update: %@" = "Новое обновление: %@";
+"%@ new updates" = "Новых обновлений: %@";
+"%@ and %@ more" = "%@ и ещё %@";
+"Major update" = "Крупное обновление";

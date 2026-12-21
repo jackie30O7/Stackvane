@@ -212,3 +212,13 @@
 "Nothing has been updated with Stackvane yet." = "Non è ancora stato aggiornato nulla con Stackvane.";
 "Update History" = "Cronologia aggiornamenti";
 "Clear History" = "Cancella cronologia";
+"Notifications" = "Notifiche";
+"Optional: get a macOS notification when new updates are found, even when the panel is closed." = "Facoltativo: ricevi una notifica di macOS quando vengono trovati nuovi aggiornamenti, anche con il pannello chiuso.";
+"In the page that opens, turn on Allow Notifications." = "Nella pagina che si apre, attiva “Consenti notifiche”.";
+"Turned off in System Settings" = "Disattivato in Impostazioni di Sistema";
+"Not allowed yet" = "Non ancora consentito";
+"Notify me when new updates are found" = "Avvisami quando vengono trovati nuovi aggiornamenti";
+"New update: %@" = "Nuovo aggiornamento: %@";
+"%@ new updates" = "%@ nuovi aggiornamenti";
+"%@ and %@ more" = "%@ e altri %@";
+"Major update" = "Aggiornamento principale";

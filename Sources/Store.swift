@@ -84,6 +84,7 @@ final class Store: ObservableObject {
         lastChecked = Date()
         checking = false
         Log.info("check done: \(updateCount) updates")
+        Notifier.shared.checkDone(visibleItems.filter(\.hasUpdate))
         NotificationCenter.default.post(name: .storeDidCheck, object: nil)
     }
 }

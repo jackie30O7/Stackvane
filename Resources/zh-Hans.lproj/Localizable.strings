@@ -212,3 +212,13 @@
 "Nothing has been updated with Stackvane yet." = "还没有用 Stackvane 更新过任何项目。";
 "Update History" = "更新记录";
 "Clear History" = "清除记录";
+"Notifications" = "通知";
+"Optional: get a macOS notification when new updates are found, even when the panel is closed." = "可选：发现新的更新时弹出 macOS 通知，即使面板没有打开也能看到。";
+"In the page that opens, turn on Allow Notifications." = "在打开的页面中打开“允许通知”。";
+"Turned off in System Settings" = "已在系统设置中关闭";
+"Not allowed yet" = "尚未允许";
+"Notify me when new updates are found" = "发现新的更新时通知我";
+"New update: %@" = "有新的更新：%@";
+"%@ new updates" = "%@ 个新的更新";
+"%@ and %@ more" = "%@，还有 %@ 个";
+"Major update" = "大版本更新";

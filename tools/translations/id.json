@@ -210,5 +210,15 @@
  "Skipped Versions": "Versi yang Dilewati",
  "Nothing has been updated with Stackvane yet.": "Belum ada yang diperbarui dengan Stackvane.",
  "Update History": "Riwayat Pembaruan",
- "Clear History": "Hapus Riwayat"
+ "Clear History": "Hapus Riwayat",
+ "Notifications": "Pemberitahuan",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "Opsional: dapatkan pemberitahuan macOS saat pembaruan baru ditemukan, bahkan saat panel ditutup.",
+ "In the page that opens, turn on Allow Notifications.": "Di halaman yang terbuka, nyalakan Izinkan Pemberitahuan.",
+ "Turned off in System Settings": "Dimatikan di Pengaturan Sistem",
+ "Not allowed yet": "Belum diizinkan",
+ "Notify me when new updates are found": "Beri tahu saya saat pembaruan baru ditemukan",
+ "New update: %@": "Pembaruan baru: %@",
+ "%@ new updates": "%@ pembaruan baru",
+ "%@ and %@ more": "%@ dan %@ lainnya",
+ "Major update": "Pembaruan besar"
 }

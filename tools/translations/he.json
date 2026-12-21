@@ -210,5 +210,15 @@
  "Skipped Versions": "גרסאות שדולגו",
  "Nothing has been updated with Stackvane yet.": "עדיין לא עודכן דבר באמצעות Stackvane.",
  "Update History": "היסטוריית עדכונים",
- "Clear History": "נקה היסטוריה"
+ "Clear History": "נקה היסטוריה",
+ "Notifications": "עדכונים",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "אופציונלי: קבל עדכון של macOS כאשר נמצאים עדכוני תוכנה חדשים, גם כשהחלונית סגורה.",
+ "In the page that opens, turn on Allow Notifications.": "בעמוד שנפתח, הפעל את ״אפשר עדכונים״.",
+ "Turned off in System Settings": "כבוי ב״הגדרות המערכת״",
+ "Not allowed yet": "עדיין לא מותר",
+ "Notify me when new updates are found": "הודע לי כאשר נמצאים עדכונים חדשים",
+ "New update: %@": "עדכון חדש: %@",
+ "%@ new updates": "%@ עדכונים חדשים",
+ "%@ and %@ more": "%@ ועוד %@",
+ "Major update": "עדכון גדול"
 }

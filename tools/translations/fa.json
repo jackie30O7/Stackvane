@@ -210,5 +210,15 @@
  "Skipped Versions": "نسخه‌های رد شده",
  "Nothing has been updated with Stackvane yet.": "هنوز چیزی با Stackvane به‌روزرسانی نشده است.",
  "Update History": "سابقهٔ به‌روزرسانی",
- "Clear History": "پاک کردن سابقه"
+ "Clear History": "پاک کردن سابقه",
+ "Notifications": "اعلان‌ها",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "اختیاری: وقتی به‌روزرسانی‌های جدید پیدا می‌شوند، حتی اگر پنل بسته باشد، اعلان macOS دریافت کنید.",
+ "In the page that opens, turn on Allow Notifications.": "در صفحه‌ای که باز می‌شود، «اجازه دادن به اعلان‌ها» را روشن کنید.",
+ "Turned off in System Settings": "در تنظیمات سیستم خاموش است",
+ "Not allowed yet": "هنوز مجاز نشده",
+ "Notify me when new updates are found": "وقتی به‌روزرسانی‌های جدید پیدا شد به من اطلاع بده",
+ "New update: %@": "به‌روزرسانی جدید: %@",
+ "%@ new updates": "%@ به‌روزرسانی جدید",
+ "%@ and %@ more": "%@ و %@ مورد دیگر",
+ "Major update": "به‌روزرسانی اصلی"
 }

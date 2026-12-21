@@ -210,5 +210,15 @@
  "Skipped Versions": "Versiones omitidas",
  "Nothing has been updated with Stackvane yet.": "Todavía no se ha actualizado nada con Stackvane.",
  "Update History": "Historial de actualizaciones",
- "Clear History": "Borrar historial"
+ "Clear History": "Borrar historial",
+ "Notifications": "Notificaciones",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "Opcional: recibe una notificación de macOS cuando se encuentren nuevas actualizaciones, incluso con el panel cerrado.",
+ "In the page that opens, turn on Allow Notifications.": "En la página que se abre, activa «Permitir notificaciones».",
+ "Turned off in System Settings": "Desactivado en Ajustes del Sistema",
+ "Not allowed yet": "Aún no permitido",
+ "Notify me when new updates are found": "Avisarme cuando se encuentren nuevas actualizaciones",
+ "New update: %@": "Nueva actualización: %@",
+ "%@ new updates": "%@ actualizaciones nuevas",
+ "%@ and %@ more": "%@ y %@ más",
+ "Major update": "Actualización importante"
 }

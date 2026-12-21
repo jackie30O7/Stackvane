@@ -210,5 +210,15 @@
  "Skipped Versions": "スキップしたバージョン",
  "Nothing has been updated with Stackvane yet.": "Stackvane でアップデートした項目はまだありません。",
  "Update History": "アップデート履歴",
- "Clear History": "履歴を消去"
+ "Clear History": "履歴を消去",
+ "Notifications": "通知",
+ "Optional: get a macOS notification when new updates are found, even when the panel is closed.": "オプション：パネルを閉じていても、新しいアップデートが見つかったときに macOS の通知でお知らせします。",
+ "In the page that opens, turn on Allow Notifications.": "開いたページで「通知を許可」をオンにしてください。",
+ "Turned off in System Settings": "システム設定でオフになっています",
+ "Not allowed yet": "まだ許可されていません",
+ "Notify me when new updates are found": "新しいアップデートが見つかったら通知する",
+ "New update: %@": "新しいアップデート：%@",
+ "%@ new updates": "%@ 件の新しいアップデート",
+ "%@ and %@ more": "%@、ほか %@ 件",
+ "Major update": "メジャーアップデート"
 }

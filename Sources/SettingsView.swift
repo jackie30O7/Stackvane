@@ -20,6 +20,12 @@ final class SettingsModel: ObservableObject {
     @Published var showDependencies = UserDefaults.standard.bool(forKey: "showDependencies") {
         didSet { d.set(showDependencies, forKey: "showDependencies") }
     }
+    @Published var notify = Notifier.enabled {
+        didSet {
+            d.set(notify, forKey: "notifyNewUpdates")
+            if notify { Task { await Notifier.request() } }   // 還沒問過時讓 macOS 詢問；已允許或已拒絕時不會再跳
+        }
+    }
     @Published var hidden = Prefs.hiddenSources {
         didSet { d.set(hidden.map(\.rawValue).sorted().joined(separator: ","), forKey: "hiddenSources") }
     }
@@ -61,6 +67,7 @@ struct SettingsView: View {
                     }
                 }
                 Toggle(L("Check when Stackvane starts"), isOn: $model.checkAtLaunch)
+                Toggle(L("Notify me when new updates are found"), isOn: $model.notify)
                 Toggle(L("Show Homebrew dependencies in the list"), isOn: $model.showDependencies)
             }
 
