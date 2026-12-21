@@ -1,0 +1,1 @@
+"NSAppleEventsUsageDescription" = "Homebrew 更新 Alfred、Docker 这类 App 前，Stackvane 需要先退出它们，才能安全地替换为新版本。";

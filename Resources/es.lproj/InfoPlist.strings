@@ -1,0 +1,1 @@
+"NSAppleEventsUsageDescription" = "Stackvane cierra apps como Alfred o Docker antes de que Homebrew las actualice, para poder reemplazarlas de forma segura.";

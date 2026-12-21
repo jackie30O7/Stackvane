@@ -1,0 +1,22 @@
+{
+ "en": "Stackvane quits apps such as Alfred or Docker before Homebrew updates them, so they can be replaced safely.",
+ "zh-Hant": "Homebrew 更新 Alfred、Docker 這類 App 前，Stackvane 要先把它們結束，才能安全地換成新版。",
+ "zh-Hans": "Homebrew 更新 Alfred、Docker 这类 App 前，Stackvane 需要先退出它们，才能安全地替换为新版本。",
+ "ja": "Homebrew が Alfred や Docker などのアプリをアップデートする前に、Stackvane がそれらを終了して安全に置き換えられるようにします。",
+ "ko": "Homebrew가 Alfred나 Docker 같은 앱을 업데이트하기 전에 Stackvane이 앱을 종료하여 안전하게 교체할 수 있게 합니다.",
+ "de": "Stackvane beendet Apps wie Alfred oder Docker, bevor Homebrew sie aktualisiert, damit sie sicher ersetzt werden können.",
+ "fr": "Stackvane quitte des apps comme Alfred ou Docker avant que Homebrew ne les mette à jour, afin de pouvoir les remplacer en toute sécurité.",
+ "es": "Stackvane cierra apps como Alfred o Docker antes de que Homebrew las actualice, para poder reemplazarlas de forma segura.",
+ "it": "Stackvane chiude app come Alfred o Docker prima che Homebrew le aggiorni, così possono essere sostituite in sicurezza.",
+ "pt": "O Stackvane encerra apps como Alfred ou Docker antes que o Homebrew os atualize, para que possam ser substituídos com segurança.",
+ "ru": "Stackvane закрывает приложения, например Alfred или Docker, перед их обновлением через Homebrew, чтобы их можно было безопасно заменить.",
+ "tr": "Stackvane, Homebrew Alfred veya Docker gibi uygulamaları güncellemeden önce onları kapatır; böylece güvenle değiştirilebilirler.",
+ "ar": "يُنهي Stackvane تطبيقات مثل Alfred أو Docker قبل أن يحدّثها Homebrew، حتى يمكن استبدالها بأمان.",
+ "he": "‏Stackvane סוגר יישומים כמו Alfred או Docker לפני ש-Homebrew מעדכן אותם, כדי שאפשר יהיה להחליף אותם בבטחה.",
+ "fa": "Stackvane پیش از آنکه Homebrew برنامه‌هایی مانند Alfred یا Docker را به‌روز کند، آن‌ها را می‌بندد تا بتوان با خیال راحت جایگزینشان کرد.",
+ "hi": "Homebrew द्वारा Alfred या Docker जैसे ऐप अपडेट करने से पहले Stackvane उन्हें बंद करता है, ताकि उन्हें सुरक्षित रूप से बदला जा सके।",
+ "th": "Stackvane จะปิดแอปอย่าง Alfred หรือ Docker ก่อนที่ Homebrew จะอัปเดต เพื่อให้แทนที่ได้อย่างปลอดภัย",
+ "vi": "Stackvane thoát các ứng dụng như Alfred hoặc Docker trước khi Homebrew cập nhật chúng để có thể thay thế an toàn.",
+ "id": "Stackvane menutup app seperti Alfred atau Docker sebelum Homebrew memperbaruinya, agar dapat diganti dengan aman.",
+ "fil": "Ina-quit ng Stackvane ang mga app gaya ng Alfred o Docker bago i-update ng Homebrew ang mga ito, para ligtas na mapalitan."
+}

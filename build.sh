@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.10.0"
+VERSION="2.10.1"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 INSTALL_DIR="/Applications/自製小工具"
@@ -53,6 +53,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
 ${LOCALIZATIONS}    </array>
     <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
     <key>LSUIElement</key><true/>
+    <key>NSAppleEventsUsageDescription</key><string>Stackvane quits apps such as Alfred or Docker before Homebrew updates them, so they can be replaced safely.</string>
     <key>NSHumanReadableCopyright</key><string>自製小工具</string>
     <key>CFBundleURLTypes</key>
     <array>

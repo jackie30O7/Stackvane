@@ -29,5 +29,14 @@ for lang in langs:
         f.write(f"/* Stackvane — {lang} */\n\n")
         for k in keys:
             f.write(f'"{esc(k)}" = "{esc(tr.get(k, k))}";\n')
+# InfoPlist.strings：macOS 跳出「Stackvane 想要控制…」詢問時顯示的說明
+ip = json.load(open(os.path.join(src, "infoplist.json"), encoding="utf-8"))
+for lang in langs:
+    if lang not in ip:
+        ok = False; print(f"{lang}: infoplist.json 缺翻譯")
+        continue
+    with open(os.path.join(root, "Resources", lang + ".lproj", "InfoPlist.strings"), "w", encoding="utf-8") as f:
+        f.write(f'"NSAppleEventsUsageDescription" = "{esc(ip[lang])}";\n')
+
 print("OK" if ok else "有問題，請看上面")
 sys.exit(0 if ok else 1)
