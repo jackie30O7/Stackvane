@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "Nessuna cartella sorgente collegata a GitHub, Stackvane non può controllarla";
 "App Store ID not found" = "ID App Store non trovato";
 "Stackvane has no update command for this" = "Stackvane non ha un comando di aggiornamento per questo elemento";
+"Download page" = "Pagina di download";
+"Open to update" = "Apri per aggiornare";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane non può installare questa app da solo; scarica la nuova versione dal produttore";

@@ -7,6 +7,12 @@ import SwiftUI
 /// fromPanel：從選單列面板發起的更新，進度留在面板顯示，不打開主視窗。
 @MainActor
 enum Actions {
+    /// 從網頁下載的 App 有新版：打開它的下載頁面；沒有下載頁面就打開 App，讓它自己的更新程式接手
+    static func openDownload(_ it: Item) {
+        if let d = it.downloadPage, let u = URL(string: d) { NSWorkspace.shared.open(u) }
+        else if let p = it.path { NSWorkspace.shared.open(URL(fileURLWithPath: p)) }
+    }
+
     static func confirmAndUpdate(_ items: [Item], fromPanel: Bool = false) {
         guard !items.isEmpty else { return }
         let major = items.filter(\.isMajorUpdate)

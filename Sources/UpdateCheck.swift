@@ -20,6 +20,7 @@ enum UpdateCheck {
             (.rustup, rustup),
             (.vscode, { vscode(items) }),
             (.selfMade, { github(items) }),
+            (.manual, { appFeeds(items) }),
         ]
         var out = Outcome()
         let lock = NSLock()
@@ -37,6 +38,20 @@ enum UpdateCheck {
             lock.unlock()
         }
         return out
+    }
+
+    // MARK: 從網頁下載的 App（各家自己的更新來源）
+
+    static func appFeeds(_ items: [Item]) -> ([String: String], String?) {
+        let mine = items.filter { $0.source == .manual && $0.feed != nil }
+        var m: [String: String] = [:]
+        let lock = NSLock()
+        DispatchQueue.concurrentPerform(iterations: mine.count) { i in
+            let it = mine[i]
+            guard let v = AppFeeds.latest(it.feed!, installed: it.version), Version.newer(v, than: it.version) else { return }
+            lock.lock(); m[it.id] = v; lock.unlock()
+        }
+        return (m, nil)
     }
 
     // MARK: 自製 App（GitHub Release）

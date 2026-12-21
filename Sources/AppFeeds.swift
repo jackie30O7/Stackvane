@@ -1,0 +1,156 @@
+import AppKit
+
+/// 從網頁下載的 App：找出它自己的更新來源，查最新版本。
+/// 依序嘗試：
+/// 1. 各家公司伺服器的「食譜」（Resources/vendor-recipes.json，取自 DuoUpdater，MIT 授權）
+/// 2. Sparkle 更新網址（App 的 Info.plist 裡的 SUFeedURL，或食譜裡記錄的網址）
+/// 3. GitHub Release（食譜裡記錄的專案）
+/// 4. Electron 的 app-update.yml（公司自己的伺服器，或 GitHub）
+enum AppFeeds {
+    enum Feed: Hashable {
+        case vendor(Recipe)
+        case sparkle(String)
+        case github(String)          // 擁有者/專案
+        case electron(String)        // latest-mac.yml 所在的網址
+    }
+
+    struct Recipe: Codable, Hashable {
+        let bundleID: String
+        let url: String
+        let mode: String             // responseBody 或 redirectFilename
+        let pattern: String
+        var followRedirects: Bool?
+        var download: String?
+    }
+
+    private struct File: Codable {
+        let probes: [Recipe]
+        let sparkleFeeds: [String: String]
+        let github: [GitHubRule]
+    }
+    private struct GitHubRule: Codable { let bundleID: String; let owner: String; let repo: String }
+
+    private static let file: File? = {
+        guard let u = Bundle.main.url(forResource: "vendor-recipes", withExtension: "json"),
+              let d = try? Data(contentsOf: u) else { return nil }
+        return try? JSONDecoder().decode(File.self, from: d)
+    }()
+    private static let recipes: [String: Recipe] = {
+        var m: [String: Recipe] = [:]
+        for r in file?.probes ?? [] where m[r.bundleID] == nil { m[r.bundleID] = r }
+        return m
+    }()
+
+    /// 找出這個 App 的更新來源；找不到回傳 nil
+    static func feed(bundleID: String?, appPath: String, plist: [String: Any]?) -> (Feed, download: String?)? {
+        if let id = bundleID, let r = recipes[id] { return (.vendor(r), r.download) }
+        if let s = plist?["SUFeedURL"] as? String, s.hasPrefix("https://") { return (.sparkle(s), nil) }
+        if let id = bundleID, let s = file?.sparkleFeeds[id] { return (.sparkle(s), nil) }
+        if let id = bundleID, let g = file?.github.first(where: { $0.bundleID == id }) {
+            return (.github(g.owner + "/" + g.repo), "https://github.com/\(g.owner)/\(g.repo)/releases/latest")
+        }
+        let yml = appPath + "/Contents/Resources/app-update.yml"
+        if let text = try? String(contentsOfFile: yml, encoding: .utf8) {
+            var kv: [String: String] = [:]
+            for line in text.split(separator: "\n") {
+                let p = line.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+                if p.count == 2 { kv[p[0]] = p[1].trimmingCharacters(in: CharacterSet(charactersIn: "'\"")) }
+            }
+            if kv["provider"] == "github", let o = kv["owner"], let r = kv["repo"] {
+                return (.github(o + "/" + r), "https://github.com/\(o)/\(r)/releases/latest")
+            }
+            if kv["provider"] == "generic", let u = kv["url"], u.hasPrefix("https://") {
+                return (.electron(u.hasSuffix("/") ? String(u.dropLast()) : u), nil)
+            }
+        }
+        return nil
+    }
+
+    /// 查最新版本（會連網路）；查不到回傳 nil
+    static func latest(_ feed: Feed, installed: String) -> String? {
+        switch feed {
+        case .vendor(let r):
+            let text: String
+            if r.mode == "redirectFilename" {
+                let args = (r.followRedirects ?? true)
+                    ? ["-sSIL", "-m", "20", "-A", "Stackvane", "-o", "/dev/null", "-w", "%{url_effective}", r.url]
+                    : ["-sS", "-m", "20", "-A", "Stackvane", "-o", "/dev/null", "-w", "%{redirect_url}", r.url]
+                text = Shell.run("curl", args, timeout: 30).out.removingPercentEncoding ?? ""
+            } else {
+                text = get(r.url)
+            }
+            return firstGroup(r.pattern, in: text)
+        case .sparkle(let url):
+            return sparkle(get(url), installed: installed)
+        case .github(let repo):
+            let t = get("https://api.github.com/repos/\(repo)/releases/latest")
+            guard let obj = Inventory.json(t) as? [String: Any], let tag = obj["tag_name"] as? String else { return nil }
+            return tag.hasPrefix("v") || tag.hasPrefix("V") ? String(tag.dropFirst()) : tag
+        case .electron(let base):
+            let t = get(base + "/latest-mac.yml")
+            return firstGroup(#"(?m)^version:\s*['"]?([^'"\s]+)"#, in: t)
+        }
+    }
+
+    private static func get(_ url: String) -> String {
+        Shell.run("curl", ["-sSL", "-m", "20", "--max-filesize", "5000000", "-A", "Stackvane", url], timeout: 30).out
+    }
+
+    private static func firstGroup(_ pattern: String, in text: String) -> String? {
+        guard let re = try? NSRegularExpression(pattern: pattern),
+              let m = re.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)), m.numberOfRanges > 1,
+              let r = Range(m.range(at: 1), in: text) else { return nil }
+        let v = String(text[r]).trimmingCharacters(in: .whitespaces)
+        return v.isEmpty ? nil : v
+    }
+
+    /// Sparkle appcast：取最高的版本。正式版的使用者不會被推測試版（alpha、beta…）
+    static func sparkle(_ xml: String, installed: String) -> String? {
+        let mine = installed.lowercased()
+        var best: String?
+        for chunk in xml.components(separatedBy: "<item").dropFirst() {
+            let item = chunk.components(separatedBy: "</item>").first ?? chunk
+            guard let v = firstGroup(#"sparkle:shortVersionString(?:="|>)\s*([^"<\s]+)"#, in: item)
+                    ?? firstGroup(#"sparkle:version(?:="|>)\s*([^"<\s]+)"#, in: item) else { continue }
+            if let ch = firstGroup(#"<sparkle:channel>\s*([^<\s]+)"#, in: item), !mine.contains(ch.lowercased()) { continue }
+            if let tag = prereleaseTag(v), !mine.contains(tag) { continue }
+            if best == nil || Version.newer(v, than: best!) { best = v }
+        }
+        return best
+    }
+
+    static func prereleaseTag(_ v: String) -> String? {
+        let l = v.lowercased()
+        return ["alpha", "beta", "rc", "preview", "dev", "nightly"].first { l.contains($0) }
+    }
+}
+
+/// 版本比較：先比數字，數字一樣時正式版比測試版新（3.0.0 比 3.0.0-beta.3 新）
+enum Version {
+    static func newer(_ a: String, than b: String) -> Bool {
+        func split(_ s: String) -> (nums: [Int], pre: [Int]?) {
+            let l = s.lowercased()
+            if let tag = AppFeeds.prereleaseTag(l), let r = l.range(of: tag) {
+                return (nums(String(l[..<r.lowerBound])), nums(String(l[r.lowerBound...])))
+            }
+            return (nums(l), nil)
+        }
+        func nums(_ s: String) -> [Int] { s.split(whereSeparator: { !$0.isNumber }).map { Int($0) ?? 0 } }
+        func cmp(_ x: [Int], _ y: [Int]) -> Int {
+            for i in 0..<max(x.count, y.count) {
+                let p = i < x.count ? x[i] : 0, q = i < y.count ? y[i] : 0
+                if p != q { return p > q ? 1 : -1 }
+            }
+            return 0
+        }
+        let x = split(a), y = split(b)
+        guard !x.nums.isEmpty else { return false }
+        let c = cmp(x.nums, y.nums)
+        if c != 0 { return c > 0 }
+        switch (x.pre, y.pre) {
+        case (nil, .some): return true
+        case (.some(let p), .some(let q)): return cmp(p, q) > 0
+        default: return false
+        }
+    }
+}

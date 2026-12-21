@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website": "Không tìm thấy nguồn cập nhật; tải từ trang web",
  "No source folder linked to GitHub, so Stackvane can't check it": "Không có thư mục mã nguồn liên kết GitHub nên không kiểm tra được",
  "App Store ID not found": "Không tìm thấy ID App Store",
- "Stackvane has no update command for this": "Stackvane không có lệnh cập nhật cho mục này"
+ "Stackvane has no update command for this": "Stackvane không có lệnh cập nhật cho mục này",
+ "Download page": "Trang tải về",
+ "Open to update": "Mở để cập nhật",
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane không tự cài được ứng dụng này; hãy tải bản mới từ nhà phát triển"
 }

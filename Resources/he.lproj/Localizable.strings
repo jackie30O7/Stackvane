@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "אין תיקיית קוד מקושרת ל-GitHub, ולכן אי אפשר לבדוק";
 "App Store ID not found" = "מזהה App Store לא נמצא";
 "Stackvane has no update command for this" = "ל-Stackvane אין פקודת עדכון עבור פריט זה";
+"Download page" = "דף ההורדה";
+"Open to update" = "פתח כדי לעדכן";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane לא יכול להתקין את היישום הזה בעצמו; הורד את הגרסה החדשה מהיצרן";

@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website",
  "No source folder linked to GitHub, so Stackvane can't check it",
  "App Store ID not found",
- "Stackvane has no update command for this"
+ "Stackvane has no update command for this",
+ "Download page",
+ "Open to update",
+ "Stackvane can't install this app itself; get the new version from its maker"
 ]

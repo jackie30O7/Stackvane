@@ -178,6 +178,10 @@ enum Inventory {
         case .appStore, .unsigned: item.vendor = copyright ?? (signer == .unsigned ? L("Unsigned") : "")
         }
         if item.source == .appStore, let c = copyright { item.vendor = c }
+        if item.source == .manual, let f = AppFeeds.feed(bundleID: bundleID, appPath: path, plist: info) {
+            item.feed = f.0
+            item.downloadPage = f.download ?? item.homepage
+        }
         return item
     }
 

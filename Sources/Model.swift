@@ -95,6 +95,8 @@ struct Item: Identifiable, Hashable {
     var github: String? = nil       // 自製 App：GitHub 上的「擁有者/專案」
     var sourceDir: String? = nil    // 自製 App：本機原始碼資料夾
     var updatesItself = false       // App 內建自動更新（例如 Sparkle）
+    var feed: AppFeeds.Feed? = nil  // 從網頁下載的 App：它自己的更新來源
+    var downloadPage: String? = nil // 有新版時要去的下載頁面
 
     var hasUpdate: Bool { latest != nil }
 
@@ -104,6 +106,7 @@ struct Item: Identifiable, Hashable {
         if let m = managedBy { return m }
         switch source {
         case .manual:
+            if feed != nil { return nil }
             return updatesItself ? L("Updates itself inside the app; Stackvane can't check its version yet")
                                  : L("No update source found; downloaded from a website")
         case .selfMade:

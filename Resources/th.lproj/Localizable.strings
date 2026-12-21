@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "ไม่มีโฟลเดอร์ซอร์สที่เชื่อมกับ GitHub จึงตรวจไม่ได้";
 "App Store ID not found" = "ไม่พบ App Store ID";
 "Stackvane has no update command for this" = "Stackvane ไม่มีคำสั่งอัปเดตสำหรับรายการนี้";
+"Download page" = "หน้าดาวน์โหลด";
+"Open to update" = "เปิดเพื่ออัปเดต";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane ติดตั้งแอปนี้เองไม่ได้ โปรดรับเวอร์ชันใหม่จากผู้ผลิต";

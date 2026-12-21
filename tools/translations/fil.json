@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website": "Walang nakitang source ng update; na-download mula sa website",
  "No source folder linked to GitHub, so Stackvane can't check it": "Walang source folder na naka-link sa GitHub, kaya hindi masuri",
  "App Store ID not found": "Hindi nakita ang App Store ID",
- "Stackvane has no update command for this": "Walang update command ang Stackvane para dito"
+ "Stackvane has no update command for this": "Walang update command ang Stackvane para dito",
+ "Download page": "Pahina ng download",
+ "Open to update": "Buksan para i-update",
+ "Stackvane can't install this app itself; get the new version from its maker": "Hindi kayang i-install ng Stackvane ang app na ito; kunin ang bagong bersyon sa gumawa nito"
 }

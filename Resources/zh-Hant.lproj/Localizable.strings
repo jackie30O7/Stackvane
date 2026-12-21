@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "沒有連到 GitHub 的原始碼資料夾，Stackvane 無法檢查";
 "App Store ID not found" = "找不到 App Store ID";
 "Stackvane has no update command for this" = "Stackvane 沒有這一項的更新指令";
+"Download page" = "下載頁面";
+"Open to update" = "打開 App 更新";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane 無法自己安裝這個 App，請到它的官方網站取得新版";

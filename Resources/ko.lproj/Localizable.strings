@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "GitHub에 연결된 소스 폴더가 없어 확인할 수 없음";
 "App Store ID not found" = "App Store ID를 찾을 수 없음";
 "Stackvane has no update command for this" = "Stackvane에 이 항목의 업데이트 명령이 없음";
+"Download page" = "다운로드 페이지";
+"Open to update" = "앱을 열어 업데이트";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane은 이 앱을 직접 설치할 수 없습니다. 개발사에서 새 버전을 받으십시오";

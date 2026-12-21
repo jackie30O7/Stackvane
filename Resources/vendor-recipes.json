@@ -1,0 +1,955 @@
+{
+ "source": "https://github.com/jizhi0v0/duo-updater (MIT License, Copyright (c) 2026 jizhi0v0)",
+ "probes": [
+  {
+   "bundleID": "21cn.cloud.dist",
+   "url": "https://cloud.189.cn/api/portal/listClients.action",
+   "mode": "responseBody",
+   "pattern": "\"clientType\"\\s*:\\s*\"TELEMAC\"\\s*,\\s*\"clientVersion\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://cloud.189.cn/web/static/download-client/index.html"
+  },
+  {
+   "bundleID": "Jellyfin.Server",
+   "url": "https://repo.jellyfin.org/files/server/macos/latest-stable/arm64/",
+   "mode": "responseBody",
+   "pattern": "href=\"jellyfin_([0-9]+(?:\\.[0-9]+)+)-arm64\\.dmg\"",
+   "download": "https://jellyfin.org/downloads/server"
+  },
+  {
+   "bundleID": "MstyStudio",
+   "url": "https://next-assets.msty.studio/app/latest/v3/mac/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?m)^version:\\s*v?([0-9]+(?:\\.[0-9]+)+)\\s*$",
+   "download": "https://msty.ai/"
+  },
+  {
+   "bundleID": "ai.elementlabs.lmstudio",
+   "url": "https://versions-prod.lmstudio.ai/update/darwin/arm64/0.0.0",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "ai.memoh.desktop",
+   "url": "https://desktopresource.memoh.ai/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?m)^version:\\s*[\"']?([0-9]+(?:\\.[0-9]+)+(?:-[0-9]+)?)[\"']?\\s*$",
+   "download": "https://memoh.ai/download"
+  },
+  {
+   "bundleID": "ai.opencode.desktop",
+   "url": "https://opencode.ai/update/api/latest/desktop/opencode/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?m)^version:\\s*([0-9]+(?:\\.[0-9]+)+)\\s*$",
+   "download": "https://opencode.ai/download"
+  },
+  {
+   "bundleID": "app.chatwise",
+   "url": "https://releases.chatwise.app/releases?version=0.0.0&platform=osx",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "app.getmoshi.desktop",
+   "url": "https://cdn.getmoshi.app/desktop-go/update-darwin-arm64.json",
+   "mode": "responseBody",
+   "pattern": "\\A(?:(?!\"deltas\"|\"previous\")[\\s\\S])*?\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://getmoshi.app/desktop"
+  },
+  {
+   "bundleID": "at.studio.AsideBrowser",
+   "url": "https://ptqgesmtzwdmeiknncqc.supabase.co/functions/v1/omaha/version_info.json",
+   "mode": "responseBody",
+   "pattern": "\"mac\"\\s*:\\s*\\{[^{}]*?\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){3})\"",
+   "download": "https://aside.com/"
+  },
+  {
+   "bundleID": "bot.cline.app",
+   "url": "https://github.com/cline/cline/releases/download/desktop-latest/latest.json",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://cline.bot/desktop"
+  },
+  {
+   "bundleID": "cc.ffitch.shottr",
+   "url": "https://shottr.cc/api/version.json",
+   "mode": "responseBody",
+   "pattern": "\"latestVersion\"\\s*:\\s*\"([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)\"",
+   "download": "https://shottr.cc/"
+  },
+  {
+   "bundleID": "cn.com.10jqka.macstock",
+   "url": "https://download.10jqka.com.cn/index/download/id/113/",
+   "mode": "redirectFilename",
+   "pattern": "\\Ahttps://sp\\.thsi\\.cn/staticS3/mobileweb-upload-static-server\\.file/app_6/downloadcenter/ThsMac([0-9]+(?:\\.[0-9]+){2})\\.dmg\\z",
+   "followRedirects": false,
+   "download": "https://download.10jqka.com.cn/ths/mac/"
+  },
+  {
+   "bundleID": "cn.i4Tools.mac",
+   "url": "https://url.i4.cn/FFRBr2aa",
+   "mode": "redirectFilename",
+   "pattern": "\\Ahttps://d-updater\\.i4\\.cn/i4tools9/download/macos/arm64/i4Tools_v([0-9]+\\.[0-9]+\\.[0-9]+)_arm64\\.dmg\\z",
+   "followRedirects": false,
+   "download": "https://www.i4.cn/install"
+  },
+  {
+   "bundleID": "com.1password.1password",
+   "url": "https://releases.1password.com/mac/stable/index.xml",
+   "mode": "responseBody",
+   "pattern": "<title>1Password for Mac\\s+([0-9]+\\.[0-9]+\\.[0-9]+)</title>",
+   "download": "https://1password.com/downloads/mac/"
+  },
+  {
+   "bundleID": "com.Snipaste",
+   "url": "https://www.snipaste.com/versions",
+   "mode": "responseBody",
+   "pattern": "\"mac_version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.snipaste.com/download.html"
+  },
+  {
+   "bundleID": "com.aionui.app",
+   "url": "https://static.aionui.com/releases/latest-arm64-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?m)^version:\\s*v?([0-9]+(?:\\.[0-9]+)+)\\s*$",
+   "download": "https://www.aionui.com/"
+  },
+  {
+   "bundleID": "com.anysphere.sand",
+   "url": "https://api2.cursor.sh/updates/api/download/stable/darwin-arm64/sand",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://x.ai/bot"
+  },
+  {
+   "bundleID": "com.anythingllm",
+   "url": "https://cdn.anythingllm.com/latest/version.txt",
+   "mode": "responseBody",
+   "pattern": "^([0-9]+(?:\\.[0-9]+)+)\\s*$"
+  },
+  {
+   "bundleID": "com.apipost.apipost.fe.desctop.cn.8.x",
+   "url": "https://www.apipost.cn/download.html",
+   "mode": "responseBody",
+   "pattern": "href=\"https://www\\.apipost\\.cn/dl\\.php\\?client=Mac&arch=arm64&version=(8\\.[0-9]+\\.[0-9]+)\"",
+   "download": "https://www.apipost.cn/download.html"
+  },
+  {
+   "bundleID": "com.axosoft.gitkraken",
+   "url": "https://release.gitkraken.com/darwin-arm64/RELEASES?v=0.0.0&darwin=24.0.0",
+   "mode": "responseBody",
+   "pattern": "\"name\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.gitkraken.com/download"
+  },
+  {
+   "bundleID": "com.backblaze.Backblaze",
+   "url": "https://formulae.brew.sh/api/cask/backblaze.json",
+   "mode": "responseBody",
+   "pattern": "^\\{\\s*\"token\"\\s*:\\s*\"backblaze\"(?=[\\s\\S]*?\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){3})\")[\\s\\S]*?\"url\"\\s*:\\s*\"https://secure\\.backblaze\\.com/api/install_backblaze\\?file=bzinstall-mac-\\1\\.dmg\"",
+   "download": "https://www.backblaze.com/status/update"
+  },
+  {
+   "bundleID": "com.bageshuo",
+   "url": "https://codown.youdao.com/bageshuo/latest.json",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+\\.[0-9]+\\.[0-9]+)\"",
+   "download": "https://bug.youdao.com/"
+  },
+  {
+   "bundleID": "com.baidu.BaiduNetdisk-mac",
+   "url": "https://pan.baidu.com/disk/cmsdata?do=client",
+   "mode": "responseBody",
+   "pattern": "/MACguanjia/([0-9]+(?:\\.[0-9]+)+)/BaiduNetdisk_mac_\\1_arm64\\.dmg",
+   "download": "https://pan.baidu.com/download"
+  },
+  {
+   "bundleID": "com.bilibili.bcutcreator",
+   "url": "https://member.bilibili.com/x/bcut/pc/upgrade/web?version=0&client_type=1",
+   "mode": "responseBody",
+   "pattern": "\"data\"\\s*:\\s*\\{\\s*\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){2})\"[^}]*?\"arm_pkg_url\"\\s*:\\s*\"https://boss\\.hdslb\\.com/bcut_pc_pkg/static/[a-f0-9]{32}/BCUT-\\1-[0-9]+-arm\\.dmg\"",
+   "download": "https://bcut.bilibili.cn/"
+  },
+  {
+   "bundleID": "com.bilibili.bilibiliPC",
+   "url": "https://api.bilibili.com/x/elec-frontend/update/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?ms)\\Aversion:[ \\t]+([0-9]+(?:\\.[0-9]+)+)[ \\t]*\\r?$.*?^[ \\t]+-[ \\t]+url:[ \\t]+bilibili-v\\1\\.dmg[ \\t]*\\r?\\n[ \\t]+sha512:[ \\t]+[A-Za-z0-9+/]{86}==[ \\t]*\\r?$",
+   "download": "https://app.bilibili.com/"
+  },
+  {
+   "bundleID": "com.bytedance.inputmethod.doubaoime",
+   "url": "https://ime.doubao.com/api/v1/app/download_url?platform=macos",
+   "mode": "responseBody",
+   "pattern": "DoubaoImeInstaller_v([0-9]+)(?:_[0-9]+)*_release(?:_[0-9A-Za-z]+)*\\.zip",
+   "download": "https://shurufa.doubao.com/"
+  },
+  {
+   "bundleID": "com.canva.CanvaDesktop",
+   "url": "https://desktop-release.canva.com/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?m)^version:\\s*([0-9]+(?:\\.[0-9]+)+)\\s*$",
+   "download": "https://www.canva.com/download/"
+  },
+  {
+   "bundleID": "com.conductor.app",
+   "url": "https://cdn.crabnebula.app/update/melty/conductor/darwin-aarch64/0.0.0",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "com.corecode.MacUpdater",
+   "url": "https://www.corecode.io/macupdater/",
+   "mode": "responseBody",
+   "pattern": "<!--BEGINVERSION-->([0-9.]+)<!--ENDVERSION-->"
+  },
+  {
+   "bundleID": "com.cu4uc.mounty",
+   "url": "https://mounty.app/",
+   "mode": "responseBody",
+   "pattern": "<h4>\\s*Version\\s+([0-9]+(?:\\.[0-9]+)+)\\s+-",
+   "download": "https://mounty.app/#installation"
+  },
+  {
+   "bundleID": "com.depthpicture.PixPin",
+   "url": "https://pixpin.cn/download/",
+   "mode": "responseBody",
+   "pattern": "<a\\b[^>]*\\bhref=\"https://down\\.pixpin\\.cn/PixPin_mac_([0-9]+(?:\\.[0-9]+){2,3})_uni\\.dmg\"[^>]*\\bdata-download-artifact=\"macInstaller\"",
+   "download": "https://pixpin.cn/download/"
+  },
+  {
+   "bundleID": "com.electron.kontena-lens",
+   "url": "https://api.k8slens.dev/binaries/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "^version:\\s*([0-9][^\\s]*)",
+   "download": "https://k8slens.dev/"
+  },
+  {
+   "bundleID": "com.electron.wispr-flow",
+   "url": "https://dl.wisprflow.com/wispr-flow/darwin/arm64/RELEASES.json",
+   "mode": "responseBody",
+   "pattern": "\\\"currentRelease\\\"\\s*:\\s*\\\"([0-9]+(?:\\.[0-9]+)+)\\\"",
+   "download": "https://wisprflow.ai/downloads"
+  },
+  {
+   "bundleID": "com.exafunction.windsurf",
+   "url": "https://windsurf-stable.codeium.com/api/update/darwin-arm64-dmg/stable/latest",
+   "mode": "responseBody",
+   "pattern": "\\\"windsurfVersion\\\"\\s*:\\s*\\\"([0-9]+(?:\\.[0-9]+)+)\\\"",
+   "download": "https://devin.ai/desktop"
+  },
+  {
+   "bundleID": "com.figma.Desktop",
+   "url": "https://desktop.figma.com/mac-arm/RELEASE.json",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.figma.com/downloads/"
+  },
+  {
+   "bundleID": "com.gemd.iting",
+   "url": "https://www.ximalaya.com/down/lite/v2?client=mac&channelId=99",
+   "mode": "redirectFilename",
+   "pattern": "\\Ahttps://nativedl\\.pcdn\\.xmcdn\\.com/storages/[A-Za-z0-9_-]+/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9_-]+\\.dmg\\?ct=application/octet-stream&filename=Ximalaya_([0-9]+\\.[0-9]+\\.[0-9]+)_x64_c_99\\z",
+   "followRedirects": false,
+   "download": "https://www.ximalaya.com/download"
+  },
+  {
+   "bundleID": "com.getdropbox.dropbox",
+   "url": "https://www.dropbox.com/download?plat=mac&full=1&arch=arm64&build=stable",
+   "mode": "redirectFilename",
+   "pattern": "Dropbox(?:%20| )([0-9]+\\.[0-9]+\\.[0-9]+)\\.arm64\\.dmg",
+   "followRedirects": false
+  },
+  {
+   "bundleID": "com.glodonyuntu.cadreadermac",
+   "url": "https://cad.everdrawing.com/update/version/info/cadmac",
+   "mode": "responseBody",
+   "pattern": "\"name\"\\s*:\\s*\"CadMac\"\\s*,\\s*\"url\"\\s*:\\s*\"https://yuntu-f\\.kuaicad\\.com/app/CADReaderMac_([0-9]+(?:\\.[0-9]+){3})\\.dmg\"(?=[^{}]*\"version\"\\s*:\\s*\"\\1\")",
+   "download": "https://cad.everdrawing.com/"
+  },
+  {
+   "bundleID": "com.google.Chrome",
+   "url": "https://versionhistory.googleapis.com/v1/chrome/platforms/mac/channels/stable/versions/all/releases?filter=endtime%3Dnone&order_by=version%20desc",
+   "mode": "responseBody",
+   "pattern": "\"fraction\"\\s*:\\s*1(?:\\.0+)?\\s*,\\s*\"version\"\\s*:\\s*\"([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)\""
+  },
+  {
+   "bundleID": "com.google.android.studio",
+   "url": "https://jb.gg/android-studio-releases-list.json",
+   "mode": "responseBody",
+   "pattern": "\"build\"\\s*:\\s*\"(AI-[^\"]+)\",\"platformVersion\":\"[^\"]*\",\"name\":\"[^\"]*\",\"channel\":\"(?:Release|Patch)\""
+  },
+  {
+   "bundleID": "com.granola.app",
+   "url": "https://api.granola.ai/v1/check-for-update/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "(?m)^version:\\s*([0-9]+(?:\\.[0-9]+)+)\\s*$",
+   "download": "https://www.granola.ai/"
+  },
+  {
+   "bundleID": "com.henrikruscon.Alcove",
+   "url": "https://download.tryalcove.com/latest",
+   "mode": "responseBody",
+   "pattern": "(?:^|[{,])\\s*\"version\"\\s*:\\s*\"([0-9]+\\.[0-9]+(?:\\.[0-9]+)*)\"",
+   "download": "https://www.tryalcove.com/download"
+  },
+  {
+   "bundleID": "com.hnc.Discord",
+   "url": "https://updates.discord.com/distributions/app/manifests/latest?channel=stable&platform=osx&arch=x64",
+   "mode": "responseBody",
+   "pattern": "discordapp\\.net/distro/app/stable/osx/universal/([0-9]+(?:\\.[0-9]+){1,3})/",
+   "download": "https://discord.com/download"
+  },
+  {
+   "bundleID": "com.iflytek.inputmethod.iFlytekIME",
+   "url": "https://imeclient.openspeech.cn/open-platform/official-downloads",
+   "mode": "responseBody",
+   "pattern": "\"operatingSystem\"\\s*:\\s*\"macos\"\\s*,\\s*\"distribution\"\\s*:\\s*\"default\"\\s*,\\s*\"architecture\"\\s*:\\s*\"default\"\\s*,\\s*\"channel\"\\s*:\\s*\"default\"\\s*,\\s*\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"[^{}]*?\"available\"\\s*:\\s*true\\b",
+   "download": "https://srf.xunfei.cn/"
+  },
+  {
+   "bundleID": "com.jetbrains.intellij",
+   "url": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]{4}(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "com.jetbrains.toolbox",
+   "url": "https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release",
+   "mode": "responseBody",
+   "pattern": "\"build\"\\s*:\\s*\"([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)\""
+  },
+  {
+   "bundleID": "com.jinghaoshe.qspace.pro",
+   "url": "https://qspace.awehunt.com/en-us/changelog.html",
+   "mode": "responseBody",
+   "pattern": "(?s)<div id=\"V([0-9]+(?:\\.[0-9]+)+)\" class=\"section-title-current\">\\s*V\\1<span\\b(?:(?!<div class=\"section-desc|<a href=\"https://d\\.awehunt\\.com/qs/rel/QSpace%20Pro_V).)*?<a href=\"https://d\\.awehunt\\.com/qs/rel/QSpace%20Pro_V\\1\\.dmg\"[^>]*>\\s*<img\\b[^>]*>\\s*</a>\\s*<span class=\"section-sha2\">SHA2:\\s*[0-9A-Fa-f]{64}</span>",
+   "download": "https://qspace.awehunt.com/en-us/"
+  },
+  {
+   "bundleID": "com.kagi.kagimacOS",
+   "url": "https://cdn.kagi.com/updates/26_0/appcast.xml",
+   "mode": "responseBody",
+   "pattern": "<sparkle:shortVersionString>([0-9]+(?:\\.[0-9]+)+)</sparkle:shortVersionString>",
+   "download": "https://browser.kagi.com/"
+  },
+  {
+   "bundleID": "com.macpaw.CleanMyMac5",
+   "url": "https://updates.cleanmymac.com/com.macpaw.cleanmymac5/updates.xml",
+   "mode": "responseBody",
+   "pattern": "<sparkle:shortVersionString>([0-9][0-9.]*)</sparkle:shortVersionString>"
+  },
+  {
+   "bundleID": "com.macpaw.site.Gemini2",
+   "url": "https://updates.devmate.com/com.macpaw.site.Gemini2.xml",
+   "mode": "responseBody",
+   "pattern": "sparkle:version=\"([0-9]+)\""
+  },
+  {
+   "bundleID": "com.macpaw.site.theunarchiver",
+   "url": "https://updates.devmate.com/com.macpaw.site.theunarchiver.xml",
+   "mode": "responseBody",
+   "pattern": "sparkle:shortVersionString=\"([0-9.]+)\""
+  },
+  {
+   "bundleID": "com.meta.endo",
+   "url": "https://formulae.brew.sh/api/cask/muse.json",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://muse.ai/"
+  },
+  {
+   "bundleID": "com.mgtv.pcclientx",
+   "url": "https://www.mgtv.com/app/",
+   "mode": "responseBody",
+   "pattern": "title:\"Mac端下载\"[^{}]*?btn1_url:\"https:\\\\u002F\\\\u002Fdownload\\.imgo\\.tv\\\\u002Fapp\\\\u002Fmac\\\\u002F([0-9]+(?:\\.[0-9]+)+)\\\\u002Fmgtv-mango2?-\\1\\.dmg\"",
+   "download": "https://www.mgtv.com/app/"
+  },
+  {
+   "bundleID": "com.microsoft.Excel",
+   "url": "https://go.microsoft.com/fwlink/p/?linkid=525135",
+   "mode": "redirectFilename",
+   "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
+   "followRedirects": false,
+   "download": "https://www.microsoft.com/en-us/microsoft-365/excel"
+  },
+  {
+   "bundleID": "com.microsoft.OneDrive",
+   "url": "https://g.live.com/0USSDMC_W5T/MacODSUProduction",
+   "mode": "responseBody",
+   "pattern": "<key>CFBundleShortVersionString</key>\\s*<string>([0-9]+\\.[0-9]+\\.[0-9]+)</string>",
+   "download": "https://www.microsoft.com/en-us/microsoft-365/onedrive/download"
+  },
+  {
+   "bundleID": "com.microsoft.Outlook",
+   "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409OPIM2019.xml",
+   "mode": "responseBody",
+   "pattern": "<key>Update Version</key>\\s*<string>([0-9]+\\.[0-9]+\\.[0-9]+)</string>",
+   "download": "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-business"
+  },
+  {
+   "bundleID": "com.microsoft.Powerpoint",
+   "url": "https://go.microsoft.com/fwlink/p/?linkid=525136",
+   "mode": "redirectFilename",
+   "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
+   "followRedirects": false,
+   "download": "https://www.microsoft.com/en-us/microsoft-365/powerpoint"
+  },
+  {
+   "bundleID": "com.microsoft.VSCode",
+   "url": "https://update.code.visualstudio.com/api/update/darwin-arm64/stable/latest",
+   "mode": "responseBody",
+   "pattern": "\"name\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "com.microsoft.Word",
+   "url": "https://go.microsoft.com/fwlink/p/?linkid=525134",
+   "mode": "redirectFilename",
+   "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
+   "followRedirects": false,
+   "download": "https://www.microsoft.com/en-us/microsoft-365/word"
+  },
+  {
+   "bundleID": "com.microsoft.edgemac",
+   "url": "https://edgeupdates.microsoft.com/api/products?view=enterprise",
+   "mode": "responseBody",
+   "pattern": "(?s)\"Product\"\\s*:\\s*\"Stable\"(?:(?!\"Product\"\\s*:)[\\s\\S])*?\"Platform\"\\s*:\\s*\"MacOS\"(?:(?!\"Product\"\\s*:)[\\s\\S])*?\"ProductVersion\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){3})\"",
+   "download": "https://www.microsoft.com/edge/download"
+  },
+  {
+   "bundleID": "com.microsoft.m365copilot",
+   "url": "https://aka.ms/M365CopilotForMac",
+   "mode": "redirectFilename",
+   "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
+   "followRedirects": false,
+   "download": "https://www.microsoft.com/en-us/microsoft-365-copilot/download-copilot-app"
+  },
+  {
+   "bundleID": "com.microsoft.onenote.mac",
+   "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409ONMC2019.xml",
+   "mode": "responseBody",
+   "pattern": "<key>Update Version</key>\\s*<string>([0-9]+\\.[0-9]+\\.[0-9]+)</string>",
+   "download": "https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app"
+  },
+  {
+   "bundleID": "com.microsoft.teams2",
+   "url": "https://config.teams.microsoft.com/config/v1/MicrosoftTeams/1?environment=prod&audienceGroup=general&teamsRing=general&agent=TeamsBuilds",
+   "mode": "responseBody",
+   "pattern": "\"WebView2Canary\":\\{\"macOS\":\\{\"latestVersion\":\"([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)\"",
+   "download": "https://www.microsoft.com/en-us/microsoft-teams/download-app"
+  },
+  {
+   "bundleID": "com.mockplus.desktop.chinese",
+   "url": "https://api.mockplus.com/v6/software/checkNewerVersionForMockupV2?name=MockplusClassic&version=latest&platform=mac",
+   "mode": "responseBody",
+   "pattern": "\"value\"\\s*:\\s*\\{\\s*\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.mockplus.com/download/mockplus-classic"
+  },
+  {
+   "bundleID": "com.mongodb.compass",
+   "url": "https://s3.amazonaws.com/info-mongodb-com/com-download-center/compass.json",
+   "mode": "responseBody",
+   "pattern": "\"_id\"\\s*:\\s*\"([0-9]+\\.[0-9]+\\.[0-9]+)\"",
+   "download": "https://www.mongodb.com/try/download/compass"
+  },
+  {
+   "bundleID": "com.mothersruin.SuspiciousPackageApp",
+   "url": "https://www.mothersruin.com/software/SuspiciousPackage/data/SuspiciousPackageVersionInfo.plist",
+   "mode": "responseBody",
+   "pattern": "<key>CFBundleIdentifier</key>\\s*<string>com\\.mothersruin\\.SuspiciousPackageApp</string>\\s*<key>CFBundleShortVersionString</key>\\s*<string>([0-9]+(?:\\.[0-9]+)+)</string>",
+   "download": "https://www.mothersruin.com/software/SuspiciousPackage/get.html"
+  },
+  {
+   "bundleID": "com.netease.uuremote",
+   "url": "https://api.nrd.nie.163.com/api/v1/release/dl/4?channel=gwqd",
+   "mode": "redirectFilename",
+   "pattern": "uuyc_([0-9]+(?:\\.[0-9]+)+)\\.pkg",
+   "followRedirects": false,
+   "download": "https://uuyc.163.com/"
+  },
+  {
+   "bundleID": "com.objective-see.blockblock.helper",
+   "url": "https://objective-see.org/products/blockblock.html",
+   "mode": "responseBody",
+   "pattern": "<span class=\"product-meta\">\\s*v([0-9]+(?:\\.[0-9]+)+)\\s*·",
+   "download": "https://objective-see.org/products/blockblock.html"
+  },
+  {
+   "bundleID": "com.openai.chat",
+   "url": "https://persistent.oaistatic.com/sidekick/public/sparkle_public_appcast.xml",
+   "mode": "responseBody",
+   "pattern": "<sparkle:shortVersionString>([0-9][^<]*)</sparkle:shortVersionString>",
+   "download": "https://chatgpt.com/download/"
+  },
+  {
+   "bundleID": "com.operasoftware.Opera",
+   "url": "https://get.geo.opera.com/pub/opera/desktop/",
+   "mode": "responseBody",
+   "pattern": "href=\"([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)/\"",
+   "download": "https://www.opera.com/download"
+  },
+  {
+   "bundleID": "com.oray.sunlogin.macclient",
+   "url": "https://client-webapi.oray.com/softwares/SUNLOGIN_X_MAC_ARM?versiontype=stable",
+   "mode": "responseBody",
+   "pattern": "\"versionno\"\\s*:\\s*\"([0-9.]+)\"",
+   "download": "https://sunlogin.oray.com/download"
+  },
+  {
+   "bundleID": "com.peacockmedia.integrity",
+   "url": "https://peacockmedia.software/mac/integrity/free.html",
+   "mode": "responseBody",
+   "pattern": "<script\\s+type=\"application/ld\\+json\"[^>]*>\\s*\\{[^{}<]*\"@type\"\\s*:\\s*\"SoftwareApplication\"\\s*,\\s*\"name\"\\s*:\\s*\"Integrity\"\\s*,[^{}<]*\"downloadUrl\"\\s*:\\s*\"https://peacockmedia\\.software/mac/integrity/integrity\\.dmg\"\\s*,[^{}<]*\"softwareVersion\"\\s*:\\s*\"([0-9]+\\.[0-9]+\\.[0-9]+)\"",
+   "download": "https://peacockmedia.software/mac/integrity/free.html"
+  },
+  {
+   "bundleID": "com.philandro.anydesk",
+   "url": "https://download.anydesk.com/changelog.txt",
+   "mode": "responseBody",
+   "pattern": "([0-9]+(?:\\.[0-9]+)+)\\s+\\(macOS\\)",
+   "download": "https://anydesk.com/en/downloads/mac-os"
+  },
+  {
+   "bundleID": "com.postmanlabs.mac",
+   "url": "https://mkt.cdn.postman.com/www-next/release-notes/app-release-notes.json",
+   "mode": "responseBody",
+   "pattern": "\"notes\"\\s*:\\s*\\[\\s*\\{[^}]*\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.postman.com/downloads/"
+  },
+  {
+   "bundleID": "com.raycast.macos",
+   "url": "https://releases.raycast.com/releases/latest?build=universal",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.raycast.com/"
+  },
+  {
+   "bundleID": "com.seafile.seafile-client",
+   "url": "https://www.seafile.com/en/download/",
+   "mode": "responseBody",
+   "pattern": "<h3 class=\"download-card-title\">Client for Mac</h3>\\s*</div>\\s*<button[^>]*\\sdata-download-url=\"https://sos-ch-dk-2\\.exo\\.io/seafile-downloads/seafile-client-([0-9]+(?:\\.[0-9]+)+)\\.dmg\"",
+   "download": "https://www.seafile.com/en/download/"
+  },
+  {
+   "bundleID": "com.sogou.inputmethod.sogou",
+   "url": "https://macime.sogou.com/macversion.txt?v=0.0.0.1&sv=27.0&s=0",
+   "mode": "responseBody",
+   "pattern": "\\npid=0\\n(?:[^\\[]*?\\n)?version=([0-9]+(?:\\.[0-9]+)+)[^\\[]*?\\nupdate_pack_url=",
+   "download": "https://shurufa.sogou.com/mac"
+  },
+  {
+   "bundleID": "com.sublimemerge",
+   "url": "https://www.sublimemerge.com/download",
+   "mode": "responseBody",
+   "pattern": "class=\"latest\"><i>Version:</i>\\s*(Build\\s+[0-9]+)"
+  },
+  {
+   "bundleID": "com.sublimetext.4",
+   "url": "https://www.sublimetext.com/download",
+   "mode": "responseBody",
+   "pattern": "class=\"latest\"><i>Version:</i>\\s*(Build\\s+4[0-9]{3})"
+  },
+  {
+   "bundleID": "com.superultra.kiln",
+   "url": "https://superwhisper.com/kiln",
+   "mode": "responseBody",
+   "pattern": "class=\"kiln-meta\">v(?:<!-- -->)?([0-9]+(?:\\.[0-9]+)+)<"
+  },
+  {
+   "bundleID": "com.taobao.desktop",
+   "url": "https://pc.taobao.com/",
+   "mode": "responseBody",
+   "pattern": "\"lastedVersion\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://pc.taobao.com/"
+  },
+  {
+   "bundleID": "com.tclementdev.timemachineeditor.application",
+   "url": "https://tclementdev.com/timemachineeditor/",
+   "mode": "responseBody",
+   "pattern": "<a href=\"https://tclementdev\\.com/timemachineeditor/TimeMachineEditor\\.pkg\">TimeMachineEditor\\s+([0-9]+(?:\\.[0-9]+)+)</a>"
+  },
+  {
+   "bundleID": "com.tdesktop.Telegram",
+   "url": "https://telegram.org/dl/desktop/mac",
+   "mode": "redirectFilename",
+   "pattern": "(?:tsetup\\.|td-setup-mac-)([0-9]+(?:\\.[0-9]+)+)\\.dmg",
+   "followRedirects": false,
+   "download": "https://desktop.telegram.org/"
+  },
+  {
+   "bundleID": "com.tencent.Foxmail",
+   "url": "https://www.foxmail.com/mac/download",
+   "mode": "redirectFilename",
+   "pattern": "\\Ahttps://dl\\.foxmail\\.com/foxmail/MacFoxmail/Foxmail_for_Mac_[0-9]+(?:\\.[0-9]+){1,2}\\.([0-9]+)\\.dmg\\?[^\\s#]+\\z",
+   "followRedirects": false,
+   "download": "https://www.foxmail.com/mac/"
+  },
+  {
+   "bundleID": "com.tencent.Lemon",
+   "url": "https://lemon.guanjia.qq.com/latest/package?version=newTag",
+   "mode": "responseBody",
+   "pattern": "\"latest\"\\s*:\\s*\\{[^{}]*?\"downloadurl\"\\s*:\\s*\"https://pm\\.myapp\\.com/invc/xfspeed/qqpcmgr/module_update/[0-9a-fA-F]+/Lemon([0-9]+(?:\\.[0-9]+){2})\\.dmg\"",
+   "download": "https://lemon.qq.com/"
+  },
+  {
+   "bundleID": "com.tencent.QQMusicMac",
+   "url": "https://y.qq.com/download/download.js",
+   "mode": "responseBody",
+   "pattern": "\\{\\s*\"ID\"\\s*:\\s*[0-9]+\\s*,\\s*\"Ftype\"\\s*:\\s*2\\s*,\\s*\"Ftitle\"\\s*:\\s*\"Mac\"\\s*,\\s*\"Fversion\"\\s*:\\s*\"最新版[:：]\\s*([0-9]+(?:\\.[0-9]+)+)\"(?=(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?,\\s*\"Flink1\"\\s*:\\s*\"https://c\\.y\\.qq\\.com/cgi-bin/file_redirect\\.fcg\\?bid=dldir&file=ecosfile%2[fF]music_clntupate%2[fF]mac%2[fF]other%2[fF][A-Za-z0-9._-]+\\.dmg&sign=[A-Za-z0-9._~-]+\")",
+   "download": "https://y.qq.com/download/index.html"
+  },
+  {
+   "bundleID": "com.tencent.inputmethod.wetype",
+   "url": "https://z.weixin.qq.com/web/mac/download?channel=InstallInfo",
+   "mode": "responseBody",
+   "pattern": "\"zip_version\"\\s*:\\s*\"[0-9]+(?:\\.[0-9]+){2}\\.([0-9]+)\"",
+   "download": "https://z.weixin.qq.com/"
+  },
+  {
+   "bundleID": "com.tencent.qq",
+   "url": "https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/pcConfig.json",
+   "mode": "responseBody",
+   "pattern": "\"macOS\"\\s*:\\s*\\{(?:[^\"{}]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"downloadUrl\"\\s*:\\s*\"https://qqdl\\.gtimg\\.cn/qqfile/QQNTV2/[0-9]+(?:\\.[0-9]+)+/release/[a-f0-9]+/QQ_([0-9]+(?:\\.[0-9]+){2})_[0-9]+_[0-9]+\\.dmg\"",
+   "download": "https://im.qq.com/index/#/macos"
+  },
+  {
+   "bundleID": "com.tencent.xinWeChat",
+   "url": "https://dldir1.qq.com/weixin/mac/mac-release.xml",
+   "mode": "responseBody",
+   "pattern": "sparkle:shortVersionString[>=\"]+\\s*(\\d+\\.\\d+\\.\\d+)",
+   "download": "https://mac.weixin.qq.com/"
+  },
+  {
+   "bundleID": "com.tencent.yuanbao",
+   "url": "https://yuanbao.tencent.com/api/info/public/general",
+   "mode": "responseBody",
+   "pattern": "\"pcDownloadUrl\"\\s*:\\s*\\{[^{}]*?\"mac\"\\s*:\\s*\"https://cdn-hybrid-prod\\.hunyuan\\.tencent\\.com/Desktop/official/[a-f0-9]{32}/yuanbao_[0-9]+(?:\\.[0-9]+){2}\\.([0-9]+)_universal\\.dmg\"",
+   "download": "https://yuanbao.tencent.com/"
+  },
+  {
+   "bundleID": "com.termius-dmg.mac",
+   "url": "https://autoupdate.termius.com/mac-arm64/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "^version:\\s*([0-9][^\\s]*)",
+   "download": "https://termius.com/download/macos"
+  },
+  {
+   "bundleID": "com.todesktop.230313mzl4w4u92",
+   "url": "https://api2.cursor.sh/updates/api/download/latest/darwin-arm64/cursor",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.cursor.com/downloads"
+  },
+  {
+   "bundleID": "com.unity3d.unityhub",
+   "url": "https://public-cdn.cloud.unity3d.com/hub/prod/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "^version:\\s*([0-9][^\\s]*)",
+   "download": "https://unity.com/unity-hub"
+  },
+  {
+   "bundleID": "com.westbridge.stremio5-mac",
+   "url": "https://www.stremio.com/updater/check?product=stremio-shell-macos&arch=arm64",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.stremio.com/downloads"
+  },
+  {
+   "bundleID": "com.stremio.stremio-shell-macos",
+   "url": "https://www.stremio.com/updater/check?product=stremio-shell-macos&arch=arm64",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.stremio.com/downloads"
+  },
+  {
+   "bundleID": "com.youqu.todesk.mac",
+   "url": "https://www.todesk.com/api/config/getConfig?type=1",
+   "mode": "responseBody",
+   "pattern": "\"name\"\\s*:\\s*\"mac_version\"\\s*,\\s*\"value\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.todesk.com/download.html"
+  },
+  {
+   "bundleID": "com.yuque.app",
+   "url": "https://www.yuque.com/download/",
+   "mode": "responseBody",
+   "pattern": "%22macDownLoadURL%22%3A%22https%3A%2F%2Fapp\\.nlark\\.com%2Fyuque-desktop%2F([0-9]+\\.[0-9]+\\.[0-9]+)(?:\\.[0-9]+)?%2F[A-Za-z0-9]+%2FYuque-\\1(?:\\.[0-9]+)?\\.dmg%22",
+   "download": "https://www.yuque.com/download/"
+  },
+  {
+   "bundleID": "dev.commandline.waveterm",
+   "url": "https://dl.waveterm.dev/releases-w2/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "^version:\\s*([0-9][^\\s]*)",
+   "download": "https://waveterm.dev/download"
+  },
+  {
+   "bundleID": "eu.davidbures.cork",
+   "url": "https://corkmac.app/releases.json",
+   "mode": "responseBody",
+   "pattern": "\"name\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://corkmac.app/"
+  },
+  {
+   "bundleID": "im.riot.app",
+   "url": "https://packages.element.io/desktop/update/macos/releases.json",
+   "mode": "responseBody",
+   "pattern": "\"currentRelease\"\\s*:\\s*\"([^\"]+)\"",
+   "download": "https://element.io/download"
+  },
+  {
+   "bundleID": "io.dcloud.HBuilderX",
+   "url": "https://download1.dcloud.net.cn/hbuilderx/release.json",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "io.tailscale.ipn.macsys",
+   "url": "https://pkgs.tailscale.com/stable/?mode=json",
+   "mode": "responseBody",
+   "pattern": "\"MacZipsVersion\"\\s*:\\s*\"([0-9.]+)\""
+  },
+  {
+   "bundleID": "jp.plentycom.CursorSense.app",
+   "url": "https://plentycom.jp/en/cursorsense/download.php",
+   "mode": "responseBody",
+   "pattern": "\\bVer\\s+([0-9]+(?:\\.[0-9]+)+)<br\\s*/>\\s*<a href='\\.\\./\\.\\./ctrl/files_cs/CursorSense\\1\\.dmg'",
+   "download": "https://plentycom.jp/en/cursorsense/download.php"
+  },
+  {
+   "bundleID": "jp.plentycom.app.SteerMouse",
+   "url": "https://www.plentycom.jp/en/steermouse/download.php",
+   "mode": "responseBody",
+   "pattern": "\\bVer\\s+([0-9]+(?:\\.[0-9]+)+)<br\\s*/>\\s*<a href='\\.\\./\\.\\./ctrl/files_sm/SteerMouse\\1\\.dmg'",
+   "download": "https://www.plentycom.jp/en/steermouse/download.php"
+  },
+  {
+   "bundleID": "md.obsidian",
+   "url": "https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/desktop-releases.json",
+   "mode": "responseBody",
+   "pattern": "\"latestVersion\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://obsidian.md/download"
+  },
+  {
+   "bundleID": "net.librewolf.librewolf",
+   "url": "https://codeberg.org/api/v1/repos/librewolf/bsys6/releases/latest",
+   "mode": "responseBody",
+   "pattern": "\"tag_name\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)",
+   "download": "https://librewolf.net/installation/macos/"
+  },
+  {
+   "bundleID": "net.pornel.ImageOptim",
+   "url": "https://imageoptim.com/appcast.xml",
+   "mode": "responseBody",
+   "pattern": "sparkle:shortVersionString=\"([0-9]+(?:\\.[0-9]+){1,3})\""
+  },
+  {
+   "bundleID": "net.whatsapp.WhatsApp",
+   "url": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release&src=whatsapp_downloads_desktop_page",
+   "mode": "redirectFilename",
+   "pattern": "WhatsApp-[0-9]+\\.([0-9]+(?:\\.[0-9]+){1,2})\\.dmg",
+   "followRedirects": false
+  },
+  {
+   "bundleID": "notion.id",
+   "url": "https://www.notion.so/desktop/mac/download",
+   "mode": "redirectFilename",
+   "pattern": "Notion-([0-9]+\\.[0-9]+\\.[0-9]+)-",
+   "followRedirects": false,
+   "download": "https://www.notion.com/desktop"
+  },
+  {
+   "bundleID": "now.typeless.desktop",
+   "url": "https://typeless-static.com/desktop-release/arm64-mac.yml",
+   "mode": "responseBody",
+   "pattern": "version:\\s*([0-9][^\\s]*)",
+   "download": "https://typeless.com/"
+  },
+  {
+   "bundleID": "org.cindori.TrimEnabler4",
+   "url": "https://updateinfo.devmate.com/org.cindori.TrimEnabler4/updates.xml",
+   "mode": "responseBody",
+   "pattern": "<enclosure(?![^>]*deltaFrom)[^>]*sparkle:shortVersionString=\"([0-9.]+)\""
+  },
+  {
+   "bundleID": "org.freedownloadmanager.fdm6",
+   "url": "https://www.freedownloadmanager.org/download.htm",
+   "mode": "responseBody",
+   "pattern": "<div class=\"link-row\" id=\"mac-download-btn-arm\">\\s*<div>\\s*<div class=\"name\">FDM ([0-9]+\\.[0-9]+\\.[0-9]+) ARM</div>\\s*<div class=\"hint\">[^<]*</div>\\s*</div>\\s*<a href=\"https://files2\\.freedownloadmanager\\.org/6/latest/fdm\\.dmg\"",
+   "download": "https://www.freedownloadmanager.org/download.htm"
+  },
+  {
+   "bundleID": "org.gimp.gimp",
+   "url": "https://www.gimp.org/gimp_versions.json",
+   "mode": "responseBody",
+   "pattern": "\"STABLE\"\\s*:\\s*\\[\\s*\\{\\s*\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.gimp.org/downloads/"
+  },
+  {
+   "bundleID": "org.gnome.Meld",
+   "url": "https://gitlab.com/api/v4/projects/dehesselle%2Fmeld_macos/releases",
+   "mode": "responseBody",
+   "pattern": "\"tag_name\"\\s*:\\s*\"v[0-9]+\\.[0-9]+\\.[0-9]+\\+([0-9]+)\"",
+   "download": "https://gitlab.com/dehesselle/meld_macos/-/releases"
+  },
+  {
+   "bundleID": "org.gnu.Emacs",
+   "url": "https://emacsformacosx.com/atom/release",
+   "mode": "responseBody",
+   "pattern": "<title>Emacs Version ([0-9]+\\.[0-9]+)(?:-[0-9]+)?</title>",
+   "download": "https://emacsformacosx.com/"
+  },
+  {
+   "bundleID": "org.grunenberg.EasyFind",
+   "url": "https://www.devontechnologies.com/apps/freeware/easyfind",
+   "mode": "responseBody",
+   "pattern": "/download/freeware/easyfind/([0-9]+(?:\\.[0-9]+)+)/EasyFind\\.app\\.zip",
+   "download": "https://www.devontechnologies.com/apps/freeware/easyfind"
+  },
+  {
+   "bundleID": "org.inkscape.Inkscape",
+   "url": "https://inkscape.org/release/",
+   "mode": "redirectFilename",
+   "pattern": "inkscape-([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)",
+   "followRedirects": false,
+   "download": "https://inkscape.org/release/"
+  },
+  {
+   "bundleID": "org.libreoffice.script",
+   "url": "https://download.documentfoundation.org/libreoffice/stable/",
+   "mode": "responseBody",
+   "pattern": "href=\"([0-9]+\\.[0-9]+\\.[0-9]+)/\"",
+   "download": "https://www.libreoffice.org/download/download-libreoffice/"
+  },
+  {
+   "bundleID": "org.mozilla.firefox",
+   "url": "https://product-details.mozilla.org/1.0/firefox_versions.json",
+   "mode": "responseBody",
+   "pattern": "\"LATEST_FIREFOX_VERSION\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.mozilla.org/firefox/"
+  },
+  {
+   "bundleID": "org.mozilla.thunderbird",
+   "url": "https://product-details.mozilla.org/1.0/thunderbird_versions.json",
+   "mode": "responseBody",
+   "pattern": "\"LATEST_THUNDERBIRD_VERSION\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
+   "download": "https://www.thunderbird.net/"
+  },
+  {
+   "bundleID": "org.openvanilla.inputmethod.McBopomofo",
+   "url": "https://api.github.com/repos/openvanilla/McBopomofo/releases/latest",
+   "mode": "responseBody",
+   "pattern": "\"browser_download_url\"\\s*:\\s*\"https://github\\.com/openvanilla/McBopomofo/releases/download/([0-9]+(?:\\.[0-9]+)+)/McBopomofo-Installer-\\1\\.zip\"",
+   "download": "https://github.com/openvanilla/McBopomofo/releases"
+  },
+  {
+   "bundleID": "org.pgadmin.pgadmin4",
+   "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/",
+   "mode": "responseBody",
+   "pattern": "href=\"v([0-9]+\\.[0-9]+)/\"",
+   "download": "https://www.pgadmin.org/download/pgadmin-4-macos/"
+  },
+  {
+   "bundleID": "org.torproject.torbrowser",
+   "url": "https://aus1.torproject.org/torbrowser/update_3/release/download-macos.json",
+   "mode": "responseBody",
+   "pattern": "\"version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,3})\"",
+   "download": "https://www.torproject.org/download/"
+  },
+  {
+   "bundleID": "org.videolan.vlc",
+   "url": "https://update.videolan.org/vlc/sparkle/vlc-arm64.xml",
+   "mode": "responseBody",
+   "pattern": "sparkle:version=\"([0-9.]+)\""
+  },
+  {
+   "bundleID": "org.whispersystems.signal-desktop",
+   "url": "https://updates.signal.org/desktop/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "version:\\s*([0-9][^\\s]*)",
+   "download": "https://signal.org/download/"
+  },
+  {
+   "bundleID": "org.yuanli.utools",
+   "url": "https://www.u-tools.cn/download/",
+   "mode": "responseBody",
+   "pattern": "href=\"https://open\\.u-tools\\.cn/download/uTools-([0-9]+(?:\\.[0-9]+){2})-arm64\\.dmg\"",
+   "download": "https://www.u-tools.cn/download/"
+  },
+  {
+   "bundleID": "org.zotero.zotero",
+   "url": "https://www.zotero.org/download/",
+   "mode": "responseBody",
+   "pattern": "\"standaloneVersions\"\\s*:\\s*\\{\\s*\"mac\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){1,2})\"",
+   "download": "https://www.zotero.org/download/"
+  },
+  {
+   "bundleID": "tv.plex.desktop",
+   "url": "https://plex.tv/api/downloads/6.json",
+   "mode": "responseBody",
+   "pattern": "\"MacOS\"\\s*:\\s*\\{[^}]*?\"version\"\\s*:\\s*\"([0-9]+\\.[0-9]+\\.[0-9]+)",
+   "download": "https://www.plex.tv/media-server-downloads/?cat=plex+desktop"
+  },
+  {
+   "bundleID": "xyz.chatboxapp.app",
+   "url": "https://download.chatboxai.app/releases/latest-mac.yml",
+   "mode": "responseBody",
+   "pattern": "version:\\s*([0-9][^\\s]*)",
+   "download": "https://chatboxai.app/en"
+  },
+  {
+   "bundleID": "com.anthropic.claudefordesktop",
+   "url": "https://api.anthropic.com/api/desktop/darwin/universal/zip/latest/redirect",
+   "mode": "redirectFilename",
+   "followRedirects": false,
+   "pattern": "/darwin/universal/([0-9]+(?:\\.[0-9]+){1,3})/",
+   "download": "https://claude.ai/download"
+  }
+ ],
+ "sparkleFeeds": {
+  "ai.calidalab.whisplayinfo": "https://github.com/kennss/SiliconScope/releases/latest/download/appcast.xml",
+  "br.com.damascenorafael.reminders-menubar": "https://raw.githubusercontent.com/DamascenoRafael/reminders-menubar/master/appcast.xml",
+  "com.0xtangerine.yesplaymusic": "https://github.com/qier222/YesPlayMusic/releases/latest/download/appcast-macos.xml",
+  "com.acerola.hagimi-monitor.direct": "https://acerola-1.github.io/hagimi-monitor/appcast.xml",
+  "com.airstat.airstats": "https://airstats.app/appcast.xml",
+  "com.arunbrahma.purr": "https://github.com/iamarunbrahma/purr/releases/latest/download/appcast.xml",
+  "com.awesomemacapps.capso": "https://lzhgus.github.io/Capso/appcast.xml",
+  "com.crisp.app": "https://crispmac.app/appcast.xml",
+  "com.kiwicanopy.kiwidesk": "https://kiwidesk.kiwicanopy.com/appcast.xml",
+  "com.luckymarmot.paw": "https://paw.cloud/api/v2/updates/appcast",
+  "com.peetzweg.opensidecar.mac": "https://opendisplay.app/appcast.xml",
+  "com.portkiller.app": "https://raw.githubusercontent.com/productdevbook/port-killer/main/appcast.xml",
+  "com.rogueamoeba.audiohijack": "https://rogueamoeba.net/ping/versionCheck.cgi?format=sparkle&bundleid=com.rogueamoeba.audiohijack&platform=osx&arch=arm64&system=__HOST_OS_COMPACT_VERSION__",
+  "com.strokemouse.app": "https://github.com/Licoy/StrokeMouse/releases/latest/download/appcast-arm64.xml",
+  "com.tableplus.vmpal": "https://vmpal.com/apps/version.xml",
+  "com.tuguidragos.peel": "https://github.com/TuguiDragos/Peel/releases/latest/download/appcast.xml",
+  "com.zenangst.keyboard-cowboy": "https://raw.githubusercontent.com/zenangst/KeyboardCowboy/main/appcast.xml",
+  "de.codingmonkeys.subethaedit.macfull": "https://subethaedit.net/appcast.xml",
+  "dev.farol.farol": "https://github.com/snowztech/farol/releases/latest/download/appcast.xml",
+  "io.getpurge.app": "https://updates.purgemac.com/appcast.xml",
+  "local.splat": "https://raw.githubusercontent.com/sventmueller/splat/main/dist/appcast.xml",
+  "net.imput.helium": "https://updates.helium.computer/mac/appcast-arm64.xml",
+  "org.petrichor": "https://kushalpandya.github.io/Petrichor/appcast.xml",
+  "org.sbarex.sourcecodesyntaxhighlight": "https://sbarex.github.io/SourceCodeSyntaxHighlight/appcast.xml",
+  "rs.in.olujic.dimmerly": "https://github.com/olujicz/Dimmerly/releases/latest/download/appcast.xml"
+ },
+ "github": [
+  {
+   "bundleID": "com.github.marktext.marktext",
+   "owner": "marktext",
+   "repo": "marktext"
+  },
+  {
+   "bundleID": "com.mak5er.aircard",
+   "owner": "Mak5er",
+   "repo": "AirCard"
+  },
+  {
+   "bundleID": "org.winehq.wine-staging.wine",
+   "owner": "Gcenx",
+   "repo": "macOS_Wine_builds"
+  },
+  {
+   "bundleID": "org.zaproxy.zap.ZAP",
+   "owner": "zaproxy",
+   "repo": "zaproxy"
+  }
+ ]
+}

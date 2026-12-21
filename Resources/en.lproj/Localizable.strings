@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "No source folder linked to GitHub, so Stackvane can't check it";
 "App Store ID not found" = "App Store ID not found";
 "Stackvane has no update command for this" = "Stackvane has no update command for this";
+"Download page" = "Download page";
+"Open to update" = "Open to update";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane can't install this app itself; get the new version from its maker";

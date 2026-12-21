@@ -77,6 +77,7 @@ final class ViewState: ObservableObject {
         guard let s = selected, let it = items().first(where: { $0.id == s }) else { return false }
         guard it.hasUpdate else { return true }
         if it.source == .macOS { Updater.openSoftwareUpdate(); return true }
+        if it.update == nil, it.feed != nil { Actions.openDownload(it); return true }
         guard it.update != nil, Runner.shared.job(for: it.id).map({ $0.status.finished }) ?? true else { return true }
         Actions.updateFromRow(it)
         return true
@@ -593,6 +594,12 @@ struct ItemRow: View {
                     Label(L("Update"), systemImage: "arrow.down.circle")
                 }
                 .buttonStyle(NeonButtonStyle(color: item.isMajorUpdate ? Theme.orange : Theme.cyan))
+            } else if item.feed != nil {
+                Button { Actions.openDownload(item) } label: {
+                    Label(item.downloadPage != nil ? L("Download page") : L("Open to update"), systemImage: "arrow.up.forward.app")
+                }
+                .buttonStyle(NeonButtonStyle(color: item.isMajorUpdate ? Theme.orange : Theme.cyan))
+                .help(L("Stackvane can't install this app itself; get the new version from its maker"))
             } else if let m = item.managedBy {
                 Text(m).font(.system(size: 10)).foregroundStyle(Theme.dim).lineLimit(2)
             }
@@ -628,6 +635,9 @@ struct ItemRow: View {
             Divider()
         } else if item.hasUpdate, item.source == .macOS {
             Button(L("Open Software Update")) { Updater.openSoftwareUpdate() }
+            Divider()
+        } else if item.hasUpdate, item.feed != nil {
+            Button(item.downloadPage != nil ? L("Download page") : L("Open to update")) { Actions.openDownload(item) }
             Divider()
         }
         if item.hasUpdate, let l = item.latest {

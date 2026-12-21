@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "GitHub’a bağlı kaynak klasörü yok, Stackvane denetleyemiyor";
 "App Store ID not found" = "App Store kimliği bulunamadı";
 "Stackvane has no update command for this" = "Stackvane’in bunun için güncelleme komutu yok";
+"Download page" = "İndirme sayfası";
+"Open to update" = "Güncellemek için aç";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane bu uygulamayı kendisi kuramaz; yeni sürümü üreticisinden alın";

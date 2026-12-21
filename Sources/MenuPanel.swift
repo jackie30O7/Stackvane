@@ -43,6 +43,7 @@ final class PanelState: ObservableObject {
     func activate(close: () -> Void) -> Bool {
         guard let s = selected, let it = items.first(where: { $0.id == s }) else { return false }
         if it.source == .macOS { Updater.openSoftwareUpdate(); close(); return true }
+        if it.update == nil, it.feed != nil { Actions.openDownload(it); close(); return true }
         guard it.update != nil, Runner.shared.job(for: it.id).map({ $0.status.finished }) ?? true else { return true }
         Actions.updateFromRow(it, fromPanel: true)
         return true
@@ -217,6 +218,10 @@ struct MenuPanel: View {
                 Button { Actions.updateFromRow(it, fromPanel: true) } label: { Image(systemName: "arrow.down") }
                     .buttonStyle(NeonButtonStyle(color: it.isMajorUpdate ? Theme.orange : Theme.cyan))
                     .help(L("Update"))
+            } else if it.feed != nil {
+                Button { Actions.openDownload(it); close() } label: { Image(systemName: "arrow.up.forward.app") }
+                    .buttonStyle(NeonButtonStyle(color: it.isMajorUpdate ? Theme.orange : Theme.cyan))
+                    .help(it.downloadPage != nil ? L("Download page") : L("Open to update"))
             }
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
@@ -252,6 +257,9 @@ struct MenuPanel: View {
             Divider()
         } else if it.source == .macOS {
             Button(L("Open Software Update")) { Updater.openSoftwareUpdate(); close() }
+            Divider()
+        } else if it.feed != nil {
+            Button(it.downloadPage != nil ? L("Download page") : L("Open to update")) { Actions.openDownload(it); close() }
             Divider()
         }
         if let l = it.latest {

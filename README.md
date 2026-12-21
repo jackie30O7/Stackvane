@@ -81,3 +81,15 @@ App Store（mas）、Homebrew App 與命令列（brew）、手動安裝的 App�
 ## 無法更新
 
 左側「無法更新」和統計卡列出 Stackvane 沒辦法更新的項目，狀態欄寫出原因（找不到更新來源、由 App 自己更新、由 Homebrew 管理等）。沒偵測到任何項目的來源在設定裡預設關閉，偵測到後會自動打開。
+
+## 從網頁下載的 App
+
+「手動安裝」的 App 會依序找它自己的更新來源：各家公司伺服器的食譜（`Resources/vendor-recipes.json`，取自 MIT 授權的 DuoUpdater，涵蓋微信、QQ、百度網盤、抖音、Claude 等 130 個 App）、Sparkle 更新網址、GitHub Release、Electron 的 `app-update.yml`。有新版時顯示「下載頁面」或「打開 App 更新」。
+
+更新食譜：
+
+```bash
+git clone --depth 1 https://github.com/jizhi0v0/duo-updater /tmp/duo
+python3 -I tools/extract_duo_recipes.py /tmp/duo/DuoUpdaterCore/Sources/DuoUpdaterCore/Recipes /tmp/recipes.json
+python3 -I tools/probe_vendor_recipes.py /tmp/recipes.json   # 看哪些還能用
+```

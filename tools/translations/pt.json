@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website": "Nenhuma fonte de atualização encontrada; baixado de um site",
  "No source folder linked to GitHub, so Stackvane can't check it": "Sem pasta de código-fonte ligada ao GitHub, o Stackvane não consegue verificar",
  "App Store ID not found": "ID da App Store não encontrado",
- "Stackvane has no update command for this": "O Stackvane não tem um comando de atualização para isto"
+ "Stackvane has no update command for this": "O Stackvane não tem um comando de atualização para isto",
+ "Download page": "Página de download",
+ "Open to update": "Abrir para atualizar",
+ "Stackvane can't install this app itself; get the new version from its maker": "O Stackvane não consegue instalar este app sozinho; obtenha a nova versão com o fabricante"
 }

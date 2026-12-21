@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website": "منبع به‌روزرسانی پیدا نشد؛ از وب‌سایت دانلود شده",
  "No source folder linked to GitHub, so Stackvane can't check it": "پوشه کد متصل به GitHub وجود ندارد، پس بررسی ممکن نیست",
  "App Store ID not found": "شناسه App Store پیدا نشد",
- "Stackvane has no update command for this": "Stackvane دستور به‌روزرسانی برای این مورد ندارد"
+ "Stackvane has no update command for this": "Stackvane دستور به‌روزرسانی برای این مورد ندارد",
+ "Download page": "صفحه دانلود",
+ "Open to update": "برای به‌روزرسانی باز کنید",
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane نمی‌تواند این برنامه را خودش نصب کند؛ نسخه جدید را از سازنده‌اش بگیرید"
 }

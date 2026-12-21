@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website": "アップデート元が見つかりません（Web からダウンロード）",
  "No source folder linked to GitHub, so Stackvane can't check it": "GitHub に連携したソースフォルダがないため確認できません",
  "App Store ID not found": "App Store ID が見つかりません",
- "Stackvane has no update command for this": "Stackvane にはこの項目のアップデートコマンドがありません"
+ "Stackvane has no update command for this": "Stackvane にはこの項目のアップデートコマンドがありません",
+ "Download page": "ダウンロードページ",
+ "Open to update": "App を開いてアップデート",
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane はこの App を自分でインストールできません。開発元から新しいバージョンを入手してください"
 }

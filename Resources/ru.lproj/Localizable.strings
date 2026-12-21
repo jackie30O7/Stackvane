@@ -242,3 +242,6 @@
 "No source folder linked to GitHub, so Stackvane can't check it" = "Нет папки с исходным кодом, связанной с GitHub, поэтому проверить нельзя";
 "App Store ID not found" = "Идентификатор App Store не найден";
 "Stackvane has no update command for this" = "У Stackvane нет команды обновления для этого";
+"Download page" = "Страница загрузки";
+"Open to update" = "Открыть для обновления";
+"Stackvane can't install this app itself; get the new version from its maker" = "Stackvane не может сам установить это приложение; скачайте новую версию у разработчика";

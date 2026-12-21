@@ -240,5 +240,8 @@
  "No update source found; downloaded from a website": "找不到更新来源，是从网页下载的",
  "No source folder linked to GitHub, so Stackvane can't check it": "没有连接到 GitHub 的源代码文件夹，Stackvane 无法检查",
  "App Store ID not found": "找不到 App Store ID",
- "Stackvane has no update command for this": "Stackvane 没有这一项的更新命令"
+ "Stackvane has no update command for this": "Stackvane 没有这一项的更新命令",
+ "Download page": "下载页面",
+ "Open to update": "打开 App 更新",
+ "Stackvane can't install this app itself; get the new version from its maker": "Stackvane 无法自行安装这个 App，请到它的官方网站获取新版"
 }
