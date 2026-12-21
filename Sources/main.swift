@@ -206,6 +206,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
+// ZhuKong --login on|off|status：設定開機自動啟動（跟選單裡的開關相同）
+if let i = CommandLine.arguments.firstIndex(of: "--login") {
+    let arg = i + 1 < CommandLine.arguments.count ? CommandLine.arguments[i + 1] : "status"
+    do {
+        if arg == "on" { try SMAppService.mainApp.register() }
+        if arg == "off" { try SMAppService.mainApp.unregister() }
+    } catch { print("失敗：\(error.localizedDescription)"); exit(1) }
+    let st = SMAppService.mainApp.status
+    print(st == .enabled ? "已開啟" : st == .requiresApproval ? "需要在系統設定核准" : "未開啟")
+    exit(0)
+}
+
 // 測試用：ZhuKong --dump [--check] 直接印出清單（與更新檢查結果）後結束，不開介面
 if CommandLine.arguments.contains("--dump") {
     var items = Inventory.collect()
