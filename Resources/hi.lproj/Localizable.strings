@@ -247,3 +247,9 @@
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane यह ऐप खुद इंस्टॉल नहीं कर सकता; नया संस्करण इसके निर्माता से लें";
 "Managed by Setapp, which updates it by itself" = "Setapp इसे प्रबंधित करता है और खुद अपडेट करता है";
 "Open Setapp" = "Setapp खोलें";
+"In use" = "उपयोग में";
+"Installed, not in use" = "इंस्टॉल है, उपयोग में नहीं";
+"mise check failed: %@" = "mise जाँच विफल: %@";
+"MacPorts check failed: %@" = "MacPorts जाँच विफल: %@";
+"Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane अभी Nix के नए संस्करण नहीं जाँच सकता; nix profile upgrade चलाएँ";
+"Stackvane can't check conda for new versions yet; run conda update" = "Stackvane अभी conda के नए संस्करण नहीं जाँच सकता; conda update चलाएँ";

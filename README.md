@@ -95,3 +95,15 @@ git clone --depth 1 https://github.com/jizhi0v0/duo-updater /tmp/duo
 python3 -I tools/extract_duo_recipes.py /tmp/duo/DuoUpdaterCore/Sources/DuoUpdaterCore/Recipes /tmp/recipes.json
 python3 -I tools/probe_vendor_recipes.py /tmp/recipes.json   # 看哪些還能用
 ```
+
+## 更多套件管理工具
+
+RubyGems、pipx、mise、MacPorts、Nix、conda：有裝才會出現。
+
+- **RubyGems**：macOS 內建的 Ruby（`/usr/bin/gem`）的套件是系統的一部分，不列出也不更新；只列你自己裝的（`~/.gem`），或 Homebrew、rbenv 等其他 Ruby 的套件。
+- **pipx**：版本直接問 PyPI。
+- **mise**：用 `mise outdated` 檢查，沒在使用的舊版本算相依項目、預設隱藏。
+- **MacPorts**：只列你要求安裝、正在使用的版本；更新要管理員密碼。
+- **Nix、conda**：先只列出，還不會檢查新版本。
+
+測試解析可以用假的工具：`STACKVANE_TEST_PATH=<假工具資料夾> Stackvane --dump --check`。

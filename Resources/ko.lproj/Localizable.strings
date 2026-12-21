@@ -247,3 +247,9 @@
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane은 이 앱을 직접 설치할 수 없습니다. 개발사에서 새 버전을 받으십시오";
 "Managed by Setapp, which updates it by itself" = "Setapp이 관리하며 자체적으로 업데이트합니다";
 "Open Setapp" = "Setapp 열기";
+"In use" = "사용 중";
+"Installed, not in use" = "설치됨, 사용 안 함";
+"mise check failed: %@" = "mise 확인 실패: %@";
+"MacPorts check failed: %@" = "MacPorts 확인 실패: %@";
+"Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane은 아직 Nix의 새 버전을 확인할 수 없습니다. nix profile upgrade를 실행하십시오";
+"Stackvane can't check conda for new versions yet; run conda update" = "Stackvane은 아직 conda의 새 버전을 확인할 수 없습니다. conda update를 실행하십시오";

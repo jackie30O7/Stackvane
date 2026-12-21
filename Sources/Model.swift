@@ -4,6 +4,7 @@ import Foundation
 enum Source: String, CaseIterable, Identifiable, Hashable {
     case appStore, brewCask, setapp, manual, selfMade, apple
     case brewFormula, npm, pip, uv, cargo, go, rustup, vscode
+    case gem, pipx, mise, macports, nix, conda
     case macOS
 
     var id: String { rawValue }
@@ -24,6 +25,12 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
         case .go: "Go"
         case .rustup: L("Rust Toolchains")
         case .vscode: L("VS Code Extensions")
+        case .gem: "RubyGems"
+        case .pipx: "pipx"
+        case .mise: "mise"
+        case .macports: "MacPorts"
+        case .nix: "Nix"
+        case .conda: "conda"
         case .macOS: "macOS"
         }
     }
@@ -44,6 +51,12 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
         case .go: "g.circle"
         case .rustup: "gearshape.2"
         case .vscode: "puzzlepiece.extension"
+        case .gem: "diamond"
+        case .pipx: "shippingbox.circle"
+        case .mise: "slider.horizontal.3"
+        case .macports: "ferry"
+        case .nix: "snowflake"
+        case .conda: "leaf"
         case .macOS: "desktopcomputer"
         }
     }
@@ -56,7 +69,8 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
     var group: Group {
         switch self {
         case .appStore, .brewCask, .setapp, .manual, .selfMade, .apple: .apps
-        case .brewFormula, .npm, .pip, .uv, .cargo, .go, .rustup, .vscode: .dev
+        case .brewFormula, .npm, .pip, .uv, .cargo, .go, .rustup, .vscode,
+             .gem, .pipx, .mise, .macports, .nix, .conda: .dev
         case .macOS: .system
         }
     }
@@ -73,6 +87,12 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
         case .go: "go"
         case .rustup: "rustup"
         case .vscode: "code"
+        case .gem: "gem"
+        case .pipx: "pipx"
+        case .mise: "mise"
+        case .macports: "port"
+        case .nix: "nix"
+        case .conda: "conda"
         default: nil
         }
     }

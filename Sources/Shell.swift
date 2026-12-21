@@ -18,11 +18,17 @@ enum Shell {
     static let home = FileManager.default.homeDirectoryForCurrentUser.path
 
     /// GUI App 啟動時沒有終端機的 PATH，這裡補上各安裝管理工具的位置。
-    static let searchPath: [String] = [
+    /// 測試用：STACKVANE_TEST_PATH 裡的資料夾優先（用假的工具測試解析）
+    static let searchPath: [String] = (ProcessInfo.processInfo.environment["STACKVANE_TEST_PATH"]
+        .map { $0.split(separator: ":").map(String.init) } ?? []) + [
         "/opt/homebrew/bin", "/opt/homebrew/sbin",          // Homebrew（Apple 晶片）
         "/opt/homebrew/opt/rustup/bin",                      // Homebrew 的 rustup
         "/usr/local/bin", "/usr/local/sbin",                 // Homebrew（Intel）
         home + "/.cargo/bin", home + "/go/bin", home + "/.local/bin",
+        "/opt/local/bin", "/opt/local/sbin",                 // MacPorts
+        home + "/.nix-profile/bin", "/nix/var/nix/profiles/default/bin",   // Nix
+        home + "/miniforge3/bin", home + "/miniconda3/bin", home + "/anaconda3/bin",   // conda
+        home + "/.local/share/mise/bin",
         "/usr/bin", "/bin", "/usr/sbin", "/sbin",
     ]
 

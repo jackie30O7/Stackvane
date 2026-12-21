@@ -247,3 +247,9 @@
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane ติดตั้งแอปนี้เองไม่ได้ โปรดรับเวอร์ชันใหม่จากผู้ผลิต";
 "Managed by Setapp, which updates it by itself" = "จัดการโดย Setapp ซึ่งอัปเดตให้เอง";
 "Open Setapp" = "เปิด Setapp";
+"In use" = "ใช้งานอยู่";
+"Installed, not in use" = "ติดตั้งแล้ว ไม่ได้ใช้";
+"mise check failed: %@" = "ตรวจ mise ไม่สำเร็จ: %@";
+"MacPorts check failed: %@" = "ตรวจ MacPorts ไม่สำเร็จ: %@";
+"Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane ยังตรวจเวอร์ชันใหม่ของ Nix ไม่ได้ โปรดรัน nix profile upgrade";
+"Stackvane can't check conda for new versions yet; run conda update" = "Stackvane ยังตรวจเวอร์ชันใหม่ของ conda ไม่ได้ โปรดรัน conda update";

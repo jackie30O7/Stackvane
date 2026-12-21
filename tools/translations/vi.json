@@ -245,5 +245,11 @@
  "Open to update": "Mở để cập nhật",
  "Stackvane can't install this app itself; get the new version from its maker": "Stackvane không tự cài được ứng dụng này; hãy tải bản mới từ nhà phát triển",
  "Managed by Setapp, which updates it by itself": "Do Setapp quản lý và tự cập nhật",
- "Open Setapp": "Mở Setapp"
+ "Open Setapp": "Mở Setapp",
+ "In use": "Đang dùng",
+ "Installed, not in use": "Đã cài, không dùng",
+ "mise check failed: %@": "Kiểm tra mise thất bại: %@",
+ "MacPorts check failed: %@": "Kiểm tra MacPorts thất bại: %@",
+ "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane chưa kiểm tra được phiên bản mới của Nix; hãy chạy nix profile upgrade",
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane chưa kiểm tra được phiên bản mới của conda; hãy chạy conda update"
 }

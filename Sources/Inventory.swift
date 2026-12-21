@@ -17,7 +17,7 @@ enum Inventory {
             },
             { brew?.formulaItems ?? [] },
             npm, pip, uvTools, cargo, goBinaries, rustup, vscode, macOS,
-        ]
+        ] + MoreManagers.inventoryJobs
         return parallel(jobs)
     }
 

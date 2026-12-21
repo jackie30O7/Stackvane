@@ -245,5 +245,11 @@
  "Open to update": "Abrir para atualizar",
  "Stackvane can't install this app itself; get the new version from its maker": "O Stackvane não consegue instalar este app sozinho; obtenha a nova versão com o fabricante",
  "Managed by Setapp, which updates it by itself": "Gerenciado pelo Setapp, que o atualiza sozinho",
- "Open Setapp": "Abrir o Setapp"
+ "Open Setapp": "Abrir o Setapp",
+ "In use": "Em uso",
+ "Installed, not in use": "Instalado, sem uso",
+ "mise check failed: %@": "Falha ao verificar o mise: %@",
+ "MacPorts check failed: %@": "Falha ao verificar o MacPorts: %@",
+ "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "O Stackvane ainda não consegue verificar novas versões do Nix; execute nix profile upgrade",
+ "Stackvane can't check conda for new versions yet; run conda update": "O Stackvane ainda não consegue verificar novas versões do conda; execute conda update"
 }

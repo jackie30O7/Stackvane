@@ -21,7 +21,7 @@ enum UpdateCheck {
             (.vscode, { vscode(items) }),
             (.selfMade, { github(items) }),
             (.manual, { appFeeds(items) }),
-        ]
+        ] + MoreManagers.checks.map { c in (c.0, { c.1(items) }) }
         var out = Outcome()
         let lock = NSLock()
         DispatchQueue.concurrentPerform(iterations: checks.count + 1) { i in

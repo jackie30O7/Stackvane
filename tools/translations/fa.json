@@ -245,5 +245,11 @@
  "Open to update": "برای به‌روزرسانی باز کنید",
  "Stackvane can't install this app itself; get the new version from its maker": "Stackvane نمی‌تواند این برنامه را خودش نصب کند؛ نسخه جدید را از سازنده‌اش بگیرید",
  "Managed by Setapp, which updates it by itself": "توسط Setapp مدیریت می‌شود و خودش به‌روزش می‌کند",
- "Open Setapp": "باز کردن Setapp"
+ "Open Setapp": "باز کردن Setapp",
+ "In use": "در حال استفاده",
+ "Installed, not in use": "نصب‌شده، بدون استفاده",
+ "mise check failed: %@": "بررسی mise ناموفق بود: %@",
+ "MacPorts check failed: %@": "بررسی MacPorts ناموفق بود: %@",
+ "Stackvane can't check Nix for new versions yet; run nix profile upgrade": "Stackvane هنوز نمی‌تواند نسخه‌های جدید Nix را بررسی کند؛ nix profile upgrade را اجرا کنید",
+ "Stackvane can't check conda for new versions yet; run conda update": "Stackvane هنوز نمی‌تواند نسخه‌های جدید conda را بررسی کند؛ conda update را اجرا کنید"
 }

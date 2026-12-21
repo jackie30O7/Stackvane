@@ -247,3 +247,9 @@
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane はこの App を自分でインストールできません。開発元から新しいバージョンを入手してください";
 "Managed by Setapp, which updates it by itself" = "Setapp が管理し、自動でアップデートします";
 "Open Setapp" = "Setapp を開く";
+"In use" = "使用中";
+"Installed, not in use" = "インストール済み、未使用";
+"mise check failed: %@" = "mise の確認に失敗しました：%@";
+"MacPorts check failed: %@" = "MacPorts の確認に失敗しました：%@";
+"Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane はまだ Nix の新しいバージョンを確認できません。nix profile upgrade を実行してください";
+"Stackvane can't check conda for new versions yet; run conda update" = "Stackvane はまだ conda の新しいバージョンを確認できません。conda update を実行してください";

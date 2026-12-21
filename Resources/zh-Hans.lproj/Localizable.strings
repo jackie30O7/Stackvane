@@ -247,3 +247,9 @@
 "Stackvane can't install this app itself; get the new version from its maker" = "Stackvane 无法自行安装这个 App，请到它的官方网站获取新版";
 "Managed by Setapp, which updates it by itself" = "由 Setapp 管理，Setapp 会自行更新";
 "Open Setapp" = "打开 Setapp";
+"In use" = "使用中";
+"Installed, not in use" = "已安装，未使用";
+"mise check failed: %@" = "mise 检查失败：%@";
+"MacPorts check failed: %@" = "MacPorts 检查失败：%@";
+"Stackvane can't check Nix for new versions yet; run nix profile upgrade" = "Stackvane 还无法查询 Nix 的新版本，请运行 nix profile upgrade";
+"Stackvane can't check conda for new versions yet; run conda update" = "Stackvane 还无法查询 conda 的新版本，请运行 conda update";
