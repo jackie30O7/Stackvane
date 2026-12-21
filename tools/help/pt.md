@@ -1,0 +1,45 @@
+# Ajuda do Stackvane
+
+O Stackvane fica na barra de menus. Ele lista todos os apps e pacotes do seu Mac com origem, versão e fornecedor, procura atualizações e as instala para você.
+
+## A luz da barra de menus
+- **Verde**: tudo está atualizado. **Vermelha**: há atualizações. **Ciano**: atualizando. **Vazada**: verificando, ou ainda não verificado.
+- Clique na luz para abrir o painel.
+
+## O painel da barra de menus
+- Lista tudo o que tem atualização. Digite para buscar.
+- **↑ ↓** selecionam um item, **Return** ou **clique duplo** o atualiza, o **clique direito** mostra mais ações e **⌘F** vai para o campo de busca.
+- **Esc** limpa a seleção; pressione de novo para fechar o painel.
+- Atualizações iniciadas aqui mostram o progresso no próprio painel, sem abrir a janela principal.
+
+## A janela principal
+- A barra lateral filtra por grupo ou origem. Os cartões no topo (atualizações, atualizações grandes etc.) podem ser clicados para mostrar seus itens.
+- **⌘F**, **↑ ↓**, **Return**, **clique duplo** e **clique direito** funcionam como no painel. **Esc** limpa a seleção e depois a busca.
+- **{{Can't update}}** lista o que o Stackvane não consegue atualizar. Selecione um item para ver o motivo na barra de status embaixo.
+
+## Atualizar
+- As atualizações rodam dentro do Stackvane, com barra de progresso.
+- Quando uma atualização precisa da sua senha, o Stackvane pede numa janela própria. A senha nunca é guardada.
+- Alguns apps precisam ser encerrados antes de serem atualizados. O Stackvane pergunta antes.
+- Clique com o botão direito num item e escolha **{{Skip Version %@}}** para não ser mais avisado dessa versão.
+
+## De onde vêm as atualizações
+- **Gerenciadores de pacotes**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts e extensões do VS Code. Apps do Setapp, Nix e conda são apenas listados e ficam com as próprias ferramentas.
+- **Apps baixados da web**: o canal de atualização do próprio app (Sparkle ou Electron), o servidor do fabricante, receitas da comunidade do OpenUpdater (sincronizadas uma vez por dia), regras do Installomator e dados do Homebrew Cask.
+- **Apps feitos por você** na pasta 自製小工具: comparados com a pasta do código-fonte e com as versões publicadas no GitHub, Gitee, Codeberg, GitLab e sites parecidos, e recompilados a partir do código.
+- Uma origem sem nada instalado fica desligada e liga sozinha quando algo aparece.
+
+## Ajustes
+- **{{General}}**: idioma, abrir ao iniciar sessão e assistente de permissões.
+- **{{Update Checks}}**: frequência, verificar ao abrir, notificações, instalação automática de pequenas atualizações de ferramentas de desenvolvimento (desligada por padrão), dependências do Homebrew e sincronização das receitas da comunidade.
+- **{{Sources}}**: desligue uma origem para tirá-la da lista, da contagem de atualizações e da luz.
+- **{{Update History}}**: o que foi atualizado e quando.
+
+## Permissões
+- O assistente de permissões abre na primeira vez que você inicia o Stackvane. Depois, abra em **{{Settings}} › {{General}} › {{Permissions…}}**.
+- **{{App Management}}** permite que o Stackvane substitua apps ao atualizar. **{{Automation}}** permite encerrar apps antes de atualizá-los. As **{{Notifications}}** avisam sobre novas atualizações.
+- Cada botão abre a página certa dos Ajustes do Sistema. Quando a permissão está ativa, aparece um **{{Enabled}}** verde.
+
+## Dicas
+- Se você entrou na CLI do GitHub (`gh`), o Stackvane usa essa conta nas verificações do GitHub, permitindo muito mais verificações por hora.
+- Encontrou um problema? Use **{{Settings}} › {{Help & Support}} › {{Report a Problem…}}**.

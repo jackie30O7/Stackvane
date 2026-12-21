@@ -1,0 +1,45 @@
+# Trợ giúp Stackvane
+
+Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và gói trên máy Mac kèm nguồn, phiên bản và nhà phát triển, kiểm tra bản cập nhật và cài đặt giúp bạn.
+
+## Đèn trên thanh menu
+- **Xanh lá**: mọi thứ đã mới nhất. **Đỏ**: có bản cập nhật. **Xanh lơ**: đang cập nhật. **Rỗng**: đang kiểm tra, hoặc chưa kiểm tra.
+- Bấm vào đèn để mở bảng.
+
+## Bảng trên thanh menu
+- Liệt kê mọi thứ có bản cập nhật. Cứ gõ để tìm kiếm.
+- **↑ ↓** chọn mục, **Return** hoặc **bấm đúp** để cập nhật, **bấm chuột phải** để xem thêm thao tác, **⌘F** chuyển tới ô tìm kiếm.
+- **Esc** bỏ chọn; nhấn lần nữa để đóng bảng.
+- Bản cập nhật bắt đầu từ đây hiển thị tiến trình ngay trong bảng, không mở cửa sổ chính.
+
+## Cửa sổ chính
+- Thanh bên lọc theo nhóm hoặc nguồn. Có thể bấm vào các thẻ phía trên (bản cập nhật, cập nhật lớn, v.v.) để xem các mục của chúng.
+- **⌘F**, **↑ ↓**, **Return**, **bấm đúp** và **bấm chuột phải** hoạt động như trong bảng. **Esc** bỏ chọn, sau đó xóa tìm kiếm.
+- **{{Can't update}}** liệt kê các mục Stackvane không cập nhật được. Chọn một mục để xem lý do trên thanh trạng thái phía dưới.
+
+## Cập nhật
+- Bản cập nhật chạy bên trong Stackvane với thanh tiến trình.
+- Khi cần mật khẩu, Stackvane hỏi trong cửa sổ riêng. Mật khẩu không bao giờ được lưu.
+- Một số ứng dụng phải thoát trước khi cập nhật. Stackvane sẽ hỏi bạn trước.
+- Bấm chuột phải vào một mục và chọn **{{Skip Version %@}}** để không được nhắc về phiên bản đó nữa.
+
+## Bản cập nhật lấy từ đâu
+- **Trình quản lý gói**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts và tiện ích mở rộng VS Code. Ứng dụng từ Setapp, Nix và conda chỉ được liệt kê và để công cụ riêng của chúng xử lý.
+- **Ứng dụng tải từ web**: nguồn cập nhật của chính ứng dụng (Sparkle hoặc Electron), máy chủ của nhà phát triển, công thức cộng đồng OpenUpdater (đồng bộ mỗi ngày một lần), quy tắc Installomator và dữ liệu Homebrew Cask.
+- **Ứng dụng tự làm** trong thư mục 自製小工具: được so với thư mục mã nguồn và các bản phát hành trên GitHub, Gitee, Codeberg, GitLab và các trang tương tự, rồi biên dịch lại từ mã nguồn.
+- Nguồn chưa có gì được cài sẽ tắt, và tự bật khi có mục xuất hiện.
+
+## Cài đặt
+- **{{General}}**: ngôn ngữ, mở khi đăng nhập và trình hướng dẫn quyền.
+- **{{Update Checks}}**: tần suất kiểm tra, kiểm tra khi mở, thông báo, tự cài bản cập nhật nhỏ cho công cụ lập trình (mặc định tắt), gói phụ thuộc của Homebrew và đồng bộ công thức cộng đồng.
+- **{{Sources}}**: tắt một nguồn để ẩn nó khỏi danh sách, số bản cập nhật và đèn.
+- **{{Update History}}**: đã cập nhật gì và khi nào.
+
+## Quyền
+- Trình hướng dẫn quyền mở ra lần đầu bạn chạy Stackvane. Sau này mở từ **{{Settings}} › {{General}} › {{Permissions…}}**.
+- **{{App Management}}** cho phép Stackvane thay thế ứng dụng khi cập nhật. **{{Automation}}** cho phép thoát ứng dụng trước khi cập nhật. **{{Notifications}}** báo cho bạn khi có bản cập nhật mới.
+- Mỗi nút mở đúng trang trong Cài đặt hệ thống. Khi quyền đã bật sẽ hiện **{{Enabled}}** màu xanh lá.
+
+## Mẹo
+- Nếu bạn đã đăng nhập GitHub CLI (`gh`), Stackvane dùng đăng nhập đó khi kiểm tra GitHub, nhờ vậy kiểm tra được nhiều lần hơn mỗi giờ.
+- Gặp sự cố? Dùng **{{Settings}} › {{Help & Support}} › {{Report a Problem…}}**.

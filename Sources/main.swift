@@ -218,6 +218,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         if u.host == "settings" { openSettings() }
+        if u.host == "help" { DocWindow.showHelp() }
+        if u.host == "changelog" { DocWindow.showChangelog() }
         if u.host == "permissions" { openPermissions() }
         if u.host == "test-failures" { Runner.shared.injectTestFailures(Array(store.updatable.prefix(2))) }
         // stackvane://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
@@ -239,7 +241,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             return
         }
-        if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : u.path == "/permissions" ? permissionsWindow : window)?.contentView,
+        if u.host == "snapshot", let v = (u.path == "/settings" ? settingsWindow : u.path == "/permissions" ? permissionsWindow : u.path == "/key" ? NSApp.keyWindow : window)?.contentView,
            let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
             v.cacheDisplay(in: v.bounds, to: rep)
             try? rep.representation(using: .png, properties: [:])?.write(to: Updater.folder.appendingPathComponent("snapshot.png"))

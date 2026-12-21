@@ -1,0 +1,135 @@
+# Changelog
+
+What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
+
+## 2.26.0
+- New in Settings: Stackvane Help, Version History, Report a Problem, Check for Updates and About Stackvane.
+
+## 2.25.0
+- Update checks show results in about 3 seconds instead of 16. macOS system updates are checked separately and reused for 3 hours during automatic checks.
+
+## 2.24.0
+- If you're signed in to the GitHub CLI (gh), GitHub checks use your sign-in, which allows 5,000 checks an hour instead of 60.
+
+## 2.23.0
+- Community recipes from OpenUpdater are synced once a day and checked with SHA-256. Settings shows the sync status and has Sync Now.
+
+## 2.22.0
+- Apps not installed with Homebrew are also checked against Homebrew Cask's public data.
+
+## 2.21.0
+- Added 410 version-check rules from Installomator, matched by app name and developer Team ID.
+
+## 2.20.0
+- Self-made apps, Stackvane included, are upgraded from their local source folders.
+
+## 2.19.0
+- Self-made and downloaded apps can be checked on Gitee, Codeberg, GitLab, JihuLab and self-hosted code hosts.
+
+## 2.18.0
+- New sources: RubyGems, pipx, mise, MacPorts, Nix and conda.
+
+## 2.17.0
+- New source: Setapp. Setapp apps are marked as managed by Setapp.
+
+## 2.16.0
+- Apps downloaded from the web are tracked through their makers' servers, Sparkle, GitHub and Electron.
+
+## 2.15.0 – 2.15.1
+- New "Can't Update" section explains why. The summary cards can be clicked to show their items.
+
+## 2.14.0
+- Self-made apps are checked against GitHub Releases. Sources with nothing installed are turned off. Broken Homebrew dependencies are repaired after updates.
+
+## 2.13.0 – 2.13.1
+- Optional automatic updates for minor developer-tool updates (off by default).
+
+## 2.12.0
+- macOS notifications when new updates are found.
+
+## 2.11.0
+- Skip a version, and update history.
+
+## 2.6.0 – 2.10.3
+- Permission wizard: opens on first launch, lists every permission in order of importance, and takes you to the right page in System Settings. Shows green "Enabled" once a permission is on.
+
+## 2.2.0 – 2.5.2
+- Search, arrow keys, Return, double-click, Esc, ⌘F and right-click menus in the menu bar panel and the main window.
+
+## 2.1.0 – 2.1.1
+- Renamed to Stackvane. New menu bar panel, light-blue icon, and ⌘Tab support.
+
+## 2.0.0
+- New tech-style look. Updates run inside the window with a progress bar.
+
+## 1.0.0 – 1.2.0
+- First version: a menu bar app that lists every app and package with its source and version, and updates them. Settings, 20 languages and the app icon.
+
+---
+
+# 版本紀錄
+
+Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.26.0
+- 設定新增：使用說明、版本紀錄、回報問題、檢查更新、關於 Stackvane。
+
+## 2.25.0
+- 檢查更新約 3 秒就有結果（原本 16 秒）。macOS 系統更新改成另外查，自動檢查時沿用 3 小時內的結果。
+
+## 2.24.0
+- 已用 GitHub CLI（gh）登入時，查 GitHub 改用你的登入，額度從每小時 60 次變成 5,000 次。
+
+## 2.23.0
+- 每天同步一次 OpenUpdater 的社群食譜，並用 SHA-256 驗證。設定裡可以看同步狀態、按「立即同步」。
+
+## 2.22.0
+- 不是用 Homebrew 安裝的 App，也會用 Homebrew Cask 的公開資料檢查更新。
+
+## 2.21.0
+- 加入 Installomator 的 410 條版本檢查規則，依 App 名稱和開發者 Team ID 對應。
+
+## 2.20.0
+- 自製 App（包括 Stackvane 自己）改從本機原始碼資料夾升級。
+
+## 2.19.0
+- 自製 App 和網頁下載的 App 支援 Gitee、Codeberg、GitLab、極狐 GitLab 與自架平台。
+
+## 2.18.0
+- 新增來源：RubyGems、pipx、mise、MacPorts、Nix、conda。
+
+## 2.17.0
+- 新增 Setapp 來源，標示由 Setapp 管理。
+
+## 2.16.0
+- 從網頁下載的 App 可以追蹤更新：各家公司伺服器、Sparkle、GitHub、Electron。
+
+## 2.15.0 – 2.15.1
+- 新增「無法更新」區並說明原因。統計卡可以點，點了列出對應項目。
+
+## 2.14.0
+- 自製 App 從 GitHub Release 檢查更新。沒有偵測到項目的來源自動關閉。更新 Homebrew 後自動修復相依套件。
+
+## 2.13.0 – 2.13.1
+- 可選的「自動安裝開發工具小更新」（預設關閉）。
+
+## 2.12.0
+- 發現新的更新時跳出 macOS 通知。
+
+## 2.11.0
+- 略過這個版本、更新紀錄。
+
+## 2.6.0 – 2.10.3
+- 權限精靈：第一次打開時跳出，依重要程度列出所有權限，按一下就跳到系統設定的對應頁面；開啟後顯示綠色「已啟用」。
+
+## 2.2.0 – 2.5.2
+- 選單列面板和主視窗支援搜尋、上下鍵、Return、點兩下、Esc、⌘F 和右鍵選單。
+
+## 2.1.0 – 2.1.1
+- 改名 Stackvane。新的選單列面板、淺藍色圖示、可以用 ⌘Tab 切換。
+
+## 2.0.0
+- 科技風介面。更新在視窗裡進行，並顯示進度條。
+
+## 1.0.0 – 1.2.0
+- 第一版：常駐選單列，列出所有 App 和套件的來源與版本並更新。設定視窗、20 種語言、App 圖示。

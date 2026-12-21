@@ -133,3 +133,11 @@ Stackvane 會讀 OpenUpdater（MIT）的社群食譜，用 bundle ID 對應「�
 ### GitHub 查詢
 
 查 GitHub Release 時，如果電腦上有 GitHub CLI（`gh`）而且已經登入，Stackvane 會改用 `gh api`，額度從每小時 60 次變成 5,000 次；Stackvane 不讀取也不保存 token，由 gh 自己處理。沒裝、沒登入或 gh 失敗時，照舊匿名查。想一律匿名查：`defaults write local.stackvane githubAnonymousOnly -bool true`。
+
+### 說明與支援、關於
+
+「設定」最下面有「說明與支援」（使用說明、版本紀錄、回報問題、檢查更新）和「關於 Stackvane」（版本、作者、GitHub、授權、用到的專案，網址都可以點）。
+
+- 使用說明：`tools/help/<語言>.md`，20 種語言。介面上的字寫成 `{{英文鍵}}`，`tools/make_strings.py` 會換成該語言的翻譯，輸出到 `Resources/<語言>.lproj/Help.md`，所以說明裡的按鈕名稱一定跟畫面一致。
+- 版本紀錄：`CHANGELOG.md`，上半英文、`---` 以下中文；中文介面顯示中文，其他語言顯示英文。
+- 測試：`open stackvane://help`、`open stackvane://changelog`。

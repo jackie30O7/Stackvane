@@ -1,0 +1,45 @@
+# Bantuan Stackvane
+
+Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di Mac Anda beserta sumber, versi, dan pembuatnya, memeriksa pembaruan, lalu memasangnya untuk Anda.
+
+## Lampu di bar menu
+- **Hijau**: semuanya terbaru. **Merah**: ada pembaruan. **Sian**: sedang memperbarui. **Kosong**: sedang memeriksa, atau belum diperiksa.
+- Klik lampu untuk membuka panel.
+
+## Panel bar menu
+- Menampilkan semua yang punya pembaruan. Langsung ketik untuk mencari.
+- **↑ ↓** memilih item, **Return** atau **klik dua kali** memperbaruinya, **klik kanan** menampilkan tindakan lain, **⌘F** pindah ke kolom pencarian.
+- **Esc** membatalkan pilihan; tekan lagi untuk menutup panel.
+- Pembaruan yang dimulai dari sini menampilkan kemajuannya di panel, tanpa membuka jendela utama.
+
+## Jendela utama
+- Bar samping menyaring menurut grup atau sumber. Kartu di atas (pembaruan, pembaruan besar, dan lainnya) bisa diklik untuk menampilkan itemnya.
+- **⌘F**, **↑ ↓**, **Return**, **klik dua kali**, dan **klik kanan** bekerja seperti di panel. **Esc** membatalkan pilihan, lalu menghapus pencarian.
+- **{{Can't update}}** menampilkan item yang tidak bisa diperbarui Stackvane. Pilih salah satu untuk melihat alasannya di bar status bawah.
+
+## Memperbarui
+- Pembaruan berjalan di dalam Stackvane dengan bilah kemajuan.
+- Jika pembaruan butuh kata sandi, Stackvane memintanya di jendelanya sendiri. Kata sandi tidak pernah disimpan.
+- Beberapa aplikasi harus ditutup sebelum diperbarui. Stackvane akan bertanya dulu.
+- Klik kanan item dan pilih **{{Skip Version %@}}** agar tidak diingatkan lagi tentang versi itu.
+
+## Dari mana pembaruan berasal
+- **Pengelola paket**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts, dan ekstensi VS Code. Aplikasi dari Setapp, Nix, dan conda hanya ditampilkan dan diserahkan ke alatnya sendiri.
+- **Aplikasi yang diunduh dari web**: sumber pembaruan milik aplikasi (Sparkle atau Electron), server pembuatnya, resep komunitas OpenUpdater (disinkronkan sehari sekali), aturan Installomator, dan data Homebrew Cask.
+- **Aplikasi buatan sendiri** di folder 自製小工具: dibandingkan dengan folder kode sumbernya dan rilisnya di GitHub, Gitee, Codeberg, GitLab, dan situs serupa, lalu dibangun ulang dari kode sumber.
+- Sumber yang belum berisi apa pun tetap mati, dan menyala sendiri begitu ada item.
+
+## Pengaturan
+- **{{General}}**: bahasa, buka saat masuk, dan asisten izin.
+- **{{Update Checks}}**: seberapa sering memeriksa, periksa saat dibuka, notifikasi, pasang otomatis pembaruan kecil alat pengembang (mati secara bawaan), dependensi Homebrew, dan sinkronisasi resep komunitas.
+- **{{Sources}}**: matikan sumber untuk menyembunyikannya dari daftar, jumlah pembaruan, dan lampu.
+- **{{Update History}}**: apa yang diperbarui dan kapan.
+
+## Izin
+- Asisten izin terbuka saat Stackvane pertama kali dijalankan. Setelahnya buka dari **{{Settings}} › {{General}} › {{Permissions…}}**.
+- **{{App Management}}** memungkinkan Stackvane mengganti aplikasi saat memperbarui. **{{Automation}}** memungkinkan menutup aplikasi sebelum memperbaruinya. **{{Notifications}}** memberi tahu Anda tentang pembaruan baru.
+- Setiap tombol membuka halaman yang tepat di Pengaturan Sistem. Begitu izin aktif, muncul **{{Enabled}}** berwarna hijau.
+
+## Tips
+- Jika Anda masuk ke GitHub CLI (`gh`), Stackvane memakai akun itu untuk memeriksa GitHub, sehingga bisa memeriksa jauh lebih sering per jam.
+- Menemukan masalah? Gunakan **{{Settings}} › {{Help & Support}} › {{Report a Problem…}}**.

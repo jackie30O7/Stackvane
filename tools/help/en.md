@@ -1,0 +1,45 @@
+# Stackvane Help
+
+Stackvane lives in the menu bar. It lists every app and package on your Mac with its source, version and maker, checks for updates and installs them for you.
+
+## The menu bar light
+- **Green**: everything is up to date. **Red**: updates are available. **Cyan**: updating. **Hollow**: checking, or not checked yet.
+- Click the light to open the panel.
+
+## The menu bar panel
+- Lists everything that has an update. Type to search.
+- **↑ ↓** select an item, **Return** or a **double-click** updates it, **right-click** shows more actions, **⌘F** jumps to the search field.
+- **Esc** clears the selection; press it again to close the panel.
+- Updates started here show their progress right in the panel, without opening the main window.
+
+## The main window
+- The sidebar filters by group or source. The cards at the top (updates, major updates and so on) can be clicked to show their items.
+- **⌘F**, **↑ ↓**, **Return**, **double-click** and **right-click** work as in the panel. **Esc** clears the selection, then the search.
+- **{{Can't update}}** lists items Stackvane can't update. Select one to see the reason in the status bar at the bottom.
+
+## Updating
+- Updates run inside Stackvane with a progress bar.
+- When an update needs your password, Stackvane asks in its own window. The password is never saved.
+- Some apps have to be quit before they can be updated. Stackvane asks you first.
+- Right-click an item and choose **{{Skip Version %@}}** to stop being told about that version.
+
+## Where updates come from
+- **Package managers**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts and VS Code extensions. Setapp, Nix and conda apps are listed and left to their own tools.
+- **Apps downloaded from the web**: the app's own update feed (Sparkle or Electron), its maker's server, community recipes from OpenUpdater (synced once a day), Installomator rules and Homebrew Cask data.
+- **Self-made apps** in the 自製小工具 folder: checked against their source folder and their releases on GitHub, Gitee, Codeberg, GitLab and similar sites, then rebuilt from source.
+- A source with nothing installed stays off and turns itself on when something appears.
+
+## Settings
+- **{{General}}**: language, launch at login, and the permission wizard.
+- **{{Update Checks}}**: how often to check, check at launch, notifications, automatic minor updates for developer tools (off by default), Homebrew dependencies, and community recipe sync.
+- **{{Sources}}**: turn off a source to hide it from the list, the update count and the menu bar light.
+- **{{Update History}}**: what was updated, and when.
+
+## Permissions
+- The permission wizard opens the first time you start Stackvane. Open it later from **{{Settings}} › {{General}} › {{Permissions…}}**.
+- **{{App Management}}** lets Stackvane replace apps when updating. **{{Automation}}** lets it quit apps before updating them. **{{Notifications}}** tell you about new updates.
+- Each button opens the right page in System Settings. Once a permission is on, it shows a green **{{Enabled}}**.
+
+## Tips
+- If you're signed in to the GitHub CLI (`gh`), Stackvane uses your sign-in for GitHub checks, which allows many more checks an hour.
+- Found a problem? Use **{{Settings}} › {{Help & Support}} › {{Report a Problem…}}**.

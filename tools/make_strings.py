@@ -38,5 +38,21 @@ for lang in langs:
     with open(os.path.join(root, "Resources", lang + ".lproj", "InfoPlist.strings"), "w", encoding="utf-8") as f:
         f.write(f'"NSAppleEventsUsageDescription" = "{esc(ip[lang])}";\n')
 
+# 使用說明：tools/help/<語言>.md 裡的 {{英文鍵}} 換成該語言的介面文字，確保說明跟按鈕上的字一致
+helpdir = os.path.join(root, "tools", "help")
+for lang in langs:
+    hp = os.path.join(helpdir, lang + ".md")
+    if not os.path.exists(hp):
+        ok = False; print(f"{lang}: 缺使用說明 tools/help/{lang}.md"); continue
+    tr = {k: k for k in keys} if lang == "en" else json.load(open(os.path.join(src, lang + ".json"), encoding="utf-8"))
+    def sub(m):
+        k = m.group(1)
+        if k not in keys:
+            global ok; ok = False; print(f"{lang}: 使用說明用到不存在的鍵 {k!r}"); return k
+        return tr.get(k, k).replace("%@", "…")
+    text = re.sub(r"\{\{(.+?)\}\}", sub, open(hp, encoding="utf-8").read())
+    with open(os.path.join(root, "Resources", lang + ".lproj", "Help.md"), "w", encoding="utf-8") as f:
+        f.write(text)
+
 print("OK" if ok else "有問題，請看上面")
 sys.exit(0 if ok else 1)

@@ -30,6 +30,31 @@ final class SettingsModel: ObservableObject {
         didSet { d.set(autoUpdate, forKey: "autoUpdateDevTools") }
     }
     @Published var recipeState = RecipeSync.state
+
+    // MARK: 檢查 Stackvane 自己的更新
+    enum SelfCheck: Equatable { case idle, checking, upToDate, available(String), failed }
+    @Published var selfCheck: SelfCheck = .idle
+
+    /// 清單裡代表 Stackvane 自己的那一項
+    var selfItem: Item? { Store.shared.items.first { $0.path == Bundle.main.bundlePath } }
+
+    func checkSelf() {
+        guard selfCheck != .checking, let it = selfItem else { selfCheck = .failed; return }
+        selfCheck = .checking
+        DispatchQueue.global(qos: .userInitiated).async {
+            let (found, note) = UpdateCheck.codeHosts([it])
+            DispatchQueue.main.async {
+                if let v = found[it.id] { self.selfCheck = .available(v) }
+                else { self.selfCheck = note == nil ? .upToDate : .failed }
+            }
+        }
+    }
+
+    func installSelfUpdate() {
+        guard case .available(let v) = selfCheck, var it = selfItem else { return }
+        it.latest = v
+        Actions.confirmAndUpdate([it])
+    }
     @Published var syncing = false
 
     /// 立刻同步社群食譜（不管上次是什麼時候），同步完重新載入清單
@@ -185,16 +210,50 @@ struct SettingsView: View {
                 legend(.unknown, L("Hollow: checking, or not checked yet"))
             }
 
-            Section {
+            Section(L("Help & Support")) {
+                Button(L("Stackvane Help…")) { DocWindow.showHelp() }
+                Button(L("Version History…")) { DocWindow.showChangelog() }
+                Link(L("Report a Problem…"), destination: About.bugReport)
                 HStack {
-                    Text(L("Version"))
+                    Button(L("Check for Updates…")) { model.checkSelf() }.disabled(model.selfCheck == .checking)
                     Spacer()
-                    Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—").foregroundStyle(.secondary)
+                    selfCheckStatus
+                }
+            }
+
+            Section(L("About Stackvane")) {
+                row(L("Version"), Text(About.version).foregroundStyle(.secondary))
+                row(L("Author"), Link(About.author, destination: About.authorPage))
+                row("GitHub", Link(About.repository.absoluteString.replacingOccurrences(of: "https://", with: ""), destination: About.repository))
+                row(L("License"), Text("MIT").foregroundStyle(.secondary))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("Built with")).font(.caption).foregroundStyle(.secondary)
+                    ForEach(About.credits, id: \.name) { c in
+                        HStack(spacing: 4) {
+                            Link(c.name, destination: c.url)
+                            Text("— " + L(c.what)).foregroundStyle(.secondary)
+                        }.font(.caption)
+                    }
                 }
             }
         }
         .formStyle(.grouped)
-        .frame(width: 520, height: 600)
+        .frame(width: 520, height: 640)
+    }
+
+    private func row<V: View>(_ title: String, _ value: V) -> some View {
+        HStack { Text(title); Spacer(); value }
+    }
+
+    @ViewBuilder private var selfCheckStatus: some View {
+        switch model.selfCheck {
+        case .idle: EmptyView()
+        case .checking: ProgressView().controlSize(.small)
+        case .upToDate: Label(L("Stackvane is up to date"), systemImage: "checkmark.circle.fill").foregroundStyle(.green).font(.caption)
+        case .failed: Text(L("Couldn't check for updates")).foregroundStyle(.orange).font(.caption)
+        case .available(let v):
+            Button(L("Update to %@", v)) { model.installSelfUpdate() }.buttonStyle(.borderedProminent).controlSize(.small)
+        }
     }
 
     private func legend(_ s: StatusIcon.State, _ text: String) -> some View {

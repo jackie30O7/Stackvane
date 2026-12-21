@@ -1,0 +1,45 @@
+# Aide de Stackvane
+
+Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paquets de votre Mac avec leur source, leur version et leur éditeur, recherche les mises à jour et les installe pour vous.
+
+## Le voyant de la barre des menus
+- **Vert** : tout est à jour. **Rouge** : des mises à jour sont disponibles. **Cyan** : mise à jour en cours. **Creux** : vérification en cours, ou pas encore vérifié.
+- Cliquez sur le voyant pour ouvrir le panneau.
+
+## Le panneau de la barre des menus
+- Liste tout ce qui a une mise à jour. Tapez pour rechercher.
+- **↑ ↓** sélectionnent un élément, **Retour** ou un **double-clic** le met à jour, un **clic droit** affiche d’autres actions, **⌘F** va au champ de recherche.
+- **Échap** annule la sélection ; appuyez à nouveau pour fermer le panneau.
+- Les mises à jour lancées ici affichent leur progression dans le panneau, sans ouvrir la fenêtre principale.
+
+## La fenêtre principale
+- La barre latérale filtre par groupe ou par source. Les cartes du haut (mises à jour, mises à jour majeures, etc.) sont cliquables et affichent leurs éléments.
+- **⌘F**, **↑ ↓**, **Retour**, le **double-clic** et le **clic droit** fonctionnent comme dans le panneau. **Échap** annule la sélection, puis la recherche.
+- **Non actualisable** liste les éléments que Stackvane ne peut pas mettre à jour. Sélectionnez-en un pour voir la raison dans la barre d’état en bas.
+
+## Mettre à jour
+- Les mises à jour s’effectuent dans Stackvane avec une barre de progression.
+- Quand une mise à jour demande votre mot de passe, Stackvane le demande dans sa propre fenêtre. Il n’est jamais enregistré.
+- Certaines apps doivent être quittées avant leur mise à jour. Stackvane vous le demande d’abord.
+- Faites un clic droit sur un élément et choisissez **Ignorer la version …** pour ne plus être averti de cette version.
+
+## D’où viennent les mises à jour
+- **Gestionnaires de paquets** : Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts et les extensions VS Code. Les apps de Setapp, Nix et conda sont listées et laissées à leurs propres outils.
+- **Apps téléchargées sur le web** : le flux de mise à jour de l’app (Sparkle ou Electron), le serveur de l’éditeur, les recettes communautaires d’OpenUpdater (synchronisées une fois par jour), les règles d’Installomator et les données de Homebrew Cask.
+- **Apps faites maison** dans le dossier 自製小工具 : comparées à leur dossier source et à leurs versions publiées sur GitHub, Gitee, Codeberg, GitLab et sites similaires, puis recompilées depuis la source.
+- Une source sans rien d’installé reste désactivée et s’active d’elle-même dès qu’un élément apparaît.
+
+## Réglages
+- **Général** : langue, ouverture à la connexion et assistant des autorisations.
+- **Recherche de mises à jour** : fréquence, vérification au démarrage, notifications, installation automatique des petites mises à jour des outils de développement (désactivée par défaut), dépendances Homebrew et synchronisation des recettes communautaires.
+- **Sources** : désactivez une source pour la retirer de la liste, du nombre de mises à jour et du voyant.
+- **Historique des mises à jour** : ce qui a été mis à jour, et quand.
+
+## Autorisations
+- L’assistant des autorisations s’ouvre au premier lancement. Ouvrez-le ensuite depuis **Réglages › Général › Autorisations…**.
+- **Gestion des apps** permet à Stackvane de remplacer des apps lors des mises à jour. **Automatisation** lui permet de quitter des apps avant leur mise à jour. Les **Notifications** vous signalent les nouvelles mises à jour.
+- Chaque bouton ouvre la bonne page des Réglages Système. Une fois l’autorisation accordée, un **Activé** vert s’affiche.
+
+## Astuces
+- Si vous êtes connecté à la CLI GitHub (`gh`), Stackvane utilise cette connexion pour vérifier GitHub, ce qui permet bien plus de vérifications par heure.
+- Un problème ? Utilisez **Réglages › Aide et assistance › Signaler un problème…**.
