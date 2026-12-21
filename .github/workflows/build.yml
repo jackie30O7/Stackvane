@@ -19,11 +19,12 @@ jobs:
       matrix:
         include:
           - name: Apple silicon
-            runner: macos-latest
+            runner: macos-15   # macos-latest 的 Apple 晶片機器常常排不到 / macos-latest arm64 often has no capacity
           - name: Intel
             runner: macos-26-intel
     name: Build and test (${{ matrix.name }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Show the machine
