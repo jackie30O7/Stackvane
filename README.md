@@ -129,3 +129,7 @@ python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-re
 Stackvane 會讀 OpenUpdater（MIT）的社群食譜，用 bundle ID 對應「手動安裝」的 App，支援 GitHub Release、Sparkle、HTML、XML、JSON、YAML、跳轉網址七種查法。食譜一天最多同步一次：先比對 manifest 的 hash，只下載有變動的檔案，每個檔案都用 SHA-256 驗證。沒有網路時用 App 內附的那一份。「設定 › 更新檢查 › 社群食譜」可以看同步狀態、立即同步。
 
 食譜只會讓 Stackvane 讀網址、比對文字，不會執行任何指令。測試：`Stackvane --recipes [--sync]`。
+
+### GitHub 查詢
+
+查 GitHub Release 時，如果電腦上有 GitHub CLI（`gh`）而且已經登入，Stackvane 會改用 `gh api`，額度從每小時 60 次變成 5,000 次；Stackvane 不讀取也不保存 token，由 gh 自己處理。沒裝、沒登入或 gh 失敗時，照舊匿名查。想一律匿名查：`defaults write local.stackvane githubAnonymousOnly -bool true`。

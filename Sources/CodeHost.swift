@@ -60,7 +60,13 @@ struct CodeRepo: Hashable {
     func latest() -> Latest {
         switch kind {
         case .github:
-            return Self.fetch("https://api.github.com/repos/\(path)/releases/latest", ["Accept: application/vnd.github+json"])
+            switch GitHubAPI.get("repos/\(path)/releases/latest") {
+            case .ok(let s):
+                guard let tag = (Inventory.json(s) as? [String: Any])?["tag_name"] as? String, !tag.isEmpty else { return .noRelease }
+                return .version(Self.cleanTag(tag))
+            case .notFound: return .noRelease
+            case .failed: return .failed
+            }
         case .gitee:
             return Self.fetch("https://gitee.com/api/v5/repos/\(path)/releases/latest")
         case .gitea:

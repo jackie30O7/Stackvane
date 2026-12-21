@@ -200,10 +200,9 @@ enum RecipeEngine {
     private static func github(_ r: CommunityRecipe) -> String? {
         let simple = !r.prereleases && r.tagPattern == nil && r.tagIgnore == nil && r.assetPattern == nil
         if simple {
-            let t = get("https://api.github.com/repos/\(r.repo!)/releases/latest")
-            return (Inventory.json(t) as? [String: Any])?["tag_name"] as? String
+            return (GitHubAPI.json("repos/\(r.repo!)/releases/latest") as? [String: Any])?["tag_name"] as? String
         }
-        let list = Inventory.json(get("https://api.github.com/repos/\(r.repo!)/releases?per_page=30")) as? [[String: Any]] ?? []
+        let list = GitHubAPI.json("repos/\(r.repo!)/releases?per_page=30") as? [[String: Any]] ?? []
         for rel in list {
             guard let tag = rel["tag_name"] as? String, !(rel["draft"] as? Bool ?? false) else { continue }
             if !r.prereleases, rel["prerelease"] as? Bool ?? false { continue }
