@@ -77,6 +77,7 @@ struct SettingsView: View {
             Section(L("Menu Bar Icon")) {
                 legend(.upToDate, L("Green: everything is up to date"))
                 legend(.updates, L("Red: updates are available"))
+                legend(.updating, L("Cyan: updating"))
                 legend(.unknown, L("Hollow: checking, or not checked yet"))
             }
 

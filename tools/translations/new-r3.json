@@ -1,0 +1,11 @@
+{
+ "Could not connect to the download server. Check your internet connection and try again.": "Reason an update failed",
+ "Cyan: updating": "Legend for the menu bar icon: a cyan dot means updates are being installed. Match the style of the existing 'Green: everything is up to date' entry.",
+ "Not enough disk space.": "Reason an update failed",
+ "Stackvane: updating %@ of %@ (%@%%)": "Menu bar icon tooltip, e.g. 'Stackvane: updating 3 of 10 (42%)'. Keep exactly three %@ in this order (current, total, percent) and keep %% right after the third one.",
+ "The administrator password was not entered or was wrong.": "Reason an update failed",
+ "The download was damaged. Try again.": "Reason an update failed (checksum mismatch)",
+ "Unknown error": "Reason when nothing else is known",
+ "macOS blocked quitting the app: allow Stackvane in Automation.": "Reason an update failed. Use macOS's name for Automation (same as the existing 'Automation' entry).",
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "Reason an app update failed. Use macOS's name for App Management (same as the existing 'App Management' entry)."
+}

@@ -187,3 +187,12 @@
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "有些 App 要先結束才能更新，Homebrew 會透過 Stackvane 讓它結束。macOS 會為每個 App 詢問一次。";
 "Turned off for: %@" = "已被關閉：%@";
 "macOS asks when needed" = "需要時 macOS 會詢問";
+"Could not connect to the download server. Check your internet connection and try again." = "連不到下載伺服器，請確認網路連線後再試一次。";
+"Cyan: updating" = "青燈：正在更新";
+"Not enough disk space." = "磁碟空間不足。";
+"Stackvane: updating %@ of %@ (%@%%)" = "Stackvane：正在更新第 %@ 項，共 %@ 項（%@%%）";
+"The administrator password was not entered or was wrong." = "沒有輸入管理員密碼，或密碼錯誤。";
+"The download was damaged. Try again." = "下載的檔案損壞，請再試一次。";
+"Unknown error" = "未知的錯誤";
+"macOS blocked quitting the app: allow Stackvane in Automation." = "macOS 擋下了結束 App：請在「自動化」裡允許 Stackvane。";
+"macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS 擋下了替換 App：Stackvane 需要「App 管理」權限。";

@@ -388,6 +388,38 @@ struct StatCard: View {
 
 // MARK: - 更新進度面板
 
+/// 更新結束後列出失敗的項目和原因；權限造成的失敗給一個打開權限精靈的按鈕
+struct FailureList: View {
+    @ObservedObject var runner: Runner
+    var compact = false
+    var openPermissions: () -> Void
+
+    var body: some View {
+        let failed = runner.failedJobs
+        if !runner.running && !failed.isEmpty {
+            VStack(alignment: .leading, spacing: 5) {
+                ForEach(failed.prefix(compact ? 3 : 6)) { j in
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Image(systemName: "xmark.octagon.fill").foregroundStyle(Theme.red).font(.system(size: compact ? 10 : 11))
+                        (Text(j.item.name).bold() + Text("：" + (j.failure?.text ?? "")))
+                            .font(.system(size: compact ? 10.5 : 11.5)).foregroundStyle(Theme.text)
+                            .lineLimit(compact ? 2 : 3).fixedSize(horizontal: false, vertical: true)
+                            .textSelection(.enabled)
+                    }
+                }
+                if failed.count > (compact ? 3 : 6) {
+                    Text(L("…and %@ more", failed.count - (compact ? 3 : 6))).font(.system(size: 10.5)).foregroundStyle(Theme.dim)
+                }
+                if runner.hasPermissionFailure {
+                    Button { openPermissions() } label: { Label(L("Permissions…"), systemImage: "lock.shield") }
+                        .buttonStyle(NeonButtonStyle(color: Theme.orange, filled: true))
+                        .padding(.top, 2)
+                }
+            }
+        }
+    }
+}
+
 struct RunnerPanel: View {
     @ObservedObject var runner: Runner
     @ObservedObject var vs: ViewState
@@ -418,6 +450,7 @@ struct RunnerPanel: View {
             }
             NeonProgress(value: runner.overall, color: runner.running ? Theme.cyan : (runner.failedCount > 0 ? Theme.orange : Theme.green),
                          height: 8, scanning: runner.running)
+            FailureList(runner: runner) { AppDelegate.shared.openPermissions() }
             if vs.showLog {
                 ScrollViewReader { proxy in
                     ScrollView {

@@ -187,3 +187,12 @@
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Kailangang i-quit muna ang ilang app bago ma-update, at ginagawa ito ng Homebrew sa pamamagitan ng Stackvane. Magtatanong ang macOS nang isang beses para sa bawat app.";
 "Turned off for: %@" = "Naka-off para sa: %@";
 "macOS asks when needed" = "Magtatanong ang macOS kapag kailangan";
+"Could not connect to the download server. Check your internet connection and try again." = "Hindi makakonekta sa download server. Tingnan ang iyong koneksyon sa internet at subukang muli.";
+"Cyan: updating" = "Cyan: nag-a-update";
+"Not enough disk space." = "Kulang ang espasyo sa disk.";
+"Stackvane: updating %@ of %@ (%@%%)" = "Stackvane: ina-update ang %@ sa %@ (%@%%)";
+"The administrator password was not entered or was wrong." = "Hindi inilagay o mali ang password ng administrator.";
+"The download was damaged. Try again." = "Sira ang na-download. Subukang muli.";
+"Unknown error" = "Hindi kilalang error";
+"macOS blocked quitting the app: allow Stackvane in Automation." = "Hinarang ng macOS ang pag-quit sa app: payagan ang Stackvane sa Automation.";
+"macOS blocked replacing the app: Stackvane needs the App Management permission." = "Hinarang ng macOS ang pagpalit sa app: kailangan ng Stackvane ang pahintulot na App Management.";

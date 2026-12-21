@@ -187,3 +187,12 @@
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.";
 "Turned off for: %@" = "Turned off for: %@";
 "macOS asks when needed" = "macOS asks when needed";
+"Could not connect to the download server. Check your internet connection and try again." = "Could not connect to the download server. Check your internet connection and try again.";
+"Cyan: updating" = "Cyan: updating";
+"Not enough disk space." = "Not enough disk space.";
+"Stackvane: updating %@ of %@ (%@%%)" = "Stackvane: updating %@ of %@ (%@%%)";
+"The administrator password was not entered or was wrong." = "The administrator password was not entered or was wrong.";
+"The download was damaged. Try again." = "The download was damaged. Try again.";
+"Unknown error" = "Unknown error";
+"macOS blocked quitting the app: allow Stackvane in Automation." = "macOS blocked quitting the app: allow Stackvane in Automation.";
+"macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS blocked replacing the app: Stackvane needs the App Management permission.";

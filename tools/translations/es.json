@@ -185,5 +185,14 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "Ordenados de más a menos importante. Cada botón te lleva a la página adecuada de Ajustes del Sistema.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Algunas apps deben cerrarse antes de actualizarse, y Homebrew lo hace a través de Stackvane. macOS pregunta una vez por cada app.",
  "Turned off for: %@": "Desactivado para: %@",
- "macOS asks when needed": "macOS preguntará cuando sea necesario"
+ "macOS asks when needed": "macOS preguntará cuando sea necesario",
+ "Could not connect to the download server. Check your internet connection and try again.": "No se ha podido conectar con el servidor de descarga. Comprueba tu conexión a Internet e inténtalo de nuevo.",
+ "Cyan: updating": "Cian: actualizando",
+ "Not enough disk space.": "No hay suficiente espacio en disco.",
+ "Stackvane: updating %@ of %@ (%@%%)": "Stackvane: actualizando %@ de %@ (%@%%)",
+ "The administrator password was not entered or was wrong.": "No se ha introducido la contraseña de administrador o es incorrecta.",
+ "The download was damaged. Try again.": "La descarga está dañada. Inténtalo de nuevo.",
+ "Unknown error": "Error desconocido",
+ "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS ha impedido cerrar la app: permite Stackvane en Automatización.",
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS ha impedido reemplazar la app: Stackvane necesita el permiso de Gestión de apps."
 }

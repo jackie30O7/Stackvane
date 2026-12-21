@@ -111,6 +111,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .sink { [weak self] _ in DispatchQueue.main.async { self?.updateActivationPolicy() } }
             .store(in: &bag)
 
+        // 更新開始或結束時也要換燈號
+        Runner.shared.$running
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in DispatchQueue.main.async { self?.updateIcon() } }
+            .store(in: &bag)
         // 項目或檢查狀態變了就更新選單列圖示
         store.objectWillChange
             .receive(on: RunLoop.main)
@@ -179,12 +184,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private var lastIconState: StatusIcon.State?
     private func updateIcon() {
         let n = store.updateCount
-        let state: StatusIcon.State = store.lastChecked == nil || store.checking ? .unknown : (n > 0 ? .updates : .upToDate)
+        let r = Runner.shared
+        let state: StatusIcon.State = r.running ? .updating
+            : store.lastChecked == nil || store.checking ? .unknown : (n > 0 ? .updates : .upToDate)
+        if state != lastIconState { Log.info("status icon: \(state)"); lastIconState = state }
         statusItem.button?.image = StatusIcon.image(state)
         statusItem.button?.title = ""
-        statusItem.button?.toolTip = store.checking ? L("Stackvane: checking for updates…")
+        statusItem.button?.toolTip = r.running ? L("Stackvane: updating %@ of %@ (%@%%)", min(r.completedCount + 1, r.jobs.count), r.jobs.count, Int(r.overall * 100))
+            : store.checking ? L("Stackvane: checking for updates…")
             : store.lastChecked == nil ? L("Stackvane") : (n > 0 ? L("Stackvane: %@ updates available", n) : L("Stackvane: everything is up to date"))
     }
 
@@ -202,6 +212,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if u.host == "settings" { openSettings() }
         if u.host == "permissions" { openPermissions() }
+        if u.host == "test-failures" { Runner.shared.injectTestFailures(Array(store.updatable.prefix(2))) }
         // stackvane://update/<項目 id>：更新清單裡的一個項目（只限已有更新、不需要密碼的項目）
         if u.host == "update", let it = store.items.first(where: { $0.id == String(u.path.dropFirst()) }),
            it.hasUpdate, it.update?.sudo != true {
@@ -381,6 +392,13 @@ if let i = CommandLine.arguments.firstIndex(of: "--login") {
 }
 
 // 測試用：Stackvane --dump [--check] [--script] 直接印出清單後結束，不開介面
+// 測試用：Stackvane --diagnose < 輸出.txt，印出判斷的失敗原因
+if CommandLine.arguments.contains("--diagnose") {
+    Localization.apply()
+    let lines = (String(data: FileHandle.standardInput.readDataToEndOfFile(), encoding: .utf8) ?? "").components(separatedBy: "\n")
+    print(MainActor.assumeIsolated { Runner.Failure.diagnose(lines).text })
+    exit(0)
+}
 if CommandLine.arguments.contains("--dump") {
     Localization.apply()
     var items = Inventory.collect()

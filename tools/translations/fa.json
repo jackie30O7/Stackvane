@@ -185,5 +185,14 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "به ترتیب اهمیت فهرست شده‌اند. هر دکمه شما را به صفحهٔ مربوط در تنظیمات سیستم می‌برد.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "برخی برنامه‌ها باید پیش از به‌روزرسانی بسته شوند و Homebrew این کار را از طریق Stackvane انجام می‌دهد. macOS برای هر برنامه یک بار می‌پرسد.",
  "Turned off for: %@": "خاموش برای: %@",
- "macOS asks when needed": "macOS در صورت نیاز می‌پرسد"
+ "macOS asks when needed": "macOS در صورت نیاز می‌پرسد",
+ "Could not connect to the download server. Check your internet connection and try again.": "اتصال به سرور دانلود ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره امتحان کنید.",
+ "Cyan: updating": "فیروزه‌ای: در حال به‌روزرسانی",
+ "Not enough disk space.": "فضای دیسک کافی نیست.",
+ "Stackvane: updating %@ of %@ (%@%%)": "Stackvane: در حال به‌روزرسانی ‏%@ از ‏%@ ‏(‏%@%%)",
+ "The administrator password was not entered or was wrong.": "گذرواژهٔ مدیر وارد نشد یا نادرست بود.",
+ "The download was damaged. Try again.": "فایل دانلودشده آسیب دیده است. دوباره امتحان کنید.",
+ "Unknown error": "خطای ناشناخته",
+ "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS جلوی خروج از برنامه را گرفت: در خودکارسازی به Stackvane اجازه دهید.",
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS جلوی جایگزینی برنامه را گرفت: Stackvane به مجوز مدیریت برنامه‌ها نیاز دارد."
 }

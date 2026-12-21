@@ -185,5 +185,14 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "En önemliden en az önemliye doğru sıralanmıştır. Her düğme sizi Sistem Ayarları'ndaki doğru sayfaya götürür.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Bazı uygulamaların güncellenmeden önce kapatılması gerekir ve Homebrew bunu Stackvane aracılığıyla yapar. macOS her uygulama için bir kez sorar.",
  "Turned off for: %@": "Şunlar için kapalı: %@",
- "macOS asks when needed": "macOS gerektiğinde sorar"
+ "macOS asks when needed": "macOS gerektiğinde sorar",
+ "Could not connect to the download server. Check your internet connection and try again.": "İndirme sunucusuna bağlanılamadı. İnternet bağlantınızı denetleyip yeniden deneyin.",
+ "Cyan: updating": "Camgöbeği: güncelleniyor",
+ "Not enough disk space.": "Yeterli disk alanı yok.",
+ "Stackvane: updating %@ of %@ (%@%%)": "Stackvane: %@/%@ güncelleniyor (%@%%)",
+ "The administrator password was not entered or was wrong.": "Yönetici parolası girilmedi veya yanlış.",
+ "The download was damaged. Try again.": "İndirilen dosya bozuk. Yeniden deneyin.",
+ "Unknown error": "Bilinmeyen hata",
+ "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS uygulamadan çıkılmasını engelledi: Otomasyon'da Stackvane'e izin verin.",
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS uygulamanın değiştirilmesini engelledi: Stackvane'in Uygulama Yönetimi iznine ihtiyacı var."
 }

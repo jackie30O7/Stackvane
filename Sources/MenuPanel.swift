@@ -116,6 +116,7 @@ struct MenuPanel: View {
             if let j = runner.currentJob {
                 Text("\(j.item.name) · \(j.phase)").font(Theme.mono(10)).foregroundStyle(Theme.dim).lineLimit(1)
             }
+            FailureList(runner: runner, compact: true) { close(); AppDelegate.shared.openPermissions() }
         }
         .padding(10)
         .panel(glow: runner.running ? Theme.cyan : nil)

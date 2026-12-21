@@ -185,5 +185,14 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "Được sắp xếp từ quan trọng nhất đến ít quan trọng nhất. Mỗi nút sẽ đưa bạn đến đúng trang trong Cài đặt hệ thống.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Một số ứng dụng phải được thoát trước khi có thể cập nhật và Homebrew làm việc này thông qua Stackvane. macOS hỏi một lần cho mỗi ứng dụng.",
  "Turned off for: %@": "Đã tắt cho: %@",
- "macOS asks when needed": "macOS sẽ hỏi khi cần"
+ "macOS asks when needed": "macOS sẽ hỏi khi cần",
+ "Could not connect to the download server. Check your internet connection and try again.": "Không thể kết nối với máy chủ tải về. Hãy kiểm tra kết nối Internet và thử lại.",
+ "Cyan: updating": "Xanh lơ: đang cập nhật",
+ "Not enough disk space.": "Không đủ dung lượng ổ đĩa.",
+ "Stackvane: updating %@ of %@ (%@%%)": "Stackvane: đang cập nhật %@/%@ (%@%%)",
+ "The administrator password was not entered or was wrong.": "Mật khẩu quản trị viên chưa được nhập hoặc không đúng.",
+ "The download was damaged. Try again.": "Tệp tải về bị hỏng. Hãy thử lại.",
+ "Unknown error": "Lỗi không xác định",
+ "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS đã chặn việc thoát ứng dụng: hãy cho phép Stackvane trong Tự động hóa.",
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS đã chặn việc thay thế ứng dụng: Stackvane cần quyền Quản lý ứng dụng."
 }

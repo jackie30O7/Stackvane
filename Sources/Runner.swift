@@ -24,6 +24,49 @@ final class Runner: ObservableObject {
         var phase = ""
         var started: Date?
         var ended: Date?
+        var lines: [String] = []          // 這一項自己的輸出（最後 80 行），用來判斷失敗原因
+        var failure: Failure?
+    }
+
+    /// 失敗原因：從輸出裡認出常見的情況，換成看得懂的說明
+    enum Failure: Equatable {
+        case appManagement, automation, password, network, disk, checksum
+        case other(String)
+
+        /// 是不是權限造成的（可以用權限精靈解決）
+        var isPermission: Bool { self == .appManagement || self == .automation }
+
+        var text: String {
+            switch self {
+            case .appManagement: L("macOS blocked replacing the app: Stackvane needs the App Management permission.")
+            case .automation: L("macOS blocked quitting the app: allow Stackvane in Automation.")
+            case .password: L("The administrator password was not entered or was wrong.")
+            case .network: L("Could not connect to the download server. Check your internet connection and try again.")
+            case .disk: L("Not enough disk space.")
+            case .checksum: L("The download was damaged. Try again.")
+            case .other(let s): s
+            }
+        }
+
+        static func diagnose(_ lines: [String]) -> Failure {
+            let all = lines.joined(separator: "\n").lowercased()
+            let rules: [(Failure, [String])] = [
+                (.automation, ["not authorized to send apple events", "-1743", "erraeeventnotpermitted"]),
+                (.appManagement, ["operation not permitted", "not permitted to modify", "apply2files"]),
+                (.password, ["no password was provided", "incorrect password", "a password is required", "sorry, try again",
+                             "a terminal is required", "authentication failed"]),
+                (.disk, ["no space left on device", "not enough space", "disk full"]),
+                (.checksum, ["sha256 mismatch", "checksum mismatch", "checksum does not match"]),
+                (.network, ["could not resolve host", "curl: (6)", "curl: (7)", "curl: (28)", "curl: (35)", "curl: (56)",
+                            "failed to connect", "network is unreachable", "enotfound", "econnreset", "etimedout",
+                            "timed out", "the internet connection appears to be offline"]),
+            ]
+            for (f, keys) in rules where keys.contains(where: all.contains) { return f }
+            // 認不出來：優先用最後一行 Error，否則用最後一行輸出
+            let meaningful = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+            let err = meaningful.last { $0.lowercased().contains("error") }
+            return .other((err ?? meaningful.last ?? L("Unknown error")).trimmingCharacters(in: .whitespaces))
+        }
     }
 
     @Published private(set) var jobs: [Job] = []
@@ -38,6 +81,9 @@ final class Runner: ObservableObject {
     var completedCount: Int { jobs.filter { $0.status.finished }.count }
     var failedCount: Int { jobs.filter { if case .failed = $0.status { true } else { false } }.count }
     var currentJob: Job? { jobs.first { $0.status == .running } }
+    var failedJobs: [Job] { jobs.filter { if case .failed = $0.status { true } else { false } } }
+    /// 有失敗是權限造成的
+    var hasPermissionFailure: Bool { failedJobs.contains { $0.failure?.isPermission == true } }
     var overall: Double {
         guard !jobs.isEmpty else { return 0 }
         let sum = jobs.reduce(0.0) { $0 + ($1.status.finished ? 1 : ($1.status == .running ? $1.progress : 0)) }
@@ -62,6 +108,19 @@ final class Runner: ObservableObject {
     func cancel() {
         cancelRequested = true
         if let p = current { Shell.terminateThenKill(p) }
+    }
+
+    /// 測試用：放兩個假的失敗結果，用來看失敗清單長什麼樣子（不會執行任何更新）
+    func injectTestFailures(_ items: [Item]) {
+        guard !running else { return }
+        jobs.removeAll(); log.removeAll()
+        let samples: [Failure] = [.appManagement, .network]
+        for (it, f) in zip(items, samples) {
+            var j = Job(id: it.id, item: it)
+            j.status = .failed(f.text); j.failure = f; j.phase = L("Failed"); j.progress = 1
+            jobs.append(j)
+        }
+        finishedAt = Date()
     }
 
     /// 清掉已完成的結果
@@ -106,6 +165,8 @@ final class Runner: ObservableObject {
     private func handle(_ line: String, for id: String) {
         append(line)
         guard let i = jobs.firstIndex(where: { $0.id == id }) else { return }
+        jobs[i].lines.append(line)
+        if jobs[i].lines.count > 80 { jobs[i].lines.removeFirst(jobs[i].lines.count - 80) }
         if let (p, phase) = Self.parse(line) {
             if p > jobs[i].progress { jobs[i].progress = p }
             if let phase { jobs[i].phase = phase }
@@ -133,11 +194,13 @@ final class Runner: ObservableObject {
             jobs[i].progress = 1
             jobs[i].phase = L("Done")
         } else {
-            let last = log.last { !$0.hasPrefix("▶") } ?? ""
-            jobs[i].status = .failed(last)
+            let f = Failure.diagnose(jobs[i].lines)
+            jobs[i].failure = f
+            jobs[i].status = .failed(f.text)
             jobs[i].phase = L("Failed")
+            Log.info("update failed: \(jobs[i].item.id) code=\(code) reason=\(f.text)")
         }
-        append(jobs[i].status == .done ? "✔ " + L("Done") : "✘ " + jobs[i].phase)
+        append(jobs[i].status == .done ? "✔ " + L("Done") : "✘ " + jobs[i].phase + (jobs[i].failure.map { "：" + $0.text } ?? ""))
     }
 
     private func allDone() {

@@ -1,9 +1,9 @@
 import AppKit
 
 /// 選單列圖示：2×2 的 App 方塊，右上角那格換成狀態燈。
-/// 綠燈 = 全部最新，紅燈 = 有更新，空心圈 = 還在檢查或尚未檢查。
+/// 綠燈 = 全部最新，紅燈 = 有更新，青燈 = 正在更新，空心圈 = 還在檢查或尚未檢查。
 enum StatusIcon {
-    enum State { case unknown, upToDate, updates }
+    enum State { case unknown, upToDate, updates, updating }
 
     static func image(_ state: State) -> NSImage {
         let img = NSImage(size: NSSize(width: 17, height: 17), flipped: false) { _ in
@@ -30,6 +30,9 @@ enum StatusIcon {
                 NSBezierPath(ovalIn: dot).fill()
             case .updates:
                 NSColor.systemRed.setFill()
+                NSBezierPath(ovalIn: dot).fill()
+            case .updating:
+                NSColor.systemCyan.setFill()
                 NSBezierPath(ovalIn: dot).fill()
             }
             return true

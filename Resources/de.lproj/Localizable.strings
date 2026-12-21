@@ -187,3 +187,12 @@
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Manche Apps müssen vor dem Update beendet werden. Homebrew erledigt das über Stackvane. macOS fragt einmal pro App.";
 "Turned off for: %@" = "Deaktiviert für: %@";
 "macOS asks when needed" = "macOS fragt bei Bedarf";
+"Could not connect to the download server. Check your internet connection and try again." = "Keine Verbindung zum Download-Server. Überprüfe deine Internetverbindung und versuche es erneut.";
+"Cyan: updating" = "Cyan: Update läuft";
+"Not enough disk space." = "Nicht genügend Speicherplatz.";
+"Stackvane: updating %@ of %@ (%@%%)" = "Stackvane: Update %@ von %@ (%@%%)";
+"The administrator password was not entered or was wrong." = "Das Administratorpasswort wurde nicht eingegeben oder war falsch.";
+"The download was damaged. Try again." = "Der Download ist beschädigt. Versuche es erneut.";
+"Unknown error" = "Unbekannter Fehler";
+"macOS blocked quitting the app: allow Stackvane in Automation." = "macOS hat das Beenden der App blockiert: Erlaube Stackvane unter „Automation“.";
+"macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS hat das Ersetzen der App blockiert: Stackvane benötigt die Berechtigung „App-Verwaltung“.";

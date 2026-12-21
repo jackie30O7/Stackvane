@@ -187,3 +187,12 @@
 "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "บางแอพต้องปิดก่อนจึงจะอัปเดตได้ และ Homebrew จะปิดแอพผ่าน Stackvane โดย macOS จะถามหนึ่งครั้งสำหรับแต่ละแอพ";
 "Turned off for: %@" = "ปิดอยู่สำหรับ: %@";
 "macOS asks when needed" = "macOS จะถามเมื่อจำเป็น";
+"Could not connect to the download server. Check your internet connection and try again." = "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ดาวน์โหลดได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง";
+"Cyan: updating" = "สีฟ้า: กำลังอัพเดท";
+"Not enough disk space." = "พื้นที่ดิสก์ไม่เพียงพอ";
+"Stackvane: updating %@ of %@ (%@%%)" = "Stackvane: กำลังอัพเดท %@ จาก %@ (%@%%)";
+"The administrator password was not entered or was wrong." = "ไม่ได้ป้อนรหัสผ่านผู้ดูแลระบบหรือรหัสผ่านไม่ถูกต้อง";
+"The download was damaged. Try again." = "ไฟล์ที่ดาวน์โหลดเสียหาย ลองอีกครั้ง";
+"Unknown error" = "ข้อผิดพลาดที่ไม่รู้จัก";
+"macOS blocked quitting the app: allow Stackvane in Automation." = "macOS บล็อกการออกจากแอพ: อนุญาต Stackvane ในการทำงานอัตโนมัติ";
+"macOS blocked replacing the app: Stackvane needs the App Management permission." = "macOS บล็อกการแทนที่แอพ: Stackvane ต้องการสิทธิ์การจัดการแอพ";

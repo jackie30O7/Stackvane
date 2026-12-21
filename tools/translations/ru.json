@@ -185,5 +185,14 @@
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "Расположены по степени важности. Каждая кнопка открывает нужную страницу в Системных настройках.",
  "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "Некоторые приложения нужно завершить перед обновлением, и Homebrew делает это через Stackvane. macOS спрашивает один раз для каждого приложения.",
  "Turned off for: %@": "Выключено для: %@",
- "macOS asks when needed": "macOS спросит при необходимости"
+ "macOS asks when needed": "macOS спросит при необходимости",
+ "Could not connect to the download server. Check your internet connection and try again.": "Не удалось подключиться к серверу загрузки. Проверьте подключение к интернету и повторите попытку.",
+ "Cyan: updating": "Голубой: идёт обновление",
+ "Not enough disk space.": "Недостаточно места на диске.",
+ "Stackvane: updating %@ of %@ (%@%%)": "Stackvane: обновление %@ из %@ (%@%%)",
+ "The administrator password was not entered or was wrong.": "Пароль администратора не введён или неверен.",
+ "The download was damaged. Try again.": "Загруженный файл повреждён. Повторите попытку.",
+ "Unknown error": "Неизвестная ошибка",
+ "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS запретила завершить приложение: разрешите Stackvane в разделе «Автоматизация».",
+ "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS запретила заменить приложение: Stackvane требуется разрешение «Управление приложениями»."
 }
