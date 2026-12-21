@@ -175,13 +175,11 @@
  "Stackvane Permissions": "Stackvane 權限",
  "Waiting for approval in System Settings": "等待在系統設定中核准",
  "You can open this again from Settings or the menu bar panel.": "之後可以從設定或選單列面板再打開這裡。",
- "As needed": "需要時",
  "Automation": "自動化",
  "In the page that opens, expand Stackvane and turn on the apps listed above.": "在打開的頁面展開 Stackvane，打開上面列出的 App。",
  "In the page that opens, turn on Stackvane.": "在打開的頁面打開 Stackvane。",
  "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.": "在打開的頁面打開 Stackvane。如果清單裡沒有，按「+」選擇 Stackvane.app。",
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "依重要程度由上到下排列。每個按鈕都會帶你到「系統設定」裡對應的頁面。",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "有些 App 要先結束才能更新，Homebrew 會透過 Stackvane 讓它結束。macOS 會為每個 App 詢問一次。",
  "Turned off for: %@": "已被關閉：%@",
  "macOS blocked replacing the app: Stackvane needs the App Management permission.": "macOS 擋下了替換 App：Stackvane 需要「App 管理」權限。",
  "macOS blocked quitting the app: allow Stackvane in Automation.": "macOS 擋下了結束 App：請在「自動化」裡允許 Stackvane。",
@@ -200,5 +198,7 @@
  "Allowed: %@": "已允許：%@",
  "Not allowed yet: %@": "尚未允許：%@",
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "這些 App 目前都沒有在執行。第一次需要結束其中一個時，macOS 才會詢問。",
- "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "按「允許…」後，macOS 會為每個 App 各問一次，請在每個視窗按「好」。"
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "按「允許…」後，macOS 會為每個 App 各問一次，請在每個視窗按「好」。",
+ "Recommended": "建議開啟",
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "有些 App 要先結束才能更新，Homebrew 會透過 Stackvane 讓它結束。需要時，macOS 會為每個 App 各索取一次權限。"
 }

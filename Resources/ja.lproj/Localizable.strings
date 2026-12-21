@@ -176,13 +176,11 @@
 "Stackvane Permissions" = "Stackvane の権限";
 "Waiting for approval in System Settings" = "システム設定での承認を待っています";
 "You can open this again from Settings or the menu bar panel." = "この画面は設定またはメニューバーのパネルからいつでも開けます。";
-"As needed" = "必要に応じて";
 "Automation" = "オートメーション";
 "In the page that opens, expand Stackvane and turn on the apps listed above." = "開いたページで Stackvane を展開し、上に表示されている App をオンにします。";
 "In the page that opens, turn on Stackvane." = "開いたページで Stackvane をオンにします。";
 "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "開いたページで Stackvane をオンにします。表示されていない場合は「+」をクリックして Stackvane.app を選択します。";
 "Listed from most to least important. Each button takes you to the right page in System Settings." = "重要度の高い順に並んでいます。各ボタンで「システム設定」の該当ページが開きます。";
-"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "一部の App はアップデートの前に終了する必要があり、Homebrew は Stackvane を通じて終了させます。macOS は App ごとに一度だけ確認します。";
 "Turned off for: %@" = "オフ：%@";
 "Could not connect to the download server. Check your internet connection and try again." = "ダウンロードサーバに接続できませんでした。インターネット接続を確認して、もう一度お試しください。";
 "Cyan: updating" = "シアン：アップデート中";
@@ -202,3 +200,5 @@
 "Not allowed yet: %@" = "まだ許可されていません：%@";
 "None of these apps are running right now. macOS asks the first time one needs to be quit." = "これらのアプリは現在実行されていません。どれかを終了する必要が初めて生じたときに macOS が確認します。";
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "「許可…」をクリックすると、macOS がアプリごとに 1 回確認します。各ダイアログで「OK」をクリックしてください。";
+"Recommended" = "推奨";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "一部の App はアップデートの前に終了する必要があり、Homebrew は Stackvane を通じて終了させます。必要になったとき、macOS が App ごとに一度だけ許可を求めます。";

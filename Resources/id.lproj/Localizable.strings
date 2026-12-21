@@ -176,13 +176,11 @@
 "Stackvane Permissions" = "Izin Stackvane";
 "Waiting for approval in System Settings" = "Menunggu persetujuan di Pengaturan Sistem";
 "You can open this again from Settings or the menu bar panel." = "Anda dapat membuka ini lagi dari Pengaturan atau panel bar menu.";
-"As needed" = "Bila perlu";
 "Automation" = "Otomatisasi";
 "In the page that opens, expand Stackvane and turn on the apps listed above." = "Di halaman yang terbuka, luaskan Stackvane dan nyalakan app yang tercantum di atas.";
 "In the page that opens, turn on Stackvane." = "Di halaman yang terbuka, nyalakan Stackvane.";
 "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Di halaman yang terbuka, nyalakan Stackvane. Jika tidak tercantum, klik + dan pilih Stackvane.app.";
 "Listed from most to least important. Each button takes you to the right page in System Settings." = "Diurutkan dari yang paling hingga paling tidak penting. Setiap tombol membawa Anda ke halaman yang tepat di Pengaturan Sistem.";
-"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Beberapa app harus ditutup sebelum dapat diperbarui, dan Homebrew melakukannya melalui Stackvane. macOS bertanya sekali untuk setiap app.";
 "Turned off for: %@" = "Dimatikan untuk: %@";
 "Could not connect to the download server. Check your internet connection and try again." = "Tidak dapat terhubung ke server unduhan. Periksa koneksi internet Anda, lalu coba lagi.";
 "Cyan: updating" = "Sian: sedang memperbarui";
@@ -202,3 +200,5 @@
 "Not allowed yet: %@" = "Belum diizinkan: %@";
 "None of these apps are running right now. macOS asks the first time one needs to be quit." = "Tidak ada app ini yang sedang berjalan. macOS akan bertanya saat pertama kali salah satunya perlu ditutup.";
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Setelah Anda mengeklik Izinkan…, macOS bertanya sekali untuk setiap app. Klik OKE di setiap dialog.";
+"Recommended" = "Disarankan";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Beberapa app harus ditutup sebelum diperbarui, dan Homebrew melakukannya melalui Stackvane. Saat diperlukan, macOS meminta izin sekali untuk setiap app.";

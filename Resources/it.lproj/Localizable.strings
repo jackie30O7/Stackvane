@@ -176,13 +176,11 @@
 "Stackvane Permissions" = "Permessi di Stackvane";
 "Waiting for approval in System Settings" = "In attesa di approvazione in Impostazioni di Sistema";
 "You can open this again from Settings or the menu bar panel." = "Puoi riaprire questa finestra dalle impostazioni o dal pannello della barra dei menu.";
-"As needed" = "Se necessario";
 "Automation" = "Automazione";
 "In the page that opens, expand Stackvane and turn on the apps listed above." = "Nella pagina che si apre, espandi Stackvane e attiva le app elencate sopra.";
 "In the page that opens, turn on Stackvane." = "Nella pagina che si apre, attiva Stackvane.";
 "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Nella pagina che si apre, attiva Stackvane. Se non è elencato, fai clic su + e scegli Stackvane.app.";
 "Listed from most to least important. Each button takes you to the right page in System Settings." = "Ordinati dal più al meno importante. Ogni pulsante ti porta alla pagina giusta di Impostazioni di Sistema.";
-"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Alcune app devono essere chiuse prima di essere aggiornate e Homebrew lo fa tramite Stackvane. macOS lo chiede una volta per ogni app.";
 "Turned off for: %@" = "Disattivato per: %@";
 "Could not connect to the download server. Check your internet connection and try again." = "Impossibile connettersi al server di download. Controlla la connessione a Internet e riprova.";
 "Cyan: updating" = "Ciano: aggiornamento in corso";
@@ -202,3 +200,5 @@
 "Not allowed yet: %@" = "Non ancora consentito: %@";
 "None of these apps are running right now. macOS asks the first time one needs to be quit." = "Nessuna di queste app è aperta ora. macOS chiederà la prima volta che sarà necessario chiuderne una.";
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Dopo aver fatto clic su Consenti…, macOS chiede una volta per ogni app. Fai clic su OK in ogni finestra.";
+"Recommended" = "Consigliato";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Alcune app devono essere chiuse prima dell’aggiornamento e Homebrew lo fa tramite Stackvane. Quando serve, macOS chiede il permesso una volta per ogni app.";

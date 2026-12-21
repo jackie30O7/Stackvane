@@ -83,9 +83,16 @@ enum Permissions {
         let running = Dictionary(NSWorkspace.shared.runningApplications.compactMap { a in a.bundleIdentifier.map { ($0, a) } },
                                  uniquingKeysWith: { a, _ in a })
         var r = AutomationReport()
-        for id in loadQuitTargets() {
-            guard let app = running[id], !unresponsive.contains(id), let st = query(id, ask: false) else { continue }
-            let name = app.localizedName ?? id
+        // 同一個 App 可能有好幾個 bundle ID（例如 Docker 裡面還包著 Docker Desktop），
+        // 依最外層的 .app 只算一次，名稱也用最外層的
+        var seen = Set<String>()
+        for id in loadQuitTargets().sorted() {
+            guard let app = running[id], !unresponsive.contains(id) else { continue }
+            var outer = app.bundleURL?.path ?? id
+            if let r = outer.range(of: ".app/") { outer = String(outer[..<r.lowerBound]) + ".app" }
+            guard !seen.contains(outer), let st = query(id, ask: false) else { continue }
+            seen.insert(outer)
+            let name = outer.hasSuffix(".app") ? FileManager.default.displayName(atPath: outer).replacingOccurrences(of: ".app", with: "") : (app.localizedName ?? id)
             switch st {
             case noErr: r.granted.append(name)
             case OSStatus(errAEEventNotPermitted): r.denied.append(name)
@@ -220,8 +227,8 @@ struct PermissionsView: View {
             }
 
             // 2. 自動化
-            card(n: 2, title: L("Automation"), tag: L("As needed"), tagColor: Theme.cyan, symbol: "gearshape.2",
-                 detail: L("Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app."),
+            card(n: 2, title: L("Automation"), tag: L("Recommended"), tagColor: Theme.cyan, symbol: "gearshape.2",
+                 detail: L("Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it."),
                  steps: automationSteps) {
                 automationStatus
             } action: {

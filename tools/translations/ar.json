@@ -175,13 +175,11 @@
  "Stackvane Permissions": "أذونات Stackvane",
  "Waiting for approval in System Settings": "في انتظار الموافقة في إعدادات النظام",
  "You can open this again from Settings or the menu bar panel.": "يمكنك فتح هذا مرة أخرى من الإعدادات أو من لوحة شريط القائمة.",
- "As needed": "عند الحاجة",
  "Automation": "الأتمتة",
  "In the page that opens, expand Stackvane and turn on the apps listed above.": "في الصفحة التي تُفتح، وسّع Stackvane وشغّل التطبيقات المذكورة أعلاه.",
  "In the page that opens, turn on Stackvane.": "في الصفحة التي تُفتح، شغّل Stackvane.",
  "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.": "في الصفحة التي تُفتح، شغّل Stackvane. إذا لم يكن مدرجًا، فانقر على + واختر Stackvane.app‏.",
  "Listed from most to least important. Each button takes you to the right page in System Settings.": "مرتبة من الأهم إلى الأقل أهمية. ينقلك كل زر إلى الصفحة المناسبة في إعدادات النظام.",
- "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app.": "يجب إنهاء بعض التطبيقات قبل تحديثها، ويقوم Homebrew بذلك عبر Stackvane. يسأل macOS مرة واحدة لكل تطبيق.",
  "Turned off for: %@": "متوقف لـ: ‏%@",
  "Could not connect to the download server. Check your internet connection and try again.": "تعذّر الاتصال بخادم التنزيل. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
  "Cyan: updating": "سماوي: جارٍ التحديث",
@@ -200,5 +198,7 @@
  "Allowed: %@": "مسموح: ‏%@",
  "Not allowed yet: %@": "غير مسموح بعد: ‏%@",
  "None of these apps are running right now. macOS asks the first time one needs to be quit.": "لا يعمل أي من هذه التطبيقات الآن. سيسأل ‏macOS في أول مرة يلزم فيها إنهاء أحدها.",
- "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "بعد النقر على «سماح…»، سيسأل ‏macOS مرة واحدة لكل تطبيق. انقر على «موافق» في كل نافذة."
+ "After you click Allow…, macOS asks once for each app. Click OK in each dialog.": "بعد النقر على «سماح…»، سيسأل ‏macOS مرة واحدة لكل تطبيق. انقر على «موافق» في كل نافذة.",
+ "Recommended": "موصى به",
+ "Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it.": "يجب إنهاء بعض التطبيقات قبل تحديثها، ويقوم Homebrew بذلك عبر Stackvane. عند الحاجة، يطلب ‏macOS الإذن مرة واحدة لكل تطبيق."
 }

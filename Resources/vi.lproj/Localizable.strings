@@ -176,13 +176,11 @@
 "Stackvane Permissions" = "Quyền của Stackvane";
 "Waiting for approval in System Settings" = "Đang chờ phê duyệt trong Cài đặt hệ thống";
 "You can open this again from Settings or the menu bar panel." = "Bạn có thể mở lại mục này từ Cài đặt hoặc bảng trên thanh menu.";
-"As needed" = "Khi cần";
 "Automation" = "Tự động hóa";
 "In the page that opens, expand Stackvane and turn on the apps listed above." = "Trong trang được mở, hãy mở rộng Stackvane và bật các ứng dụng được liệt kê ở trên.";
 "In the page that opens, turn on Stackvane." = "Trong trang được mở, hãy bật Stackvane.";
 "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Trong trang được mở, hãy bật Stackvane. Nếu không có trong danh sách, hãy bấm + và chọn Stackvane.app.";
 "Listed from most to least important. Each button takes you to the right page in System Settings." = "Được sắp xếp từ quan trọng nhất đến ít quan trọng nhất. Mỗi nút sẽ đưa bạn đến đúng trang trong Cài đặt hệ thống.";
-"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Một số ứng dụng phải được thoát trước khi có thể cập nhật và Homebrew làm việc này thông qua Stackvane. macOS hỏi một lần cho mỗi ứng dụng.";
 "Turned off for: %@" = "Đã tắt cho: %@";
 "Could not connect to the download server. Check your internet connection and try again." = "Không thể kết nối với máy chủ tải về. Hãy kiểm tra kết nối Internet và thử lại.";
 "Cyan: updating" = "Xanh lơ: đang cập nhật";
@@ -202,3 +200,5 @@
 "Not allowed yet: %@" = "Chưa cho phép: %@";
 "None of these apps are running right now. macOS asks the first time one needs to be quit." = "Hiện không có ứng dụng nào trong số này đang chạy. macOS sẽ hỏi vào lần đầu cần thoát một ứng dụng.";
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Sau khi bấm Cho phép…, macOS sẽ hỏi một lần cho mỗi ứng dụng. Bấm OK trong từng hộp thoại.";
+"Recommended" = "Nên bật";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Một số ứng dụng phải được thoát trước khi cập nhật, và Homebrew làm việc này qua Stackvane. Khi cần, macOS sẽ xin phép một lần cho mỗi ứng dụng.";

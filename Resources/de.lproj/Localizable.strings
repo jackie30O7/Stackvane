@@ -176,13 +176,11 @@
 "Stackvane Permissions" = "Stackvane-Berechtigungen";
 "Waiting for approval in System Settings" = "Warte auf Bestätigung in den Systemeinstellungen";
 "You can open this again from Settings or the menu bar panel." = "Du kannst dies jederzeit über die Einstellungen oder das Menüleistenfenster erneut öffnen.";
-"As needed" = "Bei Bedarf";
 "Automation" = "Automation";
 "In the page that opens, expand Stackvane and turn on the apps listed above." = "Klappe auf der geöffneten Seite Stackvane auf und aktiviere die oben aufgeführten Apps.";
 "In the page that opens, turn on Stackvane." = "Aktiviere Stackvane auf der geöffneten Seite.";
 "In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app." = "Aktiviere Stackvane auf der geöffneten Seite. Wenn es nicht aufgeführt ist, klicke auf „+“ und wähle Stackvane.app aus.";
 "Listed from most to least important. Each button takes you to the right page in System Settings." = "Nach Wichtigkeit sortiert. Jede Taste öffnet die passende Seite in den Systemeinstellungen.";
-"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. macOS asks once for each app." = "Manche Apps müssen vor dem Update beendet werden. Homebrew erledigt das über Stackvane. macOS fragt einmal pro App.";
 "Turned off for: %@" = "Deaktiviert für: %@";
 "Could not connect to the download server. Check your internet connection and try again." = "Keine Verbindung zum Download-Server. Überprüfe deine Internetverbindung und versuche es erneut.";
 "Cyan: updating" = "Cyan: Update läuft";
@@ -202,3 +200,5 @@
 "Not allowed yet: %@" = "Noch nicht erlaubt: %@";
 "None of these apps are running right now. macOS asks the first time one needs to be quit." = "Keine dieser Apps läuft gerade. macOS fragt, wenn eine davon zum ersten Mal beendet werden muss.";
 "After you click Allow…, macOS asks once for each app. Click OK in each dialog." = "Nach „Erlauben …“ fragt macOS für jede App einmal nach. Klicke in jedem Dialog auf „OK“.";
+"Recommended" = "Empfohlen";
+"Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it." = "Manche Apps müssen vor dem Update beendet werden. Homebrew erledigt das über Stackvane. Bei Bedarf bittet macOS einmal pro App um Erlaubnis.";
