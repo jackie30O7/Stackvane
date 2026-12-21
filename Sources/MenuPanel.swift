@@ -12,6 +12,7 @@ struct MenuPanel: View {
     @ObservedObject var store = Store.shared
     @ObservedObject var runner = Runner.shared
     @ObservedObject var ps = PanelState.shared
+    @FocusState private var searchFocused: Bool
     var close: () -> Void
 
     private var allUps: [Item] { store.visibleItems.filter(\.hasUpdate).sorted { $0.sortName < $1.sortName } }
@@ -89,6 +90,11 @@ struct MenuPanel: View {
             Image(systemName: "magnifyingglass").font(.system(size: 11)).foregroundStyle(Theme.dim)
             TextField(L("Search name, vendor, description"), text: $ps.query)
                 .textFieldStyle(.plain).font(.system(size: 12))
+                .focused($searchFocused)
+            // ⌘F：跳到搜尋框
+            Button("") { searchFocused = true }
+                .keyboardShortcut("f", modifiers: .command)
+                .frame(width: 0, height: 0).opacity(0).accessibilityHidden(true)
             if !ps.query.isEmpty {
                 Text("\(ups.count)/\(allUps.count)").font(Theme.mono(10)).foregroundStyle(Theme.dim)
                 Button { ps.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
