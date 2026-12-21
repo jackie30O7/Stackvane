@@ -44,7 +44,6 @@
 "Finishing…" = "마무리 중…";
 "General" = "일반";
 "Green: everything is up to date" = "초록색: 모두 최신 상태";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "가려진 소스는 목록, 업데이트 개수 및 메뉴 막대 표시등에서 제외됩니다.";
 "Hide Log" = "로그 가리기";
 "Hollow: checking, or not checked yet" = "빈 원: 확인 중이거나 아직 확인하지 않음";
 "Homebrew Apps" = "Homebrew 앱";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Homebrew 명령줄 패키지, npm, pip, uv, Cargo, Go, Rust 및 VS Code 확장 프로그램이 대상입니다. 앱, 주요 업데이트, 암호가 필요한 항목은 자동으로 업데이트되지 않습니다.";
 "Automatically updated %@ developer tools" = "개발 도구 %@개를 자동으로 업데이트함";
 "Failed: %@" = "실패: %@";
+"Rebuild Stackvane from its source folder" = "Stackvane 소스 폴더에서 다시 빌드하십시오";
+"Couldn't check GitHub for: %@" = "GitHub를 확인할 수 없음: %@";
+"None detected" = "감지되지 않음";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "가려진 소스는 목록, 업데이트 수, 메뉴 막대 표시등에 포함되지 않습니다. 감지된 항목이 없는 소스는 꺼진 상태로 유지되며, 항목이 발견되면 자동으로 켜집니다.";
+"Checking packages that depend on the updated ones…" = "업데이트한 패키지에 의존하는 패키지 확인 중…";
+"Packages that depend on them still work" = "의존하는 패키지가 모두 정상 작동합니다";
+"Broken after the update, repairing: %@" = "업데이트 후 손상되어 복구 중: %@";
+"Repaired: %@" = "복구됨: %@";
+"Still broken: %@" = "여전히 손상됨: %@";

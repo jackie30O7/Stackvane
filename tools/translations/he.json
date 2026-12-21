@@ -35,7 +35,6 @@
  "Find": "חפש",
  "General": "כללי",
  "Green: everything is up to date": "ירוק: הכל מעודכן",
- "Hidden sources are left out of the list, the update count and the menu bar light.": "מקורות מוסתרים אינם נכללים ברשימה, במספר העדכונים ובנורית בשורת התפריטים.",
  "Hollow: checking, or not checked yet": "ריק: בבדיקה, או שעדיין לא נבדק",
  "Homebrew Apps": "יישומי Homebrew",
  "Homebrew Command Line": "שורת פקודה של Homebrew",
@@ -224,5 +223,14 @@
  "Automatically install minor updates for developer tools": "התקן אוטומטית עדכונים קטנים לכלי מפתחים",
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "חבילות שורת פקודה של Homebrew, ‏npm, ‏pip, ‏uv, ‏Cargo, ‏Go, ‏Rust והרחבות VS Code. יישומים, עדכונים גדולים וכל מה שדורש סיסמה לעולם אינם מתעדכנים אוטומטית.",
  "Automatically updated %@ developer tools": "עודכנו אוטומטית %@ כלי מפתחים",
- "Failed: %@": "נכשל: %@"
+ "Failed: %@": "נכשל: %@",
+ "Rebuild Stackvane from its source folder": "בנה מחדש את Stackvane מתיקיית קוד המקור",
+ "Couldn't check GitHub for: %@": "לא ניתן היה לבדוק ב-GitHub עבור: %@",
+ "None detected": "לא זוהה דבר",
+ "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "מקורות מוסתרים אינם מופיעים ברשימה, במספר העדכונים ובנורית בשורת התפריטים. מקורות שלא זוהה בהם דבר נשארים כבויים ונדלקים מעצמם ברגע שמשהו נמצא.",
+ "Checking packages that depend on the updated ones…": "בודק חבילות שתלויות בחבילות שעודכנו…",
+ "Packages that depend on them still work": "החבילות שתלויות בהן עדיין עובדות",
+ "Broken after the update, repairing: %@": "נשבר לאחר העדכון, מתקן: %@",
+ "Repaired: %@": "תוקן: %@",
+ "Still broken: %@": "עדיין שבור: %@"
 }

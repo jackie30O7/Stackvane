@@ -44,7 +44,6 @@
 "Finishing…" = "Finalizzazione…";
 "General" = "Generali";
 "Green: everything is up to date" = "Verde: tutto è aggiornato";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "Le fonti nascoste sono escluse dall’elenco, dal conteggio degli aggiornamenti e dalla spia nella barra dei menu.";
 "Hide Log" = "Nascondi registro";
 "Hollow: checking, or not checked yet" = "Vuoto: controllo in corso o non ancora controllato";
 "Homebrew Apps" = "App Homebrew";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Pacchetti a riga di comando di Homebrew, npm, pip, uv, Cargo, Go, Rust ed estensioni di VS Code. App, aggiornamenti principali e tutto ciò che richiede la password non vengono mai aggiornati automaticamente.";
 "Automatically updated %@ developer tools" = "%@ strumenti di sviluppo aggiornati automaticamente";
 "Failed: %@" = "Non riuscito: %@";
+"Rebuild Stackvane from its source folder" = "Ricompila Stackvane dalla sua cartella sorgente";
+"Couldn't check GitHub for: %@" = "Impossibile controllare GitHub per: %@";
+"None detected" = "Nessun elemento rilevato";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Le fonti nascoste non compaiono nell’elenco, nel numero di aggiornamenti né nella spia della barra dei menu. Le fonti senza elementi rilevati restano disattivate e si attivano da sole appena viene trovato qualcosa.";
+"Checking packages that depend on the updated ones…" = "Controllo dei pacchetti che dipendono da quelli aggiornati…";
+"Packages that depend on them still work" = "I pacchetti che ne dipendono funzionano ancora";
+"Broken after the update, repairing: %@" = "Danneggiato dopo l’aggiornamento, riparazione: %@";
+"Repaired: %@" = "Riparato: %@";
+"Still broken: %@" = "Ancora danneggiato: %@";

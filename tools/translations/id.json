@@ -35,7 +35,6 @@
  "Find": "Cari",
  "General": "Umum",
  "Green: everything is up to date": "Hijau: semuanya sudah terbaru",
- "Hidden sources are left out of the list, the update count and the menu bar light.": "Sumber yang disembunyikan tidak disertakan dalam daftar, jumlah pembaruan, dan lampu bar menu.",
  "Hollow: checking, or not checked yet": "Kosong: sedang memeriksa atau belum diperiksa",
  "Homebrew Apps": "App Homebrew",
  "Homebrew Command Line": "Baris Perintah Homebrew",
@@ -224,5 +223,14 @@
  "Automatically install minor updates for developer tools": "Instal otomatis pembaruan kecil untuk alat pengembang",
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Paket baris perintah Homebrew, npm, pip, uv, Cargo, Go, Rust, dan ekstensi VS Code. App, pembaruan besar, dan apa pun yang memerlukan kata sandi tidak pernah diperbarui otomatis.",
  "Automatically updated %@ developer tools": "%@ alat pengembang diperbarui otomatis",
- "Failed: %@": "Gagal: %@"
+ "Failed: %@": "Gagal: %@",
+ "Rebuild Stackvane from its source folder": "Bangun ulang Stackvane dari folder kode sumbernya",
+ "Couldn't check GitHub for: %@": "Tidak dapat memeriksa GitHub untuk: %@",
+ "None detected": "Tidak terdeteksi",
+ "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Sumber yang disembunyikan tidak muncul di daftar, jumlah pembaruan, dan lampu bar menu. Sumber yang belum terdeteksi apa pun tetap mati dan menyala sendiri begitu ada yang ditemukan.",
+ "Checking packages that depend on the updated ones…": "Memeriksa paket yang bergantung pada paket yang diperbarui…",
+ "Packages that depend on them still work": "Paket yang bergantung padanya masih berfungsi",
+ "Broken after the update, repairing: %@": "Rusak setelah pembaruan, sedang diperbaiki: %@",
+ "Repaired: %@": "Diperbaiki: %@",
+ "Still broken: %@": "Masih rusak: %@"
 }

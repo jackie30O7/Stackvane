@@ -35,7 +35,6 @@
  "Find": "ढूँढें",
  "General": "सामान्य",
  "Green: everything is up to date": "हरा: सब कुछ अप टू डेट है",
- "Hidden sources are left out of the list, the update count and the menu bar light.": "छिपे हुए स्रोत सूची, अपडेट गिनती और मेनू बार लाइट में शामिल नहीं होते।",
  "Hollow: checking, or not checked yet": "खाली: जाँच हो रही है, या अभी जाँचा नहीं गया",
  "Homebrew Apps": "Homebrew ऐप्स",
  "Homebrew Command Line": "Homebrew कमांड लाइन",
@@ -224,5 +223,14 @@
  "Automatically install minor updates for developer tools": "डेवलपर टूल के छोटे अपडेट अपने-आप इंस्टॉल करें",
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew कमांड-लाइन पैकेज, npm, pip, uv, Cargo, Go, Rust और VS Code एक्सटेंशन। ऐप, बड़े अपडेट और पासवर्ड माँगने वाली चीज़ें कभी अपने-आप अपडेट नहीं होतीं।",
  "Automatically updated %@ developer tools": "%@ डेवलपर टूल अपने-आप अपडेट हुए",
- "Failed: %@": "विफल: %@"
+ "Failed: %@": "विफल: %@",
+ "Rebuild Stackvane from its source folder": "Stackvane को उसके सोर्स फ़ोल्डर से फिर से बनाएँ",
+ "Couldn't check GitHub for: %@": "इनके लिए GitHub जाँचा नहीं जा सका: %@",
+ "None detected": "कुछ नहीं मिला",
+ "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "छिपे स्रोत सूची, अपडेट की संख्या और मेनू बार की बत्ती में नहीं गिने जाते। जिन स्रोतों में कुछ नहीं मिला वे बंद रहते हैं और कुछ मिलते ही अपने-आप चालू हो जाते हैं।",
+ "Checking packages that depend on the updated ones…": "अपडेट किए गए पैकेज पर निर्भर पैकेज जाँचे जा रहे हैं…",
+ "Packages that depend on them still work": "उन पर निर्भर पैकेज अब भी ठीक चल रहे हैं",
+ "Broken after the update, repairing: %@": "अपडेट के बाद टूट गया, ठीक किया जा रहा है: %@",
+ "Repaired: %@": "ठीक हुआ: %@",
+ "Still broken: %@": "अब भी टूटा है: %@"
 }

@@ -207,6 +207,31 @@ final class Runner: ObservableObject {
         append(jobs[i].status == .done ? "✔ " + L("Done") : "✘ " + jobs[i].phase + (jobs[i].failure.map { "：" + $0.text } ?? ""))
     }
 
+    /// 更新某個套件後，用到它的其他套件可能還連著已被刪掉的舊函式庫（例如 simdjson 更新後 node 就打不開）。
+    /// 逐一用 brew linkage --test 檢查，壞掉的：有新版就升級，沒有就重新安裝。
+    nonisolated static func repairDependents(of formulas: [String]) -> [String] {
+        var deps = Set<String>()
+        for f in formulas {
+            let r = Shell.run("brew", ["uses", "--installed", "--recursive", f], timeout: 120)
+            for l in r.out.split(separator: "\n") { deps.insert(String(l).trimmingCharacters(in: .whitespaces)) }
+        }
+        deps.remove("")
+        guard !deps.isEmpty else { return [] }
+        let broken = deps.sorted().filter { !Shell.run("brew", ["linkage", "--test", $0], timeout: 120).ok }
+        guard !broken.isEmpty else { return ["✔ " + L("Packages that depend on them still work")] }
+        Log.info("broken dependents: \(broken)")
+        var out = ["⚠️ " + L("Broken after the update, repairing: %@", broken.joined(separator: ", "))]
+        let outdated = Set(Shell.run("brew", ["outdated", "--formula", "--quiet"], timeout: 120).out
+            .split(separator: "\n").map { String($0).trimmingCharacters(in: .whitespaces) })
+        let up = broken.filter { outdated.contains($0) }, re = broken.filter { !outdated.contains($0) }
+        if !up.isEmpty { _ = Shell.run("brew", ["upgrade", "--formula"] + up, timeout: 1800) }
+        if !re.isEmpty { _ = Shell.run("brew", ["reinstall", "--formula"] + re, timeout: 1800) }
+        let still = broken.filter { !Shell.run("brew", ["linkage", "--test", $0], timeout: 120).ok }
+        out.append(still.isEmpty ? "✔ " + L("Repaired: %@", broken.joined(separator: ", "))
+                                 : "✘ " + L("Still broken: %@", still.joined(separator: ", ")))
+        return out
+    }
+
     private func record(_ j: Job, ok: Bool) {
         UpdateHistory.shared.add(.init(date: j.ended ?? Date(), name: j.item.name, source: j.item.source.title,
                                        from: j.item.version, to: j.item.latest ?? "", ok: ok, reason: j.failure?.text))
@@ -219,10 +244,16 @@ final class Runner: ObservableObject {
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
         }
-        // 用到 Homebrew 時，順便清掉舊版本
+        // 用到 Homebrew 時：先確認相依的套件還能用，再清掉舊版本
         if jobs.contains(where: { $0.status == .done && $0.item.update?.program == "brew" }) {
-            append("🧹 " + L("Removing old Homebrew versions…"))
+            let formulas = jobs.filter { $0.status == .done && $0.item.source == .brewFormula }.map(\.item.key)
             Task.detached {
+                if !formulas.isEmpty {
+                    await MainActor.run { Runner.shared.append("🔗 " + L("Checking packages that depend on the updated ones…")) }
+                    let msg = Runner.repairDependents(of: formulas)
+                    await MainActor.run { for m in msg { Runner.shared.append(m) } }
+                }
+                await MainActor.run { Runner.shared.append("🧹 " + L("Removing old Homebrew versions…")) }
                 let r = Shell.run("brew", ["cleanup", "--prune=30"], timeout: 600)
                 let last = (r.out + r.err).split(separator: "\n").last.map(String.init) ?? ""
                 await MainActor.run { if !last.isEmpty { Runner.shared.append(last) } }

@@ -35,7 +35,6 @@
  "Find": "Buscar",
  "General": "General",
  "Green: everything is up to date": "Verde: todo está actualizado",
- "Hidden sources are left out of the list, the update count and the menu bar light.": "Las fuentes ocultas se excluyen de la lista, del recuento de actualizaciones y del indicador de la barra de menús.",
  "Hollow: checking, or not checked yet": "Vacío: comprobando o aún sin comprobar",
  "Homebrew Apps": "Apps de Homebrew",
  "Homebrew Command Line": "Línea de comandos de Homebrew",
@@ -224,5 +223,14 @@
  "Automatically install minor updates for developer tools": "Instalar automáticamente las actualizaciones menores de herramientas de desarrollo",
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Paquetes de línea de comandos de Homebrew, npm, pip, uv, Cargo, Go, Rust y extensiones de VS Code. Las apps, las actualizaciones importantes y todo lo que necesite tu contraseña nunca se actualizan automáticamente.",
  "Automatically updated %@ developer tools": "Se actualizaron automáticamente %@ herramientas de desarrollo",
- "Failed: %@": "Error: %@"
+ "Failed: %@": "Error: %@",
+ "Rebuild Stackvane from its source folder": "Vuelve a compilar Stackvane desde su carpeta de código",
+ "Couldn't check GitHub for: %@": "No se pudo comprobar GitHub para: %@",
+ "None detected": "Nada detectado",
+ "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Las fuentes ocultas no aparecen en la lista, en el número de actualizaciones ni en la luz de la barra de menús. Las fuentes sin nada detectado se quedan desactivadas y se activan solas en cuanto se encuentra algo.",
+ "Checking packages that depend on the updated ones…": "Comprobando los paquetes que dependen de los actualizados…",
+ "Packages that depend on them still work": "Los paquetes que dependen de ellos siguen funcionando",
+ "Broken after the update, repairing: %@": "Dañado tras la actualización, reparando: %@",
+ "Repaired: %@": "Reparado: %@",
+ "Still broken: %@": "Sigue dañado: %@"
 }

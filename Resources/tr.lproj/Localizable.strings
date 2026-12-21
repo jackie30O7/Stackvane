@@ -44,7 +44,6 @@
 "Finishing…" = "Tamamlanıyor…";
 "General" = "Genel";
 "Green: everything is up to date" = "Yeşil: her şey güncel";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "Gizli kaynaklar listeye, güncelleme sayısına ve menü çubuğu ışığına dahil edilmez.";
 "Hide Log" = "Günlüğü Gizle";
 "Hollow: checking, or not checked yet" = "Boş: denetleniyor veya henüz denetlenmedi";
 "Homebrew Apps" = "Homebrew Uygulamaları";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Homebrew komut satırı paketleri, npm, pip, uv, Cargo, Go, Rust ve VS Code uzantıları. Uygulamalar, büyük güncellemeler ve parolanızı gerektiren her şey asla otomatik güncellenmez.";
 "Automatically updated %@ developer tools" = "%@ geliştirici aracı otomatik güncellendi";
 "Failed: %@" = "Başarısız: %@";
+"Rebuild Stackvane from its source folder" = "Stackvane’i kaynak klasöründen yeniden derleyin";
+"Couldn't check GitHub for: %@" = "Şunlar için GitHub denetlenemedi: %@";
+"None detected" = "Bulunamadı";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Gizlenen kaynaklar listede, güncelleme sayısında ve menü çubuğu ışığında yer almaz. Hiçbir şey bulunmayan kaynaklar kapalı kalır ve bir şey bulununca kendiliğinden açılır.";
+"Checking packages that depend on the updated ones…" = "Güncellenenlere bağlı paketler denetleniyor…";
+"Packages that depend on them still work" = "Onlara bağlı paketler hâlâ çalışıyor";
+"Broken after the update, repairing: %@" = "Güncellemeden sonra bozuldu, onarılıyor: %@";
+"Repaired: %@" = "Onarıldı: %@";
+"Still broken: %@" = "Hâlâ bozuk: %@";

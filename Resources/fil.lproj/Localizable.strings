@@ -44,7 +44,6 @@
 "Finishing…" = "Tinatapos…";
 "General" = "Pangkalahatan";
 "Green: everything is up to date" = "Berde: up to date na ang lahat";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "Hindi isinasama ang mga nakatagong source sa listahan, sa bilang ng update, at sa ilaw sa menu bar.";
 "Hide Log" = "Itago ang Log";
 "Hollow: checking, or not checked yet" = "Walang laman: sinusuri pa, o hindi pa nasusuri";
 "Homebrew Apps" = "Mga Homebrew App";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Mga command-line package ng Homebrew, npm, pip, uv, Cargo, Go, Rust at mga extension ng VS Code. Hindi kailanman awtomatikong ina-update ang mga app, malalaking update at anumang nangangailangan ng password.";
 "Automatically updated %@ developer tools" = "Awtomatikong na-update ang %@ developer tool";
 "Failed: %@" = "Nabigo: %@";
+"Rebuild Stackvane from its source folder" = "I-rebuild ang Stackvane mula sa source folder nito";
+"Couldn't check GitHub for: %@" = "Hindi ma-check ang GitHub para sa: %@";
+"None detected" = "Walang nakita";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Hindi lumalabas ang mga nakatagong source sa listahan, sa bilang ng update at sa ilaw sa menu bar. Nananatiling naka-off ang mga source na walang nakita, at kusang mag-o-on kapag may nakita na.";
+"Checking packages that depend on the updated ones…" = "Sinusuri ang mga package na umaasa sa mga na-update…";
+"Packages that depend on them still work" = "Gumagana pa rin ang mga package na umaasa sa mga ito";
+"Broken after the update, repairing: %@" = "Nasira pagkatapos ng update, inaayos: %@";
+"Repaired: %@" = "Naayos: %@";
+"Still broken: %@" = "Sira pa rin: %@";

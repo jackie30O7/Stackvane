@@ -92,6 +92,8 @@ struct Item: Identifiable, Hashable {
     var isDependency = false        // 被其他套件拉進來的相依套件
     var managedBy: String? = nil    // 由別的工具管理時的說明（例如 Homebrew 管 pip 的套件）
     var update: Command? = nil      // 用哪個指令更新；nil 表示 Stackvane 不負責更新
+    var github: String? = nil       // 自製 App：GitHub 上的「擁有者/專案」
+    var sourceDir: String? = nil    // 自製 App：本機原始碼資料夾
 
     var hasUpdate: Bool { latest != nil }
 

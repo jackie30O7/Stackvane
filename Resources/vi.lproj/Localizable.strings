@@ -44,7 +44,6 @@
 "Finishing…" = "Đang hoàn tất…";
 "General" = "Cài đặt chung";
 "Green: everything is up to date" = "Xanh lá: mọi thứ đều đã được cập nhật";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "Các nguồn bị ẩn sẽ không có trong danh sách, số bản cập nhật và đèn trên thanh menu.";
 "Hide Log" = "Ẩn nhật ký";
 "Hollow: checking, or not checked yet" = "Rỗng: đang kiểm tra hoặc chưa kiểm tra";
 "Homebrew Apps" = "Ứng dụng Homebrew";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Gói dòng lệnh Homebrew, npm, pip, uv, Cargo, Go, Rust và tiện ích VS Code. Ứng dụng, bản cập nhật lớn và mọi thứ cần mật khẩu sẽ không bao giờ được cập nhật tự động.";
 "Automatically updated %@ developer tools" = "Đã tự động cập nhật %@ công cụ phát triển";
 "Failed: %@" = "Thất bại: %@";
+"Rebuild Stackvane from its source folder" = "Hãy build lại Stackvane từ thư mục mã nguồn";
+"Couldn't check GitHub for: %@" = "Không kiểm tra được GitHub cho: %@";
+"None detected" = "Không phát hiện";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Nguồn bị ẩn không xuất hiện trong danh sách, số bản cập nhật và đèn trên thanh menu. Nguồn chưa phát hiện gì sẽ tắt và tự bật khi phát hiện được mục nào.";
+"Checking packages that depend on the updated ones…" = "Đang kiểm tra các gói phụ thuộc vào gói vừa cập nhật…";
+"Packages that depend on them still work" = "Các gói phụ thuộc vẫn hoạt động bình thường";
+"Broken after the update, repairing: %@" = "Bị hỏng sau khi cập nhật, đang sửa: %@";
+"Repaired: %@" = "Đã sửa: %@";
+"Still broken: %@" = "Vẫn bị hỏng: %@";

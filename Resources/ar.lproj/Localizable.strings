@@ -44,7 +44,6 @@
 "Finishing…" = "جارٍ الإنهاء…";
 "General" = "عام";
 "Green: everything is up to date" = "أخضر: كل شيء محدّث";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "لا تُحتسب المصادر المخفية في القائمة وعدد التحديثات ومؤشر شريط القائمة.";
 "Hide Log" = "إخفاء السجل";
 "Hollow: checking, or not checked yet" = "فارغ: جارٍ التحقق أو لم يتم التحقق بعد";
 "Homebrew Apps" = "تطبيقات Homebrew";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "حزم سطر أوامر ‏Homebrew و‏npm و‏pip و‏uv و‏Cargo و‏Go و‏Rust وملحقات ‏VS Code. لا يتم أبدًا تحديث التطبيقات أو التحديثات الكبرى أو أي شيء يحتاج إلى كلمة السر تلقائيًا.";
 "Automatically updated %@ developer tools" = "تم تحديث ‏%@ من أدوات المطورين تلقائيًا";
 "Failed: %@" = "فشل: ‏%@";
+"Rebuild Stackvane from its source folder" = "أعد بناء ‏Stackvane من مجلد الشيفرة المصدرية";
+"Couldn't check GitHub for: %@" = "تعذر التحقق من ‏GitHub لـ: ‏%@";
+"None detected" = "لم يُكتشف شيء";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "المصادر المخفية لا تظهر في القائمة ولا في عدد التحديثات ولا في ضوء شريط القائمة. المصادر التي لم يُكتشف فيها شيء تبقى متوقفة وتعمل تلقائيًا عند العثور على شيء.";
+"Checking packages that depend on the updated ones…" = "جارٍ فحص الحزم التي تعتمد على الحزم المحدّثة…";
+"Packages that depend on them still work" = "الحزم التي تعتمد عليها ما زالت تعمل";
+"Broken after the update, repairing: %@" = "تعطّلت بعد التحديث، جارٍ الإصلاح: ‏%@";
+"Repaired: %@" = "تم الإصلاح: ‏%@";
+"Still broken: %@" = "ما زالت معطّلة: ‏%@";

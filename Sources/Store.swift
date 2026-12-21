@@ -13,12 +13,10 @@ final class Store: ObservableObject {
     @Published private(set) var notes: [Source: String] = [:]
     @Published private(set) var macOSUpdates: [String] = []
 
-    /// 這台電腦有裝的來源（沒裝的工具不顯示）。
+    /// 偵測到項目的來源。沒有任何項目的來源視為關閉，等偵測到了才自動出現。
     var availableSources: [Source] {
-        // 有項目，或電腦上有裝這個工具（即使目前沒裝任何東西，例如 uv 工具 0 個）就顯示
-        Source.allCases.filter { src in
-            items.contains { $0.source == src } || (src.tool.map { Shell.which($0) != nil } ?? false)
-        }
+        let present = Set(items.map(\.source))
+        return Source.allCases.filter { present.contains($0) }
     }
 
     /// 扣掉在設定裡隱藏的來源

@@ -35,7 +35,6 @@
  "Find": "Suchen",
  "General": "Allgemein",
  "Green: everything is up to date": "Grün: Alles ist aktuell",
- "Hidden sources are left out of the list, the update count and the menu bar light.": "Ausgeblendete Quellen werden in der Liste, der Update-Anzahl und der Menüleisten-Anzeige nicht berücksichtigt.",
  "Hollow: checking, or not checked yet": "Leer: Prüfung läuft oder noch nicht geprüft",
  "Homebrew Apps": "Homebrew-Apps",
  "Homebrew Command Line": "Homebrew-Befehlszeile",
@@ -224,5 +223,14 @@
  "Automatically install minor updates for developer tools": "Kleinere Updates für Entwicklerwerkzeuge automatisch installieren",
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.": "Homebrew-Befehlszeilenpakete, npm, pip, uv, Cargo, Go, Rust und VS Code-Erweiterungen. Apps, große Updates und alles, was dein Passwort braucht, werden nie automatisch aktualisiert.",
  "Automatically updated %@ developer tools": "%@ Entwicklerwerkzeuge automatisch aktualisiert",
- "Failed: %@": "Fehlgeschlagen: %@"
+ "Failed: %@": "Fehlgeschlagen: %@",
+ "Rebuild Stackvane from its source folder": "Stackvane im Quellordner neu bauen",
+ "Couldn't check GitHub for: %@": "GitHub konnte nicht geprüft werden für: %@",
+ "None detected": "Nichts gefunden",
+ "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.": "Ausgeblendete Quellen erscheinen nicht in der Liste, der Update-Anzahl und der Menüleisten-Anzeige. Quellen ohne gefundene Einträge bleiben aus und schalten sich automatisch ein, sobald etwas gefunden wird.",
+ "Checking packages that depend on the updated ones…": "Pakete prüfen, die von den aktualisierten abhängen …",
+ "Packages that depend on them still work": "Abhängige Pakete funktionieren weiterhin",
+ "Broken after the update, repairing: %@": "Nach dem Update defekt, wird repariert: %@",
+ "Repaired: %@": "Repariert: %@",
+ "Still broken: %@": "Weiterhin defekt: %@"
 }

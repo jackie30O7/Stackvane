@@ -73,6 +73,57 @@ enum Inventory {
         return result
     }
 
+    /// 自製 App 的原始碼資料夾：「自製小工具/<App 名稱>」，要有 .git 和 build.sh，
+    /// 而且 .git/config 裡的 origin 指向 GitHub
+    static func sourceFolder(for appPath: String) -> (dir: String, repo: String)? {
+        let fm = FileManager.default
+        let name = ((appPath as NSString).lastPathComponent as NSString).deletingPathExtension
+        let dir = selfMadeFolder + name
+        guard fm.fileExists(atPath: dir + "/.git"), fm.fileExists(atPath: dir + "/build.sh"),
+              let cfg = try? String(contentsOfFile: dir + "/.git/config", encoding: .utf8) else { return nil }
+        var inOrigin = false
+        for line in cfg.split(separator: "\n").map({ $0.trimmingCharacters(in: .whitespaces) }) {
+            if line.hasPrefix("[") { inOrigin = line == "[remote \"origin\"]"; continue }
+            guard inOrigin, line.hasPrefix("url") else { continue }
+            let url = line.split(separator: "=", maxSplits: 1).last.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+            for prefix in ["https://github.com/", "git@github.com:", "ssh://git@github.com/"] where url.hasPrefix(prefix) {
+                var repo = String(url.dropFirst(prefix.count))
+                if repo.hasSuffix(".git") { repo = String(repo.dropLast(4)) }
+                if repo.split(separator: "/").count == 2 { return (dir, repo) }
+            }
+        }
+        return nil
+    }
+
+    /// 更新自製 App：拉最新的程式碼 → 用專案自己的 build.sh 編譯 → 換掉已安裝的 App。
+    /// 沿用本機的簽章，所以給過的權限都會保留。參數：$1 = 已安裝的 App，$2 = 原始碼資料夾
+    static let selfMadeUpdateScript = #"""
+    set -e
+    APP="$1"; SRC="$2"
+    cd "$SRC"
+    echo "Pulling the latest code from GitHub…"
+    git pull --ff-only
+    echo "Compiling…"
+    bash build.sh
+    NEW="$SRC/$(basename "$APP")"
+    [ -d "$NEW" ] || { echo "error: build.sh did not produce $NEW"; exit 1; }
+    EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$NEW/Contents/Info.plist")
+    WAS=0
+    if pgrep -x "$EXE" >/dev/null; then
+        WAS=1
+        echo "Quitting $EXE…"
+        pkill -x "$EXE" || true
+        for i in $(seq 1 20); do pgrep -x "$EXE" >/dev/null || break; sleep 0.5; done
+    fi
+    echo "Installing…"
+    rm -rf "$APP.stackvane-new"
+    ditto "$NEW" "$APP.stackvane-new"
+    rm -rf "$APP"
+    mv "$APP.stackvane-new" "$APP"
+    if [ "$WAS" = 1 ]; then open "$APP"; fi
+    echo "Done: $(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")"
+    """#
+
     static func appItem(_ path: String, brew: BrewInfo?) -> Item? {
         guard let bundle = Bundle(path: path) else { return nil }
         let info = bundle.infoDictionary ?? [:]
@@ -104,6 +155,17 @@ enum Inventory {
             item.source = .apple
         } else if path.hasPrefix(selfMadeFolder) || signer == .local {
             item.source = .selfMade
+            if let s = sourceFolder(for: path) {
+                item.sourceDir = s.dir
+                item.github = s.repo
+                item.homepage = "https://github.com/" + s.repo
+                if bundleID == "local.stackvane" {
+                    // Stackvane 不能在自己裡面重新編譯自己（安裝時會把自己結束掉）
+                    item.managedBy = L("Rebuild Stackvane from its source folder")
+                } else {
+                    item.update = Command(program: "/bin/bash", args: ["-c", selfMadeUpdateScript, "stackvane-update", path, s.dir])
+                }
+            }
         } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
             item.detail = L("Updates itself (Sparkle)")
         }

@@ -44,7 +44,6 @@
 "Finishing…" = "Завершение…";
 "General" = "Основные";
 "Green: everything is up to date" = "Зелёный: всё обновлено";
-"Hidden sources are left out of the list, the update count and the menu bar light." = "Скрытые источники не учитываются в списке, счётчике обновлений и индикаторе в строке меню.";
 "Hide Log" = "Скрыть журнал";
 "Hollow: checking, or not checked yet" = "Пустой: идёт проверка или ещё не проверено";
 "Homebrew Apps" = "Приложения Homebrew";
@@ -226,3 +225,12 @@
 "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically." = "Пакеты командной строки Homebrew, npm, pip, uv, Cargo, Go, Rust и расширения VS Code. Приложения, крупные обновления и всё, что требует пароля, никогда не обновляются автоматически.";
 "Automatically updated %@ developer tools" = "Автоматически обновлено инструментов разработчика: %@";
 "Failed: %@" = "Ошибка: %@";
+"Rebuild Stackvane from its source folder" = "Пересоберите Stackvane из папки с исходным кодом";
+"Couldn't check GitHub for: %@" = "Не удалось проверить GitHub для: %@";
+"None detected" = "Ничего не найдено";
+"Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found." = "Скрытые источники не показываются в списке, в числе обновлений и в индикаторе строки меню. Источники, в которых ничего не найдено, остаются выключенными и включаются сами, когда что-то появится.";
+"Checking packages that depend on the updated ones…" = "Проверка пакетов, зависящих от обновлённых…";
+"Packages that depend on them still work" = "Зависящие пакеты по-прежнему работают";
+"Broken after the update, repairing: %@" = "Сломано после обновления, исправление: %@";
+"Repaired: %@" = "Исправлено: %@";
+"Still broken: %@" = "Всё ещё сломано: %@";

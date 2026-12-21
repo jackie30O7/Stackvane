@@ -33,8 +33,9 @@ final class SettingsModel: ObservableObject {
         didSet { d.set(hidden.map(\.rawValue).sorted().joined(separator: ","), forKey: "hiddenSources") }
     }
 
-    func binding(for s: Source) -> Binding<Bool> {
-        Binding(get: { !self.hidden.contains(s) },
+    /// 沒偵測到項目的來源：開關顯示關閉、不能按；偵測到了就自動打開（除非你自己關掉）
+    func binding(for s: Source, present: Bool) -> Binding<Bool> {
+        Binding(get: { present && !self.hidden.contains(s) },
                 set: { on in if on { self.hidden.remove(s) } else { self.hidden.insert(s) } })
     }
 }
@@ -80,13 +81,23 @@ struct SettingsView: View {
             }
 
             Section {
-                ForEach(store.availableSources) { s in
-                    Toggle(isOn: model.binding(for: s)) { Label(s.title, systemImage: s.symbol) }
+                let present = Set(store.availableSources)
+                ForEach(Source.allCases, id: \.self) { s in
+                    let has = present.contains(s)
+                    Toggle(isOn: model.binding(for: s, present: has)) {
+                        HStack {
+                            Label(s.title, systemImage: s.symbol)
+                            if !has, !store.items.isEmpty {
+                                Text(L("None detected")).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .disabled(!has)
                 }
             } header: {
                 Text(L("Sources"))
             } footer: {
-                Text(L("Hidden sources are left out of the list, the update count and the menu bar light."))
+                Text(L("Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found."))
                     .font(.caption).foregroundStyle(.secondary)
             }
 

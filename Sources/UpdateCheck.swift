@@ -19,6 +19,7 @@ enum UpdateCheck {
             (.go, { goModules(items) }),
             (.rustup, rustup),
             (.vscode, { vscode(items) }),
+            (.selfMade, { github(items) }),
         ]
         var out = Outcome()
         let lock = NSLock()
@@ -36,6 +37,28 @@ enum UpdateCheck {
             lock.unlock()
         }
         return out
+    }
+
+    // MARK: 自製 App（GitHub Release）
+
+    /// 查每個自製 App 在 GitHub 上最新的 Release；版本比已安裝的新才算有更新
+    static func github(_ items: [Item]) -> ([String: String], String?) {
+        let mine = items.filter { $0.source == .selfMade && $0.github != nil }
+        guard !mine.isEmpty else { return ([:], nil) }
+        var m: [String: String] = [:]
+        var failed: [String] = []
+        for repo in Set(mine.compactMap(\.github)) {
+            let r = Shell.run("curl", ["-sS", "-m", "20", "-A", "Stackvane", "-H", "Accept: application/vnd.github+json",
+                                       "https://api.github.com/repos/\(repo)/releases/latest"], timeout: 30)
+            guard let obj = Inventory.json(r.out) as? [String: Any], let tag = obj["tag_name"] as? String else {
+                // 404 = 這個專案還沒有發布過 Release，不算錯誤
+                if !r.out.contains("\"Not Found\"") { failed.append(repo) }
+                continue
+            }
+            let v = tag.hasPrefix("v") || tag.hasPrefix("V") ? String(tag.dropFirst()) : tag
+            for it in mine where it.github == repo && isNewer(v, than: it.version) { m[it.id] = v }
+        }
+        return (m, failed.isEmpty ? nil : L("Couldn't check GitHub for: %@", failed.sorted().joined(separator: ", ")))
     }
 
     // MARK: Homebrew（命令列 + App）

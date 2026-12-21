@@ -43,7 +43,6 @@
  "Finishing…",
  "General",
  "Green: everything is up to date",
- "Hidden sources are left out of the list, the update count and the menu bar light.",
  "Hide Log",
  "Hollow: checking, or not checked yet",
  "Homebrew Apps",
@@ -224,5 +223,14 @@
  "Automatically install minor updates for developer tools",
  "Homebrew command-line packages, npm, pip, uv, Cargo, Go, Rust and VS Code extensions. Apps, major updates and anything that needs your password are never updated automatically.",
  "Automatically updated %@ developer tools",
- "Failed: %@"
+ "Failed: %@",
+ "Rebuild Stackvane from its source folder",
+ "Couldn't check GitHub for: %@",
+ "None detected",
+ "Hidden sources are left out of the list, the update count and the menu bar light. Sources with nothing detected stay off and turn on by themselves once something is found.",
+ "Checking packages that depend on the updated ones…",
+ "Packages that depend on them still work",
+ "Broken after the update, repairing: %@",
+ "Repaired: %@",
+ "Still broken: %@"
 ]
