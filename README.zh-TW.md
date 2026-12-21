@@ -2,7 +2,26 @@
 
 *[English](README.md)*
 
-常駐在選單列的 App 管理工具：一次看到這台 Mac 上所有 App、命令列工具和開發套件的來源、版本與提供商，並檢查、執行更新。
+<p align="center"><img src="Icon/icon_1024.png" width="128" alt="Stackvane 圖示"></p>
+
+**Stackvane 是免費、開源的 macOS 選單列工具，找出你 Mac 上所有的 App 和套件，在同一個視窗裡全部更新**：Homebrew、Mac App Store、macOS、npm、pip、Cargo、Go、VS Code 擴充套件、Setapp，以及從網頁下載的 App，不用開終端機。
+
+[**下載 Stackvane.dmg**](https://github.com/jackie30O7/Stackvane/releases/latest) · [使用手冊（20 種語言）](docs/manual/README.md) · [回報問題](https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml) · [網站](https://jackie30o7.github.io/Stackvane/)
+
+常駐在選單列的 App 管理工具：一次看到這台 Mac 上所有 App、命令列工具和開發套件的來源、版本與提供商，並檢查、執行更新。需要 macOS 14 以上，支援 Apple 晶片和 Intel，MIT 授權。
+
+## 常見問題
+**怎麼一次更新 Mac 上所有的 App？** 安裝 Stackvane，點選單列圖示，按「全部更新」。Homebrew、App Store 和開發套件會在同一輪更新完，視窗裡會顯示進度。
+
+**怎麼知道 Mac 上每個 App 是從哪裡裝的？** 打開 Stackvane 主視窗，每一項都會顯示來源（App Store、Homebrew、Setapp、從網頁下載、Apple 內建、自製…）、版本和提供者。
+
+**有沒有免費的 MacUpdater 替代品？** 有，Stackvane 免費又開源。從網頁下載的 App 會透過它自己的更新來源、OpenUpdater 社群食譜、Installomator 和 Homebrew Cask 資料查新版。
+
+**有沒有 brew upgrade 的圖形介面？** Stackvane 會在視窗裡執行 Homebrew 更新（命令列工具和 App），有進度條和即時紀錄，密碼只問一次。
+
+**也能更新 npm、pip、Cargo 和 VS Code 擴充套件嗎？** 可以，還有 pipx、uv、Go、rustup、RubyGems、mise、MacPorts、Nix 和 conda。沒裝的工具會自動隱藏。
+
+**安全嗎？** Stackvane 從不執行食譜或下載內容裡的指令，密碼只放在記憶體，而且只會換上簽章跟你現在這份一模一樣的新版。請見 [SECURITY.md](SECURITY.md)。
 
 ## 安裝
 1. 從 [Releases](https://github.com/jackie30O7/Stackvane/releases/latest) 下載 `Stackvane.dmg`，打開後把 **Stackvane** 拖到「應用程式」捷徑上。（`Stackvane.zip` 是同一個 App，給 Stackvane 自己更新時用。）

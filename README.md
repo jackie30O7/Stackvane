@@ -2,7 +2,13 @@
 
 *[繁體中文](README.zh-TW.md)*
 
-A menu-bar app for macOS that shows every app, command-line tool and developer package on your Mac in one place — where it came from, which version you have, who makes it — and updates them in its own window.
+<p align="center"><img src="Icon/icon_1024.png" width="128" alt="Stackvane icon"></p>
+
+**Stackvane is a free, open-source macOS menu-bar app that finds every app and package on your Mac and updates all of them from one window** — Homebrew, the Mac App Store, macOS, npm, pip, Cargo, Go, VS Code extensions, Setapp and apps you downloaded from the web. No Terminal needed.
+
+[**Download Stackvane.dmg**](https://github.com/jackie30O7/Stackvane/releases/latest) · [User Guide (20 languages)](docs/manual/README.md) · [Report a bug](https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml) · [Website](https://jackie30o7.github.io/Stackvane/)
+
+A menu-bar app for macOS that shows every app, command-line tool and developer package on your Mac in one place — where it came from, which version you have, who makes it — and updates them in its own window. macOS 14 or later, Apple silicon and Intel, MIT license.
 
 ## What it covers
 - **Apps:** App Store, Homebrew casks, Setapp, apps you downloaded from the web, Apple's built-in apps, and apps you build yourself.
@@ -22,6 +28,31 @@ In this order, until one gives an answer: the app's own update feed (Sparkle, El
 - Optional notifications and optional automatic updates of small developer-tool updates (off by default).
 - Nine styles: Native (default, follows macOS like Finder), Cyber Tide, Crimson Core, Sakura Soda, Cotton Sky, Obsidian, Parthenon, Matcha Latte, Sunset Drive.
 - 20 languages, a permission wizard, built-in help and version history.
+
+## Why Stackvane
+| | Stackvane | Homebrew GUIs (Cork, Applite) | App-update checkers (Latest, MacUpdater-style) | Command line (`brew upgrade`, topgrade) |
+|---|---|---|---|---|
+| Homebrew apps and formulae | ✅ | ✅ | Partly | ✅ |
+| Mac App Store apps | ✅ | — | ✅ | With `mas` |
+| Apps downloaded from the web | ✅ Sparkle, Electron, vendor servers, community recipes | — | ✅ | — |
+| npm, pip, Cargo, Go, VS Code extensions… | ✅ | — | — | ✅ |
+| Updates in a window with progress, no Terminal | ✅ | ✅ | Partly | — |
+| Password asked once per round | ✅ | — | — | — |
+| Warns before paid major upgrades | ✅ | — | — | — |
+| Free and open source | ✅ MIT | Varies | Varies | ✅ |
+
+## FAQ
+**How do I update all apps on my Mac at once?** Install Stackvane, click its menu-bar icon and press **Update All**. It updates Homebrew, App Store apps, macOS and developer packages in one round, showing progress in the window.
+
+**How do I see where each app on my Mac was installed from?** Open Stackvane's main window: every item shows its source (App Store, Homebrew, Setapp, downloaded from the web, Apple, self-made…), version and maker.
+
+**Is there a free alternative to MacUpdater?** Yes, Stackvane is free and open source. It checks apps downloaded from the web through their own update feeds, OpenUpdater community recipes, Installomator data and Homebrew Cask data.
+
+**Is there a GUI for `brew upgrade`?** Stackvane runs Homebrew updates (formulae and casks) inside its window with a progress bar and a live log, and asks for your password only once.
+
+**Does it update npm, pip, Cargo and VS Code extensions too?** Yes, plus pipx, uv, Go, rustup, RubyGems, mise, MacPorts, Nix and conda. Tools you don't have are hidden automatically.
+
+**Is it safe?** Stackvane never runs scripts from recipes or downloads, keeps your password only in memory, and only replaces itself with a download signed exactly like your copy. See [SECURITY.md](SECURITY.md).
 
 ## Install
 1. Download `Stackvane.dmg` from [Releases](https://github.com/jackie30O7/Stackvane/releases/latest), open it and drag **Stackvane** onto the Applications shortcut. (`Stackvane.zip` holds the same app; Stackvane's own updater uses it.)

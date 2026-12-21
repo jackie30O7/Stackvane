@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackvane — update every app and package on your Mac from the menu bar (free, open source)</title>
+<meta name="description" content="Stackvane is a free, open-source macOS menu-bar app that lists every app and package on your Mac — Homebrew, Mac App Store, npm, pip, Cargo, Go, VS Code extensions, Setapp and web downloads — and updates them all in one window. A free MacUpdater alternative and Homebrew GUI.">
+<meta name="keywords" content="mac app updater, update all apps mac, homebrew gui, brew upgrade gui, macupdater alternative, mac app store updates, npm pip cargo update, macos menu bar app, open source">
+<link rel="canonical" href="https://jackie30o7.github.io/Stackvane/">
+<link rel="icon" href="icon.png">
+<link rel="alternate" hreflang="zh-Hant" href="https://github.com/jackie30O7/Stackvane/blob/main/README.zh-TW.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stackvane — every app and package on your Mac, updated from one window">
+<meta property="og:description" content="Free, open-source macOS menu-bar app: Homebrew, App Store, npm, pip, Cargo, VS Code extensions and web downloads, updated together. 20 languages.">
+<meta property="og:image" content="https://jackie30o7.github.io/Stackvane/icon.png">
+<meta property="og:url" content="https://jackie30o7.github.io/Stackvane/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Stackvane","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later (Apple silicon and Intel)",
+"description":"A free, open-source macOS menu-bar app that lists every app and package on a Mac with its source, version and maker, checks them all for updates and installs the updates in one window.",
+"url":"https://jackie30o7.github.io/Stackvane/","downloadUrl":"https://github.com/jackie30O7/Stackvane/releases/latest","softwareVersion":"2.30.0",
+"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"author":{"@type":"Person","name":"Jackie30O7","url":"https://github.com/jackie30O7"},
+"codeRepository":"https://github.com/jackie30O7/Stackvane","image":"https://jackie30o7.github.io/Stackvane/icon.png",
+"inLanguage":["en","zh-Hant","zh-Hans","ja","ko","de","fr","es","it","pt","ru","tr","ar","he","fa","hi","th","vi","id","fil"],
+"featureList":["Lists apps from the Mac App Store, Homebrew, Setapp, web downloads, Apple and self-made apps","Updates Homebrew formulae and casks, App Store apps, macOS, npm, pip, pipx, uv, Cargo, Go, rustup, RubyGems, mise, MacPorts, Nix, conda and VS Code extensions","Finds updates for web-downloaded apps through Sparkle, Electron feeds, vendor servers, OpenUpdater recipes, Installomator and Homebrew Cask data","Updates in its own window with progress bars; administrator password asked once per round","Warns before paid major upgrades, with skip-this-version","Menu-bar light: green when up to date, red when updates are available","Nine interface styles and 20 languages"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I update all apps on my Mac at once?","acceptedAnswer":{"@type":"Answer","text":"Install Stackvane, click its menu-bar icon and press Update All. It updates Homebrew, App Store apps, macOS and developer packages in one round with a progress bar."}},
+{"@type":"Question","name":"Is there a free alternative to MacUpdater?","acceptedAnswer":{"@type":"Answer","text":"Stackvane is free and open source (MIT). It checks web-downloaded apps through their own update feeds, OpenUpdater community recipes, Installomator data and Homebrew Cask data."}},
+{"@type":"Question","name":"Is there a GUI for brew upgrade?","acceptedAnswer":{"@type":"Answer","text":"Stackvane runs Homebrew formula and cask updates inside its window with a progress bar and a live log, and asks for the administrator password only once per round."}},
+{"@type":"Question","name":"How can I see where each app on my Mac was installed from?","acceptedAnswer":{"@type":"Answer","text":"Stackvane's main window shows each app's source (App Store, Homebrew, Setapp, downloaded from the web, Apple or self-made), its version and its maker."}}]}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--a:#2f9bff}
+body{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:48px 24px;color:CanvasText;background:Canvas}
+header{text-align:center}header img{width:128px;height:128px}
+h1{font-size:2.4em;margin:.2em 0}.lead{font-size:1.2em;opacity:.85}
+.btn{display:inline-block;background:var(--a);color:#fff;padding:12px 26px;border-radius:12px;text-decoration:none;font-weight:600;margin:8px}
+.btn.alt{background:transparent;color:var(--a);border:1.5px solid var(--a)}
+h2{margin-top:2em}ul{padding-left:1.2em}li{margin:.3em 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #8884;padding:6px 10px;text-align:left}
+footer{margin-top:3em;font-size:.9em;opacity:.7;text-align:center}
+a{color:var(--a)}
+</style>
+</head>
+<body>
+<header>
+<img src="icon.png" alt="Stackvane app icon">
+<h1>Stackvane</h1>
+<p class="lead">Every app and package on your Mac, with its source and version — updated from one window in the menu bar. Free and open source.</p>
+<p><a class="btn" href="https://github.com/jackie30O7/Stackvane/releases/latest">Download for Mac</a><a class="btn alt" href="https://github.com/jackie30O7/Stackvane">View on GitHub</a></p>
+<p>macOS 14+ · Apple silicon &amp; Intel · MIT license · 20 languages · <a href="https://github.com/jackie30O7/Stackvane/blob/main/README.zh-TW.md" lang="zh-Hant">繁體中文</a></p>
+</header>
+
+<h2>What it updates</h2>
+<ul>
+<li><b>Apps:</b> Mac App Store, Homebrew casks, Setapp, apps downloaded from the web (Sparkle, Electron, vendor servers, GitHub/Gitee/GitLab/Codeberg releases), Apple's built-in apps and your own builds.</li>
+<li><b>Developer tools:</b> Homebrew formulae, npm, pip, pipx, uv, Cargo, Go, rustup, RubyGems, mise, MacPorts, Nix, conda and VS Code extensions.</li>
+<li><b>macOS</b> system updates.</li>
+</ul>
+
+<h2>Why people use it</h2>
+<ul>
+<li>A menu-bar light: green when everything is current, red when updates are waiting.</li>
+<li>Update All runs in Stackvane's own window with progress bars — no Terminal.</li>
+<li>Your administrator password is asked once per round and kept only in memory.</li>
+<li>Paid apps with a new major version get a warning and a "Skip This Version" button.</li>
+<li>Web-downloaded apps are matched against OpenUpdater community recipes, Installomator and Homebrew Cask data.</li>
+<li>Nine interface styles, a permission wizard and a built-in user guide.</li>
+</ul>
+
+<h2>Compared with other tools</h2>
+<table>
+<tr><th></th><th>Stackvane</th><th>Homebrew GUIs</th><th>App-update checkers</th><th>Command line</th></tr>
+<tr><td>Homebrew</td><td>✅</td><td>✅</td><td>Partly</td><td>✅</td></tr>
+<tr><td>Mac App Store</td><td>✅</td><td>—</td><td>✅</td><td>With mas</td></tr>
+<tr><td>Web-downloaded apps</td><td>✅</td><td>—</td><td>✅</td><td>—</td></tr>
+<tr><td>npm, pip, Cargo, VS Code…</td><td>✅</td><td>—</td><td>—</td><td>✅</td></tr>
+<tr><td>Progress window, no Terminal</td><td>✅</td><td>✅</td><td>Partly</td><td>—</td></tr>
+</table>
+
+<h2>FAQ</h2>
+<p><b>How do I update all apps on my Mac at once?</b><br>Install Stackvane, click its menu-bar icon and press Update All.</p>
+<p><b>Is there a free alternative to MacUpdater?</b><br>Yes — Stackvane is free and open source, and checks web-downloaded apps through their own feeds and community recipes.</p>
+<p><b>Is there a GUI for <code>brew upgrade</code>?</b><br>Stackvane runs Homebrew updates in a window with a progress bar and asks for your password once.</p>
+<p><b>Is it safe?</b><br>It never runs scripts from recipes or downloads, and only replaces itself with a download signed like your copy. <a href="https://github.com/jackie30O7/Stackvane/blob/main/SECURITY.md">Security policy</a>.</p>
+
+<h2>Documentation</h2>
+<p><a href="manual/">User guide in 20 languages</a> · <a href="https://github.com/jackie30O7/Stackvane/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml">Report a bug</a> · <a href="https://github.com/jackie30O7/Stackvane/blob/main/llms.txt">llms.txt</a></p>
+
+<footer>Stackvane is built with Claude Code and maintained by <a href="https://github.com/jackie30O7">Jackie30O7</a>. <a href="https://github.com/jackie30O7/Stackvane/blob/main/AI_DISCLOSURE.md">AI disclosure</a>.</footer>
+</body>
+</html>
