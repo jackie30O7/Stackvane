@@ -4,9 +4,10 @@ import ServiceManagement
 import SwiftUI
 
 /// 更新前的確認對話框。
+/// fromPanel：從選單列面板發起的更新，進度留在面板顯示，不打開主視窗。
 @MainActor
 enum Actions {
-    static func confirmAndUpdate(_ items: [Item]) {
+    static func confirmAndUpdate(_ items: [Item], fromPanel: Bool = false) {
         guard !items.isEmpty else { return }
         let major = items.filter(\.isMajorUpdate)
         let a = NSAlert()
@@ -19,23 +20,26 @@ enum Actions {
             text += "\n\n🔐 " + L("Some items may ask for your login password.")
         }
         if items.contains(where: { $0.source == .macOS }) { text += "\n\n" + L("macOS updates open Software Update settings.") }
-        text += "\n\n" + L("Progress is shown in the Stackvane window.")
+        if !fromPanel { text += "\n\n" + L("Progress is shown in the Stackvane window.") }
         a.informativeText = text
         a.addButton(withTitle: L("Update"))
         a.addButton(withTitle: L("Cancel"))
         NSApp.activate(ignoringOtherApps: true)
-        if a.runModal() == .alertFirstButtonReturn { run(items) }
+        let ok = a.runModal() == .alertFirstButtonReturn
+        if ok { run(items, fromPanel: fromPanel) }
+        // 對話框出現時面板會被關掉；從面板發起的就重新打開面板，讓你看到進度
+        if fromPanel && ok { AppDelegate.shared.showPanel() }
     }
 
-    /// 開始更新，並打開主視窗看進度
-    static func run(_ items: [Item]) {
-        AppDelegate.shared.openWindow()
+    /// 開始更新。從主視窗發起時打開主視窗看進度；從面板發起時進度顯示在面板
+    static func run(_ items: [Item], fromPanel: Bool = false) {
+        if !fromPanel { AppDelegate.shared.openWindow() }
         Runner.shared.start(items)
     }
 
-    /// 清單裡單一項目的「更新」按鈕：一般更新直接開始，大版本更新先確認
-    static func updateFromRow(_ item: Item) {
-        if item.isMajorUpdate { confirmAndUpdate([item]) } else { run([item]) }
+    /// 單一項目的「更新」：一般更新直接開始，大版本更新先確認
+    static func updateFromRow(_ item: Item, fromPanel: Bool = false) {
+        if item.isMajorUpdate { confirmAndUpdate([item], fromPanel: fromPanel) } else { run([item], fromPanel: fromPanel) }
     }
 
     static func showError(_ title: String, _ error: Error) {
@@ -219,6 +223,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: 選單列面板
 
     @objc private func togglePanel() { panel.toggle() }
+    func showPanel() { if !panel.isShown { panel.show() } }
 
     @objc private func openWindowAction() { openWindow() }
     @objc private func openSettingsAction() { openSettings() }

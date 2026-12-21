@@ -36,7 +36,7 @@ final class PanelState: ObservableObject {
         guard let s = selected, let it = items.first(where: { $0.id == s }) else { return false }
         if it.source == .macOS { Updater.openSoftwareUpdate(); close(); return true }
         guard it.update != nil, Runner.shared.job(for: it.id).map({ $0.status.finished }) ?? true else { return true }
-        Actions.updateFromRow(it)
+        Actions.updateFromRow(it, fromPanel: true)
         return true
     }
 }
@@ -200,7 +200,7 @@ struct MenuPanel: View {
                 Button { Updater.openSoftwareUpdate(); close() } label: { Image(systemName: "arrow.up.forward.app") }
                     .buttonStyle(NeonButtonStyle(color: Theme.orange))
             } else if it.update != nil {
-                Button { Actions.updateFromRow(it) } label: { Image(systemName: "arrow.down") }
+                Button { Actions.updateFromRow(it, fromPanel: true) } label: { Image(systemName: "arrow.down") }
                     .buttonStyle(NeonButtonStyle(color: it.isMajorUpdate ? Theme.orange : Theme.cyan))
                     .help(L("Update"))
             }
@@ -217,14 +217,19 @@ struct MenuPanel: View {
             }
         }
         .contentShape(Rectangle())
+        // 點一下選取、點兩下更新
         .onTapGesture { ps.selected = it.id }
+        .simultaneousGesture(TapGesture(count: 2).onEnded {
+            ps.selected = it.id
+            _ = ps.activate(close: close)
+        })
     }
 
     private var buttons: some View {
         HStack(spacing: 8) {
             // 搜尋中：只更新符合的項目
             let targets = q.isEmpty ? store.updatable : ups.filter { $0.update != nil || $0.source == .macOS }
-            Button { Actions.confirmAndUpdate(targets) } label: {
+            Button { Actions.confirmAndUpdate(targets, fromPanel: true) } label: {
                 Label(q.isEmpty ? (targets.isEmpty ? L("Update All…") : L("Update All (%@)…", targets.count))
                       : L("Update These %@…", targets.count), systemImage: "bolt.fill")
                     .frame(maxWidth: .infinity)
