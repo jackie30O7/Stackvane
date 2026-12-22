@@ -398,7 +398,8 @@ struct StatCard: View {
             }
             .frame(width: 34, height: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase).lineLimit(2)
+                Text(title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase)
+                    .lineLimit(title.contains(where: { " -".contains($0) }) ? 2 : 1)   // 只有一個字時縮小，不要從中間拆開
                     .minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 6) {
                     Text(value).font(Theme.mono(22, .bold)).foregroundStyle(Theme.text).lineLimit(1)

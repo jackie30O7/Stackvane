@@ -15,7 +15,7 @@ enum SelfTest {
     static func run(_ suite: String) -> Never {
         MainActor.assumeIsolated {
             switch suite {
-            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml()
+            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast()
             case "tools": tools()
             case "shell": shell()
             case "runner": runner()
@@ -276,6 +276,38 @@ enum SelfTest {
         _ = sh(#"ps -axo pid=,comm= | grep '/SvTestApp$' | awk '{print $1}' | xargs kill 2>/dev/null; /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$1/a/SvTestApp.app"; true"#)
         check("installed copies are not temporary", !InstallPlace.isTemporary("/Applications/Stackvane.app"))
         check("translocated copies are temporary", InstallPlace.isTemporary("/private/var/folders/x/AppTranslocation/1/d/Stackvane.app"))
+    }
+
+    /// 每種風格的文字都要看得清楚（WCAG 建議小字至少 4.5:1；強調色跟著使用者的系統設定，原生不檢查）
+    private static func contrast() {
+        func rgb(_ c: Color) -> [Double] {
+            let n = NSColor(c).usingColorSpace(.sRGB) ?? .black
+            return [n.redComponent, n.greenComponent, n.blueComponent, n.alphaComponent].map { Double($0) }
+        }
+        func lum(_ c: [Double]) -> Double {
+            let f = c.map { $0 <= 0.03928 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+            return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]
+        }
+        func ratio(_ a: [Double], _ b: [Double]) -> Double { (max(lum(a), lum(b)) + 0.05) / (min(lum(a), lum(b)) + 0.05) }
+        func over(_ t: [Double], _ b: [Double]) -> [Double] { (0..<3).map { t[$0] * t[3] + b[$0] * (1 - t[3]) } + [1] }
+        for style in UIStyle.allCases {
+            let p = style.palette
+            for name in p.mode == .system ? [NSAppearance.Name.aqua, .darkAqua] : [p.mode == .dark ? .darkAqua : .aqua] {
+                NSAppearance(named: name)!.performAsCurrentDrawingAppearance {
+                    let base = over(rgb(p.panel), rgb(p.bg))
+                    var bad: [String] = []
+                    for (n, c) in [("text", p.text), ("dim", p.dim), ("accent", p.accent), ("green", p.green), ("red", p.red),
+                                   ("orange", p.orange), ("purple", p.purple), ("blue", p.blue)] {
+                        if style == .native && (n == "accent" || name == .darkAqua && n != "text" && n != "dim") { continue }
+                        let r = ratio(over(rgb(c), base), base)
+                        if r < 4.4 { bad.append("\(n) \(r)") }
+                    }
+                    let fill = ratio(rgb(p.onAccent), rgb(p.greenFill ?? p.green))
+                    if fill < 4.4 { bad.append("green button \(fill)") }
+                    check("readable colors: \(style.rawValue) \(name == .aqua ? "light" : "dark")", bad.isEmpty, bad)
+                }
+            }
+        }
     }
 
     // MARK: bare Mac

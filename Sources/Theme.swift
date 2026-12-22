@@ -39,7 +39,9 @@ enum UIStyle: String, CaseIterable, Identifiable {
 struct Palette {
     enum Mode { case system, light, dark }
     var mode: Mode
-    var bg, bg2, panel, line, text, dim, accent, green, red, orange, purple, blue, onAccent, well, stripe: Color
+    var bg, bg2, panel, line, text, dim, accent, green, red, orange, purple, blue: Color
+    var greenFill: Color? = nil   // 綠色按鈕的底色；沒指定就用 green
+    var onAccent, well, stripe: Color
     var grid = false            // 背景細格線
     var glow: Double = 0        // 光暈、發光的強度（0 = 不發光）
     var radius: CGFloat = 12    // 面板圓角
@@ -55,14 +57,22 @@ struct Palette {
         Color(red: r, green: g, blue: b).opacity(a)
     }
 
+    /// 系統顏色在淺色模式當文字太淡（白底上的系統綠只有 2.2:1），淺色模式改用同色調的深色
+    private static func readable(_ system: NSColor, _ r: Double, _ g: Double, _ b: Double) -> Color {
+        Color(nsColor: NSColor(name: nil) {
+            $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? system : NSColor(srgbRed: r, green: g, blue: b, alpha: 1)
+        })
+    }
+
     /// 原生：全部用系統顏色，跟著淺色／深色模式和強調色變
     static let native = Palette(
         mode: .system,
         bg: Color(nsColor: .windowBackgroundColor), bg2: Color(nsColor: .windowBackgroundColor),
         panel: Color(nsColor: .controlBackgroundColor), line: Color(nsColor: .separatorColor),
-        text: Color(nsColor: .labelColor), dim: Color(nsColor: .secondaryLabelColor),
-        accent: Color(nsColor: .controlAccentColor), green: Color(nsColor: .systemGreen), red: Color(nsColor: .systemRed),
-        orange: Color(nsColor: .systemOrange), purple: Color(nsColor: .systemPurple), blue: Color(nsColor: .systemBlue),
+        text: Color(nsColor: .labelColor), dim: readable(.secondaryLabelColor, 0.42, 0.42, 0.44),
+        accent: Color(nsColor: .controlAccentColor), green: readable(.systemGreen, 0.08, 0.49, 0.20), red: readable(.systemRed, 0.80, 0.13, 0.12),
+        orange: readable(.systemOrange, 0.68, 0.36, 0.0), purple: readable(.systemPurple, 0.56, 0.22, 0.75),
+        blue: readable(.systemBlue, 0.0, 0.40, 0.85), greenFill: Color(red: 0.08, green: 0.49, blue: 0.20),
         onAccent: .white, well: Color(nsColor: .textBackgroundColor), stripe: Color(nsColor: .labelColor).opacity(0.03),
         radius: 8)
 
@@ -85,17 +95,17 @@ struct Palette {
     /// 櫻花汽水：淡粉底、圓潤字體、柔和光暈
     static let sakuraSoda = Palette(
         mode: .light, bg: c(1.0, 0.93, 0.96), bg2: c(1.0, 0.98, 0.99), panel: c(1, 1, 1, 0.78),
-        line: c(0.95, 0.45, 0.65, 0.28), text: c(0.36, 0.15, 0.26), dim: c(0.64, 0.45, 0.55),
-        accent: c(0.95, 0.38, 0.62), green: c(0.22, 0.70, 0.50), red: c(0.90, 0.28, 0.40), orange: c(0.94, 0.56, 0.22),
-        purple: c(0.66, 0.44, 0.92), blue: c(0.45, 0.58, 0.95), onAccent: .white,
+        line: c(0.95, 0.45, 0.65, 0.28), text: c(0.36, 0.15, 0.26), dim: c(0.58, 0.40, 0.49),
+        accent: c(0.82, 0.18, 0.47), green: c(0.16, 0.51, 0.36), red: c(0.80, 0.25, 0.36), orange: c(0.70, 0.34, 0.05),
+        purple: c(0.54, 0.36, 0.75), blue: c(0.34, 0.44, 0.72), onAccent: .white,
         well: c(1, 1, 1, 0.75), stripe: c(0.95, 0.45, 0.65, 0.04), glow: 0.45, radius: 16, design: .rounded)
 
     /// 棉花糖天空：淡藍底、圓潤字體
     static let cottonSky = Palette(
         mode: .light, bg: c(0.91, 0.96, 1.0), bg2: c(0.98, 0.99, 1.0), panel: c(1, 1, 1, 0.78),
-        line: c(0.40, 0.65, 0.95, 0.28), text: c(0.14, 0.24, 0.40), dim: c(0.44, 0.54, 0.68),
-        accent: c(0.33, 0.60, 0.95), green: c(0.22, 0.70, 0.55), red: c(0.92, 0.36, 0.45), orange: c(0.95, 0.60, 0.28),
-        purple: c(0.58, 0.48, 0.95), blue: c(0.30, 0.68, 0.90), onAccent: .white,
+        line: c(0.40, 0.65, 0.95, 0.28), text: c(0.14, 0.24, 0.40), dim: c(0.38, 0.46, 0.58),
+        accent: c(0.08, 0.43, 0.84), green: c(0.16, 0.51, 0.40), red: c(0.76, 0.30, 0.37), orange: c(0.70, 0.34, 0.05),
+        purple: c(0.48, 0.39, 0.78), blue: c(0.21, 0.48, 0.64), onAccent: .white,
         well: c(1, 1, 1, 0.75), stripe: c(0.40, 0.65, 0.95, 0.04), glow: 0.45, radius: 16, design: .rounded)
 
     /// 黑曜石：冷灰單色、不發光、俐落
@@ -110,16 +120,16 @@ struct Palette {
     static let parthenon = Palette(
         mode: .light, bg: c(0.95, 0.94, 0.91), bg2: c(0.99, 0.985, 0.97), panel: c(1, 1, 1, 0.72),
         line: c(0.72, 0.60, 0.38, 0.35), text: c(0.13, 0.17, 0.28), dim: c(0.44, 0.44, 0.48),
-        accent: c(0.12, 0.36, 0.62), green: c(0.30, 0.52, 0.32), red: c(0.70, 0.26, 0.20), orange: c(0.74, 0.55, 0.18),
+        accent: c(0.12, 0.36, 0.62), green: c(0.28, 0.49, 0.30), red: c(0.70, 0.26, 0.20), orange: c(0.57, 0.42, 0.14),
         purple: c(0.45, 0.30, 0.52), blue: c(0.20, 0.45, 0.70), onAccent: .white,
         well: c(1, 1, 1, 0.70), stripe: c(0.72, 0.60, 0.38, 0.05), radius: 6, design: .serif)
 
     /// 抹茶拿鐵：奶油白底、抹茶綠、圓潤字體，溫暖療癒
     static let matchaLatte = Palette(
         mode: .light, bg: c(0.925, 0.945, 0.885), bg2: c(0.985, 0.980, 0.950), panel: c(1, 1, 0.98, 0.80),
-        line: c(0.42, 0.58, 0.32, 0.26), text: c(0.20, 0.26, 0.16), dim: c(0.47, 0.52, 0.42),
-        accent: c(0.40, 0.60, 0.30), green: c(0.22, 0.58, 0.50), red: c(0.80, 0.36, 0.30), orange: c(0.82, 0.56, 0.24),
-        purple: c(0.56, 0.44, 0.66), blue: c(0.34, 0.54, 0.68), onAccent: .white,
+        line: c(0.42, 0.58, 0.32, 0.26), text: c(0.20, 0.26, 0.16), dim: c(0.42, 0.47, 0.38),
+        accent: c(0.33, 0.49, 0.25), green: c(0.19, 0.50, 0.43), red: c(0.73, 0.33, 0.27), orange: c(0.61, 0.41, 0.18),
+        purple: c(0.52, 0.41, 0.61), blue: c(0.30, 0.47, 0.59), onAccent: .white,
         well: c(1, 1, 0.97, 0.75), stripe: c(0.42, 0.58, 0.32, 0.05), glow: 0.3, radius: 14, design: .rounded)
 
     /// 夕陽公路：80 年代復古合成波，深紫夜空、桃紅霓虹、底部夕陽
@@ -251,7 +261,7 @@ struct NeonButtonStyle: ButtonStyle {
             .lineLimit(2).minimumScaleFactor(0.75)   // 德文、俄文等較長的文字：最多兩行，放不下就縮小
             .padding(.horizontal, 12).padding(.vertical, 6)
             .foregroundStyle(filled ? Theme.onAccent : color)
-            .background(RoundedRectangle(cornerRadius: 7).fill(filled ? color : color.opacity(configuration.isPressed ? 0.25 : 0.10)))
+            .background(RoundedRectangle(cornerRadius: 7).fill(filled ? (color == Theme.green ? Theme.palette.greenFill ?? color : color) : color.opacity(configuration.isPressed ? 0.25 : 0.10)))
             .overlay(RoundedRectangle(cornerRadius: 7).stroke(color.opacity(0.7), lineWidth: 1))
             .shadow(color: color.opacity(enabled ? (filled ? 0.55 : 0.25) * Theme.glow : 0), radius: filled ? 10 : 5)
             .opacity(enabled ? 1 : 0.35)

@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.7
+- Colored text is easier to read in Sakura Soda, Cotton Sky, Parthenon and Matcha Latte, and in Native when your Mac is in light mode.
+- White text on the green Update All button is easier to read in Native.
+
 ## 2.32.6
 - Long languages such as German, Russian and French fit better: buttons no longer break words, and the number of updates in the panel is never cut off.
 - In Arabic, Hebrew and Persian, the arrow between versions points the right way.
@@ -137,6 +141,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.7
+- 櫻花汽水、棉花糖天空、帕德嫩、抹茶拿鐵，以及淺色模式下的「原生」，彩色文字更清楚好讀。
+- 「原生」的綠色「全部更新」按鈕，白色文字更清楚。
 
 ## 2.32.6
 - 德文、俄文、法文等文字較長的語言排版更整齊：按鈕不再把字拆開，面板上的更新數量不會被切掉。
