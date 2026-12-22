@@ -22,6 +22,8 @@ enum SelfTest {
             case "offline": offline()
             case "quit": quit()
             case "password": password()
+            case "fuzz": fuzz()
+            case "bare": bare()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -186,6 +188,65 @@ enum SelfTest {
         check("installer gone before the answer: still running", connect("\(server.token) 1\n", thenClose: false) == "secret\n")
         server.stop()
         check("closed after the round", connect("x 1\n", thenClose: false) == nil)
+    }
+
+    // MARK: fuzz
+
+    /// 把正常的資料隨機弄壞：解析程式可以說「讀不懂」，但不能當掉或卡住
+    private static func fuzz() {
+        struct Rand: RandomNumberGenerator { var x: UInt64; mutating func next() -> UInt64 { x ^= x << 13; x ^= x >> 7; x ^= x << 17; return x } }
+        var r = Rand(x: 20261222)
+        let seeds = ["a: 1 # note\nlist:\n  - x: 'it''s'\n    y: 2\n  - x: b\nm: {a: 1, b: [2, 3]}\ns: |\n  text\n",
+                     "<item><title>1.2</title><sparkle:shortVersionString>1.2.3</sparkle:shortVersionString><enclosure url=\"u\" sparkle:version=\"45\" /></item>",
+                     "https://github.com/a/b.git", "git@host.example:a/b/c.git", "release-v1.2.3-beta.4+56 (789)", "nokogiri-1.16.0-arm64-darwin",
+                     "{\"a\":[{\"b\":\"1.2\"}],\"c\":null}", "######  50.0%", "curl: (6) Could not resolve host: x",
+                     "rg v14.0.0 (https://x.y/z#abc):\n    rg\n"]
+        let odd = ["", "\0", "\n", "\t", "-", ":", "[", "]", "{", "}", "'", "\"", "|", "#", "é", "👩‍👩‍👧", "\u{202e}", "99999999999999999999999", "\r\n", " ", "<item", "<!--", "$(id)", "%@", "\\"]
+        var slowest = 0.0, worst = ""
+        for i in 0..<6000 {
+            var t = Array(seeds[i % seeds.count])
+            for _ in 0..<Int.random(in: 1...6, using: &r) {
+                let at = t.isEmpty ? 0 : Int.random(in: 0..<t.count, using: &r)
+                switch Int.random(in: 0..<4, using: &r) {
+                case 0: if !t.isEmpty { t.remove(at: at) }
+                case 1: t.insert(contentsOf: odd.randomElement(using: &r)!, at: at)
+                case 2: t.insert(contentsOf: String(repeating: odd.randomElement(using: &r)!, count: 40), at: at)
+                default: t = Array(t[..<at])
+                }
+            }
+            let x = String(t), began = Date()
+            _ = MiniYAML.parse(x)
+            _ = AppFeeds.sparkle(x, installed: "1.0")
+            _ = CodeRepo.parse(remote: x)
+            _ = CodeRepo.cleanTag(x)
+            _ = Version.newer(x, than: "1.2.3"); _ = Version.newer("1.2.3", than: x)
+            _ = MoreManagers.splitNameVersion(x)
+            for p in ["a.0.b", "a[0].b", "", ".", x] { _ = RecipeEngine.jsonPath(Inventory.json(seeds[6]), p) }
+            _ = RecipeEngine.groups(x, in: seeds[1])
+            MainActor.assumeIsolated { _ = Runner.parse(x); _ = Runner.Failure.diagnose([x]) }
+            if let m = MiniYAML.parse(x) as? [String: Any] { _ = CommunityRecipe(m) }
+            let d = Date().timeIntervalSince(began)
+            if d > slowest { slowest = d; worst = x }
+        }
+        check("6000 broken inputs: no crash", true)
+        check("6000 broken inputs: none slow", slowest < 0.5, "\(slowest) s: \(worst.debugDescription.prefix(200))")
+        for (a, b) in [("1.2", "1.10"), ("1.0-beta", "1.0"), ("x", "1.0")] { check("only one of \(a), \(b) is newer", !(Version.newer(a, than: b) && Version.newer(b, than: a))) }
+    }
+
+    // MARK: bare Mac
+
+    /// 一台只有系統內建工具的 Mac：什麼都不該當掉或亂報
+    private static func bare() {
+        check("no Homebrew here", Shell.which("brew") == nil && Shell.which("npm") == nil, Shell.which("brew") ?? "")
+        let items = Inventory.collect(sync: false)
+        check("still lists apps", !items.isEmpty)
+        check("nothing from missing tools", items.allSatisfy { ![.brewFormula, .brewCask, .npm, .cargo].contains($0.source) })
+        check("no duplicate ids", Set(items.map(\.id)).count == items.count)
+        let b = UpdateCheck.brew()
+        check("no Homebrew is not an error", b.0.isEmpty && b.1 == nil, b)
+        let n = UpdateCheck.npm()
+        check("no npm is not an error", n.0.isEmpty && n.1 == nil, n)
+        check("missing program", Shell.stream("no-such-program", [], onStart: { _ in }, onLine: { _ in }) == 127)
     }
 
     // MARK: quit

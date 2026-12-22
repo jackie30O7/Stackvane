@@ -45,6 +45,13 @@ final class SettingsModel: ObservableObject {
     }
     @Published var recipeState = RecipeSync.state
 
+    /// 每次打開設定時重讀：開機啟動可能在系統設定或權限精靈改過，食譜可能在背景同步過
+    func reload() {
+        if launchAtLogin != LoginItem.isEnabled { launchAtLogin = LoginItem.isEnabled }
+        recipeState = RecipeSync.state
+        if selfCheck != .checking { selfCheck = .idle }
+    }
+
     // MARK: 檢查 Stackvane 自己的更新
     enum SelfCheck: Equatable { case idle, checking, upToDate, available(String), failed }
     @Published var selfCheck: SelfCheck = .idle

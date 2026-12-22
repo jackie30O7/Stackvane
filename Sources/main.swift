@@ -94,6 +94,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var clickMonitor: Any?
     private var window: NSWindow?
     private var settingsWindow: NSWindow?
+    private let settingsModel = SettingsModel()
     private var permissionsWindow: NSWindow?
     let permissionsModel = PermissionsModel()
     private let viewState = ViewState()
@@ -177,6 +178,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// 已經在執行時又點了一次 App（Finder、Launchpad、Spotlight、Dock）：打開主視窗。
+    /// 選單列圖示被瀏海或其他圖示擋住時，這是唯一打得開的方法
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        if !hasVisibleWindows || window?.isMiniaturized == true { openWindow() }
+        return true
+    }
+
     /// 更新到一半要結束：先提醒，避免留下裝到一半的 App
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard Runner.shared.running else { return .terminateNow }
@@ -200,6 +208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window?.contentViewController = NSHostingController(rootView: MainView(vs: viewState))
             window?.title = L("Stackvane")
             settingsWindow?.title = L("Stackvane Settings")
+            permissionsWindow?.title = L("Stackvane Permissions")
         }
         store.objectWillChange.send()
     }
@@ -301,8 +310,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func openPermissionsAction() { openPermissions() }
 
     /// 有視窗開著時當一般 App（出現在 ⌘Tab 和 Dock），全部關掉就回到只在選單列。
-    private func updateActivationPolicy() {
-        let open = [window, settingsWindow, permissionsWindow].contains { $0?.isVisible == true }
+    func updateActivationPolicy() {
+        let open = ([window, settingsWindow, permissionsWindow].compactMap { $0 } + DocWindow.all).contains { $0.isVisible || $0.isMiniaturized }
         let want: NSApplication.ActivationPolicy = open ? .regular : .accessory
         if NSApp.activationPolicy() != want {
             NSApp.setActivationPolicy(want)
@@ -410,11 +419,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 560),
                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
             w.title = L("Stackvane Settings")
-            w.contentViewController = NSHostingController(rootView: SettingsView(model: SettingsModel()))
+            w.contentViewController = NSHostingController(rootView: SettingsView(model: settingsModel))
             w.isReleasedWhenClosed = false
             w.center()
             settingsWindow = w
         }
+        settingsModel.reload()
         settingsWindow?.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)

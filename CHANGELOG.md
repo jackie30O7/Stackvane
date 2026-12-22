@@ -2,6 +2,12 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.4
+- Opening Stackvane again while it is running now shows its window, even if the menu bar icon is hidden behind the notch.
+- The Help and Version History windows now appear in Command-Tab and the Dock.
+- Settings shows the current launch-at-login and recipe sync state each time you open it.
+- For contributors: tests with broken data and for a Mac without any package manager.
+
 ## 2.32.3
 - Fixed a crash: Stackvane could quit in the middle of an update if an installer stopped while the password window was open.
 - On Intel Macs, community recipes now look up the Intel version of an app.
@@ -123,6 +129,12 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.4
+- Stackvane 執行中再打開一次時，會顯示主視窗；選單列圖示被瀏海擋住時也打得開。
+- 「使用說明」和「版本紀錄」視窗會出現在 ⌘Tab 和 Dock。
+- 每次打開設定都會顯示最新的開機啟動和食譜同步狀態。
+- 給貢獻者：新增異常資料，以及沒有安裝任何套件工具的 Mac 的測試。
 
 ## 2.32.3
 - 修正當機：密碼視窗開著時，如果安裝程式先結束了，Stackvane 可能會在更新途中整個關掉。

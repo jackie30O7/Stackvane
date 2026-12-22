@@ -8,11 +8,12 @@ trap 'rm -rf "$T"' EXIT
 swiftc -DDEBUG -target "$(uname -m)-apple-macos14.0" Sources/*.swift Tests/SelfTest.swift -o "$T/stackvane-tests" 2> "$T/build.log" || { grep error: "$T/build.log"; exit 1; }
 mkdir -p "$T/gems/specifications"; touch "$T/gems/specifications/nokogiri-1.16.0-arm64-darwin.gemspec"
 export STACKVANE_TEST_PATH="$PWD/Tests/fake-bin" STACKVANE_TEST_GEMS="$T/gems"
-SUITES="logic tools shell runner offline quit password"
+SUITES="logic tools shell runner offline quit password fuzz bare"
 for s in $SUITES; do
     mkdir -p "$T/home-$s/Library/Application Support/Stackvane"
     # 剛更新過的空索引：測試時不用下載對照資料
     echo '{}' > "$T/home-$s/Library/Application Support/Stackvane/cask-index.json"
+    if [ $s = bare ]; then export STACKVANE_TEST_BARE=1; else unset STACKVANE_TEST_BARE; fi
     ( CFFIXED_USER_HOME="$T/home-$s" "$T/stackvane-tests" --self-test $s > "$T/$s.txt" 2>&1; echo $? > "$T/$s.code" ) &
 done
 wait

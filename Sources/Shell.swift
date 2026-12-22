@@ -19,7 +19,7 @@ enum Shell {
 
     /// GUI App 啟動時沒有終端機的 PATH，這裡補上各安裝管理工具的位置。
     /// 測試用：STACKVANE_TEST_PATH 裡的資料夾優先（用假的工具測試解析）
-    static let searchPath: [String] = testPath + [
+    static let searchPath: [String] = testBare ? ["/usr/bin", "/bin", "/usr/sbin", "/sbin"] : testPath + [
         "/opt/homebrew/bin", "/opt/homebrew/sbin",          // Homebrew（Apple 晶片）
         "/opt/homebrew/opt/rustup/bin",                      // Homebrew 的 rustup
         "/usr/local/bin", "/usr/local/sbin",                 // Homebrew（Intel）
@@ -57,7 +57,9 @@ enum Shell {
     #if DEBUG
     private static let testPath = ProcessInfo.processInfo.environment["STACKVANE_TEST_PATH"]
         .map { $0.split(separator: ":").map(String.init) } ?? []
+    private static let testBare = ProcessInfo.processInfo.environment["STACKVANE_TEST_BARE"] != nil   // 假裝什麼工具都沒裝
     #else
+    private static let testBare = false
     private static let testPath: [String] = []
     #endif
 

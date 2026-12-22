@@ -6,6 +6,7 @@ import AppKit
 @MainActor
 enum DocWindow {
     private static var windows: [String: NSWindow] = [:]
+    static var all: [NSWindow] { Array(windows.values) }
 
     /// 目前介面用的語言代碼（例如 zh-Hant、en）
     static var languageCode: String {
@@ -47,6 +48,7 @@ enum DocWindow {
                 .textStorage?.setAttributedString(render(markdown))
             NSApp.activate(ignoringOtherApps: true)
             window.makeKeyAndOrderFront(nil)
+            AppDelegate.shared.updateActivationPolicy()
             return
         }
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 640),
@@ -71,6 +73,7 @@ enum DocWindow {
         windows[id] = window
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+        AppDelegate.shared.updateActivationPolicy()   // 說明視窗也要能用 ⌘Tab 找到
     }
 
     /// 支援 # 標題、## 小標、- 項目、**粗體**、`程式碼`、[文字](網址)
