@@ -47,10 +47,7 @@ enum CaskIndex {
             var apps: [String] = []
             var ids: [String] = []
             for a in arts {
-                for x in a["app"] as? [Any] ?? [] {
-                    if let s = x as? String { apps.append(s) }
-                    else if let d = x as? [String: Any], let t = d["target"] as? String { apps.append(t) }
-                }
+                apps += installedNames(a["app"] as? [Any] ?? [])
                 for u in a["uninstall"] as? [Any] ?? [] {
                     guard let d = u as? [String: Any] else { continue }
                     if let q = d["quit"] as? String { ids.append(q) }
@@ -67,6 +64,19 @@ enum CaskIndex {
         return index
     }
 
+    /// cask 的 app 欄位：「["A.app", {"target": "B.app"}]」表示安裝時改名成 B.app，這時 A.app 不算
+    static func installedNames(_ list: [Any]) -> [String] {
+        let renamed = list.compactMap { ($0 as? [String: Any])?["target"] as? String }
+        return renamed.isEmpty ? list.compactMap { $0 as? String } : renamed
+    }
+
+    /// 測試版的 cask（「chime@alpha」）。「1password@7」這種舊版本不算
+    static func isPrerelease(_ token: String) -> Bool {
+        guard let at = token.firstIndex(of: "@") else { return false }
+        return ["alpha", "beta", "nightly", "dev", "canary", "preview", "insiders", "edge", "rc", "snapshot", "tip"]
+            .contains(String(token[token.index(after: at)...].prefix { $0.isLetter }))
+    }
+
     private static func load() -> [String: [Entry]] {
         lock.lock(); defer { lock.unlock() }
         if let cache { return cache }
@@ -76,13 +86,13 @@ enum CaskIndex {
     }
 
     /// 找這個 App 對應的 cask：檔名要相同；cask 有寫 bundle ID 的話也要相同。
-    /// 同名的有好幾個（例如 firefox、firefox@beta）時，優先選 bundle ID 對得上、名稱沒有「@」的
+    /// 同名的有好幾個（例如 firefox、firefox@beta）時，優先選正式版，再選 bundle ID 對得上、名稱沒有「@」的
     static func lookup(appPath: String, bundleID: String?) -> Entry? {
         let name = ((appPath as NSString).lastPathComponent as NSString).deletingPathExtension.lowercased()
         guard let cands = load()[name] else { return nil }
         func idMatches(_ e: Entry) -> Bool { bundleID.map { e.bundleIDs.contains($0) } ?? false }
         let ok = cands.filter { e in e.bundleIDs.isEmpty || idMatches(e) }
-        func score(_ e: Entry) -> Int { (idMatches(e) ? 0 : 2) + (e.token.contains("@") ? 1 : 0) }
+        func score(_ e: Entry) -> Int { (isPrerelease(e.token) ? 4 : 0) + (idMatches(e) ? 0 : 2) + (e.token.contains("@") ? 1 : 0) }
         return ok.min { score($0) < score($1) }
     }
 

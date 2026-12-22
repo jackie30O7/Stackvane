@@ -8,6 +8,9 @@ final class Store: ObservableObject {
     static let shared = Store()
 
     @Published private(set) var items: [Item] = []
+    #if DEBUG
+    func setItemsForTesting(_ list: [Item]) { items = list }
+    #endif
     @Published private(set) var loading = false
     @Published private(set) var checking = false
     @Published private(set) var checkingMacOS = false     // macOS 系統更新另外查（要十幾秒，不擋其他結果）

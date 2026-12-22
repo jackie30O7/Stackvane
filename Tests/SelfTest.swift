@@ -27,6 +27,7 @@ enum SelfTest {
             case "bare": bare()
             case "replace": replace()
             case "recheck": recheck()
+            case "web": web(); choices()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -437,6 +438,101 @@ enum SelfTest {
                 }
             }
         }
+    }
+
+    // MARK: web (fake curl, pipx, mise, port, conda)
+
+    @MainActor private static func web() {
+        let home = NSHomeDirectory(), fm = FileManager.default
+        try? fm.createDirectory(atPath: home + "/web", withIntermediateDirectories: true)
+        UserDefaults.standard.set(true, forKey: "githubAnonymousOnly")
+        func page(_ url: String, _ body: String) {
+            let name = String(url.unicodeScalars.map { $0.isASCII && ($0.properties.isAlphabetic || $0.properties.numericType != nil || $0 == ".") ? Character($0) : "_" })
+            try? body.write(toFile: home + "/web/" + name, atomically: true, encoding: .utf8)
+        }
+        // cask 對照
+        func cask(_ t: String, _ v: String, _ app: [Any], _ quit: String? = nil) -> [String: Any] {
+            ["token": t, "version": v, "artifacts": [["app": app]] + (quit.map { [["uninstall": [["quit": $0]]]] } ?? [])]
+        }
+        let index = CaskIndex.build([
+            cask("chime", "2.2.5", ["Chime.app"]), cask("chime@alpha", "3.0.0", ["Chime.app"], "com.x.chime"),
+            cask("old@7", "7.9", ["Old.app"], "com.x.old7"), cask("old", "8.1", ["Old.app"]),
+            cask("reader", "1.0", ["Thorium.app"], "com.reader"), cask("browser", "130.0,5", ["Thorium.app", ["target": "Thorium Browser.app"]]),
+            cask("rolling", "latest", ["Rolling.app"])])
+        try? JSONEncoder().encode(index).write(to: CaskIndex.indexURL)
+        func hit(_ app: String, _ id: String?) -> String? { CaskIndex.lookup(appPath: "/Applications/\(app).app", bundleID: id)?.token }
+        check("a stable app isn't matched to an alpha cask", hit("Chime", "com.x.chime") == "chime", hit("Chime", "com.x.chime") ?? "nil")
+        check("an old paid version keeps its own cask", hit("Old", "com.x.old7") == "old@7", hit("Old", "com.x.old7") ?? "nil")
+        check("a renamed cask is found by its new name only", hit("Thorium Browser", "org.b") == "browser" && hit("Thorium", "org.other") == nil,
+              [hit("Thorium Browser", "org.b"), hit("Thorium", "org.other")])
+        check("cask version without the build number", CaskIndex.version(token: "browser") == "130.0" && CaskIndex.version(token: "rolling") == nil)
+        let b = BrewInfo.load()
+        check("a renamed cask doesn't claim another app", b?.caskByPath["/Applications/Studio.app"]?.token == "studio" && b?.caskByPath["/Applications/Studio Beta.app"]?.token == "studio@beta",
+              b?.caskByPath.mapValues(\.token) ?? [:])
+        // 修復相依套件：只看命令列套件，App 不能算「壞掉」
+        let fine = Runner.repairDependents(of: ["simdjson"])
+        check("nothing is repaired when all is well", fine.count == 1 && fine[0].hasPrefix("✔") && !fm.fileExists(atPath: home + "/reinstalled"), fine)
+        fm.createFile(atPath: home + "/node-broken", contents: nil)
+        let fixed = Runner.repairDependents(of: ["simdjson"])
+        check("a broken package is reinstalled", fixed.last?.hasPrefix("✔") == true && (try? String(contentsOfFile: home + "/reinstalled", encoding: .utf8)) == "reinstall --formula node\n", fixed)
+        // 程式碼託管平台與更新來源
+        page("https://api.github.com/repos/a/b/releases/latest", #"{"tag_name":"v2.1.0"}"#)
+        page("https://gitee.com/api/v5/repos/a/b/releases/latest", "null")
+        page("https://gitlab.com/api/v4/projects/a%2Fb/releases/permalink/latest", #"{"tag_name":"app-3.0"}"#)
+        page("https://git.example/api/v1/repos/a/b/releases/latest", #"{"tag_name":"4.0"}"#)
+        func latest(_ u: String) -> CodeRepo.Latest? { CodeRepo.parse(remote: u)?.latest() }
+        check("GitHub release", latest("https://github.com/a/b.git") == .version("2.1.0"))
+        check("no GitHub release", latest("https://github.com/a/none") == .noRelease)
+        check("Gitee without a release", latest("https://gitee.com/a/b") == .noRelease)
+        check("GitLab release", latest("https://gitlab.com/a/b") == .version("3.0"))
+        check("self-hosted Gitea", latest("https://git.example/a/b") == .version("4.0"))
+        page("https://e.example/up/latest-mac.yml", "version: 5.1.0\nfiles:\n  - url: x.zip\n")
+        page("https://j.example/v.json", #"{"mac":[{"v":"6.2"}]}"#)
+        check("Electron feed", AppFeeds.latest(.electron("https://e.example/up"), installed: "1") == "5.1.0")
+        check("JSON feed", AppFeeds.latest(.json(url: "https://j.example/v.json", key: "mac.0.v"), installed: "1") == "6.2")
+        check("a missing feed is not an update", AppFeeds.latest(.electron("https://gone.example"), installed: "1") == nil)
+        func recipe(_ y: String) -> CommunityRecipe? { (MiniYAML.parse(y) as? [String: Any]).flatMap { CommunityRecipe($0) } }
+        page("https://h.example/dl", "<a>App 1.9</a><a>App 1.10</a>")
+        let html = recipe("id: x\ncheck:\n  type: html\n  url: https://h.example/dl\n  pattern: 'App ([0-9.]+)'\n  select: latest\n")
+        check("recipe: highest version on a page", html.flatMap { RecipeEngine.latest($0, installed: "1") } == "1.10")
+        page("https://api.github.com/repos/a/c/releases?per_page=30", #"[{"tag_name":"cli-9.0"},{"tag_name":"v8.0-rc","prerelease":true},{"tag_name":"v7.0"}]"#)
+        let gh = recipe("id: y\ncheck:\n  type: github_releases\n  repo: a/c\n  tag_pattern: '^v'\nversion:\n  strip_prefix: v\n")
+        check("recipe: the right GitHub tag", gh.flatMap { RecipeEngine.latest($0, installed: "1") } == "7.0")
+        check("recipe that runs a command is refused", recipe("id: z\ncheck:\n  type: html\n  url: https://x\ninstalled_version:\n  command: rm\n") == nil)
+        // 其他套件管理工具
+        page("https://pypi.org/pypi/black/json", #"{"info":{"version":"24.10.0"}}"#)
+        let px = MoreManagers.pipx(), pu = MoreManagers.pipxOutdated(px)
+        check("pipx", px.count == 2 && pu.0 == ["pipx:black": "24.10.0"] && pu.1 == nil, pu)
+        let mi = MoreManagers.mise(), mu = MoreManagers.miseOutdated(mi)
+        check("mise", mi.count == 2 && mu.0 == ["mise:node@22.1.0": "22.9.0"], mu)
+        fm.createFile(atPath: home + "/mise-fails", contents: nil)
+        check("a failed mise check is reported", MoreManagers.miseOutdated(mi).1 != nil)
+        let po = Dictionary(MoreManagers.macPorts().map { ($0.key, $0.version) }, uniquingKeysWith: { a, _ in a })
+        check("MacPorts", po == ["zlib": "1.3_0", "curl": "8.5.0_0"] && MoreManagers.portOutdated().0 == ["macports:zlib": "1.3.1_0"], po)
+        check("conda lists what you asked for", Set(MoreManagers.conda().map(\.key)) == ["numpy", "python"], MoreManagers.conda().map(\.key))
+    }
+
+    /// 挑選與判斷：自動更新、付費警示、面板鍵盤、版本紀錄
+    @MainActor private static func choices() {
+        func item(_ key: String, _ s: Source, _ from: String, _ to: String, sudo: Bool = false) -> Item {
+            var i = Item(name: key, source: s, key: key, version: from); i.latest = to
+            i.update = Command(program: "/usr/bin/true", args: [], sudo: sudo); return i
+        }
+        let ups = [item("jq", .brewFormula, "1.7", "1.8"), item("node", .brewFormula, "22.0", "24.0"), item("firefox", .brewCask, "1.0", "1.1"),
+                   item("zlib", .macports, "1.2", "1.3", sudo: true), item("alfred", .brewCask, "5.8", "6.0")]
+        check("automatic updates: small developer updates only", AutoUpdate.candidates(ups, force: true).map(\.key) == ["jq"])
+        check("automatic updates stay off", AutoUpdate.candidates(ups).isEmpty)
+        check("paid major upgrades are flagged", ups.filter(Licenses.mayNeedNewLicense).map(\.key) == ["alfred"])
+        check("a paid minor update is not", !Licenses.mayNeedNewLicense(item("alfred", .brewCask, "5.8", "5.9")))
+        Store.shared.setItemsForTesting(ups)
+        let p = PanelState.shared
+        p.move(-1); let last = p.selected; p.move(1); check("↑ picks the last row and ↓ stops at the end", last == p.items.last?.id && p.selected == last)
+        p.query = "jq"; check("a new search clears the selection", p.selected == nil && p.items.map(\.key) == ["jq"])
+        p.query = ""; p.move(1); check("↓ picks the first row", p.selected == p.items.first?.id)
+        let log = "# Changelog\nintro\n## 2.0\n- new\n\n---\n\n# 更新紀錄\n## 2.0\n- 新的\n"
+        check("changelog in one language", DocWindow.changelogSection(log, chinese: true).hasPrefix("## 2.0\n- 新的") && !DocWindow.changelogSection(log, chinese: false).contains("新的"))
+        let doc = DocWindow.render("# T\n- **b** `c` [l](https://x.y) * [open")
+        check("help text", doc.string == "T\n•\tb c l * [open\n", doc.string)
     }
 
     // MARK: bare Mac

@@ -1,0 +1,6 @@
+#!/bin/sh
+[ -d "$CFFIXED_USER_HOME/web" ] || exit 1
+case "$1" in
+ls) echo '{"node":[{"version":"22.1.0","active":true},{"version":"20.0.0","active":false}]}';;
+outdated) [ -f "$CFFIXED_USER_HOME/mise-fails" ] && { echo "network error" >&2; exit 1; }; echo '{"node":{"current":"22.1.0","latest":"22.9.0"}}';;
+esac

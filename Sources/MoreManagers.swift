@@ -122,7 +122,9 @@ enum MoreManagers {
     static func miseOutdated(_ items: [Item]) -> ([String: String], String?) {
         guard Shell.which("mise") != nil else { return ([:], nil) }
         let r = Shell.run("mise", ["outdated", "--json"], timeout: 180)
-        guard let obj = Inventory.json(r.out) as? [String: Any] else { return (r.ok ? [:] : keep(items, .mise), nil) }
+        guard let obj = Inventory.json(r.out) as? [String: Any] else {
+            return r.ok ? ([:], nil) : (keep(items, .mise), L("mise check failed: %@", UpdateCheck.firstLine(r.err)))
+        }
         var m: [String: String] = [:]
         for (tool, v) in obj {
             guard let d = v as? [String: Any], let cur = d["current"] as? String, let new = d["latest"] as? String else { continue }

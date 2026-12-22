@@ -260,7 +260,7 @@ final class Runner: ObservableObject {
     nonisolated static func repairDependents(of formulas: [String]) -> [String] {
         var deps = Set<String>()
         for f in formulas {
-            let r = Shell.run("brew", ["uses", "--installed", "--recursive", f], timeout: 120)
+            let r = Shell.run("brew", ["uses", "--installed", "--recursive", "--formula", f], timeout: 120)
             for l in r.out.split(separator: "\n") { deps.insert(String(l).trimmingCharacters(in: .whitespaces)) }
         }
         deps.remove("")

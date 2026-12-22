@@ -1,0 +1,6 @@
+#!/bin/sh
+[ -d "$CFFIXED_USER_HOME/web" ] || exit 1
+case "$1" in
+env) echo '{"dependencies":["numpy>=1.26","python"]}';;
+list) echo '[{"name":"numpy","version":"1.26.4","channel":"conda-forge"},{"name":"python","version":"3.12.1"},{"name":"zlib","version":"1.3"}]';;
+esac

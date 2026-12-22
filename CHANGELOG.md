@@ -2,6 +2,12 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.12
+- Apps installed by hand are no longer offered an alpha or beta version from Homebrew's data when a stable version exists.
+- Apps that Homebrew installs under a different name are no longer mixed up with another app of the original name.
+- After an update, the check of dependent packages no longer treats apps as broken packages.
+- mise: when the check fails, Stackvane now says so.
+
 ## 2.32.11
 - Apps whose update feed lists only a build number are no longer always shown as having an update.
 - Beta versions written like 2.0b3 are no longer offered to people using the stable version.
@@ -166,6 +172,12 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.12
+- 手動安裝的 App，有正式版時不會再依 Homebrew 的資料推薦 alpha 或 beta 版。
+- Homebrew 安裝時會改名的 App，不會再跟原名相同的另一個 App 搞混。
+- 更新後檢查相依套件時，不會再把 App 誤當成壞掉的套件。
+- mise 檢查失敗時，現在會說明。
 
 ## 2.32.11
 - 更新來源只寫建置編號的 App，不會再一直顯示有更新。

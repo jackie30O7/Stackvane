@@ -1,0 +1,8 @@
+#!/bin/sh
+# Fake curl / 測試用的假 curl：家目錄裡有 web 資料夾時，從那裡讀「網頁」；沒有就用真的 curl
+W="$CFFIXED_USER_HOME/web"
+[ -d "$W" ] || exec /usr/bin/curl "$@"
+for U; do :; done
+F="$W/$(printf %s "$U" | tr -c 'A-Za-z0-9.' _)"
+if [ -f "$F" ]; then CODE=200; cat "$F"; else CODE=404; fi
+case "$*" in *http_code*) printf '\n%s' $CODE;; esac

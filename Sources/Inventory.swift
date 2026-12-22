@@ -565,7 +565,7 @@ struct BrewInfo {
                 }
                 if let target = a["target"] as? String, a["app"] != nil { info.caskByPath[target] = cask }
                 if let list = a["app"] as? [Any] {
-                    for x in list { if let s = x as? String { info.caskByPath["/Applications/" + s] = cask } }
+                    for s in CaskIndex.installedNames(list) where !s.hasPrefix("/") { info.caskByPath["/Applications/" + s] = cask }
                 }
             }
             info.casks.append(cask)
