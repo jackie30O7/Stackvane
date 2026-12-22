@@ -187,11 +187,22 @@ enum AppFeeds {
         return v.isEmpty ? nil : v
     }
 
+    /// 去掉 <!-- … -->。不用正規表示式：很多沒結尾的「<!--」會讓它越跑越慢
+    static func withoutComments(_ xml: String) -> String {
+        let parts = xml.components(separatedBy: "<!--")
+        var out = parts[0]
+        for (i, p) in parts.enumerated().dropFirst() {
+            if let end = p.range(of: "-->") { out += p[end.upperBound...] }
+            else if i == parts.count - 1 { out += "<!--" + p }   // 沒結尾：照原樣留著
+        }
+        return out
+    }
+
     /// Sparkle appcast：取最高的版本。正式版的使用者不會被推測試版（alpha、beta…）
     static func sparkle(_ xml: String, installed: String) -> String? {
         let mine = installed.lowercased()
         var best: String?
-        let live = xml.replacingOccurrences(of: #"<!--[\s\S]*?-->"#, with: "", options: .regularExpression)
+        let live = withoutComments(xml)
         for chunk in live.components(separatedBy: "<item").dropFirst() {
             let item = chunk.components(separatedBy: "</item>").first ?? chunk
             // 這台 Mac 的 macOS 太舊、裝不了的版本不推薦；給 Windows 等其他系統的也不算

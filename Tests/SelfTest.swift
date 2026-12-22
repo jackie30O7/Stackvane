@@ -67,6 +67,8 @@ enum SelfTest {
         check("needs a newer macOS", AppFeeds.sparkle(item("2.0", "<sparkle:minimumSystemVersion>99.0</sparkle:minimumSystemVersion>") + item("1.5", "<sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>"), installed: "1.0") == "1.5")
         check("other systems", AppFeeds.sparkle(item("3.0", #"<enclosure sparkle:os="windows" />"#) + item("1.5", #"<enclosure sparkle:os="macos" />"#), installed: "1.0") == "1.5")
         check("commented out", AppFeeds.sparkle("<!-- \(item("9.0")) -->\n" + item("1.5"), installed: "1.0") == "1.5")
+        check("comment markers", AppFeeds.withoutComments("a<!-- x -->b<!--y--><c><!-- open") == "ab<c><!-- open" && AppFeeds.withoutComments("<!-- a <!-- b -->c") == "c",
+              AppFeeds.withoutComments("a<!-- x -->b<!--y--><c><!-- open"))
         check("no betas for stable users", AppFeeds.sparkle(item("2.0-beta.1") + item("1.5"), installed: "1.0") == "1.5")
         check("betas for beta users", AppFeeds.sparkle(item("2.0-beta.2") + item("1.5"), installed: "2.0-beta.1") == "2.0-beta.2")
         check("beta channel", AppFeeds.sparkle(item("2.0", "<sparkle:channel>beta</sparkle:channel>") + item("1.5"), installed: "1.0") == "1.5")
@@ -214,7 +216,9 @@ enum SelfTest {
                 default: t = Array(t[..<at])
                 }
             }
-            let x = String(t), began = Date()
+            let x = String(t)
+            func once() -> Double {
+            let began = Date()
             _ = MiniYAML.parse(x)
             _ = AppFeeds.sparkle(x, installed: "1.0")
             _ = CodeRepo.parse(remote: x)
@@ -225,11 +229,18 @@ enum SelfTest {
             _ = RecipeEngine.groups(x, in: seeds[1])
             MainActor.assumeIsolated { _ = Runner.parse(x); _ = Runner.Failure.diagnose([x]) }
             if let m = MiniYAML.parse(x) as? [String: Any] { _ = CommunityRecipe(m) }
-            let d = Date().timeIntervalSince(began)
+            return Date().timeIntervalSince(began)
+            }
+            var d = once()
+            // 共用的 CI 機器偶爾會停頓：超時就重測同一筆，真的慢的每次都會慢
+            for _ in 0..<3 where d >= 0.5 { d = min(d, once()) }
             if d > slowest { slowest = d; worst = x }
         }
         check("6000 broken inputs: no crash", true)
         check("6000 broken inputs: none slow", slowest < 0.5, "\(slowest) s: \(worst.debugDescription.prefix(200))")
+        let t = Date()
+        _ = AppFeeds.sparkle(String(repeating: "<!--", count: 50_000), installed: "1.0")
+        check("thousands of unclosed comments are fast", Date().timeIntervalSince(t) < 5, Date().timeIntervalSince(t))
         for (a, b) in [("1.2", "1.10"), ("1.0-beta", "1.0"), ("x", "1.0")] { check("only one of \(a), \(b) is newer", !(Version.newer(a, than: b) && Version.newer(b, than: a))) }
     }
 
