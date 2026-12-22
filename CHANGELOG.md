@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.15
+- After you install a macOS update and restart, Stackvane no longer keeps showing that update.
+- Scheduled checks keep working when the Mac's clock is set back.
+- The permissions window asks again about apps that were busy the last time, instead of leaving them out.
+
 ## 2.32.14
 - Stackvane no longer checks for updates over and over, using the processor and network all the time, after it has been open for more than a day.
 
@@ -180,6 +185,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.15
+- 安裝 macOS 更新並重新開機後，不會再顯示那個已經裝好的更新。
+- 電腦的時鐘往回調之後，定時檢查仍會照常進行。
+- 權限精靈會重新詢問上次剛好忙碌的 App，不會一直漏掉它們。
 
 ## 2.32.14
 - 修正 Stackvane 連續開著超過一天後，會不停重複檢查更新，一直占用處理器和網路的問題。

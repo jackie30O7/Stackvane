@@ -22,9 +22,8 @@ enum CaskIndex {
     @discardableResult
     static func refreshIfNeeded(maxAge: TimeInterval = 86_400) -> Bool {
         // 不能用 indexURL.resourceValues：URL 會記住第一次讀到的時間，之後永遠當成過期
-        let age = ((try? FileManager.default.attributesOfItem(atPath: indexURL.path))?[.modificationDate] as? Date)
-            .map { Date().timeIntervalSince($0) } ?? .infinity
-        guard age > maxAge else { return false }
+        let saved = (try? FileManager.default.attributesOfItem(atPath: indexURL.path))?[.modificationDate] as? Date
+        guard saved.map({ Age.due($0, maxAge) }) ?? true else { return false }
         let tmp = indexURL.deletingLastPathComponent().appendingPathComponent("cask.json.download")
         try? FileManager.default.createDirectory(at: tmp.deletingLastPathComponent(), withIntermediateDirectories: true)
         let r = Shell.run("curl", ["-sSfL", "--compressed", "-m", "120", "-A", "Stackvane", "-o", tmp.path, source], timeout: 150)

@@ -80,7 +80,10 @@ enum Permissions {
     }
 
     /// 重新打開權限精靈時重讀：中間可能裝了新的 App
-    static func forgetQuitTargets() { quitTargets = nil }
+    static func forgetQuitTargets() {
+        quitTargets = nil
+        lock.lock(); unresponsive.removeAll(); lock.unlock()   // 當時只是剛好在忙的 App，再問一次
+    }
 
     /// 不會跳出詢問視窗。有些 App（例如 Thunderbird）不回應查詢，每個最多等 1.5 秒，沒回應的這次就不再問。
     static func automationReport() -> AutomationReport {
@@ -91,7 +94,7 @@ enum Permissions {
         // 依最外層的 .app 只算一次，名稱也用最外層的
         var seen = Set<String>()
         for id in loadQuitTargets().sorted() {
-            guard let app = running[id], !unresponsive.contains(id) else { continue }
+            guard let app = running[id], !isUnresponsive(id) else { continue }
             var outer = app.bundleURL?.path ?? id
             if let r = outer.range(of: ".app/") { outer = String(outer[..<r.lowerBound]) + ".app" }
             guard !seen.contains(outer), let st = query(id, ask: false) else { continue }
@@ -110,10 +113,12 @@ enum Permissions {
 
     /// 「允許…」：對還沒問過的 App 逐一讓 macOS 跳出詢問（會等你回答，最多 2 分鐘一個）
     static func requestAutomation(_ ids: [String]) {
-        for id in ids where !unresponsive.contains(id) { _ = query(id, ask: true, wait: 120) }
+        for id in ids where !isUnresponsive(id) { _ = query(id, ask: true, wait: 120) }
     }
 
+    private static let lock = NSLock()
     nonisolated(unsafe) private static var unresponsive = Set<String>()
+    private static func isUnresponsive(_ id: String) -> Bool { lock.lock(); defer { lock.unlock() }; return unresponsive.contains(id) }
 
     private static func query(_ id: String, ask: Bool, wait: Double = 1.5) -> OSStatus? {
         final class Box: @unchecked Sendable { var st: OSStatus? }
@@ -125,7 +130,7 @@ enum Permissions {
             sem.signal()
         }
         if sem.wait(timeout: .now() + wait) == .timedOut {
-            unresponsive.insert(id)
+            if !ask { lock.lock(); unresponsive.insert(id); lock.unlock() }   // 詢問時逾時只是使用者還沒回答
             return nil
         }
         return box.st

@@ -27,7 +27,7 @@ enum SelfTest {
             case "bare": bare()
             case "replace": replace()
             case "recheck": recheck()
-            case "web": web(); choices(); caskDownload()
+            case "web": web(); choices(); caskDownload(); clocks()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -298,6 +298,22 @@ enum SelfTest {
         check("cask data that can't be saved needs no new check", !CaskIndex.refreshIfNeeded())
         try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder)
         check("new cask data is used", CaskIndex.refreshIfNeeded())
+    }
+
+    /// 開久了才會出現的情況：結果放太久、重新開機、時鐘被往回調
+    private static func clocks() {
+        let now = Date(), boot = now.addingTimeInterval(-86_400)
+        func reuse(_ names: [String], _ minutes: Double, boot b: Date? = nil) -> Bool {
+            MacOSUpdateCache.reusable(names, checkedAt: now.addingTimeInterval(-minutes * 60), boot: b ?? boot)
+        }
+        check("no macOS updates: the result is kept for 3 hours", reuse([], 170) && !reuse([], 190))
+        check("a macOS update is checked again soon, it may be installed by now", reuse(["macOS 27.1"], 5) && !reuse(["macOS 27.1"], 30))
+        check("a result from before the restart is not used", !reuse([], 60, boot: now.addingTimeInterval(-600)))
+        check("a result from the future is not used", !reuse([], -120))
+        check("the restart time is known", MacOSUpdateCache.bootTime.map { $0 < now && $0 > Date(timeIntervalSince1970: 1_600_000_000) } ?? false)
+        check("due after the interval", Age.due(now.addingTimeInterval(-3601), 3600) && !Age.due(now.addingTimeInterval(-3000), 3600))
+        check("due when the clock was set back", Age.due(now.addingTimeInterval(86_400 * 3), 3600))
+        check("a few seconds of clock drift is fine", !Age.due(now.addingTimeInterval(5), 3600))
     }
 
     // MARK: recheck

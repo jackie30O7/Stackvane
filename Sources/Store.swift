@@ -150,10 +150,10 @@ final class Store: ObservableObject {
     }
 
     /// macOS 系統更新：softwareupdate 要問 Apple 的伺服器，常常要十幾秒，所以另外跑。
-    /// 自動檢查時，3 小時內查過就沿用上次的結果
+    /// 自動檢查時，不久前查過就沿用上次的結果
     func checkMacOS(force: Bool) {
         guard !checkingMacOS else { return }
-        if !force, let cached = MacOSUpdateCache.fresh(maxAge: 3 * 3600) { applyMacOS(cached); return }
+        if !force, let cached = MacOSUpdateCache.fresh() { applyMacOS(cached); return }
         checkingMacOS = true
         Task.detached(priority: .utility) {
             let names = UpdateCheck.softwareUpdate()

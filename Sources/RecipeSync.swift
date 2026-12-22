@@ -30,7 +30,7 @@ enum RecipeSync {
     @discardableResult
     static func syncIfNeeded(maxAge: TimeInterval = 86_400, force: Bool = false) -> Bool {
         syncLock.lock(); defer { syncLock.unlock() }   // 設定的「立即同步」和背景同步不要同時寫檔
-        if !force, let s = state, Date().timeIntervalSince(s.synced) < maxAge { return false }
+        if !force, let s = state, !Age.due(s.synced, maxAge) { return false }
         let r = Shell.run("curl", ["-sSfL", "-m", "30", "-A", "Stackvane", rawBase + "/RecipeManifest.json"], timeout: 40)
         guard r.ok, let m = try? JSONDecoder().decode(Manifest.self, from: Data(r.out.utf8)), !m.recipes.isEmpty else {
             Log.info("recipe sync: manifest unavailable")

@@ -229,7 +229,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         timer = Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { _ in
             Task { @MainActor in
                 let s = Store.shared
-                guard Date().timeIntervalSince(s.lastAttempt) >= TimeInterval(h) * 3600, !Runner.shared.running else { return }
+                guard Age.due(s.lastAttempt, TimeInterval(h) * 3600), !Runner.shared.running else { return }
                 Log.info("scheduled check")
                 s.refresh(checkUpdates: true)
             }

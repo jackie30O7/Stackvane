@@ -332,13 +332,37 @@ enum UpdateCheck {
     static func isNewer(_ a: String, than b: String) -> Bool { Version.newer(a, than: b) }
 }
 
+/// 用時鐘時間判斷「該再做一次了」
+enum Age {
+    /// 上次的時間在未來，代表時鐘被往回調過：當成該做了，不然要等到那個時間才會再做
+    static func due(_ last: Date, _ interval: TimeInterval) -> Bool {
+        let age = Date().timeIntervalSince(last)
+        return age >= interval || age < -60
+    }
+}
+
 /// macOS 系統更新的檢查結果快取
 enum MacOSUpdateCache {
-    static func fresh(maxAge: TimeInterval) -> [String]? {
+    static func fresh() -> [String]? {
         let d = UserDefaults.standard
-        guard let at = d.object(forKey: UpdateCheck.MacOSCacheKey.at) as? Date, Date().timeIntervalSince(at) < maxAge,
-              let names = d.stringArray(forKey: UpdateCheck.MacOSCacheKey.names) else { return nil }
+        guard let at = d.object(forKey: UpdateCheck.MacOSCacheKey.at) as? Date,
+              let names = d.stringArray(forKey: UpdateCheck.MacOSCacheKey.names),
+              reusable(names, checkedAt: at, boot: bootTime) else { return nil }
         return names
+    }
+
+    /// 上次沒有更新：3 小時內沿用。上次有更新：可能已經裝好了，只沿用 15 分鐘。
+    /// 查完之後重新開機過（多半就是裝了 macOS 更新）一律重查
+    static func reusable(_ names: [String], checkedAt at: Date, boot: Date?) -> Bool {
+        if let boot, at < boot { return false }
+        return !Age.due(at, names.isEmpty ? 3 * 3600 : 15 * 60)
+    }
+
+    /// 這次開機的時間
+    static var bootTime: Date? {
+        var t = timeval(), size = MemoryLayout<timeval>.size
+        guard sysctlbyname("kern.boottime", &t, &size, nil, 0) == 0, t.tv_sec > 0 else { return nil }
+        return Date(timeIntervalSince1970: TimeInterval(t.tv_sec))
     }
 
     static func save(_ names: [String]) {
