@@ -24,7 +24,7 @@ Stackvane อยู่ในแถบเมนู แสดงแอปและ
 - คลิกขวาที่รายการแล้วเลือก **{{Skip Version %@}}** เพื่อไม่ให้เตือนเรื่องเวอร์ชันนั้นอีก
 
 ## อัปเดตมาจากไหน
-- **ตัวจัดการแพ็กเกจ**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts และส่วนขยาย VS Code ส่วนแอปจาก Setapp, Nix และ conda จะแสดงเท่านั้น และปล่อยให้เครื่องมือของมันจัดการ
+- **ตัวจัดการแพ็กเกจ**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts และส่วนขยาย VS Code ส่วนแอปจาก Setapp, pip, Nix และ conda จะแสดงเท่านั้น และปล่อยให้เครื่องมือของมันจัดการ
 - **แอปที่ดาวน์โหลดจากเว็บ**: ฟีดอัปเดตของแอปเอง (Sparkle หรือ Electron) เซิร์ฟเวอร์ของผู้พัฒนา สูตรจากชุมชน OpenUpdater (ซิงค์วันละครั้ง) กฎของ Installomator และข้อมูลจาก Homebrew Cask
 - **แอปที่คุณสร้างเอง** ในโฟลเดอร์ที่ตั้งไว้ใน {{Settings}} › {{Sources}} › {{Self-made apps folder}}: เทียบกับโฟลเดอร์ซอร์สโค้ดและรุ่นที่เผยแพร่บน GitHub, Gitee, Codeberg, GitLab และเว็บที่คล้ายกัน แล้วสร้างใหม่จากซอร์สโค้ด
 - แหล่งที่ไม่มีอะไรติดตั้งจะปิดไว้ และเปิดเองเมื่อมีรายการปรากฏ

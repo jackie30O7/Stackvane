@@ -32,7 +32,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 - Haz clic derecho en un elemento y elige **Omitir versión …** para que no te avise más de esa versión.
 
 ## De dónde vienen las actualizaciones
-- **Gestores de paquetes**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts y extensiones de VS Code. Las apps de Setapp, Nix y conda solo se muestran y se dejan a sus propias herramientas.
+- **Gestores de paquetes**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts y extensiones de VS Code. Las apps de Setapp, pip, Nix y conda solo se muestran y se dejan a sus propias herramientas.
 - **Apps descargadas de la web**: el canal de actualización de la propia app (Sparkle o Electron), el servidor del fabricante, las recetas de la comunidad de OpenUpdater (sincronizadas una vez al día), las reglas de Installomator y los datos de Homebrew Cask.
 - **Apps propias** en la carpeta que eliges en Ajustes › Orígenes › Carpeta de apps propias: se comparan con su carpeta de código y con sus versiones publicadas en GitHub, Gitee, Codeberg, GitLab y sitios similares, y se compilan de nuevo desde el código.
 - Un origen sin nada instalado queda desactivado y se activa solo cuando aparece algo.

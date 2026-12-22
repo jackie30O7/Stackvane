@@ -1,49 +1,49 @@
-# Contributing to Stackvane
+# Contributing
 
-Thanks for helping! Stackvane is written by Claude Code and maintained by [Jackie30O7](https://github.com/jackie30O7) (see [AI_DISCLOSURE.md](AI_DISCLOSURE.md)).
+[繁體中文](#參與貢獻)
 
-*[繁體中文版在下方](#參與貢獻)*
+## Issues
 
-## Reporting bugs
-Use the [bug report form](https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml). Say which item and source it is about (for example "Docker, Homebrew App"), and if an update failed, paste the text from **Show Log** in the update bar. Check the log for anything private before you paste it.
+- **Bugs:** use the [bug report form](https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml). Include the affected item, its source, and the output from **Show Log** if an update failed. Remove private information from the log first.
+- **Features and new update sources:** use the [feature request form](https://github.com/jackie30O7/Stackvane/issues/new?template=feature_request.yml).
+- **Security issues:** follow the [security policy](SECURITY.md). Do not open a public issue.
 
-## Suggesting features
-Use the [feature request form](https://github.com/jackie30O7/Stackvane/issues/new?template=feature_request.yml). Say what you are trying to do, not only the button you want. New update sources are welcome: say where the app comes from and how its newest version can be found.
+## Pull requests
 
-## Translations
-Translations live in `tools/translations/<code>.json` (one line per text, English on the left) and the help text in `tools/help/<code>.md`. After editing, run `python3 tools/make_strings.py tools/translations`: it rebuilds `Resources/<code>.lproj/` and `docs/manual/`, and tells you if a line is missing.
+1. Build with `bash build.sh` and run `bash Tests/run.sh`.
+2. Keep each pull request to one change, and describe how it was tested.
+3. Add a test for bug fixes.
+4. For interface text, update the translations as described in the [development guide](docs/development.md#translations).
 
-## Code
-1. `bash build.sh` builds `Stackvane.app`. It checks what it needs first and offers to install anything missing.
-2. `bash Tests/run.sh` runs the automatic tests (under a minute, with fake tools; nothing on your Mac is changed). Add a test when you fix a bug.
-3. Keep changes small and focused, with a short description of what you tested.
-4. Don't add dependencies. Stackvane never runs scripts that come from recipes or downloads; keep it that way.
-5. Don't copy code from GPL-licensed or unlicensed projects; code or data from permissive licenses (MIT, BSD, Apache) needs a credit in `THIRD_PARTY_NOTICES.md`.
-6. By contributing you agree your work is released under the [MIT License](LICENSE).
+## Project rules
 
-Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- Do not add third-party dependencies.
+- Do not run commands or scripts obtained from recipes or downloads.
+- Do not copy code from GPL-licensed or unlicensed projects. Code or data under a permissive license must be credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contributions are licensed under the [MIT License](LICENSE). Participants are expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ---
 
 # 參與貢獻
 
-感謝你的幫忙！Stackvane 由 Claude Code 撰寫，由 [Jackie30O7](https://github.com/jackie30O7) 維護（見 [AI_DISCLOSURE.md](AI_DISCLOSURE.md)）。
-
 ## 回報問題
-請使用[回報表單](https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml)。說明是哪個項目、哪個來源（例如「Docker，Homebrew App」）；如果是更新失敗，請貼上更新列「顯示紀錄」裡的文字。貼上前請先看一下有沒有私人資料。
 
-## 建議新功能
-請使用[建議表單](https://github.com/jackie30O7/Stackvane/issues/new?template=feature_request.yml)。請描述你想做到的事，而不只是想要的按鈕。歡迎建議新的更新來源：請說明那個 App 從哪裡下載、在哪裡可以查到最新版本。
+- **錯誤**：使用[錯誤回報表單](https://github.com/jackie30O7/Stackvane/issues/new?template=bug_report.yml)，並附上受影響的項目及其來源。若更新失敗，請附上「顯示紀錄」的內容，並先移除私人資訊。
+- **功能與新的更新來源**：使用[功能建議表單](https://github.com/jackie30O7/Stackvane/issues/new?template=feature_request.yml)。
+- **安全性問題**：請依照[安全性政策](SECURITY.md)回報，不要建立公開的 issue。
 
-## 翻譯
-翻譯放在 `tools/translations/<語言代碼>.json`（每行一句，左邊是英文），使用說明放在 `tools/help/<語言代碼>.md`。改完後執行 `python3 tools/make_strings.py tools/translations`，它會重新產生 `Resources/<語言代碼>.lproj/` 和 `docs/manual/`，缺翻譯時也會告訴你。
+## Pull request
 
-## 程式碼
-1. `bash build.sh` 會編譯出 `Stackvane.app`。它會先檢查需要的工具，缺少的話會引導安裝。
-2. `bash Tests/run.sh` 會執行自動測試（不到一分鐘，用假的指令，不會動到你的 Mac）。修 Bug 時請加上一個測試。
-3. 每次修改盡量小而集中，並簡短說明你測了什麼。
-4. 不要加入相依套件。Stackvane 從不執行食譜或下載內容裡的指令，請維持這個原則。
-5. 不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼或資料要在 `THIRD_PARTY_NOTICES.md` 註明出處。
-6. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
+1. 以 `bash build.sh` 建置，並執行 `bash Tests/run.sh`。
+2. 每個 pull request 只包含一項修改，並說明測試方式。
+3. 修正錯誤時請加上測試。
+4. 修改介面文字時，請依照[開發指南](docs/development.zh-TW.md#翻譯)更新翻譯。
 
-請友善待人，見 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+## 專案規範
+
+- 不加入第三方相依套件。
+- 不執行從食譜或下載內容取得的指令或腳本。
+- 不複製 GPL 授權或未授權專案的程式碼。採用寬鬆授權的程式碼或資料時，須在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 註明出處。
+
+貢獻內容採用 [MIT 授權](LICENSE)。參與者須遵守[行為準則](CODE_OF_CONDUCT.md)。

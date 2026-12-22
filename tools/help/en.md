@@ -24,7 +24,7 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 - Right-click an item and choose **{{Skip Version %@}}** to stop being told about that version.
 
 ## Where updates come from
-- **Package managers**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts and VS Code extensions. Setapp, Nix and conda apps are listed and left to their own tools.
+- **Package managers**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts and VS Code extensions. Setapp, pip, Nix and conda items are listed only and are updated with their own tools.
 - **Apps downloaded from the web**: the app's own update feed (Sparkle or Electron), its maker's server, community recipes from OpenUpdater (synced once a day), Installomator rules and Homebrew Cask data.
 - **Self-made apps** in the folder you set in {{Settings}} › {{Sources}} › {{Self-made apps folder}}: checked against their source folder and their releases on GitHub, Gitee, Codeberg, GitLab and similar sites, then rebuilt from source.
 - A source with nothing installed stays off and turns itself on when something appears.

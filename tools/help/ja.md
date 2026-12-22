@@ -24,7 +24,7 @@ Stackvane はメニューバーに常駐し、Mac にあるすべての App と�
 - 項目を右クリックして「**{{Skip Version %@}}**」を選ぶと、そのバージョンは通知されなくなります。
 
 ## アップデートの入手元
-- **パッケージマネージャ**：Homebrew、App Store、npm、pip、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 拡張機能。Setapp、Nix、conda の項目は一覧表示のみで、それぞれのツールに任せます。
+- **パッケージマネージャ**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 拡張機能。Setapp、pip、Nix、conda の項目は一覧表示のみで、それぞれのツールに任せます。
 - **Web からダウンロードした App**：App 自身の更新フィード（Sparkle または Electron）、開発元のサーバ、OpenUpdater のコミュニティレシピ（1 日 1 回同期）、Installomator のルール、Homebrew Cask のデータ。
 - **自作 App**（{{Settings}} › {{Sources}} › {{Self-made apps folder}} で選んだフォルダ内）：ローカルのソースフォルダと、GitHub・Gitee・Codeberg・GitLab などのリリースを確認し、ソースから再ビルドします。
 - 何もインストールされていない入手元はオフになり、項目が見つかると自動でオンになります。

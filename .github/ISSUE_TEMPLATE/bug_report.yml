@@ -1,17 +1,16 @@
 name: Bug report / 回報問題
-description: Something doesn't work as expected / 有地方不正常
+description: Report a problem with Stackvane / 回報 Stackvane 的問題
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! / 感謝回報！
-        Your Stackvane version is at the bottom of Settings (About Stackvane). / Stackvane 的版本在設定最下面的「關於 Stackvane」。
+        The Stackvane version is shown at the bottom of Settings (About Stackvane). / Stackvane 的版本在設定最下面的「關於 Stackvane」。
   - type: textarea
     id: what
     attributes:
-      label: What happened? / 發生了什麼事？
-      description: What did you expect, and what happened instead? / 你預期會怎樣，實際上發生了什麼？
+      label: Description / 問題描述
+      description: Expected and actual behavior / 預期與實際的行為
     validations:
       required: true
   - type: textarea
@@ -27,7 +26,7 @@ body:
   - type: input
     id: item
     attributes:
-      label: Which item and source? / 哪個項目、哪個來源？
+      label: Affected item and source / 受影響的項目與來源
       placeholder: Docker (Homebrew App), Claude (Installed Manually)…
   - type: input
     id: version

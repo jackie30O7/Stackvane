@@ -1,31 +1,39 @@
 # Security policy
 
-Stackvane runs package managers and can run `sudo` on your behalf, so security problems matter.
+[繁體中文](#安全性政策)
 
-*[繁體中文版在下方](#安全性政策)*
+## Supported versions
+
+Security fixes are released for the latest version only.
 
 ## Reporting a vulnerability
-Please **don't open a public issue**. Use GitHub's private reporting: [Report a vulnerability](https://github.com/jackie30O7/Stackvane/security/advisories/new). Describe what an attacker could do and how to reproduce it.
 
-## How Stackvane handles sensitive things
-- **Your password** is asked once per round of updates, kept only in memory, passed to `sudo -S` through stdin, never written to disk or logs, and forgotten when the round ends.
-- **Network data** (recipes, feeds, release data) is only read and compared. Stackvane never runs commands from it. Synced OpenUpdater recipes are verified with SHA-256; recipes that would run commands are rejected. URLs must be http/https.
-- **GitHub**: when the GitHub CLI is logged in, Stackvane calls `gh api`; it never reads or stores your token.
-- **Self-made apps** are updated with `git pull` and the project's own `build.sh`, which means trusting that project's remote.
-- Test-only `stackvane://` URLs are off unless `testHooks` is turned on.
+Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/jackie30O7/Stackvane/security/advisories/new). Include the impact and the steps to reproduce. Do not open a public issue.
+
+## Data handling
+
+- **Administrator password:** kept in memory for one update session and passed to `sudo` through standard input or a local socket restricted to the current user. It is not written to disk or logs.
+- **Remote data:** recipes, feeds and release data are parsed as data and never executed. Only HTTP and HTTPS URLs are accepted. OpenUpdater recipes are verified with SHA-256.
+- **GitHub credentials:** if the GitHub CLI is signed in, Stackvane calls `gh api`. It does not read or store the token.
+- **Self-updates:** a downloaded version is installed only if its code signature matches the installed copy.
+- **Apps built from local source:** updating one runs `build.sh` from its Git remote. Only add repositories you trust.
 
 ---
 
 # 安全性政策
 
-Stackvane 會執行套件管理工具，也可能代替你執行 `sudo`，所以安全性問題很重要。
+## 支援的版本
+
+僅針對最新版本提供安全性修正。
 
 ## 回報漏洞
-請**不要開公開的 issue**，改用 GitHub 的私下回報：[回報漏洞](https://github.com/jackie30O7/Stackvane/security/advisories/new)。請說明攻擊者能做到什麼，以及如何重現。
 
-## Stackvane 怎麼處理敏感資料
-- **密碼**：一輪更新只問一次，只放在記憶體，透過 stdin 交給 `sudo -S`，不會寫進檔案或紀錄，這一輪結束就清掉。
-- **網路資料**（食譜、更新來源、Release 資料）只會被讀取和比對，Stackvane 不會執行裡面的指令。同步的 OpenUpdater 食譜會用 SHA-256 驗證，會執行指令的食譜一律不用；網址只接受 http/https。
-- **GitHub**：GitHub CLI 已登入時改用 `gh api`，Stackvane 不讀取也不保存你的 token。
-- **自製 App** 用 `git pull` 和專案自己的 `build.sh` 更新，等於信任那個專案的遠端。
-- 測試用的 `stackvane://` 網址預設關閉，要打開 `testHooks` 才有效。
+請透過 [GitHub 私下回報漏洞](https://github.com/jackie30O7/Stackvane/security/advisories/new)回報，並說明影響範圍與重現步驟。請勿建立公開的 issue。
+
+## 資料處理
+
+- **管理員密碼**：僅在單輪更新期間保留於記憶體，透過標準輸入或限目前使用者存取的本機 socket 傳給 `sudo`，不寫入磁碟或紀錄。
+- **遠端資料**：食譜、更新來源與 Release 資料僅作為資料解析，不會執行。只接受 HTTP 與 HTTPS 網址。OpenUpdater 食譜以 SHA-256 驗證。
+- **GitHub 憑證**：若已登入 GitHub CLI，Stackvane 會呼叫 `gh api`，不讀取或儲存 token。
+- **自我更新**：下載的版本須與已安裝版本的程式碼簽章相符才會安裝。
+- **從本機原始碼建置的 App**：更新時會執行其 Git 遠端的 `build.sh`，請只加入可信任的專案。

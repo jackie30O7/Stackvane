@@ -24,7 +24,7 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 - Rechtsklicke auf ein Objekt und wähle **Version … überspringen**, um nicht mehr an diese Version erinnert zu werden.
 
 ## Woher Updates kommen
-- **Paketmanager**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts und VS-Code-Erweiterungen. Apps aus Setapp, Nix und conda werden nur aufgelistet und ihren eigenen Werkzeugen überlassen.
+- **Paketmanager**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts und VS-Code-Erweiterungen. Apps aus Setapp, pip, Nix und conda werden nur aufgelistet und ihren eigenen Werkzeugen überlassen.
 - **Aus dem Web geladene Apps**: der eigene Update-Feed der App (Sparkle oder Electron), der Server des Herstellers, Community-Rezepte von OpenUpdater (einmal täglich synchronisiert), Installomator-Regeln und Daten von Homebrew Cask.
 - **Selbst gebaute Apps** im Ordner, den du unter Einstellungen › Quellen › Ordner für eigene Apps festlegst: werden mit ihrem Quellordner und ihren Releases auf GitHub, Gitee, Codeberg, GitLab und ähnlichen Seiten verglichen und aus dem Quellcode neu gebaut.
 - Eine Quelle ohne installierte Objekte bleibt aus und schaltet sich ein, sobald etwas auftaucht.

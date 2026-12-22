@@ -32,7 +32,7 @@ Stackvane vive nella barra dei menu. Elenca tutte le app e i pacchetti del tuo M
 - Fai clic destro su un elemento e scegli **Salta versione …** per non ricevere più avvisi su quella versione.
 
 ## Da dove arrivano gli aggiornamenti
-- **Gestori di pacchetti**: Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ed estensioni di VS Code. Le app di Setapp, Nix e conda sono solo elencate e lasciate ai loro strumenti.
+- **Gestori di pacchetti**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ed estensioni di VS Code. Le app di Setapp, pip, Nix e conda sono solo elencate e lasciate ai loro strumenti.
 - **App scaricate dal web**: il feed di aggiornamento dell’app (Sparkle o Electron), il server del produttore, le ricette della community di OpenUpdater (sincronizzate una volta al giorno), le regole di Installomator e i dati di Homebrew Cask.
 - **App fatte da te** nella cartella scelta in Impostazioni › Fonti › Cartella delle app fatte da te: confrontate con la cartella del codice sorgente e con le release su GitHub, Gitee, Codeberg, GitLab e siti simili, poi ricompilate dal sorgente.
 - Un’origine senza nulla di installato resta spenta e si accende da sola quando compare qualcosa.

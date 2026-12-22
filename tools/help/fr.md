@@ -24,7 +24,7 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 - Faites un clic droit sur un élément et choisissez **{{Skip Version %@}}** pour ne plus être averti de cette version.
 
 ## D’où viennent les mises à jour
-- **Gestionnaires de paquets** : Homebrew, App Store, npm, pip, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts et les extensions VS Code. Les apps de Setapp, Nix et conda sont listées et laissées à leurs propres outils.
+- **Gestionnaires de paquets** : Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts et les extensions VS Code. Les apps de Setapp, pip, Nix et conda sont listées et laissées à leurs propres outils.
 - **Apps téléchargées sur le web** : le flux de mise à jour de l’app (Sparkle ou Electron), le serveur de l’éditeur, les recettes communautaires d’OpenUpdater (synchronisées une fois par jour), les règles d’Installomator et les données de Homebrew Cask.
 - **Apps faites maison** dans le dossier choisi dans {{Settings}} › {{Sources}} › {{Self-made apps folder}} : comparées à leur dossier source et à leurs versions publiées sur GitHub, Gitee, Codeberg, GitLab et sites similaires, puis recompilées depuis la source.
 - Une source sans rien d’installé reste désactivée et s’active d’elle-même dès qu’un élément apparaît.

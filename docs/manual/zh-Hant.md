@@ -32,7 +32,7 @@ Stackvane 常駐在選單列，列出你 Mac 上所有的 App 和套件，以及
 - 在項目上按右鍵，選「**略過 … 版**」，就不會再提醒這個版本。
 
 ## 更新來源
-- **套件管理工具**：Homebrew、App Store、npm、pip、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 擴充套件。Setapp、Nix、conda 的項目只列出，交給它們自己的工具更新。
+- **套件管理工具**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 擴充套件。Setapp、pip、Nix、conda 的項目只列出，交給它們自己的工具更新。
 - **從網頁下載的 App**：App 自己的更新來源（Sparkle 或 Electron）、開發公司的伺服器、OpenUpdater 社群食譜（每天同步一次）、Installomator 規則，以及 Homebrew Cask 的資料。
 - **自製 App**（放在 設定 › 來源 › 自製 App 資料夾 指定的資料夾）：比對本機原始碼資料夾，以及 GitHub、Gitee、Codeberg、GitLab 等網站上的 Release，再從原始碼重新編譯。
 - 沒偵測到任何項目的來源會先關閉，有了之後自動打開。

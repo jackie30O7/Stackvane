@@ -5,16 +5,16 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What are you trying to do? / 你想做到什麼？
-      description: Describe the situation, not only the button you want. / 請描述情境，而不只是想要的按鈕。
+      label: Use case / 使用情境
+      description: The problem this would solve / 希望解決的問題
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: Your idea / 你的想法
+      label: Proposed solution / 建議的做法
       description: For a new update source, say where the app comes from and where its newest version can be found. / 如果是新的更新來源，請說明 App 從哪裡下載、在哪裡查得到最新版本。
   - type: textarea
     id: alternatives
     attributes:
-      label: What do you do today instead? / 目前怎麼處理？
+      label: Alternatives considered / 其他做法
