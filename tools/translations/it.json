@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Saltare nasconde questa versione finché non ne esce una più recente. Puoi annullarlo nelle impostazioni.",
  "Skip This Version (Recommended)": "Salta questa versione (consigliato)",
  "Skip These Versions (Recommended)": "Salta queste versioni (consigliato)",
- "Update Anyway": "Aggiorna comunque"
+ "Update Anyway": "Aggiorna comunque",
+ "Cargo check failed: %@": "Controllo di Cargo non riuscito: %@",
+ "Offline: will check when reconnected": "Offline: controllo alla riconnessione",
+ "Some sources couldn't be checked": "Impossibile controllare alcune fonti"
 }

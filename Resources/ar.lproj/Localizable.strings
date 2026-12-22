@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "تخطي هذا الإصدار (موصى به)";
 "Skip These Versions (Recommended)" = "تخطي هذه الإصدارات (موصى به)";
 "Update Anyway" = "التحديث على أي حال";
+"Cargo check failed: %@" = "فشل فحص Cargo: %@";
+"Offline: will check when reconnected" = "غير متصل: سيتم الفحص عند عودة الاتصال";
+"Some sources couldn't be checked" = "تعذّر فحص بعض المصادر";

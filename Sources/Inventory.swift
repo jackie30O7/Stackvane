@@ -10,9 +10,18 @@ enum Inventory {
         return p.hasSuffix("/") ? p : p + "/"
     }
 
-    static func collect() -> [Item] {
-        CaskIndex.refreshIfNeeded()          // 一天最多下載一次 Homebrew Cask 的公開資料
-        RecipeSync.syncIfNeeded()            // 一天最多檢查一次 OpenUpdater 的社群食譜
+    /// 一天最多下載一次的對照資料（Homebrew Cask 約 20 MB、OpenUpdater 食譜）。回傳有沒有換新。
+    /// 第一次可能要半分鐘以上，所以 App 裡是先顯示清單、再在背景做這件事
+    static func syncData() -> Bool {
+        var cask = false, recipes = false
+        DispatchQueue.concurrentPerform(iterations: 2) { i in
+            if i == 0 { cask = CaskIndex.refreshIfNeeded() } else { recipes = RecipeSync.syncIfNeeded() }
+        }
+        return cask || recipes
+    }
+
+    static func collect(sync: Bool = true) -> [Item] {
+        if sync { _ = syncData() }
         let brew = BrewInfo.load()
         let jobs: [() -> [Item]] = [
             {

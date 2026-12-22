@@ -1,5 +1,6 @@
 import AppKit
 import Combine
+import Network
 
 /// Stackvane 的資料中心：所有項目、檢查狀態。Menu Bar 和主視窗都看這裡。
 @MainActor
@@ -13,6 +14,47 @@ final class Store: ObservableObject {
     @Published private(set) var lastChecked: Date?
     @Published private(set) var notes: [Source: String] = [:]
     @Published private(set) var macOSUpdates: [String] = []
+    @Published private(set) var failedSources: Set<Source> = []   // 上次沒查成功的來源
+    @Published private(set) var waitingForNetwork = false          // 沒網路：等連上再查
+
+    /// 上次開始檢查的時間（定時檢查用時鐘時間算，睡眠的時間也算進去）
+    private(set) var lastAttempt = Date()
+    private var online = true
+    private let pathMonitor = NWPathMonitor()
+
+    private init() {
+        pathMonitor.pathUpdateHandler = { path in
+            let ok = path.status != .unsatisfied
+            Task { @MainActor in Store.shared.networkChanged(ok) }
+        }
+        pathMonitor.start(queue: DispatchQueue(label: "stackvane.network"))
+    }
+
+    func networkChanged(_ ok: Bool) {
+        guard ok != online else { return }
+        online = ok
+        Log.info("network: \(ok ? "online" : "offline")")
+        guard ok, waitingForNetwork else { return }
+        // 剛連上時 DNS 可能還沒好，等幾秒再查
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            guard self.online, self.waitingForNetwork, !Runner.shared.running else { return }
+            self.refresh(checkUpdates: true)
+        }
+    }
+
+    /// 有來源沒查成功（不算隱藏的來源）
+    var incomplete: Bool { !failedSources.subtracting(Prefs.hiddenSources).isEmpty }
+
+    /// 面板和主視窗共用的狀態文字
+    var statusText: String {
+        if loading || checking { return L("Checking for updates…") }
+        if waitingForNetwork { return L("Offline: will check when reconnected") }
+        if lastChecked == nil { return L("Not checked yet") }
+        if updateCount > 0 { return L("%@ updates available", updateCount) }
+        return incomplete ? L("Some sources couldn't be checked") : L("Everything is up to date ✓")
+    }
+    /// 只有真的都查過、都沒有更新，才能亮綠燈
+    var confirmedUpToDate: Bool { lastChecked != nil && !waitingForNetwork && !incomplete && updateCount == 0 }
 
     /// 偵測到項目的來源。沒有任何項目的來源視為關閉，等偵測到了才自動出現。
     var availableSources: [Source] {
@@ -46,7 +88,7 @@ final class Store: ObservableObject {
         loading = true
         let previous = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         Task.detached(priority: .userInitiated) {
-            var fresh = Inventory.collect()
+            var fresh = Inventory.collect(sync: false)
             // 版本沒變的項目，保留上次查到的新版本資訊
             for i in fresh.indices {
                 if let old = previous[fresh[i].id], old.version == fresh[i].version { fresh[i].latest = old.latest }
@@ -57,13 +99,41 @@ final class Store: ObservableObject {
                 self.items = list
                 self.loading = false
                 Log.info("items: \(list.count)")
-                if checkUpdates { self.checkForUpdates(forceMacOS: manual) }
+                if checkUpdates { self.checkForUpdates(forceMacOS: manual); self.syncData() }
             }
         }
     }
 
+    private var syncing = false
+    private var recheckNeeded = false     // 對照資料換新了，等目前的檢查做完再查一次
+
+    /// 清單顯示之後才在背景下載對照資料；有換新的話再檢查一次
+    private func syncData() {
+        guard online, !syncing else { return }
+        syncing = true
+        Task.detached(priority: .utility) {
+            let changed = Inventory.syncData()
+            await MainActor.run {
+                self.syncing = false
+                guard changed else { return }
+                Log.info("lookup data updated")
+                self.recheckNeeded = true
+                self.recheckIfNeeded()
+            }
+        }
+    }
+
+    private func recheckIfNeeded() {
+        guard recheckNeeded, !loading, !checking, !Runner.shared.running else { return }   // 更新做完後本來就會再檢查
+        recheckNeeded = false
+        refresh(checkUpdates: true)
+    }
+
     func checkForUpdates(forceMacOS: Bool = false) {
         guard !checking else { return }
+        lastAttempt = Date()
+        waitingForNetwork = !online
+        guard online else { Log.info("check postponed: offline"); return }
         checking = true
         let snapshot = items
         Task.detached(priority: .utility) {
@@ -81,10 +151,10 @@ final class Store: ObservableObject {
         checkingMacOS = true
         Task.detached(priority: .utility) {
             let names = UpdateCheck.softwareUpdate()
-            MacOSUpdateCache.save(names)
+            if let names { MacOSUpdateCache.save(names) }
             await MainActor.run {
                 self.checkingMacOS = false
-                self.applyMacOS(names)
+                if let names { self.applyMacOS(names) } else { Log.info("macOS check failed, keeping the last result") }
             }
         }
     }
@@ -102,8 +172,11 @@ final class Store: ObservableObject {
 
     private func apply(_ o: UpdateCheck.Outcome) {
         for i in items.indices where items[i].source != .macOS {   // macOS 由 checkMacOS 另外填
-            items[i].latest = o.latest[items[i].id]
+            // 沒查成功的來源沿用上次的結果，不要讓更新憑空消失
+            let kept = o.failed.contains(items[i].source) ? items[i].latest : nil
+            items[i].latest = o.latest[items[i].id] ?? kept
         }
+        failedSources = o.failed
         notes = o.notes
         lastChecked = Date()
         checking = false
@@ -113,6 +186,7 @@ final class Store: ObservableObject {
         // 要自動更新的就不另外通知「有新的更新」，做完後會發一則總結
         Notifier.shared.checkDone(ups, quiet: Set(auto.map(\.id)))
         AutoUpdate.start(auto)
+        recheckIfNeeded()
         NotificationCenter.default.post(name: .storeDidCheck, object: nil)
     }
 }

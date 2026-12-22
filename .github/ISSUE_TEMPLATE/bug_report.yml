@@ -33,7 +33,7 @@ body:
     id: version
     attributes:
       label: Stackvane and macOS version / Stackvane 和 macOS 版本
-      placeholder: Stackvane 2.30.0, macOS 26.2
+      placeholder: Stackvane 2.31.0, macOS 26.2
     validations:
       required: true
   - type: textarea

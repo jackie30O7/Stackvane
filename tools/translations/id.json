@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Melewati akan menyembunyikan versi ini sampai ada versi yang lebih baru. Bisa dibatalkan di Pengaturan.",
  "Skip This Version (Recommended)": "Lewati versi ini (disarankan)",
  "Skip These Versions (Recommended)": "Lewati versi-versi ini (disarankan)",
- "Update Anyway": "Tetap perbarui"
+ "Update Anyway": "Tetap perbarui",
+ "Cargo check failed: %@": "Pemeriksaan Cargo gagal: %@",
+ "Offline: will check when reconnected": "Offline: akan diperiksa saat tersambung",
+ "Some sources couldn't be checked": "Beberapa sumber tidak dapat diperiksa"
 }

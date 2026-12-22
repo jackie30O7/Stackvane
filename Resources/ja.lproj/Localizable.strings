@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "このバージョンをスキップ（推奨）";
 "Skip These Versions (Recommended)" = "これらのバージョンをスキップ（推奨）";
 "Update Anyway" = "アップデートする";
+"Cargo check failed: %@" = "Cargo の確認に失敗しました：%@";
+"Offline: will check when reconnected" = "オフライン：再接続後に確認します";
+"Some sources couldn't be checked" = "一部の入手元を確認できませんでした";

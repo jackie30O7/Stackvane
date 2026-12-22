@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "Omitir esta versión (recomendado)";
 "Skip These Versions (Recommended)" = "Omitir estas versiones (recomendado)";
 "Update Anyway" = "Actualizar de todos modos";
+"Cargo check failed: %@" = "Error al comprobar Cargo: %@";
+"Offline: will check when reconnected" = "Sin conexión: se comprobará al reconectar";
+"Some sources couldn't be checked" = "No se pudieron comprobar algunas fuentes";

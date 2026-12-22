@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Bỏ qua sẽ ẩn phiên bản này cho tới khi có bản mới hơn. Có thể hoàn tác trong Cài đặt.",
  "Skip This Version (Recommended)": "Bỏ qua phiên bản này (khuyên dùng)",
  "Skip These Versions (Recommended)": "Bỏ qua các phiên bản này (khuyên dùng)",
- "Update Anyway": "Vẫn cập nhật"
+ "Update Anyway": "Vẫn cập nhật",
+ "Cargo check failed: %@": "Kiểm tra Cargo thất bại: %@",
+ "Offline: will check when reconnected": "Ngoại tuyến: sẽ kiểm tra khi có mạng",
+ "Some sources couldn't be checked": "Không thể kiểm tra một số nguồn"
 }

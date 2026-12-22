@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "ข้ามเวอร์ชันนี้ (แนะนำ)";
 "Skip These Versions (Recommended)" = "ข้ามเวอร์ชันเหล่านี้ (แนะนำ)";
 "Update Anyway" = "อัปเดตต่อ";
+"Cargo check failed: %@" = "ตรวจสอบ Cargo ไม่สำเร็จ: %@";
+"Offline: will check when reconnected" = "ออฟไลน์: จะตรวจสอบเมื่อเชื่อมต่ออีกครั้ง";
+"Some sources couldn't be checked" = "ตรวจสอบบางแหล่งไม่ได้";

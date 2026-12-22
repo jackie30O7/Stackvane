@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Überspringen blendet diese Version aus, bis eine neuere erscheint. Das lässt sich in den Einstellungen rückgängig machen.",
  "Skip This Version (Recommended)": "Diese Version überspringen (empfohlen)",
  "Skip These Versions (Recommended)": "Diese Versionen überspringen (empfohlen)",
- "Update Anyway": "Trotzdem aktualisieren"
+ "Update Anyway": "Trotzdem aktualisieren",
+ "Cargo check failed: %@": "Cargo-Prüfung fehlgeschlagen: %@",
+ "Offline: will check when reconnected": "Offline: Prüfung folgt bei Verbindung",
+ "Some sources couldn't be checked": "Einige Quellen konnten nicht geprüft werden"
 }

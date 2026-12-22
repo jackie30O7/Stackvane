@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "التخطي يخفي هذا الإصدار حتى يصدر إصدار أحدث. يمكنك التراجع من الإعدادات.",
  "Skip This Version (Recommended)": "تخطي هذا الإصدار (موصى به)",
  "Skip These Versions (Recommended)": "تخطي هذه الإصدارات (موصى به)",
- "Update Anyway": "التحديث على أي حال"
+ "Update Anyway": "التحديث على أي حال",
+ "Cargo check failed: %@": "فشل فحص Cargo: %@",
+ "Offline: will check when reconnected": "غير متصل: سيتم الفحص عند عودة الاتصال",
+ "Some sources couldn't be checked": "تعذّر فحص بعض المصادر"
 }

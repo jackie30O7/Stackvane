@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "スキップすると、さらに新しい版が出るまでこの版を表示しません。設定で元に戻せます。",
  "Skip This Version (Recommended)": "このバージョンをスキップ（推奨）",
  "Skip These Versions (Recommended)": "これらのバージョンをスキップ（推奨）",
- "Update Anyway": "アップデートする"
+ "Update Anyway": "アップデートする",
+ "Cargo check failed: %@": "Cargo の確認に失敗しました：%@",
+ "Offline: will check when reconnected": "オフライン：再接続後に確認します",
+ "Some sources couldn't be checked": "一部の入手元を確認できませんでした"
 }

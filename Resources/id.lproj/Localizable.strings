@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "Lewati versi ini (disarankan)";
 "Skip These Versions (Recommended)" = "Lewati versi-versi ini (disarankan)";
 "Update Anyway" = "Tetap perbarui";
+"Cargo check failed: %@" = "Pemeriksaan Cargo gagal: %@";
+"Offline: will check when reconnected" = "Offline: akan diperiksa saat tersambung";
+"Some sources couldn't be checked" = "Beberapa sumber tidak dapat diperiksa";

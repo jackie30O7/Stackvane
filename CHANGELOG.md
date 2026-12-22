@@ -2,6 +2,13 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.31.0
+- When you're offline or a source can't be reached, known updates stay in the list and the menu bar light no longer turns green by mistake. Stackvane checks again by itself once you're back online.
+- The app list appears within seconds on first launch: lookup data (about 20 MB) now downloads in the background instead of blocking the list for half a minute.
+- Automatic checks count time spent asleep, so a MacBook that sleeps a lot is no longer checked late.
+- Fixes: updates added while Homebrew is cleaning up no longer get stuck waiting, and an update that finishes just as you press Cancel is recorded as done.
+- npm and Cargo checks that fail now say so.
+
 ## 2.30.0
 - The administrator password is asked once per round of updates, including Homebrew installers that ask on their own, and the window lists every app that needs it, with its icon.
 - Paid apps with a new major version (Alfred, Bartender…) get a warning first: Skip This Version (Recommended) or Update Anyway.
@@ -90,6 +97,13 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.31.0
+- 沒有網路或某個來源連不上時，已知的更新會留在清單裡，選單列也不會再誤亮綠燈；連上網路後會自動重新檢查。
+- 第一次打開時幾秒內就會顯示清單：對照資料（約 20 MB）改在背景下載，不再讓清單空白半分鐘。
+- 自動檢查會把睡眠的時間算進去，常常闔上的 MacBook 不會再拖很久才檢查。
+- 修正：Homebrew 清理時再加入的更新不會再卡在等待中；按下取消的瞬間剛好更新完，會正確記成完成。
+- npm 和 Cargo 檢查失敗時會顯示原因。
 
 ## 2.30.0
 - 一輪更新只問一次管理員密碼（包含 Homebrew 安裝程式自己要的），密碼視窗會列出需要密碼的 App 和它們的圖示。

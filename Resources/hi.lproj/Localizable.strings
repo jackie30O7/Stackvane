@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "यह संस्करण छोड़ें (सुझाया गया)";
 "Skip These Versions (Recommended)" = "ये संस्करण छोड़ें (सुझाया गया)";
 "Update Anyway" = "फिर भी अपडेट करें";
+"Cargo check failed: %@" = "Cargo की जाँच विफल: %@";
+"Offline: will check when reconnected" = "ऑफ़लाइन: कनेक्ट होने पर जाँच होगी";
+"Some sources couldn't be checked" = "कुछ स्रोतों की जाँच नहीं हो सकी";

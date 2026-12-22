@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "略過會把這一版藏起來，直到出了更新的版本；之後可以在設定裡取消。",
  "Skip This Version (Recommended)": "略過這個版本（建議）",
  "Skip These Versions (Recommended)": "略過這些版本（建議）",
- "Update Anyway": "繼續更新"
+ "Update Anyway": "繼續更新",
+ "Cargo check failed: %@": "Cargo 檢查失敗：%@",
+ "Offline: will check when reconnected": "沒有網路：連上後會自動檢查",
+ "Some sources couldn't be checked": "有些來源沒有檢查成功"
 }

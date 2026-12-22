@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Pular oculta esta versão até sair uma mais nova. Dá para desfazer nos Ajustes.",
  "Skip This Version (Recommended)": "Pular esta versão (recomendado)",
  "Skip These Versions (Recommended)": "Pular estas versões (recomendado)",
- "Update Anyway": "Atualizar mesmo assim"
+ "Update Anyway": "Atualizar mesmo assim",
+ "Cargo check failed: %@": "Falha ao verificar o Cargo: %@",
+ "Offline: will check when reconnected": "Offline: verificação ao reconectar",
+ "Some sources couldn't be checked": "Não foi possível verificar algumas fontes"
 }

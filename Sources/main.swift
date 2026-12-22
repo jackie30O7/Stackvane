@@ -198,9 +198,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         timer?.invalidate()
         timer = nil
         guard h > 0 else { return }
-        timer = Timer.scheduledTimer(withTimeInterval: TimeInterval(h) * 3600, repeats: true) { _ in
-            Task { @MainActor in Store.shared.refresh(checkUpdates: true) }
+        // Timer 在 Mac 睡眠時會停住，所以每 10 分鐘用時鐘時間看一次是不是該檢查了
+        timer = Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { _ in
+            Task { @MainActor in
+                let s = Store.shared
+                guard Date().timeIntervalSince(s.lastAttempt) >= TimeInterval(h) * 3600, !Runner.shared.running else { return }
+                Log.info("scheduled check")
+                s.refresh(checkUpdates: true)
+            }
         }
+        timer?.tolerance = 60
     }
 
     private var lastIconState: StatusIcon.State?
@@ -208,13 +215,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let n = store.updateCount
         let r = Runner.shared
         let state: StatusIcon.State = r.running ? .updating
-            : store.lastChecked == nil || store.checking ? .unknown : (n > 0 ? .updates : .upToDate)
+            : store.checking ? .unknown : n > 0 ? .updates : (store.confirmedUpToDate ? .upToDate : .unknown)
         if state != lastIconState { Log.info("status icon: \(state)"); lastIconState = state }
         statusItem.button?.image = StatusIcon.image(state)
         statusItem.button?.title = ""
         statusItem.button?.toolTip = r.running ? L("Stackvane: updating %@ of %@ (%@%%)", min(r.completedCount + 1, r.jobs.count), r.jobs.count, Int(r.overall * 100))
             : store.checking ? L("Stackvane: checking for updates…")
-            : store.lastChecked == nil ? L("Stackvane") : (n > 0 ? L("Stackvane: %@ updates available", n) : L("Stackvane: everything is up to date"))
+            : n > 0 ? L("Stackvane: %@ updates available", n)
+            : store.confirmedUpToDate ? L("Stackvane: everything is up to date") : "Stackvane: " + store.statusText
     }
 
     /// stackvane:// 網址：refresh、open、settings、update/<id>，以及測試用的 snapshot。
@@ -224,6 +232,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 測試用的網址（截圖、換風格、直接更新、填搜尋字）只在 defaults write local.stackvane testHooks -bool true 時有效
         let test = UserDefaults.standard.bool(forKey: "testHooks")
         if !test, ["style", "test-failures", "update", "snapshot", "snapshot-icon"].contains(u.host ?? "") { return }
+        if test, u.host == "network" { store.networkChanged(u.path != "/off") }   // 測試用：stackvane://network/off 假裝沒網路
         if u.host == "refresh" { store.refresh(checkUpdates: true, manual: true) }
         if u.host == "open" {
             openWindow()

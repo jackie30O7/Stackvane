@@ -116,6 +116,11 @@ final class Runner: ObservableObject {
 
     func cancel() {
         cancelRequested = true
+        // 還在排隊的立刻取消；取消之後才加進來的不受影響
+        for i in jobs.indices where jobs[i].status == .queued {
+            jobs[i].status = .cancelled
+            jobs[i].phase = L("Cancelled")
+        }
         if let p = current { Shell.terminateThenKill(p) }
     }
 
@@ -222,7 +227,7 @@ final class Runner: ObservableObject {
         current = nil
         guard let i = jobs.firstIndex(where: { $0.id == id }) else { return }
         jobs[i].ended = Date()
-        if cancelRequested {
+        if cancelRequested && code != 0 {   // 按取消的瞬間剛好做完，還是算完成
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
         } else if code == 0 {
@@ -307,9 +312,8 @@ final class Runner: ObservableObject {
     private func allDone() {
         ticker?.invalidate()
         ticker = nil
-        // 剛好在這一輪收尾時又加進來的項目：接著跑，不要當成取消
-        if !cancelRequested, jobs.contains(where: { $0.status == .queued }) {
-            ticker?.invalidate(); ticker = nil
+        // 剛好在這一輪收尾時又加進來的項目：接著跑
+        if jobs.contains(where: { $0.status == .queued }) {
             runQueue()
             return
         }
@@ -320,10 +324,6 @@ final class Runner: ObservableObject {
         askpassPIDs.removeAll()
         AskpassServer.shared.stop()
         Updater.setAskpassContext(nil)
-        for i in jobs.indices where jobs[i].status == .queued {
-            jobs[i].status = .cancelled
-            jobs[i].phase = L("Cancelled")
-        }
         // 用到 Homebrew 時：先確認相依的套件還能用，再清掉舊版本
         if jobs.contains(where: { $0.status == .done && $0.item.update?.program == "brew" }) {
             let formulas = jobs.filter { $0.status == .done && $0.item.source == .brewFormula }.map(\.item.key)
@@ -345,6 +345,8 @@ final class Runner: ObservableObject {
     }
 
     private func wrapUp() {
+        // Homebrew 收尾（可能要幾分鐘）時又按了更新：接著跑，不要卡在等待中
+        if jobs.contains(where: { $0.status == .queued }) { runQueue(); return }
         running = false
         finishedAt = Date()
         current = nil

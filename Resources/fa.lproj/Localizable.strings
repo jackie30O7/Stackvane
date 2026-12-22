@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "رد کردن این نسخه (پیشنهادی)";
 "Skip These Versions (Recommended)" = "رد کردن این نسخه‌ها (پیشنهادی)";
 "Update Anyway" = "به‌هرحال به‌روزرسانی کن";
+"Cargo check failed: %@" = "بررسی Cargo ناموفق بود: %@";
+"Offline: will check when reconnected" = "آفلاین: پس از اتصال بررسی می‌شود";
+"Some sources couldn't be checked" = "برخی منابع بررسی نشدند";

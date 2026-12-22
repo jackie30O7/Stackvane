@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.",
  "Skip This Version (Recommended)",
  "Skip These Versions (Recommended)",
- "Update Anyway"
+ "Update Anyway",
+ "Cargo check failed: %@",
+ "Offline: will check when reconnected",
+ "Some sources couldn't be checked"
 ]

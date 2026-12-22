@@ -330,10 +330,8 @@ struct Sidebar: View {
             Rectangle().fill(Theme.line).frame(height: 1)
             HStack(spacing: 8) {
                 let busy = store.loading || store.checking
-                PulseDot(color: busy ? Theme.cyan : (store.updateCount > 0 ? Theme.red : Theme.green), pulsing: busy)
-                Text(busy ? L("Checking for updates…")
-                     : store.lastChecked == nil ? L("Not checked yet")
-                     : store.updateCount > 0 ? L("%@ updates available", store.updateCount) : L("Everything is up to date ✓"))
+                PulseDot(color: busy ? Theme.cyan : (store.updateCount > 0 ? Theme.red : store.confirmedUpToDate ? Theme.green : Theme.dim), pulsing: busy)
+                Text(store.statusText)
                     .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(1)
             }
             .padding(14)

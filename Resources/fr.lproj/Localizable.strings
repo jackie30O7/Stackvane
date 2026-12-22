@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "Ignorer cette version (recommandé)";
 "Skip These Versions (Recommended)" = "Ignorer ces versions (recommandé)";
 "Update Anyway" = "Mettre à jour quand même";
+"Cargo check failed: %@" = "Échec de la vérification de Cargo : %@";
+"Offline: will check when reconnected" = "Hors ligne : vérification à la reconnexion";
+"Some sources couldn't be checked" = "Certaines sources n'ont pas pu être vérifiées";

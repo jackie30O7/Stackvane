@@ -6,6 +6,13 @@ enum UpdateCheck {
     struct Outcome {
         var latest: [String: String] = [:]
         var notes: [Source: String] = [:]    // 檢查失敗時的說明
+        /// 這次沒查成功的來源（沒網路、伺服器沒回應…）：沿用上次查到的更新，不要當成「已是最新」
+        var failed: Set<Source> {
+            var f = Set(notes.keys)
+            if f.contains(.brewFormula) { f.insert(.brewCask) }   // 兩種 Homebrew 是一起查的
+            if Shell.which("mas") == nil { f.remove(.appStore) }  // 沒裝 mas 不是「這次失敗」
+            return f
+        }
         var macOSUpdates: [String] = []      // softwareupdate 找到的系統更新名稱
     }
 
@@ -28,7 +35,7 @@ enum UpdateCheck {
             let t0 = Date()
             defer { timing(i == checks.count ? "macOS" : checks[i].0.rawValue, Date().timeIntervalSince(t0)) }
             if i == checks.count {
-                let names = softwareUpdate()
+                let names = softwareUpdate() ?? []
                 lock.lock(); out.macOSUpdates = names; lock.unlock()
                 return
             }
@@ -60,7 +67,12 @@ enum UpdateCheck {
         let lock = NSLock()
         DispatchQueue.concurrentPerform(iterations: mine.count) { i in
             let it = mine[i]
-            guard let v = AppFeeds.latest(it.feed!, installed: it.version), Version.newer(v, than: it.version) else { return }
+            let v: String
+            if let new = AppFeeds.latest(it.feed!, installed: it.version) {
+                guard Version.newer(new, than: it.version) else { return }
+                v = new
+            } else if let old = it.latest { v = old }   // 這次查不到：沿用上次的結果
+            else { return }
             lock.lock(); m[it.id] = v; lock.unlock()
         }
         return (m, nil)
@@ -152,6 +164,10 @@ enum UpdateCheck {
         guard let obj = Inventory.json(r.out.isEmpty ? "{}" : r.out) as? [String: Any] else {
             return ([:], L("npm check failed: %@", firstLine(r.err)))
         }
+        // 連不上時 npm 會輸出 {"error": {"code": …, "summary": …}}
+        if let e = obj["error"] as? [String: Any], e["latest"] == nil {
+            return ([:], L("npm check failed: %@", firstLine(e["summary"] as? String ?? e["code"] as? String ?? r.err)))
+        }
         var m: [String: String] = [:]
         for (name, v) in obj {
             if let d = v as? [String: Any], let latest = d["latest"] as? String, latest != d["current"] as? String {
@@ -183,8 +199,10 @@ enum UpdateCheck {
     static func cargo(_ items: [Item]) -> ([String: String], String?) {
         let list = items.filter { $0.source == .cargo }
         var m: [String: String] = [:]
+        var failure: String?
         for it in list {
             let r = Shell.run("cargo", ["search", it.key, "--limit", "1"], timeout: 60)
+            if !r.ok { failure = firstLine(r.err); continue }
             // 「ripgrep = "14.1.1"    # ...」
             if let line = r.out.split(separator: "\n").first(where: { $0.hasPrefix(it.key + " = ") }),
                let q1 = line.firstIndex(of: "\""), let q2 = line[line.index(after: q1)...].firstIndex(of: "\"") {
@@ -192,7 +210,7 @@ enum UpdateCheck {
                 if v != it.version { m[it.id] = v }
             }
         }
-        return (m, nil)
+        return (m, failure.map { L("Cargo check failed: %@", $0) })
     }
 
     // MARK: go（用 go list -m 查模組最新版）
@@ -276,14 +294,16 @@ enum UpdateCheck {
 
     // MARK: macOS 系統更新
 
-    static func softwareUpdate() -> [String] {
+    /// nil = 沒查成功（例如沒網路），和「沒有更新」的空陣列不同
+    static func softwareUpdate() -> [String]? {
         let r = Shell.run("/usr/sbin/softwareupdate", ["--list"], timeout: 300)
         // 「* Label: macOS Golden Gate 27.1-...」下一行「Title: macOS Golden Gate 27.1, Version: 27.1, ...」
-        return (r.out + r.err).split(separator: "\n").compactMap { line in
+        let names: [String] = (r.out + r.err).split(separator: "\n").compactMap { line in
             let s = line.trimmingCharacters(in: .whitespaces)
             guard s.hasPrefix("Title:") else { return nil }
             return s.dropFirst(6).split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) }
         }
+        return names.isEmpty && !r.ok ? nil : names
     }
 
     // MARK: 小工具

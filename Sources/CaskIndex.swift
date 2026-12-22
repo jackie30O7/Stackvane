@@ -18,19 +18,22 @@ enum CaskIndex {
     private static var cache: [String: [Entry]]?
 
     /// 索引超過一天就重新下載（失敗時沿用舊的）。會連網路，要在背景執行緒呼叫
-    static func refreshIfNeeded(maxAge: TimeInterval = 86_400) {
+    @discardableResult
+    static func refreshIfNeeded(maxAge: TimeInterval = 86_400) -> Bool {
         let age = (try? indexURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
             .map { Date().timeIntervalSince($0) } ?? .infinity
-        guard age > maxAge else { return }
+        guard age > maxAge else { return false }
         let tmp = indexURL.deletingLastPathComponent().appendingPathComponent("cask.json.download")
+        try? FileManager.default.createDirectory(at: tmp.deletingLastPathComponent(), withIntermediateDirectories: true)
         let r = Shell.run("curl", ["-sSfL", "-m", "120", "-A", "Stackvane", "-o", tmp.path, source], timeout: 150)
         defer { try? FileManager.default.removeItem(at: tmp) }
         guard r.ok, let d = try? Data(contentsOf: tmp),
-              let list = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], list.count > 1000 else { return }
+              let list = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], list.count > 1000 else { return false }
         let index = build(list)
         try? FileManager.default.createDirectory(at: indexURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         if let out = try? JSONEncoder().encode(index) { try? out.write(to: indexURL, options: .atomic) }
         lock.lock(); cache = index; lock.unlock()
+        return true
     }
 
     static func build(_ list: [[String: Any]]) -> [String: [Entry]] {

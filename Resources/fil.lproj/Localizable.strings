@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "Laktawan ang bersyong ito (inirerekomenda)";
 "Skip These Versions (Recommended)" = "Laktawan ang mga bersyong ito (inirerekomenda)";
 "Update Anyway" = "I-update pa rin";
+"Cargo check failed: %@" = "Hindi nasuri ang Cargo: %@";
+"Offline: will check when reconnected" = "Offline: magsusuri kapag nakakonekta na";
+"Some sources couldn't be checked" = "May mga source na hindi nasuri";

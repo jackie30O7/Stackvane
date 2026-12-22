@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Пропуск скрывает эту версию до выхода следующей. Это можно отменить в настройках.",
  "Skip This Version (Recommended)": "Пропустить эту версию (рекомендуется)",
  "Skip These Versions (Recommended)": "Пропустить эти версии (рекомендуется)",
- "Update Anyway": "Всё равно обновить"
+ "Update Anyway": "Всё равно обновить",
+ "Cargo check failed: %@": "Не удалось проверить Cargo: %@",
+ "Offline: will check when reconnected": "Нет сети: проверка после подключения",
+ "Some sources couldn't be checked": "Некоторые источники не удалось проверить"
 }

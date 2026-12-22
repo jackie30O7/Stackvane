@@ -86,10 +86,8 @@ struct MenuPanel: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(L("Stackvane")).font(.system(size: 15, weight: .bold))
                 HStack(spacing: 6) {
-                    PulseDot(color: busy ? Theme.cyan : (store.updateCount > 0 ? Theme.red : Theme.green), pulsing: busy)
-                    Text(busy ? L("Checking for updates…")
-                         : store.lastChecked == nil ? L("Not checked yet")
-                         : store.updateCount > 0 ? L("%@ updates available", store.updateCount) : L("Everything is up to date ✓"))
+                    PulseDot(color: busy ? Theme.cyan : (store.updateCount > 0 ? Theme.red : store.confirmedUpToDate ? Theme.green : Theme.dim), pulsing: busy)
+                    Text(store.statusText)
                         .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(1)
                 }
             }

@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "Atlamak, daha yeni bir sürüm çıkana kadar bu sürümü gizler. Ayarlar’dan geri alabilirsiniz.",
  "Skip This Version (Recommended)": "Bu sürümü atla (önerilen)",
  "Skip These Versions (Recommended)": "Bu sürümleri atla (önerilen)",
- "Update Anyway": "Yine de güncelle"
+ "Update Anyway": "Yine de güncelle",
+ "Cargo check failed: %@": "Cargo denetimi başarısız: %@",
+ "Offline: will check when reconnected": "Çevrimdışı: bağlanınca denetlenecek",
+ "Some sources couldn't be checked": "Bazı kaynaklar denetlenemedi"
 }

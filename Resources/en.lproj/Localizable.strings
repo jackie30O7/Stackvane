@@ -315,3 +315,6 @@
 "Skip This Version (Recommended)" = "Skip This Version (Recommended)";
 "Skip These Versions (Recommended)" = "Skip These Versions (Recommended)";
 "Update Anyway" = "Update Anyway";
+"Cargo check failed: %@" = "Cargo check failed: %@";
+"Offline: will check when reconnected" = "Offline: will check when reconnected";
+"Some sources couldn't be checked" = "Some sources couldn't be checked";

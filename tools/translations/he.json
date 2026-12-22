@@ -313,5 +313,8 @@
  "Skipping hides this version until a newer one comes out. You can undo it in Settings.": "דילוג מסתיר את הגרסה הזו עד שתצא גרסה חדשה יותר. אפשר לבטל זאת בהגדרות.",
  "Skip This Version (Recommended)": "דלג על הגרסה הזו (מומלץ)",
  "Skip These Versions (Recommended)": "דלג על הגרסאות האלה (מומלץ)",
- "Update Anyway": "לעדכן בכל זאת"
+ "Update Anyway": "לעדכן בכל זאת",
+ "Cargo check failed: %@": "בדיקת Cargo נכשלה: %@",
+ "Offline: will check when reconnected": "לא מקוון: הבדיקה תתבצע כשהחיבור יחזור",
+ "Some sources couldn't be checked": "לא ניתן היה לבדוק חלק מהמקורות"
 }
