@@ -2,6 +2,13 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.0
+- Fewer false updates: build numbers (1.2.3+45), platform names (1.4.0-macos-14) and short beta names (1.0b2) no longer count as newer. Versions written like "8.2 (1234)" no longer hide a real update.
+- Versions that need a newer macOS than yours are no longer offered for apps that publish a Sparkle feed.
+- Quitting while updates are running asks first, so an app isn't left half installed.
+- RubyGems, pipx and mise keep known updates when a check fails.
+- For contributors: automatic tests (bash Tests/run.sh), also run on every push.
+
 ## 2.31.1
 - First-launch lookup data is ready in about 6 seconds instead of 30: the download is compressed (about 2 MB instead of 20) and bundled recipes are reused.
 - A command that leaves a background process behind can no longer freeze update checks.
@@ -103,6 +110,13 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.0
+- 減少誤報：建置編號（1.2.3+45）、平台名稱（1.4.0-macos-14）和測試版縮寫（1.0b2）不再被當成新版；「8.2 (1234)」這種寫法也不會再漏掉真正的更新。
+- 使用 Sparkle 更新的 App，不再推薦你的 macOS 裝不了的版本。
+- 更新進行中要結束 Stackvane 時會先提醒，避免留下裝到一半的 App。
+- RubyGems、pipx、mise 檢查失敗時，會保留已知的更新。
+- 給貢獻者：新增自動測試（bash Tests/run.sh），每次推送也會自動執行。
 
 ## 2.31.1
 - 第一次打開時，對照資料約 6 秒就準備好（原本約 30 秒）：下載改成壓縮（約 2 MB，原本 20 MB），App 內附的食譜直接沿用。

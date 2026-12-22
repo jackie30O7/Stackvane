@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Cargo の確認に失敗しました：%@";
 "Offline: will check when reconnected" = "オフライン：再接続後に確認します";
 "Some sources couldn't be checked" = "一部の入手元を確認できませんでした";
+"Updates are still running" = "アップデートを実行中です";
+"Quitting now can leave an app half installed." = "今終了すると、App のインストールが途中で止まることがあります。";
+"Keep Updating" = "アップデートを続ける";
+"Quit Anyway" = "それでも終了";

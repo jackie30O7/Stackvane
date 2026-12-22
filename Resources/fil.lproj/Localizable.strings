@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Hindi nasuri ang Cargo: %@";
 "Offline: will check when reconnected" = "Offline: magsusuri kapag nakakonekta na";
 "Some sources couldn't be checked" = "May mga source na hindi nasuri";
+"Updates are still running" = "May tumatakbo pang mga update";
+"Quitting now can leave an app half installed." = "Kung aalis ka ngayon, maaaring maiwang kalahating naka-install ang isang app.";
+"Keep Updating" = "Ituloy ang Pag-update";
+"Quit Anyway" = "Umalis Pa Rin";

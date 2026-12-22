@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Cargo की जाँच विफल: %@";
 "Offline: will check when reconnected" = "ऑफ़लाइन: कनेक्ट होने पर जाँच होगी";
 "Some sources couldn't be checked" = "कुछ स्रोतों की जाँच नहीं हो सकी";
+"Updates are still running" = "अपडेट अभी चल रहे हैं";
+"Quitting now can leave an app half installed." = "अभी बंद करने पर कोई ऐप आधा इंस्टॉल रह सकता है।";
+"Keep Updating" = "अपडेट जारी रखें";
+"Quit Anyway" = "फिर भी बंद करें";

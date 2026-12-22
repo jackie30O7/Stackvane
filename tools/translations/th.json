@@ -316,5 +316,9 @@
  "Update Anyway": "อัปเดตต่อ",
  "Cargo check failed: %@": "ตรวจสอบ Cargo ไม่สำเร็จ: %@",
  "Offline: will check when reconnected": "ออฟไลน์: จะตรวจสอบเมื่อเชื่อมต่ออีกครั้ง",
- "Some sources couldn't be checked": "ตรวจสอบบางแหล่งไม่ได้"
+ "Some sources couldn't be checked": "ตรวจสอบบางแหล่งไม่ได้",
+ "Updates are still running": "กำลังอัปเดตอยู่",
+ "Quitting now can leave an app half installed.": "หากออกตอนนี้ แอปอาจติดตั้งค้างไว้ครึ่งทาง",
+ "Keep Updating": "อัปเดตต่อ",
+ "Quit Anyway": "ออกเลย"
 }

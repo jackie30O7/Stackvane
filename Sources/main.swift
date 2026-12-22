@@ -177,6 +177,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// 更新到一半要結束：先提醒，避免留下裝到一半的 App
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard Runner.shared.running else { return .terminateNow }
+        let a = NSAlert()
+        a.alertStyle = .warning
+        a.messageText = L("Updates are still running")
+        a.informativeText = L("Quitting now can leave an app half installed.")
+        a.addButton(withTitle: L("Keep Updating"))
+        a.addButton(withTitle: L("Quit Anyway"))
+        NSApp.activate(ignoringOtherApps: true)
+        return a.runModal() == .alertFirstButtonReturn ? .terminateCancel : .terminateNow
+    }
+
     private func prefsChanged() {
         scheduleTimer()
         if Prefs.language != language {
@@ -466,6 +479,11 @@ if let i = CommandLine.arguments.firstIndex(of: "--feed") {
     }
     exit(0)
 }
+
+#if DEBUG
+// 自動測試（Tests/run.sh）；正式版不會編進去
+if let i = CommandLine.arguments.firstIndex(of: "--self-test") { SelfTest.run(CommandLine.arguments[(i + 1)...].first ?? "logic") }
+#endif
 
 // 測試用：Stackvane --vercmp <新> <舊>…，印出前者是不是比較新
 if let i = CommandLine.arguments.firstIndex(of: "--vercmp") {

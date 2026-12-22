@@ -15,10 +15,11 @@ Translations live in `tools/translations/<code>.json` (one line per text, Englis
 
 ## Code
 1. `bash build.sh` builds `Stackvane.app`. It checks what it needs first and offers to install anything missing.
-2. Keep changes small and focused, with a short description of what you tested.
-3. Don't add dependencies. Stackvane never runs scripts that come from recipes or downloads; keep it that way.
-4. Don't copy code from GPL-licensed or unlicensed projects; code or data from permissive licenses (MIT, BSD, Apache) needs a credit in `THIRD_PARTY_NOTICES.md`.
-5. By contributing you agree your work is released under the [MIT License](LICENSE).
+2. `bash Tests/run.sh` runs the automatic tests (under a minute, with fake tools; nothing on your Mac is changed). Add a test when you fix a bug.
+3. Keep changes small and focused, with a short description of what you tested.
+4. Don't add dependencies. Stackvane never runs scripts that come from recipes or downloads; keep it that way.
+5. Don't copy code from GPL-licensed or unlicensed projects; code or data from permissive licenses (MIT, BSD, Apache) needs a credit in `THIRD_PARTY_NOTICES.md`.
+6. By contributing you agree your work is released under the [MIT License](LICENSE).
 
 Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
@@ -39,9 +40,10 @@ Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## 程式碼
 1. `bash build.sh` 會編譯出 `Stackvane.app`。它會先檢查需要的工具，缺少的話會引導安裝。
-2. 每次修改盡量小而集中，並簡短說明你測了什麼。
-3. 不要加入相依套件。Stackvane 從不執行食譜或下載內容裡的指令，請維持這個原則。
-4. 不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼或資料要在 `THIRD_PARTY_NOTICES.md` 註明出處。
-5. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
+2. `bash Tests/run.sh` 會執行自動測試（不到一分鐘，用假的指令，不會動到你的 Mac）。修 Bug 時請加上一個測試。
+3. 每次修改盡量小而集中，並簡短說明你測了什麼。
+4. 不要加入相依套件。Stackvane 從不執行食譜或下載內容裡的指令，請維持這個原則。
+5. 不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼或資料要在 `THIRD_PARTY_NOTICES.md` 註明出處。
+6. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
 
 請友善待人，見 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。

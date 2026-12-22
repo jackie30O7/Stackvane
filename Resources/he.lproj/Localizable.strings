@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "בדיקת Cargo נכשלה: %@";
 "Offline: will check when reconnected" = "לא מקוון: הבדיקה תתבצע כשהחיבור יחזור";
 "Some sources couldn't be checked" = "לא ניתן היה לבדוק חלק מהמקורות";
+"Updates are still running" = "העדכונים עדיין פועלים";
+"Quitting now can leave an app half installed." = "יציאה עכשיו עלולה להשאיר אפליקציה מותקנת חלקית.";
+"Keep Updating" = "להמשיך לעדכן";
+"Quit Anyway" = "לצאת בכל זאת";

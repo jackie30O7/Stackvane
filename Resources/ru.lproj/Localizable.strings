@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Не удалось проверить Cargo: %@";
 "Offline: will check when reconnected" = "Нет сети: проверка после подключения";
 "Some sources couldn't be checked" = "Некоторые источники не удалось проверить";
+"Updates are still running" = "Обновления ещё выполняются";
+"Quitting now can leave an app half installed." = "Если завершить сейчас, приложение может остаться установленным наполовину.";
+"Keep Updating" = "Продолжить обновление";
+"Quit Anyway" = "Всё равно завершить";

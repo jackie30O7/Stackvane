@@ -316,5 +316,9 @@
  "Update Anyway": "Mettre à jour quand même",
  "Cargo check failed: %@": "Échec de la vérification de Cargo : %@",
  "Offline: will check when reconnected": "Hors ligne : vérification à la reconnexion",
- "Some sources couldn't be checked": "Certaines sources n'ont pas pu être vérifiées"
+ "Some sources couldn't be checked": "Certaines sources n'ont pas pu être vérifiées",
+ "Updates are still running": "Des mises à jour sont en cours",
+ "Quitting now can leave an app half installed.": "Quitter maintenant peut laisser une app à moitié installée.",
+ "Keep Updating": "Continuer la mise à jour",
+ "Quit Anyway": "Quitter quand même"
 }

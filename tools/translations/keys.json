@@ -316,5 +316,9 @@
  "Update Anyway",
  "Cargo check failed: %@",
  "Offline: will check when reconnected",
- "Some sources couldn't be checked"
+ "Some sources couldn't be checked",
+ "Updates are still running",
+ "Quitting now can leave an app half installed.",
+ "Keep Updating",
+ "Quit Anyway"
 ]

@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "بررسی Cargo ناموفق بود: %@";
 "Offline: will check when reconnected" = "آفلاین: پس از اتصال بررسی می‌شود";
 "Some sources couldn't be checked" = "برخی منابع بررسی نشدند";
+"Updates are still running" = "به‌روزرسانی‌ها هنوز در حال اجرا هستند";
+"Quitting now can leave an app half installed." = "خروج در این لحظه ممکن است برنامه‌ای را نیمه‌نصب‌شده رها کند.";
+"Keep Updating" = "ادامهٔ به‌روزرسانی";
+"Quit Anyway" = "در هر صورت خارج شو";

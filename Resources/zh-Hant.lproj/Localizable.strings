@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Cargo 檢查失敗：%@";
 "Offline: will check when reconnected" = "沒有網路：連上後會自動檢查";
 "Some sources couldn't be checked" = "有些來源沒有檢查成功";
+"Updates are still running" = "更新還在進行";
+"Quitting now can leave an app half installed." = "現在結束，可能會留下只裝到一半的 App。";
+"Keep Updating" = "繼續更新";
+"Quit Anyway" = "仍要結束";

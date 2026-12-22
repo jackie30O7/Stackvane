@@ -316,5 +316,9 @@
  "Update Anyway": "التحديث على أي حال",
  "Cargo check failed: %@": "فشل فحص Cargo: %@",
  "Offline: will check when reconnected": "غير متصل: سيتم الفحص عند عودة الاتصال",
- "Some sources couldn't be checked": "تعذّر فحص بعض المصادر"
+ "Some sources couldn't be checked": "تعذّر فحص بعض المصادر",
+ "Updates are still running": "التحديثات ما زالت جارية",
+ "Quitting now can leave an app half installed.": "قد يؤدي الإنهاء الآن إلى ترك تطبيق مثبَّت جزئيًا.",
+ "Keep Updating": "متابعة التحديث",
+ "Quit Anyway": "إنهاء على أي حال"
 }

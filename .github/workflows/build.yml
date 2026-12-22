@@ -37,6 +37,8 @@ jobs:
         run: codesign --verify --deep --strict Stackvane.app
       - name: Check the app runs on both kinds of Mac
         run: lipo -archs Stackvane.app/Contents/MacOS/Stackvane | grep -q 'x86_64 arm64'
+      - name: Automatic tests
+        run: bash Tests/run.sh
       - name: Version comparison
         run: |
           out=$(Stackvane.app/Contents/MacOS/Stackvane --vercmp 1.0-rc 1.0-beta 1.2.0 1.2.0-beta.3 3.7 3.7.0)

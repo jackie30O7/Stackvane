@@ -5,7 +5,7 @@ import Foundation
 enum MoreManagers {
     static var inventoryJobs: [() -> [Item]] { [gems, pipx, mise, macPorts, nix, conda] }
     static var checks: [(Source, ([Item]) -> ([String: String], String?))] {
-        [(.gem, { _ in gemOutdated() }), (.pipx, pipxOutdated), (.mise, { _ in miseOutdated() }),
+        [(.gem, gemOutdated), (.pipx, pipxOutdated), (.mise, miseOutdated),
          (.macports, { _ in portOutdated() })]
     }
 
@@ -27,7 +27,9 @@ enum MoreManagers {
         var latest: [String: String] = [:]
         for d in dirs {
             for f in (try? FileManager.default.contentsOfDirectory(atPath: d + "/specifications")) ?? [] where f.hasSuffix(".gemspec") {
-                guard let (n, v) = splitNameVersion(String(f.dropLast(8))) else { continue }
+                // 「nokogiri-1.16.0-arm64-darwin」：版本後面的平台名稱不算版本
+                let base = String(f.dropLast(8)).replacingOccurrences(of: #"-(arm64|aarch64|x86_64|universal|java)(-.*)?$"#, with: "", options: .regularExpression)
+                guard let (n, v) = splitNameVersion(base) else { continue }
                 if latest[n].map({ Version.newer(v, than: $0) }) ?? true { latest[n] = v }
             }
         }
@@ -39,11 +41,17 @@ enum MoreManagers {
         }
     }
 
-    static func gemOutdated() -> ([String: String], String?) {
+    /// 這次沒查成功：沿用上次查到的更新
+    private static func keep(_ items: [Item], _ s: Source) -> [String: String] {
+        Dictionary(items.filter { $0.source == s }.compactMap { i in i.latest.map { (i.id, $0) } }, uniquingKeysWith: { a, _ in a })
+    }
+
+    static func gemOutdated(_ items: [Item]) -> ([String: String], String?) {
         guard Shell.which("gem") != nil else { return ([:], nil) }
         let mine = Set(gems().map(\.key))
         guard !mine.isEmpty else { return ([:], nil) }
         let r = Shell.run("gem", ["outdated"], timeout: 180)
+        if !r.ok { return (keep(items, .gem), nil) }
         var m: [String: String] = [:]
         // 「rake (13.0.6 < 13.2.1)」
         for (n, _, new) in parse(r.out, #"^(\S+)\s+\((\S+)\s+<\s+([^)\s]+)\)"#) where mine.contains(n) { m["gem:" + n] = new }
@@ -78,7 +86,12 @@ enum MoreManagers {
             let it = list[i], pkg = it.detail.isEmpty ? it.key : it.detail
             let r = Shell.run("curl", ["-sS", "-m", "20", "-A", "Stackvane", "https://pypi.org/pypi/\(pkg)/json"], timeout: 30)
             guard let obj = Inventory.json(r.out) as? [String: Any], let info = obj["info"] as? [String: Any],
-                  let v = info["version"] as? String, Version.newer(v, than: it.version) else { return }
+                  let new = info["version"] as? String else {
+                if let old = it.latest { lock.lock(); m[it.id] = old; lock.unlock() }   // 這次連不上
+                return
+            }
+            guard Version.newer(new, than: it.version) else { return }
+            let v = new
             lock.lock(); m[it.id] = v; lock.unlock()
         }
         return (m, nil)
@@ -102,10 +115,10 @@ enum MoreManagers {
         }
     }
 
-    static func miseOutdated() -> ([String: String], String?) {
+    static func miseOutdated(_ items: [Item]) -> ([String: String], String?) {
         guard Shell.which("mise") != nil else { return ([:], nil) }
         let r = Shell.run("mise", ["outdated", "--json"], timeout: 180)
-        guard let obj = Inventory.json(r.out) as? [String: Any] else { return ([:], nil) }
+        guard let obj = Inventory.json(r.out) as? [String: Any] else { return (r.ok ? [:] : keep(items, .mise), nil) }
         var m: [String: String] = [:]
         for (tool, v) in obj {
             guard let d = v as? [String: Any], let cur = d["current"] as? String, let new = d["latest"] as? String else { continue }

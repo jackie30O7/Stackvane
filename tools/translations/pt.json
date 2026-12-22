@@ -316,5 +316,9 @@
  "Update Anyway": "Atualizar mesmo assim",
  "Cargo check failed: %@": "Falha ao verificar o Cargo: %@",
  "Offline: will check when reconnected": "Offline: verificação ao reconectar",
- "Some sources couldn't be checked": "Não foi possível verificar algumas fontes"
+ "Some sources couldn't be checked": "Não foi possível verificar algumas fontes",
+ "Updates are still running": "As atualizações ainda estão em andamento",
+ "Quitting now can leave an app half installed.": "Sair agora pode deixar um app instalado pela metade.",
+ "Keep Updating": "Continuar atualizando",
+ "Quit Anyway": "Sair mesmo assim"
 }

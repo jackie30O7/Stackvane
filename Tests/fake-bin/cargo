@@ -1,0 +1,5 @@
+#!/bin/sh
+case "$1" in
+install) printf 'ripgrep v14.0.0:\n    rg\nfrom-git v0.1.0 (https://example.com/x.git#abc):\n    x\n';;
+search) echo "$2 = \"14.1.1\"    # test";;
+esac

@@ -24,9 +24,12 @@ enum RecipeSync {
         (try? Data(contentsOf: stateURL)).flatMap { try? JSONDecoder().decode(State.self, from: $0) }
     }
 
+    private static let syncLock = NSLock()
+
     /// 上次檢查超過 maxAge 才連網路。回傳是否有變動
     @discardableResult
     static func syncIfNeeded(maxAge: TimeInterval = 86_400, force: Bool = false) -> Bool {
+        syncLock.lock(); defer { syncLock.unlock() }   // 設定的「立即同步」和背景同步不要同時寫檔
         if !force, let s = state, Date().timeIntervalSince(s.synced) < maxAge { return false }
         let r = Shell.run("curl", ["-sSfL", "-m", "30", "-A", "Stackvane", rawBase + "/RecipeManifest.json"], timeout: 40)
         guard r.ok, let m = try? JSONDecoder().decode(Manifest.self, from: Data(r.out.utf8)), !m.recipes.isEmpty else {

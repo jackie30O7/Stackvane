@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Kiểm tra Cargo thất bại: %@";
 "Offline: will check when reconnected" = "Ngoại tuyến: sẽ kiểm tra khi có mạng";
 "Some sources couldn't be checked" = "Không thể kiểm tra một số nguồn";
+"Updates are still running" = "Đang cập nhật";
+"Quitting now can leave an app half installed." = "Thoát lúc này có thể khiến một ứng dụng bị cài dở dang.";
+"Keep Updating" = "Tiếp tục cập nhật";
+"Quit Anyway" = "Vẫn thoát";

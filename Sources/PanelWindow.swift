@@ -56,7 +56,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         // 內容變了（清單載入、開始更新）就重新算大小和位置
         Store.shared.objectWillChange.merge(with: Runner.shared.objectWillChange)
             .debounce(for: .milliseconds(30), scheduler: RunLoop.main)
-            .sink { [weak self] in self?.reposition() }
+            .sink { [weak self] in if self?.isShown == true { self?.reposition() } }   // 沒打開時不用算
             .store(in: &bag)
     }
 

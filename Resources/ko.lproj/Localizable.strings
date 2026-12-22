@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Cargo 확인 실패: %@";
 "Offline: will check when reconnected" = "오프라인: 다시 연결되면 확인합니다";
 "Some sources couldn't be checked" = "일부 소스를 확인하지 못했습니다";
+"Updates are still running" = "업데이트가 아직 진행 중입니다";
+"Quitting now can leave an app half installed." = "지금 종료하면 앱이 설치되다 만 상태로 남을 수 있습니다.";
+"Keep Updating" = "계속 업데이트";
+"Quit Anyway" = "그래도 종료";

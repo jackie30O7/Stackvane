@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Cargo check failed: %@";
 "Offline: will check when reconnected" = "Offline: will check when reconnected";
 "Some sources couldn't be checked" = "Some sources couldn't be checked";
+"Updates are still running" = "Updates are still running";
+"Quitting now can leave an app half installed." = "Quitting now can leave an app half installed.";
+"Keep Updating" = "Keep Updating";
+"Quit Anyway" = "Quit Anyway";

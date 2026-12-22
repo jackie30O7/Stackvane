@@ -191,8 +191,12 @@ enum AppFeeds {
     static func sparkle(_ xml: String, installed: String) -> String? {
         let mine = installed.lowercased()
         var best: String?
-        for chunk in xml.components(separatedBy: "<item").dropFirst() {
+        let live = xml.replacingOccurrences(of: #"<!--[\s\S]*?-->"#, with: "", options: .regularExpression)
+        for chunk in live.components(separatedBy: "<item").dropFirst() {
             let item = chunk.components(separatedBy: "</item>").first ?? chunk
+            // 這台 Mac 的 macOS 太舊、裝不了的版本不推薦；給 Windows 等其他系統的也不算
+            if let min = firstGroup(#"sparkle:minimumSystemVersion(?:="|>)\s*([0-9.]+)"#, in: item), Version.newer(min, than: macOSVersion) { continue }
+            if let os = firstGroup(#"sparkle:os="([^"]+)""#, in: item), !os.lowercased().hasPrefix("mac") { continue }
             guard let v = firstGroup(#"sparkle:shortVersionString(?:="|>)\s*([^"<\s]+)"#, in: item)
                     ?? firstGroup(#"sparkle:version(?:="|>)\s*([^"<\s]+)"#, in: item) else { continue }
             if let ch = firstGroup(#"<sparkle:channel>\s*([^<\s]+)"#, in: item), !mine.contains(ch.lowercased()) { continue }
@@ -202,9 +206,17 @@ enum AppFeeds {
         return best
     }
 
+    static let macOSVersion: String = {
+        let v = ProcessInfo.processInfo.operatingSystemVersion
+        return "\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)"
+    }()
+
+    /// 測試版的標記。前後不能是其他英文字母，「arch」裡的 rc 才不會被當成測試版
     static func prereleaseTag(_ v: String) -> String? {
         let l = v.lowercased()
-        return ["alpha", "beta", "rc", "preview", "dev", "nightly"].first { l.contains($0) }
+        return ["alpha", "beta", "rc", "preview", "dev", "nightly"].first {
+            l.range(of: "(?<![a-z])" + $0 + "(?![a-z])", options: .regularExpression) != nil
+        }
     }
 }
 
@@ -212,12 +224,23 @@ enum AppFeeds {
 enum Version {
     static func newer(_ a: String, than b: String) -> Bool {
         func split(_ s: String) -> (nums: [Int], pre: [Int]?) {
-            let l = s.lowercased()
+            let l = clean(s)
             if let tag = AppFeeds.prereleaseTag(l), let r = l.range(of: tag) {
                 let rank = ["dev": 0, "nightly": 0, "alpha": 1, "preview": 2, "beta": 2, "rc": 3][tag] ?? 0
                 return (nums(String(l[..<r.lowerBound])), [rank] + nums(String(l[r.upperBound...])))
             }
             return (nums(l), nil)
+        }
+        /// 去掉不影響新舊的部分：「+45」「 (1234)」這種建置編號、「-macos-14」「-arm64」這種平台名稱；
+        /// 「1.0b2」「1.0a1」寫成 beta、alpha（「3.5a」後面沒有數字，是修訂版，不算測試版）
+        func clean(_ s: String) -> String {
+            var l = s.lowercased()
+            for (p, r) in [(#"(?<=[0-9a-z])\+.*$"#, ""), (#"(?<=[0-9a-z])\s*\(.*$"#, ""),
+                           (#"[-_](arm64|aarch64|x86_64|x64|macos|mac|osx|darwin|universal)(?![a-z]).*$"#, ""),
+                           (#"(?<=[0-9])b(?=[0-9])"#, "-beta."), (#"(?<=[0-9])a(?=[0-9])"#, "-alpha.")] {
+                l = l.replacingOccurrences(of: p, with: r, options: .regularExpression)
+            }
+            return l
         }
         func nums(_ s: String) -> [Int] { s.split(whereSeparator: { !$0.isASCII || !$0.isNumber }).map { Int($0.prefix(15)) ?? 0 } }
         func cmp(_ x: [Int], _ y: [Int]) -> Int {

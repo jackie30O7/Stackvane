@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Cargo denetimi başarısız: %@";
 "Offline: will check when reconnected" = "Çevrimdışı: bağlanınca denetlenecek";
 "Some sources couldn't be checked" = "Bazı kaynaklar denetlenemedi";
+"Updates are still running" = "Güncellemeler hâlâ sürüyor";
+"Quitting now can leave an app half installed." = "Şimdi çıkmak bir uygulamayı yarım kurulu bırakabilir.";
+"Keep Updating" = "Güncellemeye Devam Et";
+"Quit Anyway" = "Yine de Çık";

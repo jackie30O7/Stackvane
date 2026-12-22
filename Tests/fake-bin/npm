@@ -1,0 +1,2 @@
+#!/bin/sh
+case "$1" in outdated) echo '{"error":{"code":"ENOTFOUND","summary":"request failed"}}'; exit 1;; *) echo '{}';; esac

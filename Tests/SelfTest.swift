@@ -1,0 +1,159 @@
+import Foundation
+
+/// Automatic tests, compiled only by Tests/run.sh (never into the released app).
+/// They use fake command line tools (Tests/fake-bin) and a temporary home folder, so nothing on the Mac is changed.
+/// 自動測試，只有 Tests/run.sh 會編進去。用假的指令和暫時的家目錄，不會動到電腦上的東西。
+enum SelfTest {
+    private static var failures = 0
+
+    private static func check(_ name: String, _ ok: Bool, _ got: Any = "") {
+        print(ok ? "  ok    \(name)" : "  FAIL  \(name)  → \(got)")
+        if !ok { failures += 1 }
+    }
+
+    static func run(_ suite: String) -> Never {
+        MainActor.assumeIsolated {
+            switch suite {
+            case "logic": versions(); tags(); sparkle(); gems(); diagnose(); yaml()
+            case "tools": tools()
+            case "shell": shell()
+            case "runner": runner()
+            case "offline": offline()
+            default: check("unknown suite \(suite)", false)
+            }
+        }
+        print(failures == 0 ? "\(suite): passed" : "\(suite): \(failures) FAILED")
+        exit(failures == 0 ? 0 : 1)
+    }
+
+    // MARK: logic
+
+    private static func versions() {
+        let newer = [("1.10.0", "1.9.9"), ("1.2.0", "1.2.0-beta.3"), ("1.0-rc", "1.0-beta"), ("1.0", "1.0b2"), ("1.0b2", "1.0a9"),
+                     ("8.2.1", "8.2 (1234)"), ("2.0.0+1", "1.9.9+900"), ("3.0.0-beta.4", "3.0.0-beta.3"), ("1.5.0-arm64", "1.4.0"), ("2024.2", "2024.1.9")]
+        for (a, b) in newer {
+            check("\(a) is newer than \(b)", Version.newer(a, than: b))
+            check("\(b) is not newer than \(a)", !Version.newer(b, than: a))
+        }
+        let same = [("3.7", "3.7.0"), ("1.2.3+45", "1.2.3"), ("1.4.0-macos-14", "1.4.0"), ("2.1-arch", "2.1"), ("8.2 (1234)", "8.2"),
+                    ("1.0-darwin-arm64", "1.0"), ("v1.2", "1.2"), ("—", "1.0")]
+        for (a, b) in same { check("\(a) and \(b) count as the same", !Version.newer(a, than: b) && !Version.newer(b, than: a)) }
+    }
+
+    private static func tags() {
+        for (raw, want) in [("v1.2.3", "1.2.3"), ("release-2.0", "2.0"), ("MyApp-1.4.0-beta.2", "1.4.0-beta.2"), ("INKSCAPE_1_4_2", "1.4.2")] {
+            check("tag \(raw)", CodeRepo.cleanTag(raw) == want, CodeRepo.cleanTag(raw))
+        }
+        let t = Date()
+        _ = CodeRepo.cleanTag(String(repeating: "1-a", count: 5000) + "!")
+        check("odd tags don't freeze", Date().timeIntervalSince(t) < 1)
+        check("ssh remote", CodeRepo.parse(remote: "git@gitlab.com:a/b/c.git")?.path == "a/b/c")
+        check("no path tricks", CodeRepo.parse(remote: "https://github.com/../x") == nil)
+    }
+
+    private static func sparkle() {
+        func item(_ v: String, _ extra: String = "") -> String { "<item><sparkle:shortVersionString>\(v)</sparkle:shortVersionString>\(extra)</item>" }
+        check("highest version", AppFeeds.sparkle(item("1.2") + item("1.10") + item("1.9"), installed: "1.0") == "1.10")
+        check("needs a newer macOS", AppFeeds.sparkle(item("2.0", "<sparkle:minimumSystemVersion>99.0</sparkle:minimumSystemVersion>") + item("1.5", "<sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>"), installed: "1.0") == "1.5")
+        check("other systems", AppFeeds.sparkle(item("3.0", #"<enclosure sparkle:os="windows" />"#) + item("1.5", #"<enclosure sparkle:os="macos" />"#), installed: "1.0") == "1.5")
+        check("commented out", AppFeeds.sparkle("<!-- \(item("9.0")) -->\n" + item("1.5"), installed: "1.0") == "1.5")
+        check("no betas for stable users", AppFeeds.sparkle(item("2.0-beta.1") + item("1.5"), installed: "1.0") == "1.5")
+        check("betas for beta users", AppFeeds.sparkle(item("2.0-beta.2") + item("1.5"), installed: "2.0-beta.1") == "2.0-beta.2")
+        check("beta channel", AppFeeds.sparkle(item("2.0", "<sparkle:channel>beta</sparkle:channel>") + item("1.5"), installed: "1.0") == "1.5")
+    }
+
+    private static func gems() {
+        check("gem name and version", MoreManagers.splitNameVersion("net-http-0.4.1").map { "\($0.0)|\($0.1)" } == "net-http|0.4.1")
+    }
+
+    @MainActor private static func diagnose() {
+        check("network failure", Runner.Failure.diagnose(["curl: (6) Could not resolve host: x"]) == .network)
+        check("disk full", Runner.Failure.diagnose(["No space left on device"]) == .disk)
+        check("App Management", Runner.Failure.diagnose(["mv: Operation not permitted"]) == .appManagement)
+        check("download progress", Runner.parse("######  50.0%").map { abs($0.0 - 0.4) < 0.001 } == true)
+    }
+
+    private static func yaml() {
+        let y = MiniYAML.parse("a: 1 # note\nlist:\n  - x: 'it''s'\n    y: 2\n  - x: b\n") as? [String: Any]
+        let l = y?["list"] as? [[String: Any]]
+        check("YAML", y?["a"] as? String == "1" && l?.count == 2 && l?.first?["x"] as? String == "it's", y ?? [:])
+    }
+
+    // MARK: tools (fake brew, cargo, npm, gem)
+
+    private static func tools() {
+        let b = UpdateCheck.brew().0
+        check("brew update found", b["brewFormula:jq"] == "2.0", b)
+        check("pinned formula skipped", b["brewFormula:pinned-one"] == nil, b)
+        check("cask build number hidden", b["brewCask:alfred"] == "6.0.6", b)
+        let c = Inventory.cargo()
+        let git = c.first { $0.key == "from-git" }, reg = c.first { $0.key == "ripgrep" }
+        check("cargo programs from Git can't be replaced", git != nil && git?.update == nil, c)
+        let cu = UpdateCheck.cargo(c).0
+        check("cargo checks crates.io only for its own", cu == ["cargo:ripgrep": "14.1.1"] && reg?.update != nil, cu)
+        let n = UpdateCheck.npm()
+        check("npm failure is reported", n.0.isEmpty && n.1 != nil, n)
+        let g = MoreManagers.gems()
+        check("gem platform suffix", g.first { $0.key == "nokogiri" }?.version == "1.16.0", g.map { "\($0.key) \($0.version)" })
+        var old = Item(name: "nokogiri", source: .gem, key: "nokogiri", version: "1.16.0"); old.latest = "1.17.0"
+        check("failed gem check keeps the known update", MoreManagers.gemOutdated([old]).0 == ["gem:nokogiri": "1.17.0"])
+        check("VS Code's own command is found", Shell.searchPath.contains("/Applications/Visual Studio Code.app/Contents/Resources/app/bin"))
+        check("only web addresses", Shell.run("curl", ["file:///etc/hosts"]).code == 3)
+    }
+
+    // MARK: shell
+
+    private static func shell() {
+        var t = Date()
+        func secs() -> Double { defer { t = Date() }; return Date().timeIntervalSince(t) }
+        let a = Shell.run("/bin/bash", ["-c", "sleep 12 & echo hi"], timeout: 60)
+        let ta = secs()
+        check("a leftover background process doesn't block", ta < 8 && a.out == "hi\n", ta)
+        let b = Shell.run("/bin/bash", ["-c", "sleep 12; true"], timeout: 1)
+        check("timeout", secs() < 8 && b.timedOut)
+        let c = Shell.run("/bin/bash", ["-c", "head -c 20000000 /dev/zero | tr '\\0' x; echo err >&2"], timeout: 60)
+        check("large output is complete", c.out.utf8.count == 20_000_000 && c.err == "err\n", c.out.utf8.count)
+    }
+
+    // MARK: runner
+
+    @MainActor private static func spin(_ s: Double) { RunLoop.main.run(until: Date().addingTimeInterval(s)) }
+    @MainActor private static func wait(_ max: Double, _ done: () -> Bool) { let t = Date(); while !done(), Date().timeIntervalSince(t) < max { spin(0.1) } }
+
+    @MainActor private static func runner() {
+        func make(_ n: String, _ secs: String) -> Item {
+            var i = Item(name: n, source: .brewCask, key: n, version: "1")
+            i.latest = "2"; i.update = Command(program: "brew", args: ["upgrade", "x", secs]); return i
+        }
+        let r = Runner.shared
+        r.start([make("A", "0")])
+        wait(10) { r.job(for: "brewCask:A")?.status == .done }
+        spin(0.5)
+        check("clean-up is still running", r.running)
+        r.start([make("B", "0")])
+        wait(20) { !r.running }
+        check("an update added during clean-up runs", !r.running && r.job(for: "brewCask:B")?.status == .done, r.jobs.map(\.status))
+        r.clear()
+        r.start([make("C", "4"), make("D", "0")])
+        wait(5) { r.job(for: "brewCask:C")?.status == .running }
+        spin(1)
+        r.cancel()
+        wait(20) { !r.running }
+        check("finished just as Stop was pressed: done", r.job(for: "brewCask:C")?.status == .done, r.jobs.map(\.status))
+        check("still queued when Stop was pressed: cancelled", r.job(for: "brewCask:D")?.status == .cancelled)
+    }
+
+    // MARK: offline
+
+    @MainActor private static func offline() {
+        let s = Store.shared
+        spin(1)
+        s.networkChanged(false)
+        s.checkForUpdates()
+        check("offline: waits, no green light", s.waitingForNetwork && !s.checking && !s.confirmedUpToDate)
+        s.networkChanged(true)
+        wait(50) { s.lastChecked != nil }
+        check("back online: checks by itself", s.lastChecked != nil && !s.waitingForNetwork)
+        check("a failed source is not called up to date", s.failedSources.contains(.npm) && !s.confirmedUpToDate, s.failedSources)
+    }
+}

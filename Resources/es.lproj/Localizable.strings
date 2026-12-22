@@ -318,3 +318,7 @@
 "Cargo check failed: %@" = "Error al comprobar Cargo: %@";
 "Offline: will check when reconnected" = "Sin conexión: se comprobará al reconectar";
 "Some sources couldn't be checked" = "No se pudieron comprobar algunas fuentes";
+"Updates are still running" = "Aún hay actualizaciones en curso";
+"Quitting now can leave an app half installed." = "Si sales ahora, una app podría quedar instalada a medias.";
+"Keep Updating" = "Seguir actualizando";
+"Quit Anyway" = "Salir de todos modos";
