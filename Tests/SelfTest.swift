@@ -14,7 +14,7 @@ enum SelfTest {
     static func run(_ suite: String) -> Never {
         MainActor.assumeIsolated {
             switch suite {
-            case "logic": versions(); tags(); sparkle(); gems(); diagnose(); yaml()
+            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml()
             case "tools": tools()
             case "shell": shell()
             case "runner": runner()
@@ -27,6 +27,11 @@ enum SelfTest {
     }
 
     // MARK: logic
+
+    @MainActor private static func defaults() {
+        check("notifications are off by default", !Notifier.enabled)
+        check("automatic updates are off by default", !AutoUpdate.enabled)
+    }
 
     private static func versions() {
         let newer = [("1.10.0", "1.9.9"), ("1.2.0", "1.2.0-beta.3"), ("1.0-rc", "1.0-beta"), ("1.0", "1.0b2"), ("1.0b2", "1.0a9"),

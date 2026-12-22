@@ -25,7 +25,7 @@ In this order, until one gives an answer: the app's own update feed (Sparkle, El
 - Main window with sources, search, stat cards, an "Can't update" list with reasons, update history and skip-version.
 - Updates run inside Stackvane with progress bars and a live log. Your administrator password is asked **once per round**, shown with the apps that need it, kept only in memory and passed to `sudo` through stdin.
 - Paid apps with a new major version (Alfred, Bartender, Little Snitch…) get a warning first, with **Skip This Version (Recommended)** or **Update Anyway**.
-- Optional notifications and optional automatic updates of small developer-tool updates (off by default).
+- Quiet by default: notifications and automatic updates of small developer-tool updates are both optional and off until you turn them on.
 - Nine styles: Native (default, follows macOS like Finder), Cyber Tide, Crimson Core, Sakura Soda, Cotton Sky, Obsidian, Parthenon, Matcha Latte, Sunset Drive.
 - 20 languages, a permission wizard, built-in help and version history.
 

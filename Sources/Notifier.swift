@@ -9,10 +9,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     static let shared = Notifier()
     private let seenKey = "notifiedUpdates"
 
-    /// 設定裡的開關，預設打開（還要 macOS 允許通知才會真的跳出來）
-    static var enabled: Bool {
-        UserDefaults.standard.object(forKey: "notifyNewUpdates") == nil ? true : UserDefaults.standard.bool(forKey: "notifyNewUpdates")
-    }
+    /// 設定裡的開關，預設關閉：不主動打擾，使用者自己打開才通知（還要 macOS 允許）
+    static var enabled: Bool { UserDefaults.standard.bool(forKey: "notifyNewUpdates") }
 
     func setUp() { UNUserNotificationCenter.current().delegate = self }
 

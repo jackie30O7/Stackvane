@@ -293,6 +293,10 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        // 權限精靈也能打開通知：開關跟著更新
+        .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: RunLoop.main)) { _ in
+            if model.notify != Notifier.enabled { model.notify = Notifier.enabled }
+        }
         .frame(width: 520, height: 640)
     }
 

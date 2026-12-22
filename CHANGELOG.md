@@ -2,6 +2,9 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.1
+- Quiet by default: notifications about new updates are now off until you turn them on in Settings or the permission wizard. Automatic updates were already off by default.
+
 ## 2.32.0
 - Fewer false updates: build numbers (1.2.3+45), platform names (1.4.0-macos-14) and short beta names (1.0b2) no longer count as newer. Versions written like "8.2 (1234)" no longer hide a real update.
 - Versions that need a newer macOS than yours are no longer offered for apps that publish a Sparkle feed.
@@ -110,6 +113,9 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.1
+- 預設不打擾：新更新的通知改成預設關閉，想要時再到設定或權限精靈打開。自動更新原本就是預設關閉。
 
 ## 2.32.0
 - 減少誤報：建置編號（1.2.3+45）、平台名稱（1.4.0-macos-14）和測試版縮寫（1.0b2）不再被當成新版；「8.2 (1234)」這種寫法也不會再漏掉真正的更新。

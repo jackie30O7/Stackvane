@@ -12,7 +12,7 @@ for s in $SUITES; do
     mkdir -p "$T/home-$s/Library/Application Support/Stackvane"
     # 剛更新過的空索引：測試時不用下載對照資料
     echo '{}' > "$T/home-$s/Library/Application Support/Stackvane/cask-index.json"
-    ( CFFIXED_USER_HOME="$T/home-$s" "$T/stackvane-tests" --self-test $s -notifyNewUpdates NO > "$T/$s.txt" 2>&1; echo $? > "$T/$s.code" ) &
+    ( CFFIXED_USER_HOME="$T/home-$s" "$T/stackvane-tests" --self-test $s > "$T/$s.txt" 2>&1; echo $? > "$T/$s.code" ) &
 done
 wait
 FAILED=0

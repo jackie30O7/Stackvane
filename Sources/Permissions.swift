@@ -275,14 +275,18 @@ struct PermissionsView: View {
             card(n: 4, title: L("Notifications"), tag: L("Optional"), tagColor: Theme.dim, symbol: "bell.badge",
                  detail: L("Optional: get a macOS notification when new updates are found, even when the panel is closed."),
                  steps: model.notifications == .denied ? L("In the page that opens, turn on Allow Notifications.") : nil) {
-                if model.notifications != .authorized && model.notifications != .provisional { notificationStatus }
+                if model.notifications == .denied { notificationStatus }
             } action: {
                 switch model.notifications {
-                case .authorized, .provisional:
+                case .authorized where Notifier.enabled, .provisional where Notifier.enabled:
                     enabledBadge { Notifier.openSettings() }
-                case .notDetermined:
+                case .notDetermined, .authorized, .provisional:
+                    // 在這裡按「允許」就是要收到通知：同時打開設定裡的開關（預設關閉）
                     Button(L("Allow…")) {
-                        Task { @MainActor in await Notifier.request(); model.refresh() }
+                        Task { @MainActor in
+                            if await Notifier.request() { UserDefaults.standard.set(true, forKey: "notifyNewUpdates") }
+                            model.refresh()
+                        }
                     }
                     .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
                 default:
@@ -381,11 +385,7 @@ struct PermissionsView: View {
     }
 
     @ViewBuilder private var notificationStatus: some View {
-        if model.notifications == .denied {
-            status(L("Turned off in System Settings"), Theme.orange, "exclamationmark.triangle.fill")
-        } else {
-            status(L("Not allowed yet"), Theme.dim, "circle")
-        }
+        status(L("Turned off in System Settings"), Theme.orange, "exclamationmark.triangle.fill")
     }
 
     private func status(_ text: String, _ color: Color, _ symbol: String) -> some View {
