@@ -44,12 +44,12 @@ enum SelfTest {
 
     private static func versions() {
         let newer = [("1.10.0", "1.9.9"), ("1.2.0", "1.2.0-beta.3"), ("1.0-rc", "1.0-beta"), ("1.0", "1.0b2"), ("1.0b2", "1.0a9"),
-                     ("8.2.1", "8.2 (1234)"), ("2.0.0+1", "1.9.9+900"), ("3.0.0-beta.4", "3.0.0-beta.3"), ("1.5.0-arm64", "1.4.0"), ("2024.2", "2024.1.9")]
+                     ("8.2.1", "8.2 (1234)"), ("2.0.0+1", "1.9.9+900"), ("3.0.0-beta.4", "3.0.0-beta.3"), ("1.5.0-arm64", "1.4.0"), ("2024.2", "2024.1.9"), ("6.1.1-20200", "6.1.0-20117"), ("4.7.9.261202124", "4.7.8"), ("7.1.2-27", "7.1.2-26"), ("1.2.3.1", "1.2.3")]
         for (a, b) in newer {
             check("\(a) is newer than \(b)", Version.newer(a, than: b))
             check("\(b) is not newer than \(a)", !Version.newer(b, than: a))
         }
-        let same = [("3.7", "3.7.0"), ("1.2.3+45", "1.2.3"), ("1.4.0-macos-14", "1.4.0"), ("2.1-arch", "2.1"), ("8.2 (1234)", "8.2"),
+        let same = [("3.7", "3.7.0"), ("1.2.3+45", "1.2.3"), ("1.4.0-macos-14", "1.4.0"), ("2.1-arch", "2.1"), ("4.7.8.261202124", "4.7.8"), ("6.1.0-20117", "6.1.0"), ("3.2.4-b-136", "3.2.4"), ("8.2 (1234)", "8.2"),
                     ("1.0-darwin-arm64", "1.0"), ("v1.2", "1.2"), ("—", "1.0")]
         for (a, b) in same { check("\(a) and \(b) count as the same", !Version.newer(a, than: b) && !Version.newer(b, than: a)) }
     }
@@ -489,6 +489,24 @@ enum SelfTest {
         page("https://e.example/up/latest-mac.yml", "version: 5.1.0\nfiles:\n  - url: x.zip\n")
         page("https://j.example/v.json", #"{"mac":[{"v":"6.2"}]}"#)
         check("Electron feed", AppFeeds.latest(.electron("https://e.example/up"), installed: "1") == "5.1.0")
+        // 公司的版本頁：列出所有版本的要選最高的；只給建置編號的要跟建置編號比
+        page("https://v.example/list", "v1.6 v9.20 v9.3")
+        page("https://v.example/build", "name 2.99 build 607")
+        func vendor(_ path: String, _ pattern: String, highest: Bool? = nil, build: Bool? = nil, display: String? = nil) -> AppFeeds.Feed {
+            .vendor(.init(bundleID: "t", url: "https://v.example/" + path, mode: "responseBody", pattern: pattern, highest: highest, build: build, display: display))
+        }
+        check("vendor list: highest version", AppFeeds.latest(vendor("list", "v([0-9.]+)", highest: true), installed: "9.3") == "9.20")
+        func update(_ f: AppFeeds.Feed, _ v: String, _ b: String?) -> String? { AppFeeds.update(f, installed: v, build: b).flatMap { $0.newer ? $0.version : nil } }
+        let b1 = vendor("build", "build ([0-9]+)", build: true), b2 = vendor("build", "build ([0-9]+)", build: true, display: "name ([0-9.]+)")
+        check("vendor build: same build is not an update", update(b1, "2.98", "607") == nil && update(b1, "2.98", nil) == nil)
+        check("vendor build: a newer build is", update(b1, "2.98", "600") == "607" && update(b2, "2.98", "600") == "2.99", [update(b1, "2.98", "600"), update(b2, "2.98", "600")])
+        check("vendor build: same version, new build", update(b2, "2.99", "600") == "2.99 (607)", update(b2, "2.99", "600") ?? "nil")
+        page("https://v.example/os", "v5.0 needs 99.0")
+        check("vendor: a version this macOS can't run is not offered",
+              update(.vendor(.init(bundleID: "t", url: "https://v.example/os", mode: "responseBody", pattern: "v([0-9.]+)", minSystem: "needs ([0-9.]+)")), "4.0", nil) == nil)
+        let raw = Bundle.main.url(forResource: "vendor-recipes", withExtension: "json") ?? URL(fileURLWithPath: "Resources/vendor-recipes.json")
+        let marks = (try? String(contentsOf: raw, encoding: .utf8)) ?? ""
+        check("vendor recipes keep their selection rules", marks.components(separatedBy: "\"highest\": true").count > 9 && marks.components(separatedBy: "\"build\": true").count > 14)
         check("JSON feed", AppFeeds.latest(.json(url: "https://j.example/v.json", key: "mac.0.v"), installed: "1") == "6.2")
         check("a missing feed is not an update", AppFeeds.latest(.electron("https://gone.example"), installed: "1") == nil)
         func recipe(_ y: String) -> CommunityRecipe? { (MiniYAML.parse(y) as? [String: Any]).flatMap { CommunityRecipe($0) } }

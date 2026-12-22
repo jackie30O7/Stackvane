@@ -74,9 +74,9 @@ enum UpdateCheck {
         DispatchQueue.concurrentPerform(iterations: mine.count) { i in
             let it = mine[i]
             let v: String
-            if let new = AppFeeds.latest(it.feed!, installed: it.version, build: build(of: it.path)) {
-                guard Version.newer(new, than: it.version) else { return }
-                v = new
+            if let new = AppFeeds.update(it.feed!, installed: it.version, build: build(of: it.path)) {
+                guard new.newer else { return }
+                v = new.version
             } else if let old = it.latest { v = old }   // 這次查不到：沿用上次的結果
             else { return }
             lock.lock(); m[it.id] = v; lock.unlock()

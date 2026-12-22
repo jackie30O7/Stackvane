@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.13
+- Updates are found again for apps whose version page lists every release, such as VLC, 1Password, Opera, LibreOffice and pgAdmin. Stackvane used to read an old entry.
+- Apps whose source only gives a build number, such as Gemini 2, Foxmail and Yuanbao, no longer always show an update.
+- A build number at the end of a version, as in 6.1.0-20117, no longer counts as a newer version.
+
 ## 2.32.12
 - Apps installed by hand are no longer offered an alpha or beta version from Homebrew's data when a stable version exists.
 - Apps that Homebrew installs under a different name are no longer mixed up with another app of the original name.
@@ -172,6 +177,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.13
+- 版本頁會列出所有版本的 App（例如 VLC、1Password、Opera、LibreOffice、pgAdmin），現在找得到更新了。以前讀到的是很舊的那一筆。
+- 來源只提供建置編號的 App（例如 Gemini 2、Foxmail、元寶），不會再一直顯示有更新。
+- 版本號最後的建置編號（例如 6.1.0-20117）不再被當成新版。
 
 ## 2.32.12
 - 手動安裝的 App，有正式版時不會再依 Homebrew 的資料推薦 alpha 或 beta 版。

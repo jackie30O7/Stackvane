@@ -67,6 +67,10 @@ enum AppFeeds {
         let pattern: String
         var followRedirects: Bool?
         var download: String?
+        var highest: Bool?           // 頁面列出很多版本：選最高的，不是第一個
+        var build: Bool?             // 查到的是建置編號：要跟 App 的 CFBundleVersion 比
+        var minSystem: String?       // 抓出新版需要的 macOS 版本；這台太舊就不推薦
+        var display: String?         // build 為 true 時，抓出給人看的版本號
     }
 
     private struct File: Codable {
@@ -149,7 +153,12 @@ enum AppFeeds {
             } else {
                 text = get(r.url)
             }
-            return firstGroup(r.pattern, in: text)
+            let found = r.highest == true ? allGroups(r.pattern, in: text).max { Version.newer($1, than: $0) } : firstGroup(r.pattern, in: text)
+            if let p = r.minSystem, let need = firstGroup(p, in: text), Version.newer(need, than: macOSVersion) { return installed }
+            guard let v = found, r.build == true else { return found }
+            guard let build, Version.newer(v, than: build) else { return installed }   // 就是已安裝的這一版（或更舊）
+            let shown = r.display.flatMap { firstGroup($0, in: text) } ?? v
+            return Version.newer(shown, than: installed) ? shown : "\(installed) (\(v))"
         case .sparkle(let url):
             return sparkle(get(url), installed: installed, build: build)
         case .repo(let repo):
@@ -177,6 +186,20 @@ enum AppFeeds {
 
     private static func get(_ url: String) -> String {
         Shell.run("curl", ["-sSL", "-m", "20", "--max-filesize", "5000000", "-A", "Stackvane", url], timeout: 30).out
+    }
+
+    /// 查最新版，並判斷是不是比已安裝的新。查不到時回傳 nil
+    static func update(_ feed: Feed, installed: String, build: String?) -> (version: String, newer: Bool)? {
+        guard let v = latest(feed, installed: installed, build: build) else { return nil }
+        if case .vendor(let r) = feed, r.build == true { return (v, v != installed) }   // 已經用建置編號比過了
+        return (v, Version.newer(v, than: installed))
+    }
+
+    private static func allGroups(_ pattern: String, in text: String) -> [String] {
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return [] }
+        return re.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap { m in
+            m.numberOfRanges > 1 ? Range(m.range(at: 1), in: text).map { String(text[$0]) } : nil
+        }
     }
 
     private static func firstGroup(_ pattern: String, in text: String) -> String? {
@@ -277,7 +300,7 @@ enum Version {
         /// 「1.0b2」「1.0a1」寫成 beta、alpha（「3.5a」後面沒有數字，是修訂版，不算測試版）
         func clean(_ s: String) -> String {
             var l = s.lowercased()
-            for (p, r) in [(#"(?<=[0-9a-z])\+.*$"#, ""), (#"(?<=[0-9a-z])\s*\(.*$"#, ""),
+            for (p, r) in [(#"(?<=[0-9a-z])\+.*$"#, ""), (#"(?<=[0-9a-z])\s*\(.*$"#, ""), (#"(?<=[0-9])-b-[0-9]+$"#, ""),
                            (#"[-_](arm64|aarch64|x86_64|x64|macos|mac|osx|darwin|universal)(?![a-z]).*$"#, ""),
                            (#"(?<=[0-9])b(?=[0-9])"#, "-beta."), (#"(?<=[0-9])a(?=[0-9])"#, "-alpha.")] {
                 l = l.replacingOccurrences(of: p, with: r, options: .regularExpression)
@@ -295,7 +318,11 @@ enum Version {
         let x = split(a), y = split(b)
         guard !x.nums.isEmpty, !y.nums.isEmpty else { return false }
         let c = cmp(x.nums, y.nums)
-        if c != 0 { return c > 0 }
+        // 「4.7.8.261202124」和「4.7.8」、「6.1.0-20117」和「6.1.0」：後面多出來的大數字是建置編號，不算新版
+        func onlyBuild(_ long: [Int], _ short: [Int]) -> Bool {
+            short.count >= 2 && long.count > short.count && Array(long.prefix(short.count)) == short && long[short.count] >= 10_000
+        }
+        if c != 0, !onlyBuild(x.nums, y.nums), !onlyBuild(y.nums, x.nums) { return c > 0 }
         switch (x.pre, y.pre) {
         case (nil, .some): return true
         case (.some(let p), .some(let q)): return cmp(p, q) > 0

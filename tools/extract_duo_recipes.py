@@ -75,7 +75,7 @@ def args_of(s,start):
         m=re.match(r'\s*(?://[^\n]*\n\s*)*([A-Za-z]+):\s*(.*)$',it,re.S)
         if m: d[m.group(1)]=m.group(2).strip()
     return d
-out=[];feeds={};gh=[];skipped=0;REASONS={}
+out=[];feeds={};gh=[];skipped=0;REASONS={};KEYS=set()
 for f in sorted(glob.glob(R+'/*.swift')):
     s=open(f,encoding='utf-8').read()
     s=re.sub(r'(?m)^\s*//.*$','',s)
@@ -116,6 +116,15 @@ for f in sorted(glob.glob(R+'/*.swift')):
                 try: rec['download']=evaluate(a['downloadURL'],consts)
                 except Exception: pass
             if 'jsonPath' in a: rec['jsonPath']=evaluate(a['jsonPath'],consts)
+            # 這兩個不能漏：選最高的版本，以及「查到的是建置編號」
+            if a.get('selectHighest')=='true': rec['highest']=True
+            if 'minimumSystemVersionPattern' in a: rec['minSystem']=evaluate(a['minimumSystemVersionPattern'],consts)
+            if a.get('versionIsBuild')=='true':
+                rec['build']=True
+                if 'displayVersionPattern' in a:
+                    try: rec['display']=evaluate(a['displayVersionPattern'],consts)
+                    except Exception: pass
+            KEYS.update(a)
             re.compile(rec['pattern'].replace('(?<','(?P<'))
             rec['family']=os.path.basename(f)[:-6]
             out.append(rec)
@@ -137,4 +146,5 @@ for f in sorted(glob.glob(R+'/*.swift')):
 json.dump({'source':'https://github.com/jizhi0v0/duo-updater (MIT License, Copyright (c) 2026 jizhi0v0)',
            'probes':out,'sparkleFeeds':feeds,'github':gh},open(sys.argv[2],'w'),ensure_ascii=False,indent=1)
 [print(len(v),k,v[:4]) for k,v in sorted(REASONS.items(),key=lambda x:-len(x[1]))]
+print('fields',sorted(KEYS))
 print('probes',len(out),'skipped',skipped,'feeds',len(feeds),'github',len(gh))

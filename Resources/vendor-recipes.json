@@ -97,7 +97,8 @@
    "url": "https://releases.1password.com/mac/stable/index.xml",
    "mode": "responseBody",
    "pattern": "<title>1Password for Mac\\s+([0-9]+\\.[0-9]+\\.[0-9]+)</title>",
-   "download": "https://1password.com/downloads/mac/"
+   "download": "https://1password.com/downloads/mac/",
+   "highest": true
   },
   {
    "bundleID": "com.Snipaste",
@@ -180,7 +181,9 @@
    "url": "https://ime.doubao.com/api/v1/app/download_url?platform=macos",
    "mode": "responseBody",
    "pattern": "DoubaoImeInstaller_v([0-9]+)(?:_[0-9]+)*_release(?:_[0-9A-Za-z]+)*\\.zip",
-   "download": "https://shurufa.doubao.com/"
+   "download": "https://shurufa.doubao.com/",
+   "build": true,
+   "display": "\"version_name\"\\s*:\\s*\"[Vv]?([0-9]+(?:\\.[0-9]+)+)\""
   },
   {
    "bundleID": "com.canva.CanvaDesktop",
@@ -206,7 +209,8 @@
    "url": "https://mounty.app/",
    "mode": "responseBody",
    "pattern": "<h4>\\s*Version\\s+([0-9]+(?:\\.[0-9]+)+)\\s+-",
-   "download": "https://mounty.app/#installation"
+   "download": "https://mounty.app/#installation",
+   "highest": true
   },
   {
    "bundleID": "com.depthpicture.PixPin",
@@ -263,7 +267,8 @@
    "url": "https://cad.everdrawing.com/update/version/info/cadmac",
    "mode": "responseBody",
    "pattern": "\"name\"\\s*:\\s*\"CadMac\"\\s*,\\s*\"url\"\\s*:\\s*\"https://yuntu-f\\.kuaicad\\.com/app/CADReaderMac_([0-9]+(?:\\.[0-9]+){3})\\.dmg\"(?=[^{}]*\"version\"\\s*:\\s*\"\\1\")",
-   "download": "https://cad.everdrawing.com/"
+   "download": "https://cad.everdrawing.com/",
+   "build": true
   },
   {
    "bundleID": "com.google.Chrome",
@@ -275,7 +280,9 @@
    "bundleID": "com.google.android.studio",
    "url": "https://jb.gg/android-studio-releases-list.json",
    "mode": "responseBody",
-   "pattern": "\"build\"\\s*:\\s*\"(AI-[^\"]+)\",\"platformVersion\":\"[^\"]*\",\"name\":\"[^\"]*\",\"channel\":\"(?:Release|Patch)\""
+   "pattern": "\"build\"\\s*:\\s*\"(AI-[^\"]+)\",\"platformVersion\":\"[^\"]*\",\"name\":\"[^\"]*\",\"channel\":\"(?:Release|Patch)\"",
+   "build": true,
+   "display": "\"channel\":\"(?:Release|Patch)\",\"version\":\"([^\"]+)\""
   },
   {
    "bundleID": "com.granola.app",
@@ -329,7 +336,8 @@
    "url": "https://cdn.kagi.com/updates/26_0/appcast.xml",
    "mode": "responseBody",
    "pattern": "<sparkle:shortVersionString>([0-9]+(?:\\.[0-9]+)+)</sparkle:shortVersionString>",
-   "download": "https://browser.kagi.com/"
+   "download": "https://browser.kagi.com/",
+   "highest": true
   },
   {
    "bundleID": "com.macpaw.CleanMyMac5",
@@ -341,7 +349,8 @@
    "bundleID": "com.macpaw.site.Gemini2",
    "url": "https://updates.devmate.com/com.macpaw.site.Gemini2.xml",
    "mode": "responseBody",
-   "pattern": "sparkle:version=\"([0-9]+)\""
+   "pattern": "sparkle:version=\"([0-9]+)\"",
+   "build": true
   },
   {
    "bundleID": "com.macpaw.site.theunarchiver",
@@ -369,7 +378,8 @@
    "mode": "redirectFilename",
    "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
    "followRedirects": false,
-   "download": "https://www.microsoft.com/en-us/microsoft-365/excel"
+   "download": "https://www.microsoft.com/en-us/microsoft-365/excel",
+   "build": true
   },
   {
    "bundleID": "com.microsoft.OneDrive",
@@ -383,7 +393,8 @@
    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409OPIM2019.xml",
    "mode": "responseBody",
    "pattern": "<key>Update Version</key>\\s*<string>([0-9]+\\.[0-9]+\\.[0-9]+)</string>",
-   "download": "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-business"
+   "download": "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-business",
+   "build": true
   },
   {
    "bundleID": "com.microsoft.Powerpoint",
@@ -391,7 +402,8 @@
    "mode": "redirectFilename",
    "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
    "followRedirects": false,
-   "download": "https://www.microsoft.com/en-us/microsoft-365/powerpoint"
+   "download": "https://www.microsoft.com/en-us/microsoft-365/powerpoint",
+   "build": true
   },
   {
    "bundleID": "com.microsoft.VSCode",
@@ -405,7 +417,8 @@
    "mode": "redirectFilename",
    "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
    "followRedirects": false,
-   "download": "https://www.microsoft.com/en-us/microsoft-365/word"
+   "download": "https://www.microsoft.com/en-us/microsoft-365/word",
+   "build": true
   },
   {
    "bundleID": "com.microsoft.edgemac",
@@ -420,14 +433,16 @@
    "mode": "redirectFilename",
    "pattern": "_(\\d+\\.\\d+\\.\\d+)_Installer\\.pkg",
    "followRedirects": false,
-   "download": "https://www.microsoft.com/en-us/microsoft-365-copilot/download-copilot-app"
+   "download": "https://www.microsoft.com/en-us/microsoft-365-copilot/download-copilot-app",
+   "build": true
   },
   {
    "bundleID": "com.microsoft.onenote.mac",
    "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/0409ONMC2019.xml",
    "mode": "responseBody",
    "pattern": "<key>Update Version</key>\\s*<string>([0-9]+\\.[0-9]+\\.[0-9]+)</string>",
-   "download": "https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app"
+   "download": "https://www.microsoft.com/en-us/microsoft-365/onenote/digital-note-taking-app",
+   "build": true
   },
   {
    "bundleID": "com.microsoft.teams2",
@@ -455,7 +470,8 @@
    "url": "https://www.mothersruin.com/software/SuspiciousPackage/data/SuspiciousPackageVersionInfo.plist",
    "mode": "responseBody",
    "pattern": "<key>CFBundleIdentifier</key>\\s*<string>com\\.mothersruin\\.SuspiciousPackageApp</string>\\s*<key>CFBundleShortVersionString</key>\\s*<string>([0-9]+(?:\\.[0-9]+)+)</string>",
-   "download": "https://www.mothersruin.com/software/SuspiciousPackage/get.html"
+   "download": "https://www.mothersruin.com/software/SuspiciousPackage/get.html",
+   "minSystem": "<key>MRSUpdateRequiredOSVersion</key>\\s*<string>([0-9]+(?:\\.[0-9]+)*)</string>"
   },
   {
    "bundleID": "com.netease.uuremote",
@@ -484,7 +500,9 @@
    "url": "https://get.geo.opera.com/pub/opera/desktop/",
    "mode": "responseBody",
    "pattern": "href=\"([0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+)/\"",
-   "download": "https://www.opera.com/download"
+   "download": "https://www.opera.com/download",
+   "build": true,
+   "highest": true
   },
   {
    "bundleID": "com.oray.sunlogin.macclient",
@@ -580,7 +598,9 @@
    "mode": "redirectFilename",
    "pattern": "\\Ahttps://dl\\.foxmail\\.com/foxmail/MacFoxmail/Foxmail_for_Mac_[0-9]+(?:\\.[0-9]+){1,2}\\.([0-9]+)\\.dmg\\?[^\\s#]+\\z",
    "followRedirects": false,
-   "download": "https://www.foxmail.com/mac/"
+   "download": "https://www.foxmail.com/mac/",
+   "build": true,
+   "display": "\\Ahttps://dl\\.foxmail\\.com/foxmail/MacFoxmail/Foxmail_for_Mac_([0-9]+(?:\\.[0-9]+){1,2})\\.[0-9]+\\.dmg\\?[^\\s#]+\\z"
   },
   {
    "bundleID": "com.tencent.Lemon",
@@ -601,7 +621,9 @@
    "url": "https://z.weixin.qq.com/web/mac/download?channel=InstallInfo",
    "mode": "responseBody",
    "pattern": "\"zip_version\"\\s*:\\s*\"[0-9]+(?:\\.[0-9]+){2}\\.([0-9]+)\"",
-   "download": "https://z.weixin.qq.com/"
+   "download": "https://z.weixin.qq.com/",
+   "build": true,
+   "display": "\"zip_version\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+){2})\\.[0-9]+\""
   },
   {
    "bundleID": "com.tencent.qq",
@@ -615,14 +637,17 @@
    "url": "https://dldir1.qq.com/weixin/mac/mac-release.xml",
    "mode": "responseBody",
    "pattern": "sparkle:shortVersionString[>=\"]+\\s*(\\d+\\.\\d+\\.\\d+)",
-   "download": "https://mac.weixin.qq.com/"
+   "download": "https://mac.weixin.qq.com/",
+   "highest": true
   },
   {
    "bundleID": "com.tencent.yuanbao",
    "url": "https://yuanbao.tencent.com/api/info/public/general",
    "mode": "responseBody",
    "pattern": "\"pcDownloadUrl\"\\s*:\\s*\\{[^{}]*?\"mac\"\\s*:\\s*\"https://cdn-hybrid-prod\\.hunyuan\\.tencent\\.com/Desktop/official/[a-f0-9]{32}/yuanbao_[0-9]+(?:\\.[0-9]+){2}\\.([0-9]+)_universal\\.dmg\"",
-   "download": "https://yuanbao.tencent.com/"
+   "download": "https://yuanbao.tencent.com/",
+   "build": true,
+   "display": "\"pcDownloadUrl\"\\s*:\\s*\\{[^{}]*?\"mac\"\\s*:\\s*\"https://cdn-hybrid-prod\\.hunyuan\\.tencent\\.com/Desktop/official/[a-f0-9]{32}/yuanbao_([0-9]+(?:\\.[0-9]+){2})\\.[0-9]+_universal\\.dmg\""
   },
   {
    "bundleID": "com.termius-dmg.mac",
@@ -685,7 +710,8 @@
    "url": "https://corkmac.app/releases.json",
    "mode": "responseBody",
    "pattern": "\"name\"\\s*:\\s*\"([0-9]+(?:\\.[0-9]+)+)\"",
-   "download": "https://corkmac.app/"
+   "download": "https://corkmac.app/",
+   "highest": true
   },
   {
    "bundleID": "im.riot.app",
@@ -711,14 +737,16 @@
    "url": "https://plentycom.jp/en/cursorsense/download.php",
    "mode": "responseBody",
    "pattern": "\\bVer\\s+([0-9]+(?:\\.[0-9]+)+)<br\\s*/>\\s*<a href='\\.\\./\\.\\./ctrl/files_cs/CursorSense\\1\\.dmg'",
-   "download": "https://plentycom.jp/en/cursorsense/download.php"
+   "download": "https://plentycom.jp/en/cursorsense/download.php",
+   "build": true
   },
   {
    "bundleID": "jp.plentycom.app.SteerMouse",
    "url": "https://www.plentycom.jp/en/steermouse/download.php",
    "mode": "responseBody",
    "pattern": "\\bVer\\s+([0-9]+(?:\\.[0-9]+)+)<br\\s*/>\\s*<a href='\\.\\./\\.\\./ctrl/files_sm/SteerMouse\\1\\.dmg'",
-   "download": "https://www.plentycom.jp/en/steermouse/download.php"
+   "download": "https://www.plentycom.jp/en/steermouse/download.php",
+   "build": true
   },
   {
    "bundleID": "md.obsidian",
@@ -787,7 +815,9 @@
    "url": "https://gitlab.com/api/v4/projects/dehesselle%2Fmeld_macos/releases",
    "mode": "responseBody",
    "pattern": "\"tag_name\"\\s*:\\s*\"v[0-9]+\\.[0-9]+\\.[0-9]+\\+([0-9]+)\"",
-   "download": "https://gitlab.com/dehesselle/meld_macos/-/releases"
+   "download": "https://gitlab.com/dehesselle/meld_macos/-/releases",
+   "build": true,
+   "display": "\"tag_name\"\\s*:\\s*\"v([0-9]+\\.[0-9]+\\.[0-9]+\\+[0-9]+)\""
   },
   {
    "bundleID": "org.gnu.Emacs",
@@ -816,7 +846,8 @@
    "url": "https://download.documentfoundation.org/libreoffice/stable/",
    "mode": "responseBody",
    "pattern": "href=\"([0-9]+\\.[0-9]+\\.[0-9]+)/\"",
-   "download": "https://www.libreoffice.org/download/download-libreoffice/"
+   "download": "https://www.libreoffice.org/download/download-libreoffice/",
+   "highest": true
   },
   {
    "bundleID": "org.mozilla.firefox",
@@ -844,7 +875,8 @@
    "url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/",
    "mode": "responseBody",
    "pattern": "href=\"v([0-9]+\\.[0-9]+)/\"",
-   "download": "https://www.pgadmin.org/download/pgadmin-4-macos/"
+   "download": "https://www.pgadmin.org/download/pgadmin-4-macos/",
+   "highest": true
   },
   {
    "bundleID": "org.torproject.torbrowser",
@@ -857,7 +889,8 @@
    "bundleID": "org.videolan.vlc",
    "url": "https://update.videolan.org/vlc/sparkle/vlc-arm64.xml",
    "mode": "responseBody",
-   "pattern": "sparkle:version=\"([0-9.]+)\""
+   "pattern": "sparkle:version=\"([0-9.]+)\"",
+   "highest": true
   },
   {
    "bundleID": "org.whispersystems.signal-desktop",
