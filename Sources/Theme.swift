@@ -248,6 +248,7 @@ struct NeonButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 12, weight: .semibold))
+            .lineLimit(2).minimumScaleFactor(0.75)   // 德文、俄文等較長的文字：最多兩行，放不下就縮小
             .padding(.horizontal, 12).padding(.vertical, 6)
             .foregroundStyle(filled ? Theme.onAccent : color)
             .background(RoundedRectangle(cornerRadius: 7).fill(filled ? color : color.opacity(configuration.isPressed ? 0.25 : 0.10)))
@@ -301,7 +302,7 @@ struct Chip: View {
     var body: some View {
         Text(text)
             .font(.system(size: 10, weight: .medium))
-            .lineLimit(1)
+            .lineLimit(1).minimumScaleFactor(0.75)
             .padding(.horizontal, 7).padding(.vertical, 2)
             .foregroundStyle(color)
             .background(Capsule().fill(color.opacity(0.12)))

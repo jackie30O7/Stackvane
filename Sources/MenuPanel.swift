@@ -88,13 +88,15 @@ struct MenuPanel: View {
                 HStack(spacing: 6) {
                     PulseDot(color: busy ? Theme.cyan : (store.updateCount > 0 ? Theme.red : store.confirmedUpToDate ? Theme.green : Theme.dim), pulsing: busy)
                     Text(store.statusText)
-                        .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(1)
+                        .font(Theme.mono(11)).foregroundStyle(Theme.dim).lineLimit(2).fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Spacer()
+            .layoutPriority(1)   // 可更新的數量比「上次檢查」重要，不能被切掉
+            Spacer(minLength: 4)
             if let d = store.lastChecked, !busy {
                 VStack(alignment: .trailing, spacing: 1) {
                     Text(L("Last checked")).font(Theme.mono(9, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase)
+                        .lineLimit(1).minimumScaleFactor(0.6)
                     Text(Self.hhmm.string(from: d)).font(Theme.mono(13, .bold)).foregroundStyle(Theme.cyan)
                 }
             }
@@ -202,7 +204,7 @@ struct MenuPanel: View {
                 Text(it.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
                 HStack(spacing: 4) {
                     Text(it.version).foregroundStyle(Theme.dim)
-                    Image(systemName: "arrow.right").font(.system(size: 7)).foregroundStyle(Theme.dim)
+                    Image(systemName: "arrow.forward").font(.system(size: 7)).foregroundStyle(Theme.dim)
                     Text(it.latest ?? "").foregroundStyle(it.isMajorUpdate ? Theme.orange : Theme.green)
                 }
                 .font(Theme.mono(10)).lineLimit(1)

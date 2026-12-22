@@ -413,7 +413,7 @@ struct PermissionsView: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
-                    Text(title).font(.system(size: 14, weight: .bold))
+                    Text(title).font(.system(size: 14, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                     if let tag { Chip(text: tag, color: tagColor) }
                 }
                 Text(detail).font(.system(size: 12)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)

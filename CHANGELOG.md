@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.6
+- Long languages such as German, Russian and French fit better: buttons no longer break words, and the number of updates in the panel is never cut off.
+- In Arabic, Hebrew and Persian, the arrow between versions points the right way.
+
 ## 2.32.5
 - Updating a self-made app only quits that copy, not other programs with the same name.
 - If you open Stackvane straight from the disk image, it explains how to install it instead of failing to update later.
@@ -133,6 +137,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.6
+- 德文、俄文、法文等文字較長的語言排版更整齊：按鈕不再把字拆開，面板上的更新數量不會被切掉。
+- 阿拉伯文、希伯來文和波斯文的版本箭頭方向改正了。
 
 ## 2.32.5
 - 更新自製 App 時只會結束要更新的那一份，不會關掉其他同名的程式。

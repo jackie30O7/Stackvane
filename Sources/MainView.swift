@@ -171,14 +171,15 @@ struct MainView: View {
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             .named(L("Sort and filter"))
 
-            Button { store.refresh(checkUpdates: true, manual: true) } label: {
-                Label(L("Check for Updates"), systemImage: "arrow.clockwise")
+            // 視窗窄、文字又長時只顯示圖示
+            ViewThatFits(in: .horizontal) {
+                checkButton { Label(L("Check for Updates"), systemImage: "arrow.clockwise").fixedSize() }
+                checkButton { Image(systemName: "arrow.clockwise") }.named(L("Check for Updates"))
             }
-            .buttonStyle(NeonButtonStyle())
-            .disabled(store.loading || store.checking || runner.running)
+            .layoutPriority(1)
 
             Button { Actions.confirmAndUpdate(store.updatable) } label: {
-                Label(L("Update All"), systemImage: "bolt.fill")
+                Label(L("Update All"), systemImage: "bolt.fill").fixedSize()
             }
             .buttonStyle(NeonButtonStyle(color: Theme.green, filled: true))
             .disabled(store.updatable.isEmpty || runner.running)
@@ -187,6 +188,12 @@ struct MainView: View {
                 .buttonStyle(NeonButtonStyle(color: Theme.dim))
                 .named(L("Settings…"))
         }
+    }
+
+    private func checkButton<C: View>(@ViewBuilder _ label: () -> C) -> some View {
+        Button { store.refresh(checkUpdates: true, manual: true) } label: { label() }
+            .buttonStyle(NeonButtonStyle())
+            .disabled(store.loading || store.checking || runner.running)
     }
 
     // MARK: 統計卡片
@@ -207,6 +214,7 @@ struct MainView: View {
                      value: store.checking ? "…" : (store.lastChecked.map { Self.hhmm.string(from: $0) } ?? "—"),
                      symbol: "clock", color: Theme.purple, busy: store.checking || store.loading)
         }
+        .fixedSize(horizontal: false, vertical: true)   // 每張卡一樣高
     }
 
     /// 可以點的統計卡：點了切換到對應的清單，選中的那張外框亮起來
@@ -345,7 +353,7 @@ struct Sidebar: View {
         return Button { vs.filter = f } label: {
             HStack(spacing: 10) {
                 Image(systemName: symbol).frame(width: 18).foregroundStyle(selected ? color : Theme.dim)
-                Text(title).lineLimit(1).foregroundStyle(selected ? Theme.text : Theme.text.opacity(0.8))
+                Text(title).lineLimit(1).minimumScaleFactor(0.75).foregroundStyle(selected ? Theme.text : Theme.text.opacity(0.8))
                 Spacer(minLength: 4)
                 if updates > 0 {
                     Text("\(updates)").font(Theme.mono(10, .bold)).foregroundStyle(Theme.bg)
@@ -390,8 +398,8 @@ struct StatCard: View {
             }
             .frame(width: 34, height: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase).lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                Text(title).font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase).lineLimit(2)
+                    .minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 6) {
                     Text(value).font(Theme.mono(22, .bold)).foregroundStyle(Theme.text).lineLimit(1)
                         .minimumScaleFactor(0.6)
@@ -401,7 +409,7 @@ struct StatCard: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 10).padding(.vertical, 12)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .panel(glow: color.opacity(0.6))
     }
 }
@@ -534,10 +542,10 @@ struct ItemRow: View {
             HStack(spacing: 5) {
                 Text(item.version).foregroundStyle(item.hasUpdate ? Theme.dim : Theme.text)
                 if let l = item.latest {
-                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Theme.dim)
+                    Image(systemName: "arrow.forward").font(.system(size: 9)).foregroundStyle(Theme.dim)
                     Text(l).foregroundStyle(item.isMajorUpdate ? Theme.orange : Theme.green)
                 } else if let s = item.skippedVersion {
-                    Image(systemName: "arrow.right").font(.system(size: 9)).foregroundStyle(Theme.dim.opacity(0.6))
+                    Image(systemName: "arrow.forward").font(.system(size: 9)).foregroundStyle(Theme.dim.opacity(0.6))
                     Text(s).strikethrough().foregroundStyle(Theme.dim.opacity(0.7))
                 }
             }
