@@ -84,8 +84,10 @@ final class Store: ObservableObject {
     /// 重新讀取本機清單；checkUpdates 為 true 時接著連網路檢查更新。
     /// manual：使用者自己按「重新檢查」，連 macOS 系統更新也一定重新查
     func refresh(checkUpdates: Bool, manual: Bool = false) {
-        guard !loading else { return }
+        // 正在讀清單：記下來，等它做完再檢查一次
+        guard !loading else { if checkUpdates { recheckNeeded = true }; return }
         loading = true
+        if checkUpdates { recheckNeeded = false }
         let previous = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         Task.detached(priority: .userInitiated) {
             var fresh = Inventory.collect(sync: false)
@@ -100,13 +102,13 @@ final class Store: ObservableObject {
                 self.iconCache.removeAll()   // App 更新後圖示可能換了
                 self.loading = false
                 Log.info("items: \(list.count)")
-                if checkUpdates { self.checkForUpdates(forceMacOS: manual); self.syncData() }
+                if checkUpdates { self.checkForUpdates(forceMacOS: manual); self.syncData() } else { self.recheckIfNeeded() }
             }
         }
     }
 
     private var syncing = false
-    private var recheckNeeded = false     // 對照資料換新了，等目前的檢查做完再查一次
+    private var recheckNeeded = false     // 對照資料換新了，或檢查到一半又要求檢查：等目前的做完再查一次
 
     /// 清單顯示之後才在背景下載對照資料；有換新的話再檢查一次
     private func syncData() {
@@ -131,7 +133,7 @@ final class Store: ObservableObject {
     }
 
     func checkForUpdates(forceMacOS: Bool = false) {
-        guard !checking else { return }
+        guard !checking else { recheckNeeded = true; return }
         lastAttempt = Date()
         waitingForNetwork = !online
         guard online else { Log.info("check postponed: offline"); return }
@@ -139,7 +141,7 @@ final class Store: ObservableObject {
         let snapshot = items
         Task.detached(priority: .utility) {
             let outcome = UpdateCheck.run(items: snapshot, includeMacOS: false)
-            await MainActor.run { self.apply(outcome) }
+            await MainActor.run { self.apply(outcome, checked: snapshot) }
         }
         checkMacOS(force: forceMacOS)
     }
@@ -171,8 +173,11 @@ final class Store: ObservableObject {
         NotificationCenter.default.post(name: .storeDidCheck, object: nil)
     }
 
-    private func apply(_ o: UpdateCheck.Outcome) {
+    private func apply(_ o: UpdateCheck.Outcome, checked: [Item]) {
+        let versions = Dictionary(checked.map { ($0.id, $0.version) }, uniquingKeysWith: { a, _ in a })
         for i in items.indices where items[i].source != .macOS {   // macOS 由 checkMacOS 另外填
+            // 檢查途中剛好更新完的項目：這次查的是舊版本，不能套用
+            guard versions[items[i].id] == items[i].version else { continue }
             // 沒查成功的來源沿用上次的結果，不要讓更新憑空消失
             let kept = o.failed.contains(items[i].source) ? items[i].latest : nil
             items[i].latest = o.latest[items[i].id] ?? kept

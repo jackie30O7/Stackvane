@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 /// Automatic tests, compiled only by Tests/run.sh (never into the released app).
@@ -25,6 +26,7 @@ enum SelfTest {
             case "fuzz": fuzz()
             case "bare": bare()
             case "replace": replace()
+            case "recheck": recheck()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -83,6 +85,8 @@ enum SelfTest {
         check("network failure", Runner.Failure.diagnose(["curl: (6) Could not resolve host: x"]) == .network)
         check("disk full", Runner.Failure.diagnose(["No space left on device"]) == .disk)
         check("App Management", Runner.Failure.diagnose(["mv: Operation not permitted"]) == .appManagement)
+        check("a developer tool's permission error is not App Management",
+              Runner.Failure.diagnose(["npm error EPERM: operation not permitted"], app: false) == .other("npm error EPERM: operation not permitted"))
         check("download progress", Runner.parse("######  50.0%").map { abs($0.0 - 0.4) < 0.001 } == true)
     }
 
@@ -162,6 +166,50 @@ enum SelfTest {
         wait(20) { !r.running }
         check("finished just as Stop was pressed: done", r.job(for: "brewCask:C")?.status == .done, r.jobs.map(\.status))
         check("still queued when Stop was pressed: cancelled", r.job(for: "brewCask:D")?.status == .cancelled)
+        // 程序才剛要啟動就按停止：也要真的停下來
+        var stopped = false
+        let watch = r.$jobs.sink { jobs in
+            guard !stopped, jobs.contains(where: { $0.id == "brewCask:E" && $0.status == .running }) else { return }
+            stopped = true
+            DispatchQueue.main.async { r.cancel() }
+        }
+        r.start([make("E", "8")])
+        wait(5) { stopped }
+        watch.cancel()
+        let t = Date()
+        wait(12) { r.job(for: "brewCask:E")?.status.finished == true }
+        check("Stop right as it starts: stops", Date().timeIntervalSince(t) < 4, Date().timeIntervalSince(t))
+        wait(20) { !r.running }
+    }
+
+    // MARK: recheck
+
+    /// 檢查到一半時項目剛好更新完：舊的檢查結果不能蓋到新版本上，也要再檢查一次
+    @MainActor private static func recheck() {
+        let file = NSHomeDirectory() + "/npm-version"
+        try? "1.0".write(toFile: file, atomically: true, encoding: .utf8)
+        let s = Store.shared
+        func demo() -> Item? { s.items.first { $0.id == "npm:demo" } }
+        s.refresh(checkUpdates: true)
+        wait(30) { s.checking }
+        spin(0.5)
+        try? "2.0".write(toFile: file, atomically: true, encoding: .utf8)
+        s.refresh(checkUpdates: true)
+        wait(30) { demo()?.version == "2.0" }
+        check("the old check is still running", s.checking)
+        var wrong = false, idle = 0
+        wait(50) {
+            if demo()?.version == "2.0", demo()?.hasUpdate == true { wrong = true }
+            idle = s.checking || s.loading ? 0 : idle + 1
+            return idle > 10
+        }
+        check("a finished update is never offered again", !wrong && demo()?.hasUpdate == false, demo()?.latest ?? "")
+        let first = s.lastChecked
+        // 讀取清單時又要求檢查：不能不見
+        s.refresh(checkUpdates: false)
+        s.refresh(checkUpdates: true)
+        wait(40) { s.lastChecked != first }
+        check("a check asked for while the list loads still happens", s.lastChecked != first)
     }
 
     // MARK: password

@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.8
+- An item that finished updating while a check was running is no longer shown as needing an update.
+- Pressing Stop at the very moment an update starts now really stops it.
+- Permission errors from developer tools such as npm are no longer reported as a missing App Management permission.
+
 ## 2.32.7
 - Colored text is easier to read in Sakura Soda, Cotton Sky, Parthenon and Matcha Latte, and in Native when your Mac is in light mode.
 - White text on the green Update All button is easier to read in Native.
@@ -141,6 +146,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.8
+- 檢查更新的途中剛好更新完的項目，不會再被顯示成「可更新」。
+- 更新剛開始的那一瞬間按停止，現在會真的停下來。
+- npm 等開發工具的權限錯誤，不會再被誤認成缺少「App 管理」權限。
 
 ## 2.32.7
 - 櫻花汽水、棉花糖天空、帕德嫩、抹茶拿鐵，以及淺色模式下的「原生」，彩色文字更清楚好讀。

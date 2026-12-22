@@ -48,7 +48,8 @@ final class Runner: ObservableObject {
             }
         }
 
-        static func diagnose(_ lines: [String]) -> Failure {
+        /// app：更新的是 App（才會被「App 管理」權限擋下；npm 等工具的同一句錯誤是別的原因）
+        static func diagnose(_ lines: [String], app: Bool = true) -> Failure {
             let all = lines.joined(separator: "\n").lowercased()
             let rules: [(Failure, [String])] = [
                 (.automation, ["not authorized to send apple events", "-1743", "erraeeventnotpermitted"]),
@@ -61,7 +62,7 @@ final class Runner: ObservableObject {
                             "failed to connect", "network is unreachable", "enotfound", "econnreset", "etimedout",
                             "timed out", "the internet connection appears to be offline"]),
             ]
-            for (f, keys) in rules where keys.contains(where: all.contains) { return f }
+            for (f, keys) in rules where keys.contains(where: all.contains) && (app || f != .appManagement) { return f }
             // 認不出來：優先用最後一行 Error，否則用最後一行輸出
             let meaningful = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
             let err = meaningful.last { $0.lowercased().contains("error") }
@@ -188,7 +189,11 @@ final class Runner: ObservableObject {
                 let env = job.item.source == .brewCask ? Updater.askpassEnv : [:]
                 var sawWrongPassword = false
                 let code = Shell.stream(program, args, extraEnv: env, input: password,
-                                        onStart: { p in DispatchQueue.main.async { Runner.shared.current = p } },
+                                        onStart: { p in DispatchQueue.main.async {
+                                            Runner.shared.current = p
+                                            // 程序啟動的那一瞬間就按了停止：現在才拿得到它，補上停止
+                                            if Runner.shared.cancelRequested { Shell.terminateThenKill(p) }
+                                        } },
                                         onLine: { line in
                                             if line.localizedCaseInsensitiveContains("incorrect password") || line.localizedCaseInsensitiveContains("try again") { sawWrongPassword = true }
                                             DispatchQueue.main.async { Runner.shared.handle(line, for: job.id) }
@@ -237,7 +242,7 @@ final class Runner: ObservableObject {
             if jobs[i].item.source == .brewCask { Permissions.record(caskUpdateSucceeded: true, blockedByAppManagement: false) }
             record(jobs[i], ok: true)
         } else {
-            let f = Failure.diagnose(jobs[i].lines)
+            let f = Failure.diagnose(jobs[i].lines, app: jobs[i].item.source.group == .apps)
             jobs[i].failure = f
             if f == .appManagement { Permissions.record(caskUpdateSucceeded: false, blockedByAppManagement: true) }
             jobs[i].status = .failed(f.text)
