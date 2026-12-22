@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.18
+- Pressing Stop while Homebrew is replacing an app no longer risks losing the app: that app is finished first, and the rest are cancelled.
+- Stop now also works on updates that run as administrator, such as App Store updates.
+- An error such as "please try again later" is no longer mistaken for a wrong password.
+
 ## 2.32.17
 - Files opened while running commands are closed right away, so they no longer pile up during long busy periods.
 - If the GitHub channel is turned off, checking for a new Stackvane version in Settings really looks, instead of saying it is up to date.
@@ -196,6 +201,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.18
+- Homebrew 正在換掉 App 時按「停止」，不會再讓 App 不見：會先把這個 App 裝完，其餘的取消。
+- 需要管理員權限的更新（例如 App Store）現在也能用「停止」停下來。
+- 「請稍後再試」之類的錯誤不會再被當成密碼錯誤。
 
 ## 2.32.17
 - 執行指令時開啟的檔案會立刻關閉，長時間忙碌時不會越積越多。

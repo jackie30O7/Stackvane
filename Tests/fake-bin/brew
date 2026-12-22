@@ -7,6 +7,8 @@ uses) printf 'node\n'; case "$*" in *--formula*) ;; *) printf 'some-app\n';; esa
 linkage) [ "$3" = node ] && [ ! -f "$CFFIXED_USER_HOME/node-broken" ] || exit 1;;
 reinstall) echo "$*" >> "$CFFIXED_USER_HOME/reinstalled"; rm -f "$CFFIXED_USER_HOME/node-broken";;
 cleanup) /bin/sleep 3;;
-upgrade) trap 'exit 0' TERM; /bin/sleep "${3:-0}" & wait $!;;
+upgrade) [ "$2" = busy ] && { echo 'Error: The store is busy. Please try again later.'; exit 1; }
+    [ "$2" = install ] && { echo '==> Upgrading studio'; echo '  1.0 -> 2.0'; trap 'touch "$CFFIXED_USER_HOME/app-lost"; exit 143' TERM; /bin/sleep "$3" & wait $!; exit 0; }
+    trap 'exit 0' TERM; /bin/sleep "${3:-0}" & wait $!;;
 esac
 exit 0

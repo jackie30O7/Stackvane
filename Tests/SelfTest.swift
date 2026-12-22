@@ -284,8 +284,34 @@ enum SelfTest {
         r.start([sudo("I")])
         wait(12) { r.job(for: "brewCask:I")?.status.finished == true }
         check("added after cancelling: asked again", asked == 2, asked)
-        press.invalidate()
         wait(20) { !r.running }
+        // 要密碼的項目：「請稍後再試」不是密碼錯，下一個不用再問；按停止要用管理員權限才停得下來
+        func root(_ n: String, _ args: [String]) -> Item { var i = make(n, "0"); i.update = Command(program: "brew", args: args, sudo: true); return i }
+        asked = 0
+        r.start([root("J", ["upgrade", "busy"]), root("K", ["upgrade", "x", "9"])])
+        r.testPassword("pw")
+        wait(10) { r.job(for: "brewCask:K")?.status == .running || asked > 0 }
+        check("\"try again later\" isn't a wrong password", asked == 0 && r.job(for: "brewCask:J")?.status != .done, asked)
+        spin(1)
+        r.cancel()
+        let t2 = Date()
+        wait(12) { r.job(for: "brewCask:K")?.status.finished == true }
+        let sudoLog = (try? String(contentsOfFile: NSHomeDirectory() + "/sudo.log", encoding: .utf8)) ?? ""
+        check("Stop reaches an update that runs as administrator", sudoLog.contains("pw /bin/kill -TERM") && Date().timeIntervalSince(t2) < 5, sudoLog)
+        wait(20) { !r.running }
+        check("which line starts replacing an app", Runner.startsReplacing("==> Upgrading 1password") && !Runner.startsReplacing("==> Upgrading 1 outdated package:")
+              && !Runner.startsReplacing("==> Fetching downloads for: alfred") && !Runner.startsReplacing("==> Downloading https://x.y/z"))
+        check("sudo's own words mean a wrong password", Runner.isWrongPassword("Sorry, try again.") && Runner.isWrongPassword("sudo: 1 incorrect password attempt") && !Runner.isWrongPassword("Please try again later"))
+        // Homebrew 已經把舊的 App 移走、正在裝新的：這時停掉不會還原，App 會不見，所以讓它裝完
+        var inst = make("L", "0"); inst.update = Command(program: "brew", args: ["upgrade", "install", "3"])
+        r.start([inst, make("M", "0")])
+        wait(5) { r.job(for: "brewCask:L")?.lines.isEmpty == false }
+        spin(0.5)
+        r.cancel()
+        wait(20) { !r.running }
+        check("Stop while an app is being replaced: finishes that app first", r.job(for: "brewCask:L")?.status == .done
+              && r.job(for: "brewCask:M")?.status == .cancelled && !FileManager.default.fileExists(atPath: NSHomeDirectory() + "/app-lost"), r.jobs.map(\.status))
+        press.invalidate()
     }
 
     /// 對照資料過期：只下載一次，之後一天內不再下載；內容沒變或存不進去時不要求重新檢查

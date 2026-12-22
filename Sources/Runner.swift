@@ -26,6 +26,8 @@ final class Runner: ObservableObject {
         var ended: Date?
         var lines: [String] = []          // 這一項自己的輸出（最後 80 行），用來判斷失敗原因
         var failure: Failure?
+        /// Homebrew 已經開始換掉 App（舊的移走、新的還沒裝好）
+        var replacingApp = false
     }
 
     /// 失敗原因：從輸出裡認出常見的情況，換成看得懂的說明
@@ -77,6 +79,7 @@ final class Runner: ObservableObject {
 
     private var current: Process?
     private var cancelRequested = false
+    private var stopSent = false   // 真的叫目前這一項停下來了（正在換 App 的會讓它做完）
     /// 這一輪更新的管理員密碼：只放在記憶體，這一輪結束就清掉；一輪只問一次
     private var sudoPassword: String?
     private var sudoDeclined = false
@@ -124,7 +127,31 @@ final class Runner: ObservableObject {
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
         }
-        if let p = current { Shell.terminateThenKill(p) }
+        if let p = current { stop(p) }
+    }
+
+    /// 停下目前這一項
+    private func stop(_ p: Process) {
+        guard let job = currentJob, p.isRunning else { return }
+        // Homebrew 被中斷時不會把舊的 App 放回去，App 會不見：已經在換的就讓它裝完
+        if job.replacingApp {
+            if let i = jobs.firstIndex(where: { $0.id == job.id }) { jobs[i].phase = L("Finishing…") }
+            return
+        }
+        stopSent = true
+        guard job.item.update?.sudo == true, let pw = sudoPassword else {
+            // Homebrew 停下來前要收拾，多給它一點時間
+            Shell.terminateThenKill(p, grace: job.item.update?.program == "brew" ? 5 : 1)
+            return
+        }
+        // 用管理員身分執行的程式，一般身分停不了：用這一輪的密碼請 sudo 來停
+        let pid = String(p.processIdentifier)
+        DispatchQueue.global().async {
+            for cmd in [["/bin/kill", "-TERM", pid], ["/usr/bin/pkill", "-TERM", "-P", pid]] where p.isRunning {
+                _ = Shell.stream(Shell.sudo, ["-S", "-p", "", "--"] + cmd, input: pw, onStart: { _ in }, onLine: { _ in })
+                for _ in 0..<20 where p.isRunning { Thread.sleep(forTimeInterval: 0.1) }
+            }
+        }
     }
 
     /// 測試用：放兩個假的失敗結果，用來看失敗清單長什麼樣子（不會執行任何更新）
@@ -139,6 +166,10 @@ final class Runner: ObservableObject {
         }
         finishedAt = Date()
     }
+
+    #if DEBUG
+    func testPassword(_ p: String) { sudoPassword = p }   // 自動測試用：不跳出密碼視窗
+    #endif
 
     /// 清掉已完成的結果
     func clear() {
@@ -163,6 +194,7 @@ final class Runner: ObservableObject {
                 let next: Job? = await MainActor.run {
                     guard !Runner.shared.cancelRequested,
                           let i = Runner.shared.jobs.firstIndex(where: { $0.status == .queued }) else { return nil }
+                    Runner.shared.stopSent = false
                     Runner.shared.jobs[i].status = .running
                     Runner.shared.jobs[i].started = Date()
                     Runner.shared.jobs[i].phase = L("Starting…")
@@ -186,7 +218,7 @@ final class Runner: ObservableObject {
                 }
                 // Homebrew App 安裝時，安裝程式自己可能會叫 sudo：密碼視窗要說是哪一個項目
                 await MainActor.run { Updater.setAskpassContext(job.item) }
-                let program = cmd.sudo ? "/usr/bin/sudo" : cmd.program
+                let program = cmd.sudo ? Shell.sudo : cmd.program
                 let args = cmd.sudo ? ["-S", "-p", "", "--", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
                 let env = job.item.source == .brewCask ? Updater.askpassEnv : [:]
                 var sawWrongPassword = false
@@ -194,10 +226,10 @@ final class Runner: ObservableObject {
                                         onStart: { p in DispatchQueue.main.async {
                                             Runner.shared.current = p
                                             // 程序啟動的那一瞬間就按了停止：現在才拿得到它，補上停止
-                                            if Runner.shared.cancelRequested { Shell.terminateThenKill(p) }
+                                            if Runner.shared.cancelRequested { Runner.shared.stop(p) }
                                         } },
                                         onLine: { line in
-                                            if line.localizedCaseInsensitiveContains("incorrect password") || line.localizedCaseInsensitiveContains("try again") { sawWrongPassword = true }
+                                            if Runner.isWrongPassword(line) { sawWrongPassword = true }
                                             DispatchQueue.main.async { Runner.shared.handle(line, for: job.id) }
                                         })
                 let wrong = sawWrongPassword
@@ -215,9 +247,10 @@ final class Runner: ObservableObject {
         guard let i = jobs.firstIndex(where: { $0.id == id }) else { return }
         jobs[i].lines.append(line)
         if jobs[i].lines.count > 80 { jobs[i].lines.removeFirst(jobs[i].lines.count - 80) }
+        if jobs[i].item.source == .brewCask && Self.startsReplacing(line) { jobs[i].replacingApp = true }
         if let (p, phase) = Self.parse(line) {
             if p > jobs[i].progress { jobs[i].progress = p }
-            if let phase { jobs[i].phase = phase }
+            if let phase { jobs[i].phase = cancelRequested ? L("Finishing…") : phase }
         }
     }
 
@@ -234,7 +267,7 @@ final class Runner: ObservableObject {
         current = nil
         guard let i = jobs.firstIndex(where: { $0.id == id }) else { return }
         jobs[i].ended = Date()
-        if cancelRequested && code != 0 {   // 按取消的瞬間剛好做完，還是算完成
+        if cancelRequested && stopSent && code != 0 {   // 按取消的瞬間剛好做完，還是算完成
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
         } else if code == 0 {
@@ -365,6 +398,18 @@ final class Runner: ObservableObject {
     private func append(_ s: String) {
         log.append(s)
         if log.count > 400 { log.removeFirst(log.count - 400) }
+    }
+
+    /// sudo 說密碼錯了。只認 sudo 的句子：「Please try again later」之類是別的問題
+    nonisolated static func isWrongPassword(_ line: String) -> Bool {
+        let l = line.lowercased()
+        return l.contains("sorry, try again") || l.contains("incorrect password")
+    }
+
+    /// Homebrew 開始換 App 的那一行：「==> Upgrading 名稱」（開頭的「Upgrading 2 outdated packages」不算）
+    nonisolated static func startsReplacing(_ line: String) -> Bool {
+        if line.hasPrefix("==> Upgrading ") { return !line.contains(" outdated ") }
+        return ["==> Backing up ", "==> Removing ", "==> Moving ", "==> Uninstalling ", "==> Installing "].contains { line.hasPrefix($0) }
     }
 
     /// 從輸出判斷目前做到哪一步。回傳（進度, 階段文字）。

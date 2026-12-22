@@ -57,8 +57,10 @@ enum Shell {
     #if DEBUG
     private static let testPath = ProcessInfo.processInfo.environment["STACKVANE_TEST_PATH"]
         .map { $0.split(separator: ":").map(String.init) } ?? []
+    static let sudo = testPath.first.map { $0 + "/sudo" } ?? "/usr/bin/sudo"
     private static let testBare = ProcessInfo.processInfo.environment["STACKVANE_TEST_BARE"] != nil   // 假裝什麼工具都沒裝
     #else
+    static let sudo = "/usr/bin/sudo"   // 固定用系統的 sudo，不找 PATH
     private static let testBare = false
     private static let testPath: [String] = []
     #endif
@@ -193,12 +195,12 @@ enum Shell {
         return p.terminationStatus
     }
 
-    /// 先請程式結束（SIGTERM），1 秒後還在就強制結束（SIGKILL）。
-    static func terminateThenKill(_ p: Process) {
+    /// 先請程式結束（SIGTERM），過一會兒（預設 1 秒）還在就強制結束（SIGKILL）。
+    static func terminateThenKill(_ p: Process, grace: TimeInterval = 1) {
         guard p.isRunning else { return }
         p.terminate()
         let pid = p.processIdentifier
-        DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + grace) {
             if p.isRunning { kill(pid, SIGKILL) }
         }
     }

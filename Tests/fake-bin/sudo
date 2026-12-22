@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fake sudo for Tests/run.sh / 測試用的假 sudo：不會取得任何權限
+read -r pw
+while [ "$1" != "--" ]; do shift; done; shift
+echo "$pw $1 $2" >> "$CFFIXED_USER_HOME/sudo.log"
+exec "$@"
