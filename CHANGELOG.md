@@ -2,6 +2,9 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.14
+- Stackvane no longer checks for updates over and over, using the processor and network all the time, after it has been open for more than a day.
+
 ## 2.32.13
 - Updates are found again for apps whose version page lists every release, such as VLC, 1Password, Opera, LibreOffice and pgAdmin. Stackvane used to read an old entry.
 - Apps whose source only gives a build number, such as Gemini 2, Foxmail and Yuanbao, no longer always show an update.
@@ -177,6 +180,9 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.14
+- 修正 Stackvane 連續開著超過一天後，會不停重複檢查更新，一直占用處理器和網路的問題。
 
 ## 2.32.13
 - 版本頁會列出所有版本的 App（例如 VLC、1Password、Opera、LibreOffice、pgAdmin），現在找得到更新了。以前讀到的是很舊的那一筆。

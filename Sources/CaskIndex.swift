@@ -4,7 +4,7 @@ import Foundation
 /// 檢查「不是用 Homebrew 安裝」的 App 有沒有新版。
 /// 原始資料約 20 MB（壓縮後下載約 2 MB），一天最多下載一次，壓成「App 檔名 → cask」的小索引存在本機。
 enum CaskIndex {
-    struct Entry: Codable {
+    struct Entry: Codable, Equatable {
         let token: String
         let version: String          // 已去掉「,組建編號」
         let homepage: String?
@@ -17,10 +17,12 @@ enum CaskIndex {
     private static let lock = NSLock()
     private static var cache: [String: [Entry]]?
 
-    /// 索引超過一天就重新下載（失敗時沿用舊的）。會連網路，要在背景執行緒呼叫
+    /// 索引超過一天就重新下載（失敗時沿用舊的）。會連網路，要在背景執行緒呼叫。
+    /// 回傳內容是否真的換新了：回傳 true 會讓 Store 重新檢查一次，所以沒變或存不進去都要回傳 false
     @discardableResult
     static func refreshIfNeeded(maxAge: TimeInterval = 86_400) -> Bool {
-        let age = (try? indexURL.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate)
+        // 不能用 indexURL.resourceValues：URL 會記住第一次讀到的時間，之後永遠當成過期
+        let age = ((try? FileManager.default.attributesOfItem(atPath: indexURL.path))?[.modificationDate] as? Date)
             .map { Date().timeIntervalSince($0) } ?? .infinity
         guard age > maxAge else { return false }
         let tmp = indexURL.deletingLastPathComponent().appendingPathComponent("cask.json.download")
@@ -31,9 +33,13 @@ enum CaskIndex {
               let list = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], list.count > 1000 else { return false }
         let index = build(list)
         try? FileManager.default.createDirectory(at: indexURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if let out = try? JSONEncoder().encode(index) { try? out.write(to: indexURL, options: .atomic) }
+        let old = (try? Data(contentsOf: indexURL)).flatMap { try? JSONDecoder().decode([String: [Entry]].self, from: $0) }
+        guard let out = try? JSONEncoder().encode(index), (try? out.write(to: indexURL, options: .atomic)) != nil else {
+            Log.info("cask data could not be saved")
+            return false
+        }
         lock.lock(); cache = index; lock.unlock()
-        return true
+        return old != index
     }
 
     static func build(_ list: [[String: Any]]) -> [String: [Entry]] {

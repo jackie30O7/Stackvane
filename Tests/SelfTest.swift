@@ -27,7 +27,7 @@ enum SelfTest {
             case "bare": bare()
             case "replace": replace()
             case "recheck": recheck()
-            case "web": web(); choices()
+            case "web": web(); choices(); caskDownload()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -262,6 +262,42 @@ enum SelfTest {
         check("added after cancelling: asked again", asked == 2, asked)
         press.invalidate()
         wait(20) { !r.running }
+    }
+
+    /// 對照資料過期：只下載一次，之後一天內不再下載；內容沒變或存不進去時不要求重新檢查
+    private static func caskDownload() {
+        let fm = FileManager.default, web = NSHomeDirectory() + "/web"
+        func page(_ version: String) {
+            let list = (0...1001).map { ["token": "demo\($0)", "version": version, "artifacts": [["app": ["Demo\($0).app"]]]] as [String: Any] }
+            try? JSONSerialization.data(withJSONObject: list).write(to: URL(fileURLWithPath: web + "/https___formulae.brew.sh_api_cask.json"))
+        }
+        func age() { try? fm.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -90_000)], ofItemAtPath: CaskIndex.indexURL.path) }
+        func downloads() -> Int {
+            ((try? String(contentsOfFile: web + "/requests.log", encoding: .utf8)) ?? "").components(separatedBy: "api/cask.json").count - 1
+        }
+        // App 開著時資料剛好滿一天（在背景執行緒檢查，跟 App 一樣）
+        func inBackground() -> Bool { DispatchQueue.global().sync { var r = false; let t = Thread { r = CaskIndex.refreshIfNeeded(); done.signal() }; t.start(); done.wait(); return r } }
+        let done = DispatchSemaphore(value: 0)
+        page("0.9")
+        try? fm.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -86_398)], ofItemAtPath: CaskIndex.indexURL.path)
+        let before = downloads()
+        check("cask data just under a day old is kept", !inBackground())
+        Thread.sleep(forTimeInterval: 3)
+        check("cask data is downloaded once it is a day old", inBackground())
+        for _ in 0..<3 { _ = inBackground() }
+        check("data that turns a day old is downloaded only once", downloads() == before + 1, downloads() - before)
+        page("1.0"); age()
+        let start = downloads()
+        check("old cask data is downloaded", CaskIndex.refreshIfNeeded())
+        check("fresh cask data is not downloaded again", !CaskIndex.refreshIfNeeded() && downloads() == start + 1, downloads() - start)
+        age()
+        check("unchanged cask data needs no new check", !CaskIndex.refreshIfNeeded() && downloads() == start + 2, downloads() - start)
+        page("2.0"); age()
+        let folder = CaskIndex.indexURL.deletingLastPathComponent().path
+        try? fm.setAttributes([.posixPermissions: 0o500], ofItemAtPath: folder)
+        check("cask data that can't be saved needs no new check", !CaskIndex.refreshIfNeeded())
+        try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: folder)
+        check("new cask data is used", CaskIndex.refreshIfNeeded())
     }
 
     // MARK: recheck
