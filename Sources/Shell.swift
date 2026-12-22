@@ -28,6 +28,9 @@ enum Shell {
         home + "/.nix-profile/bin", "/nix/var/nix/profiles/default/bin",   // Nix
         home + "/miniforge3/bin", home + "/miniconda3/bin", home + "/anaconda3/bin",   // conda
         home + "/.local/share/mise/bin",
+        // 沒有在 VS Code 裡裝過「code」指令時，用 App 裡附的
+        "/Applications/Visual Studio Code.app/Contents/Resources/app/bin",
+        home + "/Applications/Visual Studio Code.app/Contents/Resources/app/bin",
         "/usr/bin", "/bin", "/usr/sbin", "/sbin",
     ]
 
@@ -51,7 +54,6 @@ enum Shell {
         return nil
     }
 
-    /// 同步執行（請在背景執行緒呼叫）。
     #if DEBUG
     private static let testPath = ProcessInfo.processInfo.environment["STACKVANE_TEST_PATH"]
         .map { $0.split(separator: ":").map(String.init) } ?? []
@@ -68,6 +70,22 @@ enum Shell {
         return ["--proto", "=http,https", "--proto-redir", "=http,https"] + Array(args.dropLast()) + ["--", url]
     }
 
+    /// 邊讀邊存一個管道的輸出。
+    private final class Collector: @unchecked Sendable {
+        private let lock = NSLock()
+        private var data = Data()
+        init(_ pipe: Pipe, _ group: DispatchGroup) {
+            group.enter()
+            pipe.fileHandleForReading.readabilityHandler = { h in
+                let d = h.availableData
+                if d.isEmpty { h.readabilityHandler = nil; group.leave(); return }
+                self.lock.lock(); self.data.append(d); self.lock.unlock()
+            }
+        }
+        var text: String { lock.lock(); defer { lock.unlock() }; return String(decoding: data, as: UTF8.self) }
+    }
+
+    /// 同步執行（請在背景執行緒呼叫）。
     static func run(_ program: String, _ args: [String], timeout: TimeInterval = 120,
                     cwd: String? = nil, extraEnv: [String: String] = [:]) -> Result {
         var args = args
@@ -91,12 +109,8 @@ enum Shell {
         p.standardError = errPipe
 
         // 兩個管道同時讀，避免輸出太多時塞住
-        var outData = Data(), errData = Data()
         let group = DispatchGroup()
-        group.enter()
-        DispatchQueue.global().async { outData = outPipe.fileHandleForReading.readDataToEndOfFile(); group.leave() }
-        group.enter()
-        DispatchQueue.global().async { errData = errPipe.fileHandleForReading.readDataToEndOfFile(); group.leave() }
+        let out = Collector(outPipe, group), err = Collector(errPipe, group)
 
         do { try p.run() } catch {
             try? outPipe.fileHandleForWriting.close(); try? errPipe.fileHandleForWriting.close()
@@ -108,9 +122,12 @@ enum Shell {
         DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: timer)
         p.waitUntilExit()
         timer.cancel()
-        group.wait()
-        return Result(out: String(decoding: outData, as: UTF8.self),
-                      err: String(decoding: errData, as: UTF8.self),
+        // 程式結束了，但它留下的背景程式可能還握著管道：最多再等 3 秒，不要永遠卡住
+        if group.wait(timeout: .now() + 3) == .timedOut {
+            outPipe.fileHandleForReading.readabilityHandler = nil
+            errPipe.fileHandleForReading.readabilityHandler = nil
+        }
+        return Result(out: out.text, err: err.text,
                       code: p.terminationStatus, timedOut: timedOut)
     }
 

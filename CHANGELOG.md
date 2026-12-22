@@ -2,6 +2,12 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.31.1
+- First-launch lookup data is ready in about 6 seconds instead of 30: the download is compressed (about 2 MB instead of 20) and bundled recipes are reused.
+- A command that leaves a background process behind can no longer freeze update checks.
+- Replacing a self-made app is safer: the old version is put back if the new one can't be moved into place. When Stackvane updates itself, it lets Homebrew finish its clean-up first.
+- Formulae you pinned with brew pin are no longer offered, Cargo programs installed from Git are no longer matched to crates.io, and VS Code extensions update even without the "code" command installed.
+
 ## 2.31.0
 - When you're offline or a source can't be reached, known updates stay in the list and the menu bar light no longer turns green by mistake. Stackvane checks again by itself once you're back online.
 - The app list appears within seconds on first launch: lookup data (about 20 MB) now downloads in the background instead of blocking the list for half a minute.
@@ -97,6 +103,12 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.31.1
+- 第一次打開時，對照資料約 6 秒就準備好（原本約 30 秒）：下載改成壓縮（約 2 MB，原本 20 MB），App 內附的食譜直接沿用。
+- 外部指令留下背景程式時，不會再讓檢查更新卡住。
+- 替換自製 App 更安全：新版放不進去時會把舊版放回來。Stackvane 更新自己時，會先等 Homebrew 收尾做完。
+- 用 brew pin 固定版本的套件不再提示更新；從 Git 安裝的 Cargo 程式不再誤對到 crates.io；沒裝「code」指令也能更新 VS Code 擴充套件。
 
 ## 2.31.0
 - 沒有網路或某個來源連不上時，已知的更新會留在清單裡，選單列也不會再誤亮綠燈；連上網路後會自動重新檢查。

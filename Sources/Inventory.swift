@@ -183,6 +183,13 @@ enum Inventory {
     VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$NEW/Contents/Info.plist")
     LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
     echo "Installing…"
+    # 先把舊的移到旁邊，新的放好才刪；放不進去就把舊的移回來，App 不會憑空消失
+    SWAP='
+        rm -rf "$APP.stackvane-old"
+        if mv "$APP" "$APP.stackvane-old"; then
+            if mv "$APP.stackvane-new" "$APP"; then rm -rf "$APP.stackvane-old"; OK=1
+            else mv "$APP.stackvane-old" "$APP"; OK=0; fi
+        else OK=0; fi'
     rm -rf "$APP.stackvane-new"
     ditto "$NEW" "$APP.stackvane-new"
     if [ "$SELF" = self ]; then
@@ -191,15 +198,22 @@ enum Inventory {
         nohup /bin/bash -c '
             APP="$1"; PID="$2"
             sleep 2
+            # Stackvane 可能還在做 Homebrew 收尾（修復相依套件、清理）：等它沒有在執行別的指令再關
+            QUIET=0
+            for i in $(seq 1 900); do
+                [ -n "$PID" ] || break
+                if pgrep -P "$PID" >/dev/null; then QUIET=0; else QUIET=$((QUIET + 1)); fi
+                [ "$QUIET" -ge 2 ] && break
+                sleep 1
+            done
             if [ -n "$PID" ]; then
                 kill "$PID" 2>/dev/null || true
                 for i in $(seq 1 40); do kill -0 "$PID" 2>/dev/null || break; sleep 0.25; done
             fi
-            rm -rf "$APP"
-            mv "$APP.stackvane-new" "$APP"
+            eval "$4"
             "$3" -f "$APP" 2>/dev/null || true
             open "$APP"
-        ' stackvane-swap "$APP" "$PID" "$LSREG" >/dev/null 2>&1 </dev/null &
+        ' stackvane-swap "$APP" "$PID" "$LSREG" "$SWAP" >/dev/null 2>&1 </dev/null &
         echo "Done: $VER (Stackvane restarts in a moment)"
         exit 0
     fi
@@ -211,10 +225,10 @@ enum Inventory {
         pkill -x "$EXE" || true
         for i in $(seq 1 20); do pgrep -x "$EXE" >/dev/null || break; sleep 0.5; done
     fi
-    rm -rf "$APP"
-    mv "$APP.stackvane-new" "$APP"
+    eval "$SWAP"
     "$LSREG" -f "$APP" 2>/dev/null || true
     if [ "$WAS" = 1 ]; then open "$APP"; fi
+    if [ "$OK" != 1 ]; then echo "error: could not replace $APP; the old version was kept"; exit 1; fi
     echo "Done: $VER"
     """#
 
@@ -369,6 +383,8 @@ enum Inventory {
             guard parts.count >= 2, parts[1].hasPrefix("v") else { return nil }
             let name = String(parts[0])
             var it = Item(name: name, source: .cargo, key: name, version: String(parts[1].dropFirst()), vendor: "crates.io")
+            // 「name v1.0 (https://github.com/…)」：從 Git 或本機資料夾裝的，不能換成 crates.io 上的同名套件
+            if parts.count > 2 { it.vendor = "Cargo"; it.detail = parts.dropFirst(2).joined(separator: " "); return it }
             it.homepage = "https://crates.io/crates/\(name)"
             it.update = Command(program: "cargo", args: ["install", name])
             return it

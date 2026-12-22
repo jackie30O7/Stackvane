@@ -46,6 +46,9 @@ enum RecipeSync {
             guard e.file.hasSuffix(".yml"), !e.file.contains("/"), !e.file.hasPrefix(".") else { continue }
             let dest = directory.appendingPathComponent(e.file)
             if let d = try? Data(contentsOf: dest), sha256(d) == e.sha { continue }
+            // App 裡附的那份就是這個版本：直接複製，不用下載（新使用者可以省下一百多次連線）
+            if let b = Bundle.main.url(forResource: "OpenUpdaterRecipes", withExtension: nil)?.appendingPathComponent(e.file),
+               let d = try? Data(contentsOf: b), sha256(d) == e.sha, (try? d.write(to: dest, options: .atomic)) != nil { continue }
             let tmp = directory.appendingPathComponent(".download")
             let dl = Shell.run("curl", ["-sSfL", "-m", "20", "-A", "Stackvane", "-o", tmp.path,
                                         rawBase + "/Recipes/" + e.file], timeout: 30)

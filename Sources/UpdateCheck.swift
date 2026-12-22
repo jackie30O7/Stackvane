@@ -127,6 +127,7 @@ enum UpdateCheck {
         }
         var m: [String: String] = [:]
         for f in obj["formulae"] as? [[String: Any]] ?? [] {
+            if f["pinned"] as? Bool == true { continue }   // 使用者用 brew pin 固定了版本
             if let n = f["name"] as? String, let v = f["current_version"] as? String { m["brewFormula:" + n] = v }
         }
         for c in obj["casks"] as? [[String: Any]] ?? [] {
@@ -197,7 +198,7 @@ enum UpdateCheck {
     // MARK: cargo（用 cargo search 查 crates.io 最新版）
 
     static func cargo(_ items: [Item]) -> ([String: String], String?) {
-        let list = items.filter { $0.source == .cargo }
+        let list = items.filter { $0.source == .cargo && $0.update != nil }
         var m: [String: String] = [:]
         var failure: String?
         for it in list {

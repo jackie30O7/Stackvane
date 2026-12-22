@@ -97,6 +97,7 @@ final class Store: ObservableObject {
             let list = fresh
             await MainActor.run {
                 self.items = list
+                self.iconCache.removeAll()   // App 更新後圖示可能換了
                 self.loading = false
                 Log.info("items: \(list.count)")
                 if checkUpdates { self.checkForUpdates(forceMacOS: manual); self.syncData() }

@@ -2,7 +2,7 @@ import Foundation
 
 /// 用 Homebrew Cask 的公開資料（https://formulae.brew.sh/api/cask.json，BSD-2-Clause）
 /// 檢查「不是用 Homebrew 安裝」的 App 有沒有新版。
-/// 原始資料約 20 MB，一天最多下載一次，壓成「App 檔名 → cask」的小索引存在本機。
+/// 原始資料約 20 MB（壓縮後下載約 2 MB），一天最多下載一次，壓成「App 檔名 → cask」的小索引存在本機。
 enum CaskIndex {
     struct Entry: Codable {
         let token: String
@@ -25,7 +25,7 @@ enum CaskIndex {
         guard age > maxAge else { return false }
         let tmp = indexURL.deletingLastPathComponent().appendingPathComponent("cask.json.download")
         try? FileManager.default.createDirectory(at: tmp.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let r = Shell.run("curl", ["-sSfL", "-m", "120", "-A", "Stackvane", "-o", tmp.path, source], timeout: 150)
+        let r = Shell.run("curl", ["-sSfL", "--compressed", "-m", "120", "-A", "Stackvane", "-o", tmp.path, source], timeout: 150)
         defer { try? FileManager.default.removeItem(at: tmp) }
         guard r.ok, let d = try? Data(contentsOf: tmp),
               let list = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]], list.count > 1000 else { return false }
