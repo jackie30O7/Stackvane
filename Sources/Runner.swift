@@ -26,7 +26,7 @@ final class Runner: ObservableObject {
         var ended: Date?
         var lines: [String] = []          // 這一項自己的輸出（最後 80 行），用來判斷失敗原因
         var failure: Failure?
-        /// Homebrew 已經開始換掉 App（舊的移走、新的還沒裝好）
+        /// 已經開始換掉 App（舊的移走、新的還沒裝好）
         var replacingApp = false
     }
 
@@ -247,7 +247,8 @@ final class Runner: ObservableObject {
         guard let i = jobs.firstIndex(where: { $0.id == id }) else { return }
         jobs[i].lines.append(line)
         if jobs[i].lines.count > 80 { jobs[i].lines.removeFirst(jobs[i].lines.count - 80) }
-        if jobs[i].item.source == .brewCask && Self.startsReplacing(line) { jobs[i].replacingApp = true }
+        let source = jobs[i].item.source
+        if source == .brewCask && Self.startsReplacing(line) || source == .selfMade && line == "Installing…" { jobs[i].replacingApp = true }
         if let (p, phase) = Self.parse(line) {
             if p > jobs[i].progress { jobs[i].progress = p }
             if let phase { jobs[i].phase = cancelRequested ? L("Finishing…") : phase }

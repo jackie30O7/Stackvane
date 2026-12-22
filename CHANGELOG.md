@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.19
+- A check that finishes while the list is being read again no longer loses its results, which could wrongly show everything as up to date.
+- Pressing Stop while a self-made app (or Stackvane itself) is being replaced finishes that app first.
+- If copying a new version fails, for example because the disk is full, no half-copied app is left behind.
+
 ## 2.32.18
 - Pressing Stop while Homebrew is replacing an app no longer risks losing the app: that app is finished first, and the rest are cancelled.
 - Stop now also works on updates that run as administrator, such as App Store updates.
@@ -201,6 +206,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.19
+- 重新讀取清單的途中剛好檢查完，結果不會再消失，也不會因此誤顯示全部都是最新。
+- 正在換掉自製 App（或 Stackvane 自己）時按「停止」，會先把它換完。
+- 複製新版本失敗時（例如磁碟滿了），不會留下複製到一半的 App。
 
 ## 2.32.18
 - Homebrew 正在換掉 App 時按「停止」，不會再讓 App 不見：會先把這個 App 裝完，其餘的取消。

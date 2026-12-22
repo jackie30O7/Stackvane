@@ -312,6 +312,14 @@ enum SelfTest {
         check("Stop while an app is being replaced: finishes that app first", r.job(for: "brewCask:L")?.status == .done
               && r.job(for: "brewCask:M")?.status == .cancelled && !FileManager.default.fileExists(atPath: NSHomeDirectory() + "/app-lost"), r.jobs.map(\.status))
         press.invalidate()
+        // 自製 App 也一樣：開始換掉之後按停止，要讓它換完
+        var own = Item(name: "N", source: .selfMade, key: "N", version: "1"); own.latest = "2"
+        own.update = Command(program: "/bin/bash", args: ["-c", "trap 'exit 143' TERM; echo Installing…; sleep 2 & wait $!"])
+        r.start([own])
+        wait(5) { r.job(for: own.id)?.lines.isEmpty == false }
+        r.cancel()
+        wait(20) { !r.running }
+        check("Stop while a self-made app is being replaced: finishes it", r.job(for: own.id)?.status == .done, r.jobs.map(\.status))
     }
 
     /// 對照資料過期：只下載一次，之後一天內不再下載；內容沒變或存不進去時不要求重新檢查
@@ -388,6 +396,12 @@ enum SelfTest {
             return idle > 10
         }
         check("a finished update is never offered again", !wrong && demo()?.hasUpdate == false, demo()?.latest ?? "")
+        // 重新讀清單的途中，檢查剛好有了結果：讀完後結果不能不見（不然會誤亮綠燈）
+        s.refresh(checkUpdates: false)
+        check("the list is being read", s.loading)
+        s.setItemsForTesting(s.items.map { var i = $0; if i.id == "npm:demo" { i.latest = "9.0" }; return i })
+        wait(30) { !s.loading }
+        check("a result that arrives while the list is read is kept", demo()?.latest == "9.0", demo()?.latest ?? "nil")
         let first = s.lastChecked
         // 讀取清單時又要求檢查：不能不見
         s.refresh(checkUpdates: false)
@@ -506,6 +520,11 @@ enum SelfTest {
         check("the old copy was quit", kill(pids[0], 0) != 0)
         check("another copy with the same name keeps running", kill(pids[1], 0) == 0)
         _ = sh(#"ps -axo pid=,comm= | grep '/SvTestApp$' | awk '{print $1}' | xargs kill 2>/dev/null; /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$1/a/SvTestApp.app"; true"#)
+        // 複製到一半失敗（例如磁碟滿了）：舊的留著，不留下半份新的
+        _ = sh(#"cd "$1/src"; printf 'V=3.0\n%s\ntouch $A/Contents/locked; chmod 000 $A/Contents/locked\n' "$(sed 's/^V=[^;]*;//' build.sh)" > n; mv n build.sh; git -c user.name=t -c user.email=t@example.com commit -qam t"#)
+        let f = Shell.run("/bin/bash", ["-c", Inventory.selfMadeUpdateScript, "stackvane-update", base + "/b/SvTestApp.app", base + "/src"], timeout: 90)
+        let left = (try? FileManager.default.contentsOfDirectory(atPath: base + "/b")) ?? []
+        check("a failed copy leaves nothing behind", !f.ok && f.out.contains("Installing") && left == ["SvTestApp.app"], "\(left) \(f.out) \(f.err)")
         check("installed copies are not temporary", !InstallPlace.isTemporary("/Applications/Stackvane.app"))
         check("translocated copies are temporary", InstallPlace.isTemporary("/private/var/folders/x/AppTranslocation/1/d/Stackvane.app"))
     }

@@ -200,9 +200,11 @@ enum Inventory {
         if mv "$APP" "$APP.stackvane-old"; then
             if mv "$APP.stackvane-new" "$APP"; then rm -rf "$APP.stackvane-old"; OK=1
             else mv "$APP.stackvane-old" "$APP"; OK=0; fi
-        else OK=0; fi'
+        else OK=0; fi
+        [ "$OK" = 1 ] || rm -rf "$APP.stackvane-new"'
     rm -rf "$APP.stackvane-new"
-    ditto "$NEW" "$APP.stackvane-new"
+    # 複製到一半失敗（例如磁碟滿了）：不留下半份
+    ditto "$NEW" "$APP.stackvane-new" || { rm -rf "$APP.stackvane-new"; echo "error: could not copy the new version; the old version was kept"; exit 1; }
     if [ "$SELF" = self ]; then
         PID=$PPID
         case "$(ps -p "$PID" -o comm= 2>/dev/null)" in */Stackvane) ;; *) PID="";; esac

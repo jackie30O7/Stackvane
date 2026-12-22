@@ -91,16 +91,17 @@ final class Store: ObservableObject {
         guard !loading else { if checkUpdates { recheckNeeded = true }; return }
         loading = true
         if checkUpdates { recheckNeeded = false }
-        let previous = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         Task.detached(priority: .userInitiated) {
             var fresh = Inventory.collect(sync: false)
-            // 版本沒變的項目，保留上次查到的新版本資訊
-            for i in fresh.indices {
-                if let old = previous[fresh[i].id], old.version == fresh[i].version { fresh[i].latest = old.latest }
-            }
             fresh.sort { $0.sortName < $1.sortName }
-            let list = fresh
+            let sorted = fresh
             await MainActor.run {
+                // 版本沒變的項目，保留查到的新版本資訊。要用「現在」的清單：讀清單的途中可能剛好查完了
+                let previous = Dictionary(self.items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+                var list = sorted
+                for i in list.indices {
+                    if let old = previous[list[i].id], old.version == list[i].version { list[i].latest = old.latest }
+                }
                 self.items = list
                 self.iconCache.removeAll()   // App 更新後圖示可能換了
                 self.loading = false
