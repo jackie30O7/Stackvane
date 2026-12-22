@@ -2,6 +2,13 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.11
+- Apps whose update feed lists only a build number are no longer always shown as having an update.
+- Beta versions written like 2.0b3 are no longer offered to people using the stable version.
+- Version tags such as v1.2.3b1 and x264-1.2.3 are read correctly.
+- An unusual community recipe can no longer make Stackvane quit unexpectedly.
+- When a self-hosted Git server can't be reached, Stackvane now says so.
+
 ## 2.32.10
 - Rust: an available update is no longer reported as a failed check.
 - If you cancel the password window and then start another update that needs the password, you are asked again instead of it failing right away.
@@ -159,6 +166,13 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.11
+- 更新來源只寫建置編號的 App，不會再一直顯示有更新。
+- 寫成 2.0b3 這種縮寫的測試版，不會再推薦給使用正式版的人。
+- v1.2.3b1、x264-1.2.3 這類版本標籤，現在會正確讀取。
+- 格式特殊的社群食譜，不會再讓 Stackvane 意外結束。
+- 連不上自架的 Git 伺服器時，現在會說明。
 
 ## 2.32.10
 - Rust 有更新時，不會再同時顯示「檢查失敗」。

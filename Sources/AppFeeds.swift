@@ -137,7 +137,7 @@ enum AppFeeds {
     }
 
     /// 查最新版本（會連網路）；查不到回傳 nil
-    static func latest(_ feed: Feed, installed: String) -> String? {
+    static func latest(_ feed: Feed, installed: String, build: String? = nil) -> String? {
         switch feed {
         case .vendor(let r):
             let text: String
@@ -151,19 +151,19 @@ enum AppFeeds {
             }
             return firstGroup(r.pattern, in: text)
         case .sparkle(let url):
-            return sparkle(get(url), installed: installed)
+            return sparkle(get(url), installed: installed, build: build)
         case .repo(let repo):
             if case .version(let v) = repo.latest() { return v }
             return nil
         case .recipe(let r):
-            return RecipeEngine.latest(r, installed: installed)
+            return RecipeEngine.latest(r, installed: installed, build: build)
         case .cask(let token):
             return CaskIndex.version(token: token)
         case .json(let url, let key):
             var obj: Any? = Inventory.json(get(url))
             for k in key.split(separator: ".").map(String.init) {
                 if let d = obj as? [String: Any] { obj = d[k] }
-                else if let a = obj as? [Any], let i = Int(k), i < a.count { obj = a[i] }
+                else if let a = obj as? [Any], let i = Int(k), a.indices.contains(i) { obj = a[i] }
                 else { return nil }
             }
             if let s = obj as? String { return s }
@@ -199,8 +199,10 @@ enum AppFeeds {
     }
 
     /// Sparkle appcast：取最高的版本。正式版的使用者不會被推測試版（alpha、beta…）
-    static func sparkle(_ xml: String, installed: String) -> String? {
+    /// build 是已安裝的 CFBundleVersion：有些來源只寫建置編號（例如 10639），要跟它比，不能跟「4.1.1」比
+    static func sparkle(_ xml: String, installed: String, build: String? = nil) -> String? {
         let mine = installed.lowercased()
+        let myTag = prereleaseTag(mine)
         var best: String?
         let live = withoutComments(xml)
         for chunk in live.components(separatedBy: "<item").dropFirst() {
@@ -208,10 +210,11 @@ enum AppFeeds {
             // 這台 Mac 的 macOS 太舊、裝不了的版本不推薦；給 Windows 等其他系統的也不算
             if let min = firstGroup(#"sparkle:minimumSystemVersion(?:="|>)\s*([0-9.]+)"#, in: item), Version.newer(min, than: macOSVersion) { continue }
             if let os = firstGroup(#"sparkle:os="([^"]+)""#, in: item), !os.lowercased().hasPrefix("mac") { continue }
-            guard let v = firstGroup(#"sparkle:shortVersionString(?:="|>)\s*([^"<\s]+)"#, in: item)
-                    ?? firstGroup(#"sparkle:version(?:="|>)\s*([^"<\s]+)"#, in: item) else { continue }
+            let short = firstGroup(#"sparkle:shortVersionString(?:="|>)\s*([^"<\s]+)"#, in: item)
+            guard var v = short ?? firstGroup(#"sparkle:version(?:="|>)\s*([^"<\s]+)"#, in: item) else { continue }
             if let ch = firstGroup(#"<sparkle:channel>\s*([^<\s]+)"#, in: item), !mine.contains(ch.lowercased()) { continue }
-            if let tag = prereleaseTag(v), !mine.contains(tag) { continue }
+            if let tag = prereleaseTag(v), tag != myTag { continue }
+            if short == nil, let build, !Version.newer(v, than: build) { v = installed }   // 就是已安裝的這一版（或更舊）
             if best == nil || Version.newer(v, than: best!) { best = v }
         }
         return best
@@ -225,9 +228,12 @@ enum AppFeeds {
     /// 測試版的標記。前後不能是其他英文字母，「arch」裡的 rc 才不會被當成測試版
     static func prereleaseTag(_ v: String) -> String? {
         let l = v.lowercased()
-        return ["alpha", "beta", "rc", "preview", "dev", "nightly"].first {
+        if let t = ["alpha", "beta", "rc", "preview", "dev", "nightly"].first(where: {
             l.range(of: "(?<![a-z])" + $0 + "(?![a-z])", options: .regularExpression) != nil
-        }
+        }) { return t }
+        // 「2.0b3」「2.0a1」的縮寫。整串都要符合，commit 編號裡的「3b4」才不會被當成測試版
+        guard let r = l.range(of: #"^v?[0-9]+(\.[0-9]+)*[ab][0-9]{1,3}$"#, options: .regularExpression) else { return nil }
+        return l[r].contains("a") ? "alpha" : "beta"
     }
 }
 

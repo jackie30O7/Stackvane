@@ -74,11 +74,13 @@ struct CodeRepo: Hashable {
         case .gitlab:
             return Self.fetch(gitlabURL)
         case .unknown:
+            var answered = false
             for u in ["https://\(host)/api/v1/repos/\(path)/releases/latest", gitlabURL] {
                 let r = Self.fetch(u)
                 if case .version = r { return r }
+                if r == .noRelease { answered = true }
             }
-            return .noRelease
+            return answered ? .noRelease : .failed      // 兩種都沒回應：是連不上，不是沒有 Release
         }
     }
 
@@ -108,6 +110,12 @@ struct CodeRepo: Hashable {
         // 「INKSCAPE_1_4_2」這種用底線分隔的 tag：沒有點的話，把數字間的底線當成點
         if !tag.contains("."), tag.range(of: #"[0-9]_[0-9]"#, options: .regularExpression) != nil {
             tag = tag.replacingOccurrences(of: #"(?<=[0-9])_(?=[0-9])"#, with: ".", options: .regularExpression)
+        }
+        // 先找前面不是英文字母的「1.2.3」（「x264-1.2.3」「MP4-Tool-2.0」裡名稱的數字不算），再找任何「1.2.3」；
+        // 後面可以接「b1」「p2」「rc1」這種縮寫。都沒有才用只有整數的寫法（「build-512」「2024-05-01」）
+        let dotted = #"[0-9]+(?:\.[0-9]+)+(?:\.?[a-z]{1,5}[0-9]*)?(?:[-+_][A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"#
+        for p in [#"(?<![A-Za-z0-9.])"# + dotted, #"(?<=(?<![A-Za-z0-9])[vV])"# + dotted, dotted] {
+            if let r = tag.range(of: p, options: .regularExpression) { return String(tag[r]) }
         }
         if let r = tag.range(of: #"[0-9]+(?:\.[0-9]+)*(?:[-+_][A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*)*$"#, options: .regularExpression) {
             return String(tag[r])

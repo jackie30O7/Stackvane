@@ -54,7 +54,11 @@ enum SelfTest {
     }
 
     private static func tags() {
-        for (raw, want) in [("v1.2.3", "1.2.3"), ("release-2.0", "2.0"), ("MyApp-1.4.0-beta.2", "1.4.0-beta.2"), ("INKSCAPE_1_4_2", "1.4.2")] {
+        for (raw, want) in [("v1.2.3", "1.2.3"), ("release-2.0", "2.0"), ("MyApp-1.4.0-beta.2", "1.4.0-beta.2"), ("INKSCAPE_1_4_2", "1.4.2"),
+                            ("v1.2.3b1", "1.2.3b1"), ("v1.9.2p2", "1.9.2p2"), ("1.2.3rc1", "1.2.3rc1"), ("v1.2.3.r45", "1.2.3.r45"),
+                            ("x264-1.2.3", "1.2.3"), ("MP4-Tool-2.0", "2.0"), ("k9s-v0.32", "0.32"), ("release1.2.3", "1.2.3"),
+                            ("v2024-05-01", "2024-05-01"), ("21.0.1+12", "21.0.1+12"), ("3.5a", "3.5a"), ("build-512", "512"),
+                            ("1.4.0-macos-14", "1.4.0-macos-14")] {
             check("tag \(raw)", CodeRepo.cleanTag(raw) == want, CodeRepo.cleanTag(raw))
         }
         let t = Date()
@@ -74,6 +78,16 @@ enum SelfTest {
               AppFeeds.withoutComments("a<!-- x -->b<!--y--><c><!-- open"))
         check("no betas for stable users", AppFeeds.sparkle(item("2.0-beta.1") + item("1.5"), installed: "1.0") == "1.5")
         check("betas for beta users", AppFeeds.sparkle(item("2.0-beta.2") + item("1.5"), installed: "2.0-beta.1") == "2.0-beta.2")
+        check("no 2.0b3 for stable users", AppFeeds.sparkle(item("2.0b3") + item("1.5"), installed: "1.0") == "1.5")
+        check("2.0b3 for beta users", AppFeeds.sparkle(item("2.0b3") + item("1.5"), installed: "2.0b1") == "2.0b3")
+        func only(_ v: String) -> String { "<item><enclosure sparkle:version=\"\(v)\" /></item>" }
+        for (v, short, build, newer) in [("10639", "4.1.1", "10639", false), ("10700", "4.1.1", "10639", true), ("4.33.5.0172", "4.33.5", "4.33.5.0172", false),
+                                         ("1.5.4", "1.5.3", "1.5.3", true), ("2.73.0", "2.73", "2.73.0", false)] {
+            let got = AppFeeds.sparkle(only(v), installed: short, build: build)
+            check("build number only: \(v) for \(short) (\(build))", got.map { Version.newer($0, than: short) } == newer, got ?? "nil")
+        }
+        check("negative index in a recipe", RecipeEngine.jsonPath(["a"], "-1") == nil && RecipeEngine.jsonPath(["a"], "0") == "a")
+        check("unreachable host is a failure", CodeRepo(kind: .unknown, host: "127.0.0.1:1", path: "a/b").latest() == .failed)
         check("beta channel", AppFeeds.sparkle(item("2.0", "<sparkle:channel>beta</sparkle:channel>") + item("1.5"), installed: "1.0") == "1.5")
     }
 

@@ -179,11 +179,11 @@ struct CommunityRecipe: Hashable {
 
 enum RecipeEngine {
     /// 查最新版本（會連網路）
-    static func latest(_ r: CommunityRecipe, installed: String) -> String? {
+    static func latest(_ r: CommunityRecipe, installed: String, build: String? = nil) -> String? {
         let raw: String?
         switch r.type {
         case "github_releases": raw = github(r)
-        case "sparkle": raw = AppFeeds.sparkle(get(fill(r.url!, r)), installed: installed)
+        case "sparkle": raw = AppFeeds.sparkle(get(fill(r.url!, r)), installed: installed, build: build)
         case "html", "xml":
             let body = get(fill(r.url!, r))
             guard let p = r.pattern.map({ fill($0, r) }) else { return nil }
@@ -247,7 +247,7 @@ enum RecipeEngine {
                     }
                 }
             } else if let d = obj as? [String: Any] { obj = d[seg] }
-            else if let a = obj as? [Any], let i = Int(seg), i < a.count { obj = a[i] }
+            else if let a = obj as? [Any], let i = Int(seg), a.indices.contains(i) { obj = a[i] }
             else { return nil }
         }
         if let s = obj as? String { return s }

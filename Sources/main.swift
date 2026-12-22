@@ -490,7 +490,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--feed") {
         guard let f = AppFeeds.feed(bundleID: plist?["CFBundleIdentifier"] as? String, appPath: p, plist: plist) else {
             print("\(p) → 找不到更新來源"); continue
         }
-        print("\(p)（\(ver)，Team ID \(Signing.teamID(of: p) ?? "—")）→ \(f.0) → \(AppFeeds.latest(f.0, installed: ver) ?? "查不到")")
+        print("\(p)（\(ver)，Team ID \(Signing.teamID(of: p) ?? "—")）→ \(f.0) → \(AppFeeds.latest(f.0, installed: ver, build: UpdateCheck.build(of: p)) ?? "查不到")")
     }
     exit(0)
 }

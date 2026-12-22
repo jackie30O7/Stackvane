@@ -62,6 +62,11 @@ enum UpdateCheck {
 
     // MARK: 從網頁下載的 App（各家自己的更新來源）
 
+    /// 已安裝那一份的建置編號（CFBundleVersion）
+    static func build(of path: String?) -> String? {
+        path.flatMap { NSDictionary(contentsOfFile: $0 + "/Contents/Info.plist")?["CFBundleVersion"] as? String }
+    }
+
     static func appFeeds(_ items: [Item]) -> ([String: String], String?) {
         let mine = items.filter { $0.source == .manual && $0.feed != nil }
         var m: [String: String] = [:]
@@ -69,7 +74,7 @@ enum UpdateCheck {
         DispatchQueue.concurrentPerform(iterations: mine.count) { i in
             let it = mine[i]
             let v: String
-            if let new = AppFeeds.latest(it.feed!, installed: it.version) {
+            if let new = AppFeeds.latest(it.feed!, installed: it.version, build: build(of: it.path)) {
                 guard Version.newer(new, than: it.version) else { return }
                 v = new
             } else if let old = it.latest { v = old }   // 這次查不到：沿用上次的結果
