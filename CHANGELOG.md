@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.16
+- After an app is updated, its new version is shown right away. Before, Stackvane kept showing the old version, and sometimes the same update, until it was reopened.
+- Apps pinned with brew pin are no longer offered updates.
+- When Homebrew can't be read for a moment, its apps and packages stay in the list.
+
 ## 2.32.15
 - After you install a macOS update and restart, Stackvane no longer keeps showing that update.
 - Scheduled checks keep working when the Mac's clock is set back.
@@ -185,6 +190,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.16
+- App 更新後會立刻顯示新的版本。以前要重新打開 Stackvane，否則會一直顯示舊版本，有時還會一直顯示同一個更新。
+- 用 brew pin 固定版本的 App，不再顯示有更新。
+- Homebrew 一時讀不到時，App 和套件會留在清單裡，不會突然消失。
 
 ## 2.32.15
 - 安裝 macOS 更新並重新開機後，不會再顯示那個已經裝好的更新。

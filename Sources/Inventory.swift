@@ -249,14 +249,15 @@ enum Inventory {
     """#
 
     static func appItem(_ path: String, brew: BrewInfo?) -> Item? {
-        guard let bundle = Bundle(path: path) else { return nil }
-        let info = bundle.infoDictionary ?? [:]
+        guard FileManager.default.fileExists(atPath: path) else { return nil }
+        // 不能用 Bundle(path:)：它會記住第一次讀到的內容，App 更新後還是回傳舊版本
+        let info = CFBundleCopyInfoDictionaryInDirectory(URL(fileURLWithPath: path) as CFURL) as? [String: Any] ?? [:]
         let version = (info["CFBundleShortVersionString"] as? String) ?? (info["CFBundleVersion"] as? String) ?? "—"
         var name = FileManager.default.displayName(atPath: path)
         if name.hasSuffix(".app") { name = String(name.dropLast(4)) }
         let signer = Signing.signer(of: path)
         let copyright = Signing.cleanCopyright(info["NSHumanReadableCopyright"] as? String)
-        let bundleID = bundle.bundleIdentifier ?? ""
+        let bundleID = info["CFBundleIdentifier"] as? String ?? ""
 
         var item = Item(name: name, source: .manual, key: path, version: version, path: path)
         item.detail = bundleID
@@ -524,8 +525,19 @@ struct BrewInfo {
     var caskByPath: [String: Cask] = [:]
     var caskByBundleID: [String: Cask] = [:]
 
+    private static let lock = NSLock()
+    private static var last: BrewInfo?
+
+    /// 讀不到時（例如 Homebrew 正忙）沿用上次的結果，套件和 App 才不會突然從清單消失或換了來源
     static func load() -> BrewInfo? {
         guard Shell.which("brew") != nil else { return nil }
+        let fresh = read()
+        lock.lock(); defer { lock.unlock() }
+        if let fresh { last = fresh } else { Log.info("brew info failed, keeping the last list") }
+        return last
+    }
+
+    private static func read() -> BrewInfo? {
         let r = Shell.run("brew", ["info", "--json=v2", "--installed"], timeout: 180)
         guard let obj = Inventory.json(r.out) as? [String: Any] else { return nil }
         var info = BrewInfo()

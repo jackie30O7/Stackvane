@@ -145,6 +145,25 @@ enum SelfTest {
         let b = UpdateCheck.brew().0
         check("brew update found", b["brewFormula:jq"] == "2.0", b)
         check("pinned formula skipped", b["brewFormula:pinned-one"] == nil, b)
+        check("pinned cask skipped", b["brewCask:pinned-app"] == nil, b)
+        let fm = FileManager.default
+        // Homebrew 一時讀不到：沿用上次的清單，套件不會消失
+        let good = BrewInfo.load()?.casks.map(\.token) ?? []
+        fm.createFile(atPath: NSHomeDirectory() + "/brew-info-broken", contents: nil)
+        check("Homebrew list kept when it can't be read", !good.isEmpty && BrewInfo.load()?.casks.map(\.token) == good)
+        try? fm.removeItem(atPath: NSHomeDirectory() + "/brew-info-broken")
+        // App 換成新版後，不用重開 Stackvane 就要讀到新的版本
+        let app = NSHomeDirectory() + "/Demo.app"
+        func install(_ v: String) {
+            try? fm.createDirectory(atPath: app + "/Contents", withIntermediateDirectories: true)
+            (["CFBundleShortVersionString": v, "CFBundleIdentifier": "test.demo"] as NSDictionary).write(toFile: app + "/Contents/Info.plist", atomically: true)
+        }
+        install("1.0")
+        let v1 = Inventory.appItem(app, brew: nil)?.version
+        install("2.0")
+        let v2 = Inventory.appItem(app, brew: nil)?.version
+        check("an app's new version is read after it is updated", v1 == "1.0" && v2 == "2.0", [v1, v2])
+        check("a folder that is gone is not an app", Inventory.appItem(app + "x", brew: nil) == nil)
         check("cask build number hidden", b["brewCask:alfred"] == "6.0.6", b)
         let c = Inventory.cargo()
         let git = c.first { $0.key == "from-git" }, reg = c.first { $0.key == "ripgrep" }

@@ -138,6 +138,7 @@ enum UpdateCheck {
             if let n = (f["name"] as? String)?.split(separator: "/").last, let v = f["current_version"] as? String { m["brewFormula:" + n] = v }
         }
         for c in obj["casks"] as? [[String: Any]] ?? [] {
+            if c["pinned"] as? Bool == true { continue }
             // 「6.0.6,3247」逗號後面是建置編號，只顯示前面
             if let n = c["name"] as? String, let v = c["current_version"] as? String {
                 m["brewCask:" + n] = v.split(separator: ",").first.map(String.init) ?? v
