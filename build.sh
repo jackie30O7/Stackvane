@@ -14,7 +14,7 @@ preflight_build
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.32.2"
+VERSION="2.32.3"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 # 已經裝過就裝回原來的位置（不算專案資料夾裡剛編好的那份）
@@ -92,8 +92,12 @@ echo "完成：$APP（版本 $VERSION）"
 
 if [ "$1" = "--install" ]; then
     pkill -x "$EXE" 2>/dev/null && sleep 1 || true
+    # 新的先放到同一個資料夾，放好了才換掉舊的；中途失敗時舊的還在
+    rm -rf "$INSTALL_DIR/$APP.stackvane-new"
+    ditto "$APP" "$INSTALL_DIR/$APP.stackvane-new"
     rm -rf "$INSTALL_DIR/$APP"
-    mv "$APP" "$INSTALL_DIR/$APP"
+    mv "$INSTALL_DIR/$APP.stackvane-new" "$INSTALL_DIR/$APP"
+    rm -rf "$APP"
     /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$INSTALL_DIR/$APP"
     open "$INSTALL_DIR/$APP"
     echo "已安裝並啟動：$INSTALL_DIR/$APP"

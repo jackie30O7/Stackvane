@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.3
+- Fixed a crash: Stackvane could quit in the middle of an update if an installer stopped while the password window was open.
+- On Intel Macs, community recipes now look up the Intel version of an app.
+- "Report a Problem" opens the page where you can pick the right form.
+
 ## 2.32.2
 - The panel no longer says "up to date" while offline or when some sources couldn't be checked.
 - VoiceOver now reads each row as a whole and names every icon button.
@@ -118,6 +123,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.3
+- 修正當機：密碼視窗開著時，如果安裝程式先結束了，Stackvane 可能會在更新途中整個關掉。
+- 在 Intel Mac 上，社群食譜改查 Intel 版的 App。
+- 「回報問題」改為打開可以選擇表單的頁面。
 
 ## 2.32.2
 - 沒有網路或有來源查不到時，面板不再誤顯示「已是最新」。

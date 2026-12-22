@@ -175,7 +175,9 @@ enum Shell {
             return 126
         }
         if let inPipe, let input {
-            inPipe.fileHandleForWriting.write(Data((input + "\n").utf8))
+            // 對方可能已經結束了：不要因此讓整個 App 跟著結束
+            _ = fcntl(inPipe.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
+            try? inPipe.fileHandleForWriting.write(contentsOf: Data((input + "\n").utf8))
             try? inPipe.fileHandleForWriting.close()
         }
         onStart(p)

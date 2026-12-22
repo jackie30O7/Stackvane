@@ -5,7 +5,7 @@ enum About {
     static let author = "Jackie30O7"
     static let authorPage = URL(string: "https://github.com/jackie30O7")!
     static let repository = URL(string: "https://github.com/jackie30O7/Stackvane")!
-    static let bugReport = URL(string: "https://github.com/jackie30O7/Stackvane/issues/new")!
+    static let bugReport = URL(string: "https://github.com/jackie30O7/Stackvane/issues/new/choose")!
     static var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—" }
 
     struct Credit { let name: String; let url: URL; let what: String }

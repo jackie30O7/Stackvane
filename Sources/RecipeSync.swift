@@ -126,6 +126,12 @@ struct CommunityRecipe: Hashable {
     let stripPrefix: String?
     let versionPattern: String?
     let arch: String
+    /// 這台 Mac 的晶片：Intel 要查 Intel 版的檔案
+    #if arch(arm64)
+    static let machine = "arm64"
+    #else
+    static let machine = "x86_64"
+    #endif
     let installedKey: String?
     let installedPattern: String?
 
@@ -153,7 +159,7 @@ struct CommunityRecipe: Hashable {
         let v = m["version"] as? [String: Any]
         stripPrefix = v?["strip_prefix"] as? String
         versionPattern = v?["pattern"] as? String
-        arch = (m["arch"] as? [String: Any])?["arm64"] as? String ?? "arm64"
+        arch = (m["arch"] as? [String: Any])?[Self.machine] as? String ?? Self.machine
         installedKey = iv?["key"] as? String
         installedPattern = iv?["pattern"] as? String
         if type == "github_releases" && repo == nil { return nil }

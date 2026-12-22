@@ -21,6 +21,7 @@ enum SelfTest {
             case "runner": runner()
             case "offline": offline()
             case "quit": quit()
+            case "password": password()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -83,6 +84,12 @@ enum SelfTest {
     private static func yaml() {
         let y = MiniYAML.parse("a: 1 # note\nlist:\n  - x: 'it''s'\n    y: 2\n  - x: b\n") as? [String: Any]
         let l = y?["list"] as? [[String: Any]]
+        let r = CommunityRecipe(["id": "x", "check": ["type": "html", "url": "u"], "arch": ["arm64": "A", "x86_64": "I"]])
+        #if arch(arm64)
+        check("recipe for this chip", r?.arch == "A", r?.arch ?? "")
+        #else
+        check("recipe for this chip", r?.arch == "I", r?.arch ?? "")
+        #endif
         check("YAML", y?["a"] as? String == "1" && l?.count == 2 && l?.first?["x"] as? String == "it's", y ?? [:])
     }
 
@@ -119,6 +126,8 @@ enum SelfTest {
         let b = Shell.run("/bin/bash", ["-c", "sleep 12; true"], timeout: 1)
         check("timeout", secs() < 8 && b.timedOut)
         let c = Shell.run("/bin/bash", ["-c", "head -c 20000000 /dev/zero | tr '\\0' x; echo err >&2"], timeout: 60)
+        let codes = (0..<20).map { _ in Shell.stream("/usr/bin/true", [], input: String(repeating: "x", count: 200_000), onStart: { _ in }, onLine: { _ in }) }
+        check("a program that ignores its input is fine", codes.allSatisfy { $0 == 0 }, codes)
         check("large output is complete", c.out.utf8.count == 20_000_000 && c.err == "err\n", c.out.utf8.count)
     }
 
@@ -148,6 +157,35 @@ enum SelfTest {
         wait(20) { !r.running }
         check("finished just as Stop was pressed: done", r.job(for: "brewCask:C")?.status == .done, r.jobs.map(\.status))
         check("still queued when Stop was pressed: cancelled", r.job(for: "brewCask:D")?.status == .cancelled)
+    }
+
+    // MARK: password
+
+    private static func password() {
+        // 每一種情況都用另一個連線模擬 sudo 的小程式
+        func connect(_ line: String, thenClose: Bool) -> String? {
+            let s = socket(AF_UNIX, SOCK_STREAM, 0)
+            var a = sockaddr_un(); a.sun_family = sa_family_t(AF_UNIX)
+            withUnsafeMutableBytes(of: &a.sun_path) { b in for (i, x) in AskpassServer.path.utf8.enumerated() { b[i] = x } }
+            let ok = withUnsafePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { Darwin.connect(s, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) } }
+            guard ok == 0 else { close(s); return nil }
+            _ = line.withCString { write(s, $0, strlen($0)) }
+            if thenClose { close(s); return "" }
+            var buf = [UInt8](repeating: 0, count: 99)
+            let n = read(s, &buf, 99); close(s)
+            return n > 0 ? String(decoding: buf[0..<n], as: UTF8.self) : ""
+        }
+        let server = AskpassServer.shared
+        try? FileManager.default.createDirectory(at: Updater.folder, withIntermediateDirectories: true)
+        server.start { _ in Thread.sleep(forTimeInterval: 0.5); return "secret" }
+        guard !server.token.isEmpty else { check("local connection opens", false, AskpassServer.path); return }
+        check("right code gets the answer", connect("\(server.token) 1\n", thenClose: false) == "secret\n")
+        check("wrong code gets nothing", connect("nope 1\n", thenClose: false) == "")
+        _ = connect("\(server.token) 1\n", thenClose: true)
+        Thread.sleep(forTimeInterval: 1)
+        check("installer gone before the answer: still running", connect("\(server.token) 1\n", thenClose: false) == "secret\n")
+        server.stop()
+        check("closed after the round", connect("x 1\n", thenClose: false) == nil)
     }
 
     // MARK: quit

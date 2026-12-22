@@ -26,6 +26,10 @@ final class AskpassServer: @unchecked Sendable {
         }
         guard bound == 0 else { close(s); return }
         chmod(path, 0o600)
+        // 等你輸入密碼時，要密碼的安裝程式可能已經結束：寫到關掉的連線不能讓整個 App 跟著結束。
+        // 設在監聽端，每條連線都會繼承（對方先關掉之後才設，macOS 會拒絕）
+        var on: Int32 = 1
+        setsockopt(s, SOL_SOCKET, SO_NOSIGPIPE, &on, socklen_t(MemoryLayout<Int32>.size))
         guard listen(s, 4) == 0 else { close(s); unlink(path); return }
         fd = s
         let tok = UUID().uuidString
@@ -34,6 +38,8 @@ final class AskpassServer: @unchecked Sendable {
             while true {
                 let c = accept(s, nil, nil)
                 if c < 0 { break }   // socket 關掉了：這一輪結束
+                var limit = timeval(tv_sec: 5, tv_usec: 0)   // 連上來卻不說話的，不要一直等
+                setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &limit, socklen_t(MemoryLayout<timeval>.size))
                 var uid: uid_t = 0, gid: gid_t = 0
                 guard getpeereid(c, &uid, &gid) == 0, uid == getuid() else { close(c); continue }
                 let line = Self.readLine(c)
