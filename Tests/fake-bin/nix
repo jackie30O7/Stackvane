@@ -1,0 +1,2 @@
+#!/bin/sh
+echo '{"elements":{"glibc":{"storePaths":["/nix/store/abc-glibc-2.39-52"]},"curl":{"storePaths":["/nix/store/abc-curl-8.5.0-bin"]},"tool":{"storePaths":["/nix/store/abc-my-tool-unstable-2024-01-05"]}}}'

@@ -324,5 +324,7 @@
  "Move Stackvane to the Applications folder": "Stackvane을 응용 프로그램 폴더로 옮기세요",
  "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "Stackvane이 임시 위치에서 실행 중이라 스스로 업데이트하거나 권한을 유지할 수 없습니다. 종료한 뒤 Stackvane을 응용 프로그램으로 드래그하고 거기서 여세요.",
  "Quit and Open Applications": "종료하고 응용 프로그램 열기",
- "Not Now": "나중에"
+ "Not Now": "나중에",
+ "RubyGems check failed: %@": "RubyGems 확인 실패: %@",
+ "pipx check failed: %@": "pipx 확인 실패: %@"
 }

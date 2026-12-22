@@ -326,3 +326,5 @@
 "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there." = "Stackvane अस्थायी जगह से चल रहा है, इसलिए यह ख़ुद को अपडेट नहीं कर सकता और अपनी अनुमतियाँ नहीं रख सकता। इसे बंद करें, Stackvane को Applications में खींचें, फिर वहीं से खोलें।";
 "Quit and Open Applications" = "बंद करें और Applications खोलें";
 "Not Now" = "अभी नहीं";
+"RubyGems check failed: %@" = "RubyGems जाँच विफल: %@";
+"pipx check failed: %@" = "pipx जाँच विफल: %@";

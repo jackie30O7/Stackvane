@@ -1,0 +1,4 @@
+#!/bin/sh
+# Since 1.29, `rustup check` exits with 100 when updates are available
+[ "$1" = check ] && { echo 'stable-aarch64-apple-darwin - update available: 1.100.1 (20ddd0171 2026-11-25) -> 1.101.0 (aaaaaaaaa 2027-01-08)'; exit 100; }
+exit 0

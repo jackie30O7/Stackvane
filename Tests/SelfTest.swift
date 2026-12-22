@@ -16,7 +16,7 @@ enum SelfTest {
     static func run(_ suite: String) -> Never {
         MainActor.assumeIsolated {
             switch suite {
-            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver()
+            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver(); history()
             case "tools": tools()
             case "shell": shell()
             case "runner": runner()
@@ -93,12 +93,22 @@ enum SelfTest {
         check("two copies of one app have their own ids", two.map(\.id) == ["brewCask:a", "brewCask:a#1"], two.map(\.id))
     }
 
+    /// 更新紀錄檔壞掉時：不能直接被空白的蓋掉
+    @MainActor private static func history() {
+        let dir = NSHomeDirectory() + "/Library/Application Support/Stackvane"
+        try? "[{\"broken".write(toFile: dir + "/history.json", atomically: true, encoding: .utf8)
+        UpdateHistory.shared.add(.init(date: Date(), name: "x", source: "y", from: "1", to: "2", ok: true))
+        check("an unreadable history file is kept", (try? String(contentsOfFile: dir + "/history-damaged.json", encoding: .utf8)) == "[{\"broken")
+        check("history works again", UpdateHistory.shared.entries.count == 1)
+    }
+
     @MainActor private static func diagnose() {
         check("network failure", Runner.Failure.diagnose(["curl: (6) Could not resolve host: x"]) == .network)
         check("disk full", Runner.Failure.diagnose(["No space left on device"]) == .disk)
         check("App Management", Runner.Failure.diagnose(["mv: Operation not permitted"]) == .appManagement)
         check("a developer tool's permission error is not App Management",
               Runner.Failure.diagnose(["npm error EPERM: operation not permitted"], app: false) == .other("npm error EPERM: operation not permitted"))
+        check("progress with two decimals", Runner.parse("12.34%").map { abs($0.0 - 0.174) < 0.001 } == true, Runner.parse("12.34%") as Any)
         check("download progress", Runner.parse("######  50.0%").map { abs($0.0 - 0.4) < 0.001 } == true)
     }
 
@@ -132,6 +142,11 @@ enum SelfTest {
         check("gem platform suffix", g.first { $0.key == "nokogiri" }?.version == "1.16.0", g.map { "\($0.key) \($0.version)" })
         var old = Item(name: "nokogiri", source: .gem, key: "nokogiri", version: "1.16.0"); old.latest = "1.17.0"
         check("failed gem check keeps the known update", MoreManagers.gemOutdated([old]).0 == ["gem:nokogiri": "1.17.0"])
+        let ru = UpdateCheck.rustup()
+        check("rustup: updates available is not a failure", ru.0 == ["rustup:stable-aarch64-apple-darwin": "1.101.0"] && ru.1 == nil, ru)
+        let nx = Dictionary(MoreManagers.nix().map { ($0.key, $0.version) }, uniquingKeysWith: { a, _ in a })
+        check("nix versions", nx == ["glibc": "2.39-52", "curl": "8.5.0", "tool": "2024-01-05"], nx)
+        check("a failed gem check is reported", MoreManagers.gemOutdated([]).1 != nil)
         // 從第三方 tap 裝的：brew outdated 給的是「me/tap/toolx」
         let f = BrewInfo.load()?.formulaItems.first
         check("tap formula update matches the installed one", f.map { b[$0.id] == "3.0" && $0.update?.args.last == "me/tap/toolx" } == true, f?.id ?? "")
@@ -209,6 +224,28 @@ enum SelfTest {
         let t = Date()
         wait(12) { r.job(for: "brewCask:E")?.status.finished == true }
         check("Stop right as it starts: stops", Date().timeIntervalSince(t) < 4, Date().timeIntervalSince(t))
+        wait(20) { !r.running }
+        // 密碼視窗按了取消，之後自己又加了要密碼的項目：要再問一次，不能直接失敗
+        func sudo(_ n: String) -> Item { var i = make(n, "0"); i.update = Command(program: "brew", args: ["list"], sudo: true); return i }
+        _ = NSApplication.shared
+        var asked = 0
+        let press = Timer(timeInterval: 0.3, repeats: true) { _ in
+            MainActor.assumeIsolated {
+                guard let v = NSApp.modalWindow?.contentView else { return }
+                func buttons(_ v: NSView) -> [NSButton] { v.subviews.flatMap { ($0 as? NSButton).map { [$0] } ?? buttons($0) } }
+                guard let b = buttons(v).first(where: { $0.title == L("Cancel") }) else { NSApp.abortModal(); return }
+                asked += 1
+                b.performClick(nil)
+            }
+        }
+        RunLoop.main.add(press, forMode: .common)
+        r.start([sudo("F"), sudo("G"), make("H", "5")])
+        wait(10) { r.job(for: "brewCask:H")?.status == .running }
+        check("password cancelled: asked once for the round", asked == 1, asked)
+        r.start([sudo("I")])
+        wait(12) { r.job(for: "brewCask:I")?.status.finished == true }
+        check("added after cancelling: asked again", asked == 2, asked)
+        press.invalidate()
         wait(20) { !r.running }
     }
 

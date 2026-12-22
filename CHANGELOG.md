@@ -2,6 +2,13 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.10
+- Rust: an available update is no longer reported as a failed check.
+- If you cancel the password window and then start another update that needs the password, you are asked again instead of it failing right away.
+- RubyGems and pipx: when the check fails, Stackvane now says so instead of showing everything as up to date.
+- Nix versions are shown correctly, and download progress no longer jumps ahead with some tools.
+- A damaged update history file is set aside instead of being overwritten.
+
 ## 2.32.9
 - npm, Cargo and Go programs installed as a pre-release are no longer offered an older version as an update.
 - Homebrew packages from third-party taps now show their updates.
@@ -152,6 +159,13 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.10
+- Rust 有更新時，不會再同時顯示「檢查失敗」。
+- 密碼視窗按了取消之後，再更新另一個需要密碼的項目時會重新詢問，不會直接失敗。
+- RubyGems 和 pipx 檢查失敗時會說明，不會再顯示成全部都是最新。
+- Nix 套件的版本號顯示正確；部分工具的下載進度不會再突然跳前面。
+- 更新紀錄檔損壞時會另外保留，不會被直接蓋掉。
 
 ## 2.32.9
 - 用 npm、Cargo、Go 安裝了測試版的程式，不會再被建議「更新」成比較舊的版本。

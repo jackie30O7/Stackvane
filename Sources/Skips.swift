@@ -65,7 +65,12 @@ final class UpdateHistory: ObservableObject {
     private init() {
         if let d = try? Data(contentsOf: url) {
             let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
-            entries = (try? dec.decode([Entry].self, from: d)) ?? []
+            if let e = try? dec.decode([Entry].self, from: d) { entries = e } else {
+                // 檔案壞了：移到旁邊留著，下次存檔才不會把它蓋掉
+                let aside = url.deletingLastPathComponent().appendingPathComponent("history-damaged.json")
+                try? FileManager.default.removeItem(at: aside)
+                try? FileManager.default.moveItem(at: url, to: aside)
+            }
         }
     }
 

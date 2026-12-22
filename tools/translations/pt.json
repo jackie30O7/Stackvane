@@ -324,5 +324,7 @@
  "Move Stackvane to the Applications folder": "Mova o Stackvane para a pasta Aplicativos",
  "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "O Stackvane está sendo executado de um local temporário, então não pode se atualizar nem manter suas permissões. Saia, arraste o Stackvane para Aplicativos e abra-o de lá.",
  "Quit and Open Applications": "Sair e abrir Aplicativos",
- "Not Now": "Agora não"
+ "Not Now": "Agora não",
+ "RubyGems check failed: %@": "Falha ao verificar o RubyGems: %@",
+ "pipx check failed: %@": "Falha ao verificar o pipx: %@"
 }

@@ -51,7 +51,7 @@ enum MoreManagers {
         let mine = Set(gems().map(\.key))
         guard !mine.isEmpty else { return ([:], nil) }
         let r = Shell.run("gem", ["outdated"], timeout: 180)
-        if !r.ok { return (keep(items, .gem), nil) }
+        if !r.ok { return (keep(items, .gem), L("RubyGems check failed: %@", UpdateCheck.firstLine(r.err))) }
         var m: [String: String] = [:]
         // 「rake (13.0.6 < 13.2.1)」
         for (n, _, new) in parse(r.out, #"^(\S+)\s+\((\S+)\s+<\s+([^)\s]+)\)"#) where mine.contains(n) { m["gem:" + n] = new }
@@ -81,20 +81,24 @@ enum MoreManagers {
     static func pipxOutdated(_ items: [Item]) -> ([String: String], String?) {
         let list = items.filter { $0.source == .pipx }
         var m: [String: String] = [:]
+        var failure: String?
         let lock = NSLock()
         DispatchQueue.concurrentPerform(iterations: list.count) { i in
             let it = list[i], pkg = it.detail.isEmpty ? it.key : it.detail
             let r = Shell.run("curl", ["-sS", "-m", "20", "-A", "Stackvane", "https://pypi.org/pypi/\(pkg)/json"], timeout: 30)
             guard let obj = Inventory.json(r.out) as? [String: Any], let info = obj["info"] as? [String: Any],
                   let new = info["version"] as? String else {
-                if let old = it.latest { lock.lock(); m[it.id] = old; lock.unlock() }   // 這次連不上
+                lock.lock()
+                if let old = it.latest { m[it.id] = old }   // 這次連不上
+                if !r.ok { failure = UpdateCheck.firstLine(r.err) }   // PyPI 上沒有這個套件（例如從 Git 裝的）不算失敗
+                lock.unlock()
                 return
             }
             guard Version.newer(new, than: it.version) else { return }
             let v = new
             lock.lock(); m[it.id] = v; lock.unlock()
         }
-        return (m, nil)
+        return (m, failure.map { L("pipx check failed: %@", $0) })
     }
 
     // MARK: mise（各種語言的版本管理）
@@ -168,7 +172,7 @@ enum MoreManagers {
             guard let store = (e["storePaths"] as? [String])?.first else { return nil }
             let base = (store as NSString).lastPathComponent
             let nameVer = base.split(separator: "-", maxSplits: 1).last.map(String.init) ?? base
-            let ver = splitNameVersion(nameVer)?.1 ?? "—"
+            let ver = nixVersion(nameVer) ?? "—"
             var it = Item(name: name, source: .nix, key: name, version: ver, vendor: "Nix")
             it.detail = e["originalUrl"] as? String ?? ""
             it.managedBy = L("Stackvane can't check Nix for new versions yet; run nix profile upgrade")
@@ -204,6 +208,14 @@ enum MoreManagers {
             return (String(chars[..<i]), String(chars[(i + 1)...]))
         }
         return nil
+    }
+
+    /// Nix 的規則：第一個後面不是英文字母的「-」之後就是版本（「glibc-2.39-52」是 2.39-52）；
+    /// 結尾的「-bin」「-man」是輸出的種類，不算版本
+    static func nixVersion(_ s: String) -> String? {
+        guard let r = s.range(of: #"-(?=[^A-Za-z])"#, options: .regularExpression) else { return nil }
+        let v = s[r.upperBound...].replacingOccurrences(of: #"-(bin|dev|man|lib|doc|info|out)$"#, with: "", options: .regularExpression)
+        return v.isEmpty ? nil : v
     }
 
     /// 每一行套正規表示式，回傳前三個群組（不足的補空字串）

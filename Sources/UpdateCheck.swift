@@ -247,7 +247,8 @@ enum UpdateCheck {
                 if !tc.isEmpty, !v.isEmpty { m["rustup:" + tc] = v }
             }
         }
-        return (m, r.ok ? nil : L("rustup check failed: %@", firstLine(r.err)))
+        // 新版 rustup 有更新時結束碼是 100，不是失敗
+        return (m, r.ok || (r.code == 100 && !r.timedOut) ? nil : L("rustup check failed: %@", firstLine(r.err)))
     }
 
     // MARK: VS Code（向擴充套件市集查最新正式版）

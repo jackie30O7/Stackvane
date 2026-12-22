@@ -324,5 +324,7 @@
  "Move Stackvane to the Applications folder": "انقل Stackvane إلى مجلد التطبيقات",
  "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "يعمل Stackvane من مكان مؤقت، لذلك لا يمكنه تحديث نفسه أو الاحتفاظ بأذوناته. أنهِه، ثم اسحب Stackvane إلى التطبيقات وافتحه من هناك.",
  "Quit and Open Applications": "إنهاء وفتح التطبيقات",
- "Not Now": "ليس الآن"
+ "Not Now": "ليس الآن",
+ "RubyGems check failed: %@": "فشل فحص ‏RubyGems: ‏%@",
+ "pipx check failed: %@": "فشل فحص ‏pipx: ‏%@"
 }

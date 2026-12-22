@@ -107,6 +107,8 @@ final class Runner: ObservableObject {
         let isSelf: (Item) -> Bool = { $0.path == Bundle.main.bundlePath }
         new = new.filter { !isSelf($0) } + new.filter(isSelf)
         guard !new.isEmpty else { return }
+        // 之前按了取消密碼，現在又自己加了要密碼的項目：再問一次
+        if new.contains(where: { $0.update?.sudo == true || $0.mayAskPassword }) { sudoDeclined = false }
         if !running { jobs.removeAll { $0.status.finished }; log.removeAll(); finishedAt = nil }
         for it in new {
             jobs.removeAll { $0.id == it.id }
@@ -369,7 +371,7 @@ final class Runner: ObservableObject {
     static func parse(_ line: String) -> (Double, String?)? {
         let l = line.lowercased()
         // 明確的百分比（mas、curl、npm 等）
-        if let r = line.range(of: #"(\d{1,3}(\.\d)?)\s?%"#, options: .regularExpression),
+        if let r = line.range(of: #"(?<![\d.])(\d{1,3}(\.\d+)?)\s?%"#, options: .regularExpression),
            let v = Double(line[r].replacingOccurrences(of: "%", with: "").trimmingCharacters(in: .whitespaces)), v <= 100 {
             return (0.1 + 0.6 * v / 100, L("Downloading %@%%", Int(v)))
         }

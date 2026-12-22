@@ -324,5 +324,7 @@
  "Move Stackvane to the Applications folder",
  "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.",
  "Quit and Open Applications",
- "Not Now"
+ "Not Now",
+ "RubyGems check failed: %@",
+ "pipx check failed: %@"
 ]

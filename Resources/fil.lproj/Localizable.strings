@@ -326,3 +326,5 @@
 "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there." = "Tumatakbo ang Stackvane mula sa pansamantalang lugar, kaya hindi nito ma-update ang sarili o mapanatili ang mga pahintulot. Umalis, i-drag ang Stackvane sa Applications, at buksan ito mula roon.";
 "Quit and Open Applications" = "Umalis at Buksan ang Applications";
 "Not Now" = "Hindi Ngayon";
+"RubyGems check failed: %@" = "Nabigo ang pag-check sa RubyGems: %@";
+"pipx check failed: %@" = "Nabigo ang pag-check sa pipx: %@";
