@@ -62,7 +62,7 @@ _hs_check_macos() {
     local answer
     answer=$(_hs_ask "Stackvane needs macOS $MIN_MACOS_MAJOR Sonoma or later. This Mac has macOS $v.
 
-Stackvane 需要 macOS $MIN_MACOS_MAJOR Sonoma 以上，這台 Mac 是 macOS $v。" "Open Software Update / 打開軟體更新" "Cancel / 取消")
+Stackvane 需要 macOS $MIN_MACOS_MAJOR Sonoma 以上，這台 Mac 是 macOS ${v}。" "Open Software Update / 打開軟體更新" "Cancel / 取消")
     case "$answer" in Open*) open "x-apple.systempreferences:com.apple.Software-Update-Settings.extension" ;; esac
     _hs_fail "macOS $MIN_MACOS_MAJOR or later is required (this Mac: $v)."
 }
@@ -151,7 +151,7 @@ _hs_check_certificate() {
 
 Releases must be signed with the same certificate as earlier releases, otherwise Stackvane's update refuses to install them. Run release.sh on the Mac that has that certificate.
 
-這台 Mac 的鑰匙圈裡沒有名為「$identity」的簽名憑證。
+這台 Mac 的鑰匙圈裡沒有名為「${identity}」的簽名憑證。
 
 新版必須和之前的版本用同一張憑證簽名，否則 Stackvane 的「檢查更新」會拒絕安裝。請在有這張憑證的 Mac 上執行 release.sh。" "OK / 好" >/dev/null
     _hs_fail "Signing certificate \"$identity\" not found."

@@ -16,7 +16,7 @@ enum SelfTest {
     static func run(_ suite: String) -> Never {
         MainActor.assumeIsolated {
             switch suite {
-            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast()
+            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver()
             case "tools": tools()
             case "shell": shell()
             case "runner": runner()
@@ -81,6 +81,18 @@ enum SelfTest {
         check("gem name and version", MoreManagers.splitNameVersion("net-http-0.4.1").map { "\($0.0)|\($0.1)" } == "net-http|0.4.1")
     }
 
+    private static func semver() {
+        let newer = [("5.0.0", "5.0.0-next.1"), ("1.10.0", "1.9.9"), ("2.0.0-rc.1", "2.0.0-beta.11"), ("1.0.0-beta.11", "1.0.0-beta.2"),
+                     ("0.16.1", "0.16.1-0.20250101000000-abcdefabcdef"), ("0.0.0-20250101000000-aaaaaaaaaaaa", "0.0.0-20240101000000-bbbbbbbbbbbb"),
+                     ("2.0.0+incompatible", "1.9.0"), ("1.0.0-alpha.1", "1.0.0-alpha")]
+        for (a, b) in newer {
+            check("semver: \(a) is newer than \(b)", Version.semverNewer(a, than: b) && !Version.semverNewer(b, than: a))
+        }
+        check("semver: same version", !Version.semverNewer("1.2.3+45", than: "1.2.3") && !Version.semverNewer("1.2.3", than: "(devel)"))
+        let two = Inventory.uniqued([Item(name: "A", source: .brewCask, key: "a", version: "1"), Item(name: "A", source: .brewCask, key: "a", version: "1")])
+        check("two copies of one app have their own ids", two.map(\.id) == ["brewCask:a", "brewCask:a#1"], two.map(\.id))
+    }
+
     @MainActor private static func diagnose() {
         check("network failure", Runner.Failure.diagnose(["curl: (6) Could not resolve host: x"]) == .network)
         check("disk full", Runner.Failure.diagnose(["No space left on device"]) == .disk)
@@ -120,6 +132,17 @@ enum SelfTest {
         check("gem platform suffix", g.first { $0.key == "nokogiri" }?.version == "1.16.0", g.map { "\($0.key) \($0.version)" })
         var old = Item(name: "nokogiri", source: .gem, key: "nokogiri", version: "1.16.0"); old.latest = "1.17.0"
         check("failed gem check keeps the known update", MoreManagers.gemOutdated([old]).0 == ["gem:nokogiri": "1.17.0"])
+        // 從第三方 tap 裝的：brew outdated 給的是「me/tap/toolx」
+        let f = BrewInfo.load()?.formulaItems.first
+        check("tap formula update matches the installed one", f.map { b[$0.id] == "3.0" && $0.update?.args.last == "me/tap/toolx" } == true, f?.id ?? "")
+        // 測試版比「最新正式版」新的時候不要建議降級
+        let npmFile = NSHomeDirectory() + "/npm-version"
+        try? "5.0.0-beta.1".write(toFile: npmFile, atomically: true, encoding: .utf8)
+        check("npm: no downgrade from a pre-release", UpdateCheck.npm().0.isEmpty, UpdateCheck.npm().0)
+        try? FileManager.default.removeItem(atPath: npmFile)
+        let go = Inventory.goBinaries(), gu = UpdateCheck.goModules(go).0
+        check("go: two programs from one module have their own ids", go.count == 3 && Set(go.map(\.id)).count == 3, go.map(\.id))
+        check("go: only the older one has an update", go.filter { gu[$0.id] != nil }.map(\.name) == ["two"], gu)
         check("VS Code's own command is found", Shell.searchPath.contains("/Applications/Visual Studio Code.app/Contents/Resources/app/bin"))
         check("only web addresses", Shell.run("curl", ["file:///etc/hosts"]).code == 3)
     }
@@ -134,6 +157,13 @@ enum SelfTest {
         check("a leftover background process doesn't block", ta < 8 && a.out == "hi\n", ta)
         let b = Shell.run("/bin/bash", ["-c", "sleep 12; true"], timeout: 1)
         check("timeout", secs() < 8 && b.timedOut)
+        // 伺服器接了連線卻不回應：時間到就放棄
+        let deaf = Process(); deaf.executableURL = URL(fileURLWithPath: "/usr/bin/nc"); deaf.arguments = ["-l", "127.0.0.1", "18473"]
+        let hold = Pipe(); deaf.standardInput = hold   // 沒有輸入的話 nc 會馬上結束
+        try? deaf.run(); Thread.sleep(forTimeInterval: 0.5); _ = secs()
+        let none = UpdateCheck.fetch(URLRequest(url: URL(string: "http://127.0.0.1:18473/")!), within: 2)
+        let tn = secs(); deaf.terminate()
+        check("a server that never answers is given up", none == nil && tn > 1.5 && tn < 6, tn)
         let c = Shell.run("/bin/bash", ["-c", "head -c 20000000 /dev/zero | tr '\\0' x; echo err >&2"], timeout: 60)
         let codes = (0..<20).map { _ in Shell.stream("/usr/bin/true", [], input: String(repeating: "x", count: 200_000), onStart: { _ in }, onLine: { _ in }) }
         check("a program that ignores its input is fine", codes.allSatisfy { $0 == 0 }, codes)

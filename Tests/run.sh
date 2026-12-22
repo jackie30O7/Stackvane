@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 T=$(mktemp -d /tmp/stackvane.XXXXXX)   # 短路徑：本機 socket 的路徑最長 104 個字元
 trap 'rm -rf "$T"' EXIT
 swiftc -DDEBUG -target "$(uname -m)-apple-macos14.0" Sources/*.swift Tests/SelfTest.swift -o "$T/stackvane-tests" 2> "$T/build.log" || { grep error: "$T/build.log"; exit 1; }
-mkdir -p "$T/gems/specifications"; touch "$T/gems/specifications/nokogiri-1.16.0-arm64-darwin.gemspec"
+mkdir -p "$T/gems/specifications" "$T/gems/gobin"; touch "$T/gems/gobin/one" "$T/gems/gobin/two" "$T/gems/gobin/local"; touch "$T/gems/specifications/nokogiri-1.16.0-arm64-darwin.gemspec"
 export STACKVANE_TEST_PATH="$PWD/Tests/fake-bin" STACKVANE_TEST_GEMS="$T/gems"
 SUITES="logic tools shell runner offline quit password fuzz bare replace recheck"
 for s in $SUITES; do

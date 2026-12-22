@@ -100,7 +100,9 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
 
 /// 一個已安裝的項目（App、套件、擴充套件…）。
 struct Item: Identifiable, Hashable {
-    var id: String { source.rawValue + ":" + key }
+    var id: String { baseID + (copy > 0 ? "#\(copy)" : "") }
+    var baseID: String { source.rawValue + ":" + key }
+    var copy = 0                    // 同一個項目在電腦上的第幾份（例如 App 放了兩份），讓 id 不重複
     var name: String
     var source: Source
     var key: String                 // cask/formula 名稱、App Store ID、npm 套件名…
@@ -115,6 +117,7 @@ struct Item: Identifiable, Hashable {
     var mayAskPassword = false      // 更新時可能要管理員密碼（安裝程式 pkg、系統服務等）
     var managedBy: String? = nil    // 由別的工具管理時的說明（例如 Homebrew 管 pip 的套件）
     var update: Command? = nil      // 用哪個指令更新；nil 表示 Stackvane 不負責更新
+    var module: String? = nil       // Go：程式所屬的模組（一個模組可以有好幾支程式）
     var repo: CodeRepo? = nil       // 自製 App：程式碼託管平台上的專案（GitHub、Gitee、Codeberg、GitLab…）
     var sourceDir: String? = nil    // 自製 App：本機原始碼資料夾
     var updatesItself = false       // App 內建自動更新（例如 Sparkle）

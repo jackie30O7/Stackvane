@@ -5,7 +5,8 @@ if [ -f "$F" ]; then
     V=$(cat "$F")
     case "$1" in
     ls) echo "{\"dependencies\":{\"demo\":{\"version\":\"$V\"}}}";;
-    outdated) /bin/sleep 6; if [ "$V" = 1.0 ]; then echo '{"demo":{"current":"1.0","latest":"2.0"}}'; exit 1; else echo '{}'; fi;;
+    outdated) [ "$V" = 5.0.0-beta.1 ] && { echo '{"demo":{"current":"5.0.0-beta.1","latest":"4.9.0"}}'; exit 1; }
+        /bin/sleep 6; if [ "$V" = 1.0 ]; then echo '{"demo":{"current":"1.0","latest":"2.0"}}'; exit 1; else echo '{}'; fi;;
     esac
     exit 0
 fi

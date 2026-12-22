@@ -1,8 +1,8 @@
 #!/bin/sh
 # Fake brew for Tests/run.sh / 測試用的假 brew
 case "$1" in
-outdated) echo '{"formulae":[{"name":"jq","current_version":"2.0","pinned":false},{"name":"pinned-one","current_version":"9.0","pinned":true}],"casks":[{"name":"alfred","current_version":"6.0.6,3247"}]}';;
-info) echo '{"formulae":[],"casks":[]}';;
+outdated) echo '{"formulae":[{"name":"jq","current_version":"2.0","pinned":false},{"name":"me/tap/toolx","current_version":"3.0","pinned":false},{"name":"pinned-one","current_version":"9.0","pinned":true}],"casks":[{"name":"alfred","current_version":"6.0.6,3247"}]}';;
+info) echo '{"formulae":[{"name":"toolx","full_name":"me/tap/toolx","installed":[{"version":"2.0","installed_on_request":true}]}],"casks":[]}';;
 cleanup) /bin/sleep 3;;
 upgrade) trap 'exit 0' TERM; /bin/sleep "${3:-0}" & wait $!;;
 esac

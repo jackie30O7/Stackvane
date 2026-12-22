@@ -46,6 +46,7 @@ enum UpdateCheck {
             if let note { out.notes[src] = note }
             lock.unlock()
         }
+        for it in items where it.copy > 0 { out.latest[it.id] = out.latest[it.baseID] }   // 同一個項目的另一份
         return out
     }
 
@@ -128,7 +129,8 @@ enum UpdateCheck {
         var m: [String: String] = [:]
         for f in obj["formulae"] as? [[String: Any]] ?? [] {
             if f["pinned"] as? Bool == true { continue }   // 使用者用 brew pin 固定了版本
-            if let n = f["name"] as? String, let v = f["current_version"] as? String { m["brewFormula:" + n] = v }
+            // 第三方 tap 的名稱是「帳號/tap/套件」，清單裡只用最後一段
+            if let n = (f["name"] as? String)?.split(separator: "/").last, let v = f["current_version"] as? String { m["brewFormula:" + n] = v }
         }
         for c in obj["casks"] as? [[String: Any]] ?? [] {
             // 「6.0.6,3247」逗號後面是建置編號，只顯示前面
@@ -171,7 +173,8 @@ enum UpdateCheck {
         }
         var m: [String: String] = [:]
         for (name, v) in obj {
-            if let d = v as? [String: Any], let latest = d["latest"] as? String, latest != d["current"] as? String {
+            if let d = v as? [String: Any], let latest = d["latest"] as? String,
+               let current = d["current"] as? String, Version.semverNewer(latest, than: current) {   // 裝了測試版的不要降級
                 m["npm:" + name] = latest
             }
         }
@@ -208,7 +211,8 @@ enum UpdateCheck {
             if let line = r.out.split(separator: "\n").first(where: { $0.hasPrefix(it.key + " = ") }),
                let q1 = line.firstIndex(of: "\""), let q2 = line[line.index(after: q1)...].firstIndex(of: "\"") {
                 let v = String(line[line.index(after: q1)..<q2])
-                if v != it.version { m[it.id] = v }
+                // 測試版不推薦：cargo install 本來就只會裝正式版
+                if Version.semverNewer(v, than: it.version), !v.contains("-") || it.version.contains("-") { m[it.id] = v }
             }
         }
         return (m, failure.map { L("Cargo check failed: %@", $0) })
@@ -219,12 +223,12 @@ enum UpdateCheck {
     static func goModules(_ items: [Item]) -> ([String: String], String?) {
         var m: [String: String] = [:]
         var failed = false
-        for it in items where it.source == .go {
-            let r = Shell.run("go", ["list", "-m", "-json", it.key + "@latest"], timeout: 60,
+        for it in items where it.source == .go && it.version.first?.isNumber == true {   // 自己在本機編譯的（devel）沒有版本可以比
+            let r = Shell.run("go", ["list", "-m", "-json", (it.module ?? it.key) + "@latest"], timeout: 60,
                               extraEnv: ["GOFLAGS": "-mod=mod", "GO111MODULE": "on"])
             guard let d = Inventory.json(r.out) as? [String: Any], var v = d["Version"] as? String else { failed = true; continue }
             if v.hasPrefix("v") { v.removeFirst() }
-            if v != it.version { m[it.id] = v }
+            if Version.semverNewer(v, than: it.version) { m[it.id] = v }
         }
         return (m, failed ? L("The latest version of some Go programs could not be found") : nil)
     }
@@ -255,16 +259,11 @@ enum UpdateCheck {
         let body: [String: Any] = ["filters": [["criteria": criteria, "pageSize": 1000]], "flags": 0x1 | 0x10]
         var req = URLRequest(url: URL(string: "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery")!)
         req.httpMethod = "POST"
-        req.timeoutInterval = 60
         req.setValue("application/json;api-version=3.0-preview.1", forHTTPHeaderField: "Accept")
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)
 
-        var data: Data?
-        let sem = DispatchSemaphore(value: 0)
-        URLSession.shared.dataTask(with: req) { d, _, _ in data = d; sem.signal() }.resume()
-        sem.wait()
-        guard let data, let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+        guard let data = fetch(req, within: 20), let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let results = obj["results"] as? [[String: Any]] else { return ([:], L("Could not reach the VS Code Marketplace")) }
 
         #if arch(arm64)
@@ -308,6 +307,16 @@ enum UpdateCheck {
     }
 
     // MARK: 小工具
+
+    /// 送出網路要求並等結果，最多等 limit 秒：一個來源太慢時，不要讓所有結果都跟著等
+    static func fetch(_ req: URLRequest, within limit: TimeInterval) -> Data? {
+        final class Box: @unchecked Sendable { var data: Data? }
+        let box = Box(), sem = DispatchSemaphore(value: 0)
+        let task = URLSession.shared.dataTask(with: req) { d, _, _ in box.data = d; sem.signal() }
+        task.resume()
+        guard sem.wait(timeout: .now() + limit) == .success else { task.cancel(); return nil }
+        return box.data
+    }
 
     static func firstLine(_ s: String) -> String {
         s.split(separator: "\n").first.map(String.init) ?? "—"

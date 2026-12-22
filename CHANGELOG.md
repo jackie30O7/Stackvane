@@ -2,6 +2,12 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.9
+- npm, Cargo and Go programs installed as a pre-release are no longer offered an older version as an update.
+- Homebrew packages from third-party taps now show their updates.
+- Several Go programs from one module, or two copies of one app, no longer get mixed up in the list. Go programs you built yourself are no longer shown as needing an update.
+- When the VS Code Marketplace is very slow, the other results no longer wait for up to a minute.
+
 ## 2.32.8
 - An item that finished updating while a check was running is no longer shown as needing an update.
 - Pressing Stop at the very moment an update starts now really stops it.
@@ -146,6 +152,12 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.9
+- 用 npm、Cargo、Go 安裝了測試版的程式，不會再被建議「更新」成比較舊的版本。
+- 從第三方 tap 安裝的 Homebrew 套件，現在會正確顯示更新。
+- 同一個 Go 模組的多支程式，或同一個 App 放了兩份，在清單裡不會再互相混淆。自己在本機編譯的 Go 程式，也不會再誤報有更新。
+- VS Code 市集回應很慢時，其他結果不用再跟著等上將近一分鐘。
 
 ## 2.32.8
 - 檢查更新的途中剛好更新完的項目，不會再被顯示成「可更新」。

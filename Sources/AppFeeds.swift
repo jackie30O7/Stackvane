@@ -233,6 +233,31 @@ enum AppFeeds {
 
 /// 版本比較：先比數字，數字一樣時正式版比測試版新（3.0.0 比 3.0.0-beta.3 新）
 enum Version {
+    /// 照 SemVer 的規則比（npm、Cargo、Go 都用這種版本號）：「-」後面一律是測試版，比同號的正式版舊
+    static func semverNewer(_ a: String, than b: String) -> Bool {
+        func parts(_ s: String) -> (core: [Int], pre: [Substring]) {
+            let t = (s.hasPrefix("v") ? s.dropFirst() : Substring(s)).prefix { $0 != "+" }
+            let i = t.firstIndex(of: "-") ?? t.endIndex
+            return (t[..<i].split(separator: ".").compactMap { Int($0) }, t[i...].dropFirst().split(separator: "."))
+        }
+        let x = parts(a), y = parts(b)
+        guard !x.core.isEmpty, !y.core.isEmpty else { return false }
+        for i in 0..<max(x.core.count, y.core.count) {
+            let p = i < x.core.count ? x.core[i] : 0, q = i < y.core.count ? y.core[i] : 0
+            if p != q { return p > q }
+        }
+        if x.pre.isEmpty || y.pre.isEmpty { return x.pre.isEmpty && !y.pre.isEmpty }
+        for (p, q) in zip(x.pre, y.pre) where p != q {
+            switch (Int(p), Int(q)) {
+            case (.some(let m), .some(let n)): return m > n
+            case (nil, .some): return true          // 文字比數字新
+            case (.some, nil): return false
+            default: return p > q
+            }
+        }
+        return x.pre.count > y.pre.count
+    }
+
     static func newer(_ a: String, than b: String) -> Bool {
         func split(_ s: String) -> (nums: [Int], pre: [Int]?) {
             let l = clean(s)

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Two programs from one module (one is a pre-release), and one built locally
+D="$STACKVANE_TEST_GEMS/gobin"
+case "$1" in
+env) [ "$2" = GOBIN ] && echo "$D";;
+version) case "$3" in
+    */one) printf 'x: go1.26\n\tpath\texample.com/m/cmd/one\n\tmod\texample.com/m\tv1.3.0-rc.1\th1:x\n';;
+    */two) printf 'x: go1.26\n\tpath\texample.com/m/cmd/two\n\tmod\texample.com/m\tv1.1.0\th1:x\n';;
+    */local) printf 'x: go1.26\n\tpath\texample.com/l\n\tmod\texample.com/l\t(devel)\t\n';;
+    esac;;
+list) echo '{"Version":"v1.2.0"}';;
+esac

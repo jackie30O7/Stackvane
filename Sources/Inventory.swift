@@ -33,7 +33,18 @@ enum Inventory {
             { brew?.formulaItems ?? [] },
             npm, pip, uvTools, cargo, goBinaries, rustup, vscode, macOS,
         ] + MoreManagers.inventoryJobs
-        return parallel(jobs)
+        return uniqued(parallel(jobs))
+    }
+
+    /// 同一個項目有兩份時（例如 App 在兩個資料夾各放一份、一個 cask 裝了兩個 App），編號讓 id 不重複
+    static func uniqued(_ items: [Item]) -> [Item] {
+        var seen: [String: Int] = [:]
+        return items.map { it in
+            var x = it
+            x.copy = seen[it.baseID, default: 0]
+            seen[it.baseID] = x.copy + 1
+            return x
+        }
     }
 
     static func parallel(_ jobs: [() -> [Item]]) -> [Item] {
@@ -415,7 +426,8 @@ enum Inventory {
                 if cols.first == "mod", cols.count >= 3 { module = cols[1]; ver = cols[2] }
             }
             guard !pkg.isEmpty else { return [] }
-            var it = Item(name: n, source: .go, key: module.isEmpty ? pkg : module, version: ver.hasPrefix("v") ? String(ver.dropFirst()) : ver)
+            var it = Item(name: n, source: .go, key: pkg, version: ver.hasPrefix("v") ? String(ver.dropFirst()) : ver)
+            it.module = module.isEmpty ? pkg : module
             it.detail = pkg
             it.vendor = vendorFromModule(module.isEmpty ? pkg : module)
             it.homepage = "https://pkg.go.dev/" + pkg
@@ -526,7 +538,7 @@ struct BrewInfo {
             it.homepage = f["homepage"] as? String
             it.vendor = host(it.homepage)
             it.isDependency = !(inst["installed_on_request"] as? Bool ?? true)
-            it.update = Command(program: "brew", args: ["upgrade", "--formula", name])
+            it.update = Command(program: "brew", args: ["upgrade", "--formula", f["full_name"] as? String ?? name])   // 第三方 tap 的要用全名
             info.formulaItems.append(it)
         }
 

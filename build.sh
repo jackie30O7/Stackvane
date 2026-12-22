@@ -14,12 +14,16 @@ preflight_build
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.32.8"
+VERSION="2.32.9"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 # 已經裝過就裝回原來的位置（不算專案資料夾裡剛編好的那份）
 HERE="$(cd "$(dirname "$0")" && pwd)"
 FOUND="$(mdfind "kMDItemCFBundleIdentifier == 'local.stackvane'" 2>/dev/null | grep -v "^$HERE/" | grep "/Stackvane.app$" | head -1)"
+# Spotlight 剛安裝完可能還沒索引到：改看正在執行的那份，再看專案旁邊有沒有
+[ -d "$FOUND" ] || FOUND="$(ps -axo comm= | sed -n "s#/Contents/MacOS/$EXE\$##p" | grep "/Stackvane.app$" | grep -v "^$HERE/" | head -1)"
+[ -d "$FOUND" ] || FOUND="$(dirname "$HERE")/$APP"
+[ -d "$FOUND" ] || FOUND=""
 INSTALL_DIR="${STACKVANE_INSTALL_DIR:-${FOUND:+$(dirname "$FOUND")}}"
 INSTALL_DIR="${INSTALL_DIR:-/Applications}"
 
@@ -81,14 +85,14 @@ EOF
 # 用鑰匙圈裡的「Local Code Signing」簽章，每次編譯身分都一樣；沒有的話改用臨時簽章
 SIGN_IDENTITY="${STACKVANE_SIGN_IDENTITY:-${ZHUKONG_SIGN_IDENTITY:-Local Code Signing}}"
 if security find-certificate -c "$SIGN_IDENTITY" >/dev/null 2>&1; then
-    echo "用「$SIGN_IDENTITY」簽章…"
+    echo "用「${SIGN_IDENTITY}」簽章…"
     codesign --force --deep -s "$SIGN_IDENTITY" "$APP"
 else
-    echo "找不到「$SIGN_IDENTITY」憑證，改用臨時簽章。"
+    echo "找不到「${SIGN_IDENTITY}」憑證，改用臨時簽章。"
     codesign --force --deep -s - "$APP"
 fi
 rm -rf "$BUILD_DIR"
-echo "完成：$APP（版本 $VERSION）"
+echo "完成：${APP}（版本 ${VERSION}）"
 
 if [ "$1" = "--install" ]; then
     pkill -x "$EXE" 2>/dev/null && sleep 1 || true
