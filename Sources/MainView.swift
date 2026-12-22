@@ -151,7 +151,7 @@ struct MainView: View {
                     .frame(width: 0, height: 0).opacity(0).accessibilityHidden(true)
                 if !vs.search.isEmpty {
                     Button { vs.search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.plain).named(L("Clear"))
                 }
             }
             .padding(.horizontal, 10).padding(.vertical, 7)
@@ -169,7 +169,7 @@ struct MainView: View {
                 Image(systemName: "line.3.horizontal.decrease.circle").font(.system(size: 16))
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-            .help(L("Sort and filter"))
+            .named(L("Sort and filter"))
 
             Button { store.refresh(checkUpdates: true, manual: true) } label: {
                 Label(L("Check for Updates"), systemImage: "arrow.clockwise")
@@ -185,7 +185,7 @@ struct MainView: View {
 
             Button { AppDelegate.shared.openSettings() } label: { Image(systemName: "gearshape") }
                 .buttonStyle(NeonButtonStyle(color: Theme.dim))
-                .help(L("Settings…"))
+                .named(L("Settings…"))
         }
     }
 
@@ -215,6 +215,7 @@ struct MainView: View {
             c.overlay(RoundedRectangle(cornerRadius: 12).stroke(c.color.opacity(vs.filter == f ? 0.9 : 0), lineWidth: 1.5))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(vs.filter == f ? .isSelected : [])
         .onHover { $0 ? NSCursor.pointingHand.push() : NSCursor.pop() }
     }
 
@@ -367,6 +368,7 @@ struct Sidebar: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .padding(.horizontal, 8)
     }
 }
@@ -557,6 +559,9 @@ struct ItemRow: View {
         }
         .contentShape(Rectangle())
         .contextMenu { menu }
+        // 旁白：整列一起唸，列裡的按鈕變成這一列的動作
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     @ViewBuilder private var status: some View {

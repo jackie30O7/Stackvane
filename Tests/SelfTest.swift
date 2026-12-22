@@ -1,4 +1,5 @@
-import Foundation
+import AppKit
+import SwiftUI
 
 /// Automatic tests, compiled only by Tests/run.sh (never into the released app).
 /// They use fake command line tools (Tests/fake-bin) and a temporary home folder, so nothing on the Mac is changed.
@@ -19,6 +20,7 @@ enum SelfTest {
             case "shell": shell()
             case "runner": runner()
             case "offline": offline()
+            case "quit": quit()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -148,6 +150,45 @@ enum SelfTest {
         check("still queued when Stop was pressed: cancelled", r.job(for: "brewCask:D")?.status == .cancelled)
     }
 
+    // MARK: quit
+
+    /// 跳出真正的提醒視窗，再替使用者按按鈕
+    @MainActor private static func quit() {
+        let app = NSApplication.shared
+        app.setActivationPolicy(.accessory)
+        let d = AppDelegate()
+        check("nothing running: quits right away", d.applicationShouldTerminate(app) == .terminateNow)
+        var i = Item(name: "Q", source: .brewCask, key: "Q", version: "1")
+        i.latest = "2"; i.update = Command(program: "brew", args: ["upgrade", "x", "8"])
+        Runner.shared.start([i])
+        wait(5) { Runner.shared.running }
+        for (button, want, name) in [(0, NSApplication.TerminateReply.terminateCancel, "first button keeps updating"), (1, .terminateNow, "second button quits")] {
+            var shown = false
+            let t = Timer(timeInterval: 0.5, repeats: true) { _ in
+                MainActor.assumeIsolated {
+                    guard let w = app.modalWindow, let v = w.contentView else { return }
+                    func buttons(_ v: NSView) -> [NSButton] { v.subviews.flatMap { ($0 as? NSButton).map { [$0] } ?? buttons($0) } }
+                    let titles = [L("Keep Updating"), L("Quit Anyway")]
+                    guard let b = buttons(v).first(where: { $0.title == titles[button] }) else { app.abortModal(); return }
+                    func texts(_ v: NSView) -> [String] { v.subviews.flatMap { [($0 as? NSTextField)?.stringValue ?? ""] + texts($0) } }
+                    let t = texts(v)
+                    shown = t.contains(L("Updates are still running")) && t.contains(L("Quitting now can leave an app half installed."))
+                    if let p = ProcessInfo.processInfo.environment["STACKVANE_TEST_SNAPSHOT"], let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+                        v.cacheDisplay(in: v.bounds, to: rep)
+                        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: p))
+                    }
+                    b.performClick(nil)
+                }
+            }
+            RunLoop.main.add(t, forMode: .common)
+            let r = d.applicationShouldTerminate(app)
+            t.invalidate()
+            check("updates running: \(name)", shown && r == want, "\(shown) \(r.rawValue)")
+        }
+        Runner.shared.cancel()
+        wait(15) { !Runner.shared.running }
+    }
+
     // MARK: offline
 
     @MainActor private static func offline() {
@@ -156,6 +197,17 @@ enum SelfTest {
         s.networkChanged(false)
         s.checkForUpdates()
         check("offline: waits, no green light", s.waitingForNetwork && !s.checking && !s.confirmedUpToDate)
+        check("offline: says so", s.statusText == L("Offline: will check when reconnected"), s.statusText)
+        if let p = ProcessInfo.processInfo.environment["STACKVANE_TEST_SNAPSHOT"] {
+            wait(10) { !s.loading }
+            let v = NSHostingView(rootView: MenuPanel(close: {}))
+            let w = NSWindow(contentRect: NSRect(origin: .zero, size: v.fittingSize), styleMask: .borderless, backing: .buffered, defer: false)
+            w.contentView = v; spin(0.5)
+            if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+                v.cacheDisplay(in: v.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: p + ".offline.png"))
+            }
+        }
         s.networkChanged(true)
         wait(50) { s.lastChecked != nil }
         check("back online: checks by itself", s.lastChecked != nil && !s.waitingForNetwork)

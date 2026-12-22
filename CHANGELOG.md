@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.2
+- The panel no longer says "up to date" while offline or when some sources couldn't be checked.
+- VoiceOver now reads each row as a whole and names every icon button.
+- Animations follow the Reduce Motion setting and use less power.
+
 ## 2.32.1
 - Quiet by default: notifications about new updates are now off until you turn them on in Settings or the permission wizard. Automatic updates were already off by default.
 
@@ -113,6 +118,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.2
+- 沒有網路或有來源查不到時，面板不再誤顯示「已是最新」。
+- 旁白（VoiceOver）會把每一列整列唸出來，只有圖示的按鈕也都有名稱。
+- 動畫會遵守「減少動態效果」設定，也比較省電。
 
 ## 2.32.1
 - 預設不打擾：新更新的通知改成預設關閉，想要時再到設定或權限精靈打開。自動更新原本就是預設關閉。

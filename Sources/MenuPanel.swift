@@ -134,7 +134,7 @@ struct MenuPanel: View {
             if !ps.query.isEmpty {
                 Text("\(ups.count)/\(allUps.count)").font(Theme.mono(10)).foregroundStyle(Theme.dim)
                 Button { ps.query = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.dim) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.plain).named(L("Clear"))
             }
         }
         .padding(.horizontal, 9).padding(.vertical, 6)
@@ -151,10 +151,15 @@ struct MenuPanel: View {
             HStack {
                 Spacer()
                 VStack(spacing: 6) {
-                    Image(systemName: busy ? "antenna.radiowaves.left.and.right" : "checkmark.seal.fill")
-                        .font(.system(size: 26)).foregroundStyle(busy ? Theme.cyan : Theme.green)
-                        .shadow(color: (busy ? Theme.cyan : Theme.green).opacity(0.7), radius: 8)
-                    Text(busy ? L("Checking for updates…") : L("Everything is up to date ✓"))
+                    // 只有真的都查過才打勾；沒網路或有來源查不到時照實說
+                    let ok = store.confirmedUpToDate
+                    let color = busy ? Theme.cyan : ok ? Theme.green : Theme.orange
+                    Image(systemName: busy ? "antenna.radiowaves.left.and.right" : ok ? "checkmark.seal.fill"
+                          : store.waitingForNetwork ? "wifi.slash" : "questionmark.circle")
+                        .font(.system(size: 26)).foregroundStyle(color)
+                        .shadow(color: color.opacity(0.7 * Theme.glow), radius: 8)
+                        .accessibilityHidden(true)
+                    Text(store.statusText)
                         .font(.system(size: 12)).foregroundStyle(Theme.dim)
                 }
                 Spacer()
@@ -211,15 +216,15 @@ struct MenuPanel: View {
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green)
             } else if it.source == .macOS {
                 Button { Updater.openSoftwareUpdate(); close() } label: { Image(systemName: "arrow.up.forward.app") }
-                    .buttonStyle(NeonButtonStyle(color: Theme.orange))
+                    .buttonStyle(NeonButtonStyle(color: Theme.orange)).named(L("Open Software Update"))
             } else if it.update != nil {
                 Button { Actions.updateFromRow(it, fromPanel: true) } label: { Image(systemName: "arrow.down") }
                     .buttonStyle(NeonButtonStyle(color: it.isMajorUpdate ? Theme.orange : Theme.cyan))
-                    .help(L("Update"))
+                    .named(L("Update"))
             } else if it.feed != nil {
                 Button { Actions.openDownload(it); close() } label: { Image(systemName: "arrow.up.forward.app") }
                     .buttonStyle(NeonButtonStyle(color: it.isMajorUpdate ? Theme.orange : Theme.cyan))
-                    .help(it.downloadPage != nil ? L("Download page") : L("Open to update"))
+                    .named(it.downloadPage != nil ? L("Download page") : L("Open to update"))
             }
         }
         .padding(.horizontal, 10).padding(.vertical, 6)
@@ -240,6 +245,9 @@ struct MenuPanel: View {
                 .onChange(of: g.frame(in: .global)) { _, f in ps.rowFrames[it.id] = f }
         })
         .contextMenu { rowMenu(it) }
+        // 旁白：整列一起唸，列裡的按鈕變成這一列的動作
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(ps.selected == it.id ? .isSelected : [])
         // 點一下選取、點兩下更新
         .onTapGesture { ps.selected = it.id }
         .simultaneousGesture(TapGesture(count: 2).onEnded {
@@ -293,7 +301,7 @@ struct MenuPanel: View {
             Button { store.refresh(checkUpdates: true, manual: true) } label: { Image(systemName: "arrow.clockwise") }
                 .buttonStyle(NeonButtonStyle())
                 .disabled(busy || runner.running)
-                .help(L("Check for Updates Now"))
+                .named(L("Check for Updates Now"))
         }
     }
 
@@ -303,11 +311,11 @@ struct MenuPanel: View {
                 .buttonStyle(NeonButtonStyle(color: Theme.cyan))
             Spacer()
             Button { close(); AppDelegate.shared.openPermissions() } label: { Image(systemName: "lock.shield") }
-                .buttonStyle(NeonButtonStyle(color: Theme.dim)).help(L("Permissions…"))
+                .buttonStyle(NeonButtonStyle(color: Theme.dim)).named(L("Permissions…"))
             Button { close(); AppDelegate.shared.openSettings() } label: { Image(systemName: "gearshape") }
-                .buttonStyle(NeonButtonStyle(color: Theme.dim)).help(L("Settings…"))
+                .buttonStyle(NeonButtonStyle(color: Theme.dim)).named(L("Settings…"))
             Button { NSApp.terminate(nil) } label: { Image(systemName: "power") }
-                .buttonStyle(NeonButtonStyle(color: Theme.red)).help(L("Quit Stackvane"))
+                .buttonStyle(NeonButtonStyle(color: Theme.red)).named(L("Quit Stackvane"))
         }
     }
 }

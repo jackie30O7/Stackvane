@@ -75,9 +75,12 @@ enum Permissions {
                 }
             }
         }
-        quitTargets = Array(Set(ids))
-        return quitTargets!
+        if r.ok { quitTargets = Array(Set(ids)) }   // 沒查成功就不記住，下次再查
+        return Array(Set(ids))
     }
+
+    /// 重新打開權限精靈時重讀：中間可能裝了新的 App
+    static func forgetQuitTargets() { quitTargets = nil }
 
     /// 不會跳出詢問視窗。有些 App（例如 Thunderbird）不回應查詢，每個最多等 1.5 秒，沒回應的這次就不再問。
     static func automationReport() -> AutomationReport {
@@ -146,6 +149,7 @@ final class PermissionsModel: ObservableObject {
     private var automationRunning = false
 
     func start() {
+        if !automationRunning { Permissions.forgetQuitTargets() }
         refresh()
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
@@ -159,7 +163,9 @@ final class PermissionsModel: ObservableObject {
     }
 
     func refresh() {
-        login = SMAppService.mainApp.status
+        // 每 2 秒跑一次：沒變就不要重設，免得整個視窗一直重畫
+        let l = SMAppService.mainApp.status
+        if l != login { login = l }
         Task { @MainActor in
             let s = await Notifier.status()
             if s != self.notifications { self.notifications = s }
@@ -168,7 +174,8 @@ final class PermissionsModel: ObservableObject {
         if store.items.isEmpty && store.loading { appManagement = .checking; return }
         let items = store.items
         // App 管理：依最近的更新結果（見 Permissions.appManagement）
-        appManagement = Permissions.appManagement(items: items)
+        let am = Permissions.appManagement(items: items)
+        if am != appManagement { appManagement = am }
         // 自動化：可能要等，上一次還沒做完就不重複
         guard !automationRunning else { return }
         automationRunning = true
@@ -176,8 +183,8 @@ final class PermissionsModel: ObservableObject {
             let rep = Permissions.automationReport()
             await MainActor.run {
                 let m = AppDelegate.shared.permissionsModel
-                m.automation = rep
-                m.automationChecked = true
+                if m.automation != rep { m.automation = rep }
+                if !m.automationChecked { m.automationChecked = true }
                 m.automationRunning = false
             }
         }

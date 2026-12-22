@@ -234,6 +234,9 @@ struct PanelStyle: ViewModifier {
 
 extension View {
     func panel(glow: Color? = nil) -> some View { modifier(PanelStyle(glow: glow)) }
+
+    /// 只有圖示的按鈕：滑鼠停留時的說明，同時也是旁白（VoiceOver）唸的名稱
+    func named(_ text: String) -> some View { help(text).accessibilityLabel(text) }
 }
 
 /// 發光按鈕
@@ -261,6 +264,7 @@ struct NeonProgress: View {
     var color: Color = Theme.cyan
     var height: CGFloat = 6
     var scanning = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { g in
@@ -270,8 +274,8 @@ struct NeonProgress: View {
                     .fill(LinearGradient(colors: [color.opacity(0.55), color], startPoint: .leading, endPoint: .trailing))
                     .frame(width: max(height, g.size.width * min(max(value, 0), 1)))
                     .shadow(color: color.opacity(0.8 * Theme.glow), radius: 4)
-                if scanning {
-                    TimelineView(.animation) { t in
+                if scanning && !reduceMotion {
+                    TimelineView(.animation(minimumInterval: 1 / 30)) { t in
                         let phase = t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6
                         Capsule()
                             .fill(LinearGradient(colors: [.clear, .white.opacity(0.55), .clear], startPoint: .leading, endPoint: .trailing))
@@ -283,7 +287,10 @@ struct NeonProgress: View {
             }
         }
         .frame(height: height)
-        .animation(.easeOut(duration: 0.35), value: value)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.35), value: value)
+        .accessibilityElement()
+        .accessibilityLabel(L("Update"))
+        .accessibilityValue("\(Int(min(max(value, 0), 1) * 100))%")
     }
 }
 
@@ -306,7 +313,9 @@ struct Chip: View {
 struct PulseDot: View {
     var color: Color
     var pulsing = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
+        let pulsing = pulsing && !reduceMotion
         TimelineView(.animation(minimumInterval: 1 / 30, paused: !pulsing)) { t in
             let s = pulsing ? 0.5 + 0.5 * sin(t.date.timeIntervalSinceReferenceDate * 4) : 1
             Circle().fill(color)
@@ -314,6 +323,7 @@ struct PulseDot: View {
                 .shadow(color: color.opacity(0.9 * max(Theme.glow, 0.3)), radius: 3 + 4 * s)
                 .opacity(0.65 + 0.35 * s)
         }
+        .accessibilityHidden(true)   // 旁邊一定有文字說明
     }
 }
 
