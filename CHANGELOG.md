@@ -2,6 +2,12 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.17
+- Files opened while running commands are closed right away, so they no longer pile up during long busy periods.
+- If the GitHub channel is turned off, checking for a new Stackvane version in Settings really looks, instead of saying it is up to date.
+- After changing the language, the notes in the list change too.
+- Hiding the source you are looking at brings you back to the full list instead of an empty one.
+
 ## 2.32.16
 - After an app is updated, its new version is shown right away. Before, Stackvane kept showing the old version, and sometimes the same update, until it was reopened.
 - Apps pinned with brew pin are no longer offered updates.
@@ -190,6 +196,12 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.17
+- 執行指令時開啟的檔案會立刻關閉，長時間忙碌時不會越積越多。
+- 關閉 GitHub 查詢管道後，在設定裡檢查 Stackvane 的新版本會真的去查，不會直接顯示已是最新。
+- 更換介面語言後，清單裡的說明文字也會跟著換。
+- 隱藏正在看的來源時，會回到完整清單，不會停在空白畫面。
 
 ## 2.32.16
 - App 更新後會立刻顯示新的版本。以前要重新打開 Stackvane，否則會一直顯示舊版本，有時還會一直顯示同一個更新。

@@ -19,7 +19,7 @@ enum Licenses {
         "com.runningwithcrayons.Alfred", "com.surteesstudios.Bartender", "at.obdev.littlesnitch", "com.bjango.istatmenus",
         "com.barebones.bbedit", "com.stclairsoft.DefaultFolderX", "com.stairways.keyboardmaestro", "com.noodlesoft.Hazel",
         "at.obdev.LaunchBar", "com.cocoatech.PathFinder", "com.panic.Transmit", "com.binarynights.ForkLift",
-        "com.bombich.ccc", "com.blacksmithsoftware.SuperDuper", "com.daisydiskapp", "com.macility.typinator",
+        "com.bombich.ccc", "com.shirtpocket.SuperDuper", "com.daisydiskapp", "com.macility.typinator",
         "app.soulver", "com.manytricks.Moom", "pl.maketheweb.cleanshotx", "com.bohemiancoding.sketch3",
         "com.seriflabs.affinity", "com.parallels.desktop", "com.kapeli.dashdoc", "com.fournova.Tower",
         "com.blackpixel.kaleidoscope", "net.telestream.screenflow", "com.devon-technologies.think",

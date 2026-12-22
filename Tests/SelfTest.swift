@@ -193,6 +193,11 @@ enum SelfTest {
         check("go: two programs from one module have their own ids", go.count == 3 && Set(go.map(\.id)).count == 3, go.map(\.id))
         check("go: only the older one has an update", go.filter { gu[$0.id] != nil }.map(\.name) == ["two"], gu)
         check("VS Code's own command is found", Shell.searchPath.contains("/Applications/Visual Studio Code.app/Contents/Resources/app/bin"))
+        // 同一個執行緒連續執行很多指令：開著的檔案不能越積越多
+        func openFiles() -> Int { (try? FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count) ?? 0 }
+        let filesBefore = openFiles()
+        for _ in 0..<40 { _ = Shell.run("/bin/echo", ["x"]); _ = Shell.stream("/bin/echo", ["x"], onStart: { _ in }, onLine: { _ in }) }
+        check("commands don't leave files open", openFiles() - filesBefore < 60, openFiles() - filesBefore)
         check("only web addresses", Shell.run("curl", ["file:///etc/hosts"]).code == 3)
     }
 
@@ -553,6 +558,13 @@ enum SelfTest {
         page("https://git.example/api/v1/repos/a/b/releases/latest", #"{"tag_name":"4.0"}"#)
         func latest(_ u: String) -> CodeRepo.Latest? { CodeRepo.parse(remote: u)?.latest() }
         check("GitHub release", latest("https://github.com/a/b.git") == .version("2.1.0"))
+        // 關掉 GitHub 管道後，「檢查 Stackvane 的更新」不能沒查就說已是最新
+        var own = Item(name: "Own", source: .selfMade, key: "own", version: "1.0")
+        own.repo = CodeRepo.parse(remote: "https://github.com/a/b.git")
+        Channel.disabled = [.github]
+        check("a channel that is off is skipped", UpdateCheck.codeHosts([own]).0.isEmpty)
+        check("asking for Stackvane's own update always looks", UpdateCheck.codeHosts([own], evenIfOff: true).0[own.id] == "2.1.0")
+        Channel.disabled = []
         check("no GitHub release", latest("https://github.com/a/none") == .noRelease)
         check("Gitee without a release", latest("https://gitee.com/a/b") == .noRelease)
         check("GitLab release", latest("https://gitlab.com/a/b") == .version("3.0"))

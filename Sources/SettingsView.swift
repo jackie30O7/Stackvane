@@ -68,7 +68,7 @@ final class SettingsModel: ObservableObject {
         guard selfCheck != .checking, let it = selfItem else { selfCheck = .failed; return }
         selfCheck = .checking
         DispatchQueue.global(qos: .userInitiated).async {
-            let (found, note) = UpdateCheck.codeHosts([it])
+            let (found, note) = UpdateCheck.codeHosts([it], evenIfOff: true)
             DispatchQueue.main.async {
                 if let v = found[it.id] { self.selfCheck = .available(v) }
                 else { self.selfCheck = note == nil ? .upToDate : .failed }

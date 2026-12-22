@@ -214,7 +214,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window?.title = L("Stackvane")
             settingsWindow?.title = L("Stackvane Settings")
             permissionsWindow?.title = L("Stackvane Permissions")
+            // 項目裡的說明（例如「由 Homebrew 管理」）是讀清單時翻好的：重讀一次才會換成新語言
+            store.refresh(checkUpdates: false)
         }
+        // 正在看的來源被隱藏了：回到「全部」，不要停在空白的清單
+        if case .source(let s) = viewState.filter, Prefs.hiddenSources.contains(s) { viewState.filter = .all }
         store.objectWillChange.send()
     }
 

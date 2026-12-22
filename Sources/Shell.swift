@@ -128,6 +128,10 @@ enum Shell {
         if group.wait(timeout: .now() + 3) == .timedOut {
             outPipe.fileHandleForReading.readabilityHandler = nil
             errPipe.fileHandleForReading.readabilityHandler = nil
+        } else {
+            // 讀完就關：不關的話要等執行緒閒置才會釋放，連續執行很多指令時會越積越多
+            try? outPipe.fileHandleForReading.close()
+            try? errPipe.fileHandleForReading.close()
         }
         return Result(out: out.text, err: err.text,
                       code: p.terminationStatus, timedOut: timedOut)
@@ -184,7 +188,7 @@ enum Shell {
         }
         onStart(p)
         p.waitUntilExit()
-        _ = done.wait(timeout: .now() + 2)
+        if done.wait(timeout: .now() + 2) == .success { try? pipe.fileHandleForReading.close() }   // 讀完就關，不要越積越多
         flush(true)
         return p.terminationStatus
     }
