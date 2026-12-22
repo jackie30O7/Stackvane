@@ -322,3 +322,7 @@
 "Quitting now can leave an app half installed." = "หากออกตอนนี้ แอปอาจติดตั้งค้างไว้ครึ่งทาง";
 "Keep Updating" = "อัปเดตต่อ";
 "Quit Anyway" = "ออกเลย";
+"Move Stackvane to the Applications folder" = "ย้าย Stackvane ไปที่โฟลเดอร์แอปพลิเคชัน";
+"Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there." = "Stackvane กำลังทำงานจากตำแหน่งชั่วคราว จึงอัปเดตตัวเองหรือเก็บสิทธิ์ไว้ไม่ได้ ให้ออก ลาก Stackvane ไปที่แอปพลิเคชัน แล้วเปิดจากที่นั่น";
+"Quit and Open Applications" = "ออกและเปิดแอปพลิเคชัน";
+"Not Now" = "ไว้ทีหลัง";

@@ -57,9 +57,14 @@ final class SettingsModel: ObservableObject {
     @Published var selfCheck: SelfCheck = .idle
 
     /// 清單裡代表 Stackvane 自己的那一項
-    var selfItem: Item? { Store.shared.items.first { $0.path == Bundle.main.bundlePath } }
+    /// （不在「應用程式」資料夾時清單裡沒有它，直接讀自己）
+    var selfItem: Item? {
+        let path = Bundle.main.bundlePath
+        return Store.shared.items.first { $0.path == path } ?? (InstallPlace.isTemporary(path) ? nil : Inventory.appItem(path, brew: nil))
+    }
 
     func checkSelf() {
+        if InstallPlace.isTemporary(Bundle.main.bundlePath) { InstallPlace.explain(); return }
         guard selfCheck != .checking, let it = selfItem else { selfCheck = .failed; return }
         selfCheck = .checking
         DispatchQueue.global(qos: .userInitiated).async {

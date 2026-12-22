@@ -322,3 +322,7 @@
 "Quitting now can leave an app half installed." = "Keluar sekarang dapat membuat aplikasi terpasang setengah jalan.";
 "Keep Updating" = "Lanjutkan Pembaruan";
 "Quit Anyway" = "Tetap Keluar";
+"Move Stackvane to the Applications folder" = "Pindahkan Stackvane ke folder Aplikasi";
+"Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there." = "Stackvane berjalan dari tempat sementara, sehingga tidak dapat memperbarui diri atau mempertahankan izinnya. Keluar, seret Stackvane ke Aplikasi, lalu buka dari sana.";
+"Quit and Open Applications" = "Keluar dan Buka Aplikasi";
+"Not Now" = "Jangan Sekarang";

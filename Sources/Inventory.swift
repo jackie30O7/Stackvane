@@ -219,11 +219,16 @@ enum Inventory {
     fi
     EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP.stackvane-new/Contents/Info.plist")
     WAS=0
-    if pgrep -x "$EXE" >/dev/null; then
+    # 只結束要換掉的這一份：別的位置可能有同名的程式正在執行
+    # 路徑可能經過捷徑（/var 其實是 /private/var），兩種寫法都比對
+    RUN1="$APP/Contents/MacOS/$EXE"; RUN2="$(cd "$APP" && pwd -P)/Contents/MacOS/$EXE"
+    running() { LC_ALL=en_US.UTF-8 ps -axo pid=,comm= | while read -r P C; do if [ "$C" = "$RUN1" ] || [ "$C" = "$RUN2" ]; then echo "$P"; fi; done; }
+    PIDS=$(running)
+    if [ -n "$PIDS" ]; then
         WAS=1
         echo "Quitting $EXE…"
-        pkill -x "$EXE" || true
-        for i in $(seq 1 20); do pgrep -x "$EXE" >/dev/null || break; sleep 0.5; done
+        kill $PIDS 2>/dev/null || true
+        for i in $(seq 1 20); do [ -n "$(running)" ] || break; sleep 0.5; done
     fi
     eval "$SWAP"
     "$LSREG" -f "$APP" 2>/dev/null || true

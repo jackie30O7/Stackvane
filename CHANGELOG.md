@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.5
+- Updating a self-made app only quits that copy, not other programs with the same name.
+- If you open Stackvane straight from the disk image, it explains how to install it instead of failing to update later.
+
 ## 2.32.4
 - Opening Stackvane again while it is running now shows its window, even if the menu bar icon is hidden behind the notch.
 - The Help and Version History windows now appear in Command-Tab and the Dock.
@@ -129,6 +133,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.5
+- 更新自製 App 時只會結束要更新的那一份，不會關掉其他同名的程式。
+- 直接從磁碟映像檔打開 Stackvane 時，會說明怎麼安裝，不會等到更新時才失敗。
 
 ## 2.32.4
 - Stackvane 執行中再打開一次時，會顯示主視窗；選單列圖示被瀏海擋住時也打得開。

@@ -320,5 +320,9 @@
  "Updates are still running": "Gli aggiornamenti sono ancora in corso",
  "Quitting now can leave an app half installed.": "Uscendo ora un'app potrebbe restare installata a metà.",
  "Keep Updating": "Continua ad aggiornare",
- "Quit Anyway": "Esci comunque"
+ "Quit Anyway": "Esci comunque",
+ "Move Stackvane to the Applications folder": "Sposta Stackvane nella cartella Applicazioni",
+ "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "Stackvane è in esecuzione da una posizione temporanea, quindi non può aggiornarsi né mantenere i permessi. Esci, trascina Stackvane in Applicazioni e aprilo da lì.",
+ "Quit and Open Applications": "Esci e apri Applicazioni",
+ "Not Now": "Non ora"
 }

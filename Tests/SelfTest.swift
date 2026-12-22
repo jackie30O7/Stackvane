@@ -24,6 +24,7 @@ enum SelfTest {
             case "password": password()
             case "fuzz": fuzz()
             case "bare": bare()
+            case "replace": replace()
             default: check("unknown suite \(suite)", false)
             }
         }
@@ -242,6 +243,39 @@ enum SelfTest {
         _ = AppFeeds.sparkle(String(repeating: "<!--", count: 50_000), installed: "1.0")
         check("thousands of unclosed comments are fast", Date().timeIntervalSince(t) < 5, Date().timeIntervalSince(t))
         for (a, b) in [("1.2", "1.10"), ("1.0-beta", "1.0"), ("x", "1.0")] { check("only one of \(a), \(b) is newer", !(Version.newer(a, than: b) && Version.newer(b, than: a))) }
+    }
+
+    // MARK: replace
+
+    /// 用更新腳本真的換掉一個假的自製 App：只能結束要換的那一份，別的同名程式要繼續執行
+    private static func replace() {
+        let base = NSTemporaryDirectory() + "sv測試-\(getpid())"
+        defer { try? FileManager.default.removeItem(atPath: base) }
+        func sh(_ s: String) -> Shell.Result { Shell.run("/bin/bash", ["-c", s, "x", base], timeout: 60) }
+        let r = sh(#"""
+        set -e
+        mkdir -p "$1/src" "$1/a" "$1/b"; cd "$1/src"
+        cat > build.sh <<'X'
+        V=${V:-2.0}; A=SvTestApp.app; mkdir -p $A/Contents/MacOS
+        printf 'int sleep(int); int main(){sleep(60);}' > m.c; clang -w -o $A/Contents/MacOS/SvTestApp m.c
+        printf '<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>local.svtest</string><key>CFBundleExecutable</key><string>SvTestApp</string><key>LSUIElement</key><true/><key>CFBundleShortVersionString</key><string>%s</string></dict></plist>' $V > $A/Contents/Info.plist
+        codesign --force -s - $A 2>/dev/null
+        X
+        V=1.0 bash build.sh; cp -R SvTestApp.app "$1/a/"; mv SvTestApp.app "$1/b/"; rm -f m.c
+        git init -q; git add build.sh; git -c user.name=t -c user.email=t@example.com commit -q -m t
+        "$1/a/SvTestApp.app/Contents/MacOS/SvTestApp" >/dev/null 2>&1 & echo $!
+        "$1/b/SvTestApp.app/Contents/MacOS/SvTestApp" >/dev/null 2>&1 & echo $!
+        """#)
+        let pids = r.out.split(separator: "\n").compactMap { Int32($0) }
+        guard pids.count == 2 else { check("fake apps start", false, r); return }
+        let u = Shell.run("/bin/bash", ["-c", Inventory.selfMadeUpdateScript, "stackvane-update", base + "/a/SvTestApp.app", base + "/src"], timeout: 90)
+        let v = sh(#"/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$1/a/SvTestApp.app/Contents/Info.plist""#).out
+        check("app replaced", u.ok && v == "2.0\n", u.out + u.err)
+        check("the old copy was quit", kill(pids[0], 0) != 0)
+        check("another copy with the same name keeps running", kill(pids[1], 0) == 0)
+        _ = sh(#"ps -axo pid=,comm= | grep '/SvTestApp$' | awk '{print $1}' | xargs kill 2>/dev/null; /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$1/a/SvTestApp.app"; true"#)
+        check("installed copies are not temporary", !InstallPlace.isTemporary("/Applications/Stackvane.app"))
+        check("translocated copies are temporary", InstallPlace.isTemporary("/private/var/folders/x/AppTranslocation/1/d/Stackvane.app"))
     }
 
     // MARK: bare Mac

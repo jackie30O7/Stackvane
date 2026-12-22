@@ -171,6 +171,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setUpMainMenu()
         scheduleTimer()
         store.refresh(checkUpdates: Prefs.checkAtLaunch)
+        // 還沒裝進「應用程式」：先說明怎麼安裝，權限精靈等裝好再開（權限要給裝好的那一份）
+        if InstallPlace.isTemporary(Bundle.main.bundlePath) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { InstallPlace.explain() }
+            return
+        }
         // 第一次啟動時打開權限精靈（之後可從設定或面板再打開）
         if !UserDefaults.standard.bool(forKey: "permissionsWizardShown") {
             UserDefaults.standard.set(true, forKey: "permissionsWizardShown")

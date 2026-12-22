@@ -320,5 +320,9 @@
  "Updates are still running",
  "Quitting now can leave an app half installed.",
  "Keep Updating",
- "Quit Anyway"
+ "Quit Anyway",
+ "Move Stackvane to the Applications folder",
+ "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.",
+ "Quit and Open Applications",
+ "Not Now"
 ]

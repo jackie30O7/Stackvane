@@ -320,5 +320,9 @@
  "Updates are still running": "Đang cập nhật",
  "Quitting now can leave an app half installed.": "Thoát lúc này có thể khiến một ứng dụng bị cài dở dang.",
  "Keep Updating": "Tiếp tục cập nhật",
- "Quit Anyway": "Vẫn thoát"
+ "Quit Anyway": "Vẫn thoát",
+ "Move Stackvane to the Applications folder": "Chuyển Stackvane vào thư mục Ứng dụng",
+ "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "Stackvane đang chạy từ một vị trí tạm thời nên không thể tự cập nhật hoặc giữ các quyền. Hãy thoát, kéo Stackvane vào Ứng dụng rồi mở từ đó.",
+ "Quit and Open Applications": "Thoát và mở Ứng dụng",
+ "Not Now": "Để sau"
 }

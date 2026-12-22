@@ -320,5 +320,9 @@
  "Updates are still running": "به‌روزرسانی‌ها هنوز در حال اجرا هستند",
  "Quitting now can leave an app half installed.": "خروج در این لحظه ممکن است برنامه‌ای را نیمه‌نصب‌شده رها کند.",
  "Keep Updating": "ادامهٔ به‌روزرسانی",
- "Quit Anyway": "در هر صورت خارج شو"
+ "Quit Anyway": "در هر صورت خارج شو",
+ "Move Stackvane to the Applications folder": "Stackvane را به پوشهٔ Applications منتقل کنید",
+ "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "Stackvane از یک مکان موقت اجرا می‌شود، بنابراین نمی‌تواند خود را به‌روزرسانی کند یا مجوزهایش را نگه دارد. از آن خارج شوید، Stackvane را به Applications بکشید و از آنجا بازش کنید.",
+ "Quit and Open Applications": "خروج و باز کردن Applications",
+ "Not Now": "الان نه"
 }

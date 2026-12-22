@@ -320,5 +320,9 @@
  "Updates are still running": "अपडेट अभी चल रहे हैं",
  "Quitting now can leave an app half installed.": "अभी बंद करने पर कोई ऐप आधा इंस्टॉल रह सकता है।",
  "Keep Updating": "अपडेट जारी रखें",
- "Quit Anyway": "फिर भी बंद करें"
+ "Quit Anyway": "फिर भी बंद करें",
+ "Move Stackvane to the Applications folder": "Stackvane को Applications फ़ोल्डर में ले जाएँ",
+ "Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there.": "Stackvane अस्थायी जगह से चल रहा है, इसलिए यह ख़ुद को अपडेट नहीं कर सकता और अपनी अनुमतियाँ नहीं रख सकता। इसे बंद करें, Stackvane को Applications में खींचें, फिर वहीं से खोलें।",
+ "Quit and Open Applications": "बंद करें और Applications खोलें",
+ "Not Now": "अभी नहीं"
 }

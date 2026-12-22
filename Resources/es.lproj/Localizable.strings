@@ -322,3 +322,7 @@
 "Quitting now can leave an app half installed." = "Si sales ahora, una app podría quedar instalada a medias.";
 "Keep Updating" = "Seguir actualizando";
 "Quit Anyway" = "Salir de todos modos";
+"Move Stackvane to the Applications folder" = "Mueve Stackvane a la carpeta Aplicaciones";
+"Stackvane is running from a temporary place, so it can't update itself or keep its permissions. Quit it, drag Stackvane to Applications, then open it from there." = "Stackvane se está ejecutando desde un lugar temporal, así que no puede actualizarse ni conservar sus permisos. Sal, arrastra Stackvane a Aplicaciones y ábrelo desde ahí.";
+"Quit and Open Applications" = "Salir y abrir Aplicaciones";
+"Not Now" = "Ahora no";
