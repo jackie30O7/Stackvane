@@ -17,6 +17,7 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 - **⌘F**, **↑ ↓**, **Return**, **Doppelklick** und **Rechtsklick** funktionieren wie im Menüleisten-Fenster. **Esc** hebt die Auswahl auf, danach die Suche.
 - Mit **⌘-Klick** oder **⇧-Klick** wählst du mehrere Objekte aus; **Return** oder die Taste oben rechts aktualisiert dann nur diese.
 - **Nicht aktualisierbar** listet Objekte, die Stackvane nicht aktualisieren kann. Der Grund steht in der Spalte **Status**.
+- Klicke auf eine Spaltenüberschrift (**Name**, **Quelle**, **Version** oder **Status**), um danach zu sortieren. Ein weiterer Klick kehrt die Reihenfolge um.
 - **Liste exportieren …** im Menü **Sortieren und filtern** sichert die angezeigte Liste als CSV-Datei für Numbers oder Excel.
 
 ## Aktualisieren

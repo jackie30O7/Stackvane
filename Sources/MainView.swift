@@ -5,12 +5,13 @@ enum Filter: Hashable {
 }
 
 enum SortOrder: String, CaseIterable {
-    case updatesFirst, name, source, vendor
+    case updatesFirst, name, source, version, vendor
     var title: String {
         switch self {
         case .updatesFirst: L("Updates first")
         case .name: L("Name")
         case .source: L("Source")
+        case .version: L("Version")
         case .vendor: L("Vendor")
         }
     }
@@ -21,7 +22,10 @@ enum SortOrder: String, CaseIterable {
 final class ViewState: ObservableObject {
     @Published var filter: Filter = .all { didSet { if filter != oldValue { selected = nil } } }
     @Published var search = "" { didSet { if search != oldValue { selected = nil } } }
-    @Published var sort: SortOrder = .updatesFirst
+    @Published var sort: SortOrder = .updatesFirst { didSet { if sort != oldValue { descending = false } } }
+    @Published private(set) var descending = false
+    /// 點欄位標題：換成照這一欄排；已經是這一欄時，升冪和降冪互換
+    func sortBy(_ s: SortOrder) { if sort == s { descending.toggle() } else { sort = s } }
     @Published var showLog = false
     /// 用上下鍵選到的項目（Item.id）
     @Published var selected: String? { didSet { extra = [] } }
@@ -75,17 +79,32 @@ final class ViewState: ObservableObject {
                     || $0.detail.localizedCaseInsensitiveContains(q) || $0.key.localizedCaseInsensitiveContains(q)
             }
         }
+        // 先照名稱排好，再照選的欄位排；同一組裡面一律照名稱 A→Z
+        func by<K: Comparable>(_ key: (Item) -> K) -> [Item] {
+            let keyed: [(k: K, item: Item)] = list.map { (key($0), $0) }
+            let ordered = keyed.sorted { a, b in
+                if a.k == b.k { return a.item.sortName < b.item.sortName }
+                return descending ? a.k > b.k : a.k < b.k
+            }
+            return ordered.map(\.item)
+        }
         switch sort {
         case .updatesFirst:
-            // 正在更新／排隊中的項目放最上面，才看得到它的進度條
-            func rank(_ i: Item) -> Int { runner.job(for: i.id).map { $0.status.finished ? 1 : 0 } ?? (i.hasUpdate ? 1 : 2) }
-            return list.sorted { (rank($0), $0.sortName) < (rank($1), $1.sortName) }
-        case .name: return list.sorted { $0.sortName < $1.sortName }
-        case .source: return list.sorted { ($0.source.title, $0.sortName) < ($1.source.title, $1.sortName) }
-        case .vendor: return list.sorted { ($0.vendor.lowercased(), $0.sortName) < ($1.vendor.lowercased(), $1.sortName) }
+            // 正在更新／排隊中的項目放最上面，才看得到它的進度條；無法更新的放最後
+            return by { i in runner.job(for: i.id).map { $0.status.finished ? 1 : 0 } ?? (i.hasUpdate ? 1 : i.cantUpdateReason != nil ? 3 : 2) }
+        case .name: return by(\.sortName)
+        case .source: return by { $0.source.title }
+        case .vendor: return by { $0.vendor.lowercased() }
+        case .version:
+            // 讀不到版本的（「—」）不管升冪降冪都放最後
+            func known(_ i: Item) -> Bool { i.version.contains(where: \.isNumber) }
+            return list.sorted { a, b in
+                if known(a) != known(b) { return known(a) }
+                let c = a.version.localizedStandardCompare(b.version)
+                return c == .orderedSame || !known(a) ? a.sortName < b.sortName : c == (descending ? .orderedDescending : .orderedAscending)
+            }
         }
     }
-
 
     /// ↑ ↓：移動選取（沒選時 ↓ 選第一個、↑ 選最後一個）
     func move(_ d: Int) {
@@ -284,18 +303,33 @@ struct MainView: View {
 
     // MARK: 清單
 
+    /// 欄位標題：點一下照這一欄排序，再點一下反過來
+    private func header(_ title: String, _ order: SortOrder) -> some View {
+        let on = vs.sort == order
+        return Button { vs.sortBy(order) } label: {
+            HStack(spacing: 4) {
+                Text(title).lineLimit(1)
+                Image(systemName: vs.descending && on ? "chevron.down" : "chevron.up").font(.system(size: 8, weight: .bold)).opacity(on ? 1 : 0)
+            }
+            .foregroundStyle(on ? Theme.text : Theme.dim)
+            .padding(.vertical, 4).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
     private var list: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
-                Text(L("Name")).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 42)
-                Text(L("Source")).frame(width: 130, alignment: .leading)
-                Text(L("Version")).frame(width: 170, alignment: .leading)
-                Text(L("Status")).frame(width: 150, alignment: .leading)
-                Color.clear.frame(width: 26, height: 1)
+                header(L("Name"), .name).frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 42)
+                header(L("Source"), .source).frame(width: 130, alignment: .leading)
+                header(L("Version"), .version).frame(width: 150, alignment: .leading)
+                header(L("Status"), .updatesFirst).frame(width: 150, alignment: .leading)
+                Text(L("Uninstall")).lineLimit(1).minimumScaleFactor(0.6).frame(width: 60)
             }
             .font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim)
             .textCase(.uppercase)
-            .padding(.horizontal, 14).padding(.vertical, 9)
+            .padding(.horizontal, 14).padding(.vertical, 5)
             Rectangle().fill(Theme.line).frame(height: 1)
 
             if store.items.isEmpty && store.loading {
@@ -599,7 +633,7 @@ struct ItemRow: View {
                 }
             }
             .font(Theme.mono(11.5)).lineLimit(1).minimumScaleFactor(0.8)
-            .frame(width: 170, alignment: .leading)
+            .frame(width: 150, alignment: .leading)
 
             status.frame(width: 150, alignment: .leading)
 
@@ -610,7 +644,7 @@ struct ItemRow: View {
                         .buttonStyle(.plain).foregroundStyle(Theme.dim).named(L("Uninstall…"))
                 }
             }
-            .frame(width: 26)
+            .frame(width: 60)
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
         .background(striped ? Theme.stripe : .clear)

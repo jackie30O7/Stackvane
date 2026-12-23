@@ -25,6 +25,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 - Ang **⌘F**, **↑ ↓**, **Return**, **double-click** at **right-click** ay gumagana gaya ng sa panel. Inaalis ng **Esc** ang pagpili, tapos ang paghahanap.
 - Mag-**⌘-click** o **⇧-click** para pumili ng ilang item; ang **Return** o ang button sa kanang itaas ay mag-a-update lang sa mga iyon.
 - Nakalista sa **Hindi ma-update** ang mga item na hindi maa-update ng Stackvane, at nasa column na **Status** ang dahilan.
+- I-click ang pamagat ng column (**Pangalan**, **Source**, **Bersyon** o **Status**) para pagbukud-bukurin ayon dito. I-click ulit para baligtarin ang ayos.
 - Sine-save ng **I-export ang Listahan…** sa menu na **I-sort at i-filter** ang nakikitang listahan bilang CSV file para sa Numbers o Excel.
 
 ## Pag-update

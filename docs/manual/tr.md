@@ -25,6 +25,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 - **⌘F**, **↑ ↓**, **Return**, **çift tıklama** ve **sağ tıklama** paneldeki gibi çalışır. **Esc** önce seçimi, sonra aramayı temizler.
 - **⌘** veya **⇧** basılıyken tıklayarak birden çok öğe seçin; **Return** ya da sağ üstteki düğme yalnızca bunları günceller.
 - **Güncellenemez**, Stackvane'in güncelleyemediği öğeleri listeler; nedeni **Durum** sütununda yazar.
+- Bir sütuna göre sıralamak için başlığına (**Ad**, **Kaynak**, **Sürüm** veya **Durum**) tıklayın. Sırayı tersine çevirmek için yeniden tıklayın.
 - **Sırala ve filtrele** menüsündeki **Listeyi Dışa Aktar…**, görüntülediğiniz listeyi Numbers veya Excel için CSV dosyası olarak kaydeder.
 
 ## Güncelleme

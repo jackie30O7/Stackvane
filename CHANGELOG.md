@@ -6,6 +6,7 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 - New: every app has an uninstall button at the end of its row. Stackvane lists the app together with the files it leaves behind, with their sizes, and moves what you select to the Trash.
 - New: files that other installed apps may also use are listed but not selected. iCloud data, passwords and your documents are never touched.
 - New: npm, uv, pipx, Cargo and VS Code extension items can be uninstalled too.
+- New: click a column title in the main window to sort by it. Click again to reverse the order.
 
 ## 2.35.0
 - New: Install Software (the + button in the main window) installs apps and command-line tools with Homebrew. Type a name or paste a GitHub address.
@@ -259,6 +260,7 @@ Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
 - 新增：每個 App 那一列的最後面有解除安裝按鈕。Stackvane 會列出 App 和它留下的檔案與大小，勾選的會移到垃圾桶。
 - 新增：其他已安裝的 App 可能也在用的檔案會列出來，但不會預先勾選。iCloud 資料、密碼和你的文件不會動到。
 - 新增：npm、uv、pipx、Cargo 和 VS Code 擴充套件也能解除安裝。
+- 新增：點主視窗的欄位標題可以照那一欄排序，再點一次反過來排。
 
 ## 2.35.0
 - 新增：「安裝軟體」（主視窗的 + 按鈕），輸入名稱或貼上 GitHub 網址，就能用 Homebrew 安裝 App 和命令列工具。

@@ -25,6 +25,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 - **⌘F**, **↑ ↓**, **Retorno**, **doble clic** y **clic derecho** funcionan igual que en el panel. **Esc** quita la selección y después la búsqueda.
 - **⌘-clic** o **⇧-clic** selecciona varios elementos; **Retorno** o el botón de arriba a la derecha actualiza solo esos.
 - **No se puede actualizar** muestra los elementos que Stackvane no puede actualizar, con el motivo en la columna **Estado**.
+- Haz clic en el título de una columna (**Nombre**, **Origen**, **Versión** o **Estado**) para ordenar por ella. Vuelve a hacer clic para invertir el orden.
 - **Exportar lista…**, en el menú **Ordenar y filtrar**, guarda la lista que estás viendo como archivo CSV para Numbers o Excel.
 
 ## Actualizar

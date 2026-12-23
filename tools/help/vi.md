@@ -17,6 +17,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 - **⌘F**, **↑ ↓**, **Return**, **bấm đúp** và **bấm chuột phải** hoạt động như trong bảng. **Esc** bỏ chọn, sau đó xóa tìm kiếm.
 - Giữ **⌘** hoặc **⇧** rồi nhấp để chọn nhiều mục; nhấn **Return** hoặc nút ở góc trên bên phải để chỉ cập nhật các mục đó.
 - **{{Can't update}}** liệt kê các mục Stackvane không thể cập nhật, lý do nằm ở cột **{{Status}}**.
+- Bấm tiêu đề cột (**{{Name}}**, **{{Source}}**, **{{Version}}** hoặc **{{Status}}**) để sắp xếp theo cột đó. Bấm lần nữa để đảo thứ tự.
 - **{{Export List…}}** trong menu **{{Sort and filter}}** lưu danh sách đang xem thành tệp CSV để mở bằng Numbers hoặc Excel.
 
 ## Cập nhật

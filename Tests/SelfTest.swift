@@ -454,6 +454,15 @@ enum SelfTest {
             return i
         }
         s.setItemsForTesting([item("a", "2.0"), item("b", "2.0"), item("c", nil), item("d", "2.0", false), item("e", "2.0")])
+        // 點欄位標題排序
+        for o in [SortOrder.name, .source, .version, .vendor, .updatesFirst] {
+            if v.sort == o { v.sort = .vendor }
+            v.sortBy(o); let up = v.items(), upOK = v.sort == o && !v.descending
+            v.sortBy(o); let down = v.items()
+            check("clicking \(o) sorts up, then down", upOK && v.descending && up.count == down.count && Set(up.map(\.id)) == Set(down.map(\.id)))
+            if o == .name { check("names are reversed", up.map(\.sortName) == down.map(\.sortName).reversed() && up.map(\.sortName) == up.map(\.sortName).sorted()) }
+        }
+        v.sortBy(.name); check("another column starts ascending", v.sort == .name && !v.descending)
         v.filter = .all; v.sort = .name; v.selected = nil
         let ids = ["a", "b", "c", "d", "e"].map { "brewFormula:" + $0 }
         v.click(ids[0]); check("one click selects one", v.picks == [ids[0]] && v.pickedUpdates.isEmpty)
@@ -578,7 +587,7 @@ enum SelfTest {
         let own = ["\(L)/Application Support/com.acme.photon/a", "\(L)/Application Support/Photon/data", "\(L)/Application Support/Acme/Photon/x", "\(L)/Preferences/com.acme.photon.plist",
                    "\(L)/Preferences/ByHost/com.acme.photon.AAAA.plist", "\(L)/Preferences/com.acme.agent.plist", "\(L)/Saved Application State/com.acme.photon.savedState/s",
                    "\(L)/Containers/com.acme.photon/Data/d", "\(L)/Group Containers/ABCDE12345.com.acme.photon/g", "\(L)/HTTPStorages/com.acme.photon.binarycookies",
-                   "\(L)/Logs/DiagnosticReports/PhotonX-2026-01-02.ips", "\(S)/PrivilegedHelperTools/com.acme.photon.helper", "\(p.temp[0])/com.acme.photon/c",
+                   "\(L)/Logs/DiagnosticReports/PhotonX-2026-01-02.ips", "\(S)/PrivilegedHelperTools/com.acme.photon.helper", "\(S)/Logs/DiagnosticReports/PhotonX_2026-01-02-1200_mac.diag", "\(p.temp[0])/com.acme.photon/c",
                    "\(p.temp[0])/com.apple.WebKit.GPU+com.acme.photon/c", "\(L)/Caches/Zapped One/z", "\(p.home)/.photonrc"]
         let keep = ["\(L)/Preferences/com.acme.photonic.plist", "\(L)/Preferences/com.acme.photon.pro.plist", "\(L)/Application Support/Photon Pro/x", "\(L)/Preferences/net.other.kit.plist",
                     "\(L)/Preferences/org.sparkle-project.Sparkle.Updater.plist", "\(L)/Preferences/com.apple.photon.plist", "\(p.home)/Documents/Photon/paper.txt", "\(L)/Keychains/com.acme.photon",
@@ -602,6 +611,25 @@ enum SelfTest {
         check("uninstall: the same name in .config is not selected", found.contains { $0.path == "\(p.home)/.config/photon" && $0.reason == .maybe })
         check("uninstall: another app's folder on the cleanup list is not selected", found.contains { $0.path.hasSuffix("/Photon Pro") && $0.reason == .shared })
         check("uninstall: nothing outside the allowed places", found.allSatisfy { U.allowed($0.path, p) && U.staysInside($0.path, p) })
+        // 公司資料夾、共用資料夾、指令捷徑
+        let gem = app("Globex Gem", "com.globex.gem"), ruby = app("Ruby Tool", "com.globex.ruby"), solo = app("Initech", "com.initech.suite"), sib = app("Printer", "com.initech.printer")
+        for f in ["\(L)/Application Support/Globex/Gem/a", "\(L)/Application Support/Globex/Ruby Tool/a", "\(L)/Caches/Globex/Gem/a", "\(L)/Application Support/globex-gem/a", "\(L)/Application Support/Initech/Printer/a",
+                  "\(L)/Logs/Initech/a", "\(p.root)/usr/local/bin/real"] { put(f) }
+        try? fm.createDirectory(atPath: p.home + "/.local/bin", withIntermediateDirectories: true)
+        try? fm.createSymbolicLink(atPath: p.root + "/usr/local/bin/gem-cli", withDestinationPath: gem + "/Contents/MacOS/run")
+        try? fm.createSymbolicLink(atPath: p.home + "/.local/bin/other-cli", withDestinationPath: ruby + "/Contents/MacOS/run")
+        NSDictionary(dictionary: ["Label": "x", "Program": "\(L)/Application Support/globex-gem/a"]).write(toFile: "\(L)/LaunchAgents/zz.plist", atomically: true)
+        let g = U.find(U.trace(gem)!, others: [U.trace(ruby)!], zap: ["~/Library/Caches/*", "~/Library/Application Support/*/"], places: p)
+        let gown = Set(g.filter { $0.reason == .own }.map(\.path))
+        check("uninstall: company folders", gown == ["\(L)/Application Support/Globex/Gem", "\(L)/Caches/Globex", "\(L)/Application Support/globex-gem", "\(p.root)/usr/local/bin/gem-cli", "\(L)/LaunchAgents/zz.plist"], g)
+        let i = U.find(U.trace(solo)!, others: [U.trace(sib)!], zap: [], places: p)
+        check("uninstall: a company folder named like the app is not selected", i.count == 2 && i.allSatisfy { $0.reason == .shared }, i)
+        var grouped = U.trace(other)!; grouped.groups = ["abcde12345.com.acme.photon"]
+        check("uninstall: a shared folder another app declares is not selected", U.find(t, others: [grouped], zap: [], places: p).first { $0.path.hasSuffix("/ABCDE12345.com.acme.photon") }?.reason == .shared)
+        for bad in ["\(L)/keychains/a", "\(L)/Application Support/com.apple.TCC/TCC.db", "\(L)/Application Support/Dock", "\(L)/Application Support/Dock/desktoppicture.db", "\(S)/Logs/DiagnosticReports", "\(L)/PREFERENCES", "\(L)/Preferences/ByHost/com.apple.a.plist", "\(S)/Application Support/com.apple.TCC/TCC.db",
+                    "\(p.root)/usr/local/bin/real", "\(L)/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.FavoriteItems.sfl3"] {
+            check("uninstall: never allowed \(bad.dropFirst(top.count))", !U.allowed(bad, p))
+        }
         // 電腦上還有另一份同樣的 App：全部都算共用
         check("uninstall: a second copy keeps everything unselected", U.find(t, others: [t], zap: [], places: p).allSatisfy { $0.reason != .own || $0.path.hasSuffix("odd-name.plist") })
         check("uninstall: cleanup list from Homebrew", U.zapPaths(json: #"{"casks":[{"artifacts":[{"app":["A.app"]},{"zap":[{"trash":["~/a","~/b"],"rmdir":"~/c"},{"delete":"~/d"}]}]}]}"#) == ["~/a", "~/b", "~/d"])
@@ -627,6 +655,7 @@ enum SelfTest {
         check("uninstall: an app that stays open is left alone", U.perform(plan, tools) == 1 && calls.isEmpty && mine.allSatisfy(U.exists))
         quits = true; brewCode = 1
         check("uninstall: when Homebrew fails, the other files are kept", U.perform(plan, tools) == 1 && fm.fileExists(atPath: photo) && mine.allSatisfy(U.exists))
+        check("uninstall: when Homebrew fails, background items keep running", !calls.contains { $0.contains("bootout") }, calls)
         brewCode = 0
         let helper = "\(S)/PrivilegedHelperTools/com.acme.photon.helper", box = "\(L)/Containers/com.acme.photon"
         stuck = [helper, box]
@@ -634,7 +663,7 @@ enum SelfTest {
         check("uninstall: reports files it could not move", U.perform(plan, tools) == 1 && U.exists(box) && !fm.fileExists(atPath: photo))
         check("uninstall: system files are moved as administrator", !U.exists(helper) && calls.contains { $0.hasPrefix("sudo -A /bin/mv") })
         check("uninstall: files in the home folder never use administrator rights", !calls.contains { $0.contains("/bin/mv") && $0.contains(box) })
-        check("uninstall: launch agents are stopped first", calls.contains { $0.hasPrefix("launchctl bootout gui/") && $0.hasSuffix("odd-name.plist") })
+        check("uninstall: launch agents are stopped", calls.contains { $0.hasPrefix("launchctl bootout gui/") && $0.hasSuffix("odd-name.plist") })
         check("uninstall: documents are never touched", keep.allSatisfy(U.exists))
         stuck = []; plan.brew = nil; plan.leftovers = [box]
         check("uninstall: trying again finishes the rest", U.perform(plan, tools) == 0 && !U.exists(box))

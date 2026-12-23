@@ -17,6 +17,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 - **⌘F**, **↑ ↓**, **Return**, **klik dua kali**, dan **klik kanan** bekerja seperti di panel. **Esc** membatalkan pilihan, lalu menghapus pencarian.
 - **⌘-klik** atau **⇧-klik** untuk memilih beberapa item; **Return** atau tombol di kanan atas hanya memperbarui item tersebut.
 - **{{Can't update}}** berisi item yang tidak dapat diperbarui Stackvane, dengan alasannya di kolom **{{Status}}**.
+- Klik judul kolom (**{{Name}}**, **{{Source}}**, **{{Version}}**, atau **{{Status}}**) untuk mengurutkan. Klik lagi untuk membalik urutannya.
 - **{{Export List…}}** di menu **{{Sort and filter}}** menyimpan daftar yang sedang dilihat sebagai file CSV untuk Numbers atau Excel.
 
 ## Memperbarui

@@ -17,6 +17,7 @@ Stackvane vive nella barra dei menu. Elenca tutte le app e i pacchetti del tuo M
 - **⌘F**, **↑ ↓**, **A capo**, **doppio clic** e **clic destro** funzionano come nel pannello. **Esc** annulla la selezione, poi la ricerca.
 - **⌘-clic** o **⇧-clic** seleziona più elementi; **Invio** o il pulsante in alto a destra aggiorna solo quelli.
 - **{{Can't update}}** elenca gli elementi che Stackvane non può aggiornare, con il motivo nella colonna **{{Status}}**.
+- Fai clic sul titolo di una colonna (**{{Name}}**, **{{Source}}**, **{{Version}}** o **{{Status}}**) per ordinare. Fai di nuovo clic per invertire l’ordine.
 - **{{Export List…}}** nel menu **{{Sort and filter}}** salva l’elenco visualizzato come file CSV per Numbers o Excel.
 
 ## Aggiornare

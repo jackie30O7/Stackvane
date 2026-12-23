@@ -25,6 +25,7 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 - **⌘F**, **↑ ↓**, **Retour**, le **double-clic** et le **clic droit** fonctionnent comme dans le panneau. **Échap** annule la sélection, puis la recherche.
 - **⌘-clic** ou **⇧-clic** sélectionne plusieurs éléments ; **Retour** ou le bouton en haut à droite ne met alors à jour que ceux-ci.
 - **Non actualisable** liste les éléments que Stackvane ne peut pas mettre à jour, avec la raison dans la colonne **État**.
+- Cliquez sur un titre de colonne (**Nom**, **Source**, **Version** ou **État**) pour trier la liste. Cliquez à nouveau pour inverser l’ordre.
 - **Exporter la liste…** dans le menu **Trier et filtrer** enregistre la liste affichée dans un fichier CSV pour Numbers ou Excel.
 
 ## Mettre à jour

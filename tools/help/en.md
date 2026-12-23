@@ -17,6 +17,7 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 - **⌘F**, **↑ ↓**, **Return**, **double-click** and **right-click** work as in the panel. **Esc** clears the selection, then the search.
 - **⌘-click** or **⇧-click** selects several items; **Return** or the button at the top right then updates just those.
 - **{{Can't update}}** lists items Stackvane can't update, with the reason in the **{{Status}}** column.
+- Click a column title (**{{Name}}**, **{{Source}}**, **{{Version}}** or **{{Status}}**) to sort by it. Click again to reverse the order.
 - **{{Export List…}}** in the **{{Sort and filter}}** menu saves the list you are viewing as a CSV file for Numbers or Excel.
 
 ## Updating
