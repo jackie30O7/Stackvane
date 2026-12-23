@@ -42,9 +42,19 @@ final class UninstallModel: ObservableObject {
             // 大小慢慢算，不用等
             let app = Uninstaller.size(of: path), all = Uninstaller.canReadPrivateData
             await MainActor.run { self.appSize = app }
-            for f in found where all || !Uninstaller.isPrivateData(f.path) {
-                let s = Uninstaller.size(of: f.path)
-                await MainActor.run { if let i = self.rows.firstIndex(where: { $0.path == f.path }) { self.rows[i].size = s } }
+            // 量好的先存著，每 0.2 秒更新畫面一次（檔案可能有好幾千個）
+            var sizes: [String: Int64] = [:], shown = Date()
+            for (n, f) in found.enumerated() {
+                if all || !Uninstaller.isPrivateData(f.path), let s = Uninstaller.size(of: f.path) { sizes[f.path] = s }
+                guard n == found.count - 1 || Date().timeIntervalSince(shown) > 0.2 else { continue }
+                let batch = sizes
+                sizes = [:]
+                shown = Date()
+                await MainActor.run {
+                    var r = self.rows
+                    for i in r.indices { if let s = batch[r[i].path] { r[i].size = s } }
+                    self.rows = r
+                }
             }
         }
     }

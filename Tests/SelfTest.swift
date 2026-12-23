@@ -582,16 +582,16 @@ enum SelfTest {
         }
         let L = p.library, S = p.systemLibrary
         let photo = app("Photon", "com.acme.photon", exe: "PhotonX", nested: [("Library/LoginItems/Agent.app", "com.acme.agent"), ("Frameworks/Updater.app", "org.sparkle-project.Sparkle.Updater"),
-                                                                               ("Frameworks/Kit.app", "net.other.kit")])
-        let pro = app("Photon Pro", "com.acme.photon.pro"), other = app("Electron", "io.else.app")
+                                                                               ("Frameworks/Kit.app", "net.other.kit"), ("XPCServices/Sound.xpc", "PHOTON.SoundService"), ("XPCServices/Net.xpc", "vendor.net.service")])
+        let pro = app("Photon Pro", "com.acme.photon.pro", nested: [("XPCServices/Net.xpc", "vendor.net.service")]), other = app("Electron", "io.else.app")
         let own = ["\(L)/Application Support/com.acme.photon/a", "\(L)/Application Support/Photon/data", "\(L)/Application Support/Acme/Photon/x", "\(L)/Preferences/com.acme.photon.plist",
                    "\(L)/Preferences/ByHost/com.acme.photon.AAAA.plist", "\(L)/Preferences/com.acme.agent.plist", "\(L)/Saved Application State/com.acme.photon.savedState/s",
                    "\(L)/Containers/com.acme.photon/Data/d", "\(L)/Group Containers/ABCDE12345.com.acme.photon/g", "\(L)/HTTPStorages/com.acme.photon.binarycookies",
                    "\(L)/Logs/DiagnosticReports/PhotonX-2026-01-02.ips", "\(S)/PrivilegedHelperTools/com.acme.photon.helper", "\(S)/Logs/DiagnosticReports/PhotonX_2026-01-02-1200_mac.diag", "\(p.temp[0])/com.acme.photon/c",
-                   "\(p.temp[0])/com.apple.WebKit.GPU+com.acme.photon/c", "\(L)/Caches/Zapped One/z", "\(p.home)/.photonrc"]
+                   "\(p.temp[0])/com.apple.WebKit.GPU+com.acme.photon/c", "\(L)/Caches/Zapped One/z", "\(p.home)/.photonrc", "\(L)/Containers/PHOTON.SoundService/d"]
         let keep = ["\(L)/Preferences/com.acme.photonic.plist", "\(L)/Preferences/com.acme.photon.pro.plist", "\(L)/Application Support/Photon Pro/x", "\(L)/Preferences/net.other.kit.plist",
                     "\(L)/Preferences/org.sparkle-project.Sparkle.Updater.plist", "\(L)/Preferences/com.apple.photon.plist", "\(p.home)/Documents/Photon/paper.txt", "\(L)/Keychains/com.acme.photon",
-                    "\(L)/Mobile Documents/com.acme.photon/x", "\(L)/Logs/DiagnosticReports/PhotonXY-2026.ips", "\(p.home)/.ssh/id"]
+                    "\(L)/Mobile Documents/com.acme.photon/x", "\(L)/Logs/DiagnosticReports/PhotonXY-2026.ips", "\(p.home)/.ssh/id", "\(L)/Containers/vendor.net.service/d", "\(L)/Containers/PHOTON.SoundService2/d", "\(L)/Preferences/PHOTON.SoundService.plist"]
         for f in own + keep { put(f) }
         put("\(L)/LaunchAgents/odd-name.plist", "")
         NSDictionary(dictionary: ["Label": "odd", "ProgramArguments": [photo + "/Contents/MacOS/PhotonX"]]).write(toFile: "\(L)/LaunchAgents/odd-name.plist", atomically: true)
@@ -668,6 +668,16 @@ enum SelfTest {
         stuck = []; plan.brew = nil; plan.leftovers = [box]
         check("uninstall: trying again finishes the rest", U.perform(plan, tools) == 0 && !U.exists(box))
         check("uninstall: refuses system apps", U.perform(.init(app: "/System/Applications/Mail.app", bundleID: "", brew: nil, leftovers: []), tools) == 1)
+
+        // 檔案很多時：計畫寫進檔案，找和整理都不能變慢
+        for i in 0..<3000 { fm.createFile(atPath: "\(L)/Preferences/com.acme.photon.t\(i).plist", contents: nil) }
+        let t0 = Date(), many = U.find(t, others: [], zap: [], places: p)
+        check("uninstall: thousands of files are found quickly", many.count > 3000 && Date().timeIntervalSince(t0) < 5, "\(many.count) \(Date().timeIntervalSince(t0))")
+        let big = U.Plan(app: photo, bundleID: "com.acme.photon", brew: nil, leftovers: many.map(\.path))
+        var it = Item(name: "Photon", source: .manual, key: "k", version: "1"); it.path = photo
+        let cmd = U.job(for: it, plan: big)?.update
+        check("uninstall: the plan is passed as a file", (cmd?.args.joined().count ?? 9999) < 400 && cmd.flatMap { fm.contents(atPath: $0.args[1]) }.flatMap { try? JSONDecoder().decode(U.Plan.self, from: $0) } == big)
+        if let f = cmd?.args.last { try? fm.removeItem(atPath: f) }
 
         // 哪些項目可以解除安裝
         func item(_ s: Source, _ path: String?, _ c: Command? = nil, key: String = "k") -> Item { var i = Item(name: "n", source: s, key: key, version: "1"); i.path = path; i.update = c; return i }

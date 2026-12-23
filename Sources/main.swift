@@ -569,9 +569,9 @@ if CommandLine.arguments.contains("--askpass") {
     MainActor.assumeIsolated { Updater.runAskpass() }
 }
 
-// Stackvane --uninstall <計畫>：更新佇列用來解除安裝 App（見 Uninstaller.swift）
+// Stackvane --uninstall <計畫檔>：更新佇列用來解除安裝 App（見 Uninstaller.swift）
 if let i = CommandLine.arguments.firstIndex(of: "--uninstall"), i + 1 < CommandLine.arguments.count {
-    guard let d = Data(base64Encoded: CommandLine.arguments[i + 1]), let plan = try? JSONDecoder().decode(Uninstaller.Plan.self, from: d) else { print("error: bad plan"); exit(2) }
+    guard let d = FileManager.default.contents(atPath: CommandLine.arguments[i + 1]), let plan = try? JSONDecoder().decode(Uninstaller.Plan.self, from: d) else { print("error: bad plan"); exit(2) }
     exit(Uninstaller.perform(plan))
 }
 

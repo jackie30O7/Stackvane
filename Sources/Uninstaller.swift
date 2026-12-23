@@ -13,6 +13,7 @@ enum Uninstaller {
         var path: String
         var ids: [String]          // 小寫；第一個是 App 自己的
         var names: [String]        // 小寫
+        var parts: [String] = []   // 小寫；內附元件的識別碼，跟 App 的不像（例如 LINE.AudioService）。只用來認它自己的沙盒資料夾
         var executable = ""
         var groups: [String] = []  // 小寫；簽章裡宣告的共用資料夾
         var team = ""              // 小寫
@@ -64,13 +65,14 @@ enum Uninstaller {
         let wrapped = list(app + "/Wrapper").first { $0.hasSuffix(".app") }.flatMap { plist("\(app)/Wrapper/\($0)/Info.plist") }
         guard let info = plist(app + "/Contents/Info.plist") ?? wrapped else { return nil }
         let main = (info["CFBundleIdentifier"] as? String ?? "").lowercased()
-        var ids = [main].filter { usable(id: $0) }
+        var ids = [main].filter { usable(id: $0) }, parts: [String] = []
         for sub in ["Contents/Library/LoginItems", "Contents/PlugIns", "Contents/XPCServices", "Contents/Helpers", "Contents/Frameworks",
                     "Contents/Extensions", "Contents/MacOS", "Contents/Resources", "Contents/Library/SystemExtensions"] {
             for f in list(app + "/" + sub) where ["app", "appex", "xpc", "systemextension"].contains((f as NSString).pathExtension) {
                 guard let id = (plist("\(app)/\(sub)/\(f)/Contents/Info.plist")?["CFBundleIdentifier"] as? String)?.lowercased(), usable(id: id) else { continue }
                 // 內附的共用元件（例如 Sparkle）別的 App 也有，只收明顯屬於這個 App 的
                 if !main.isEmpty && matches(id, main) || sub.hasSuffix("LoginItems") || f.hasSuffix(".appex") { ids.append(id) }
+                else { parts.append(id) }
             }
         }
         for k in (info["SMPrivilegedExecutables"] as? [String: Any] ?? [:]).keys where usable(id: k.lowercased()) { ids.append(k.lowercased()) }
@@ -78,7 +80,7 @@ enum Uninstaller {
         let names = [((app as NSString).lastPathComponent as NSString).deletingPathExtension, info["CFBundleName"] as? String, info["CFBundleDisplayName"] as? String, exe]
             .compactMap { $0?.lowercased() }.filter { $0.count >= 3 && !commonNames.contains($0) && !$0.contains("/") }
         let s = signature(app)
-        return Trace(path: app, ids: unique(ids), names: unique(names), executable: exe, groups: s.groups.map { $0.lowercased() }, team: s.team.lowercased())
+        return Trace(path: app, ids: unique(ids), names: unique(names), parts: unique(parts), executable: exe, groups: s.groups.map { $0.lowercased() }, team: s.team.lowercased())
     }
 
     private static func usable(id: String) -> Bool {
@@ -199,6 +201,13 @@ enum Uninstaller {
         for d in [p.root + "/usr/local/bin", p.home + "/.local/bin"] {
             for f in list(d) where (linkTarget(d + "/" + f) ?? "").hasPrefix(app.path + "/") { add(d + "/" + f, .own) }
         }
+        // 內附元件的沙盒資料夾：識別碼要完全相同，別的 App 也有同樣元件時算共用
+        for d in ["Containers", "Application Scripts"] {
+            for f in list(lib + "/" + d) where app.parts.contains(f.lowercased()) {
+                let n = f.lowercased()
+                add("\(lib)/\(d)/\(f)", others.contains { $0.parts.contains(n) || $0.ids.contains(n) } ? .shared : .own)
+            }
+        }
         // 簽章裡宣告的共用資料夾
         for d in ["Group Containers", "Application Scripts"] {
             for f in list(lib + "/" + d) {
@@ -239,15 +248,18 @@ enum Uninstaller {
             }
         }
         // 上層已經列了，裡面的就不用再列；裡面有共用的，上層也不預先勾選
-        let all = found.keys.sorted()
-        var out: [Leftover] = []
-        for path in all {
-            if let i = out.firstIndex(where: { path.hasPrefix($0.path + "/") }) {
+        var out: [Leftover] = [], index: [String: Int] = [:]
+        for path in found.keys.sorted(by: { ($0.utf8.count, $0) < ($1.utf8.count, $1) }) {     // 上層一定比裡面的短，先處理
+            var up = (path as NSString).deletingLastPathComponent
+            while up.count > 1, index[up] == nil { up = (up as NSString).deletingLastPathComponent }
+            if let i = index[up] {
                 if found[path] == .shared { out[i].reason = .shared }
                 continue
             }
+            index[path] = out.count
             out.append(Leftover(path: path, reason: found[path]!))
         }
+        out.sort { $0.path < $1.path }
         return out
     }
 
@@ -398,7 +410,7 @@ enum Uninstaller {
 // MARK: - 執行
 
 extension Uninstaller {
-    /// 要做的事。寫成檔案交給「Stackvane --uninstall」，在更新佇列裡執行，才有進度、紀錄和密碼視窗
+    /// 要做的事。寫成暫存檔（檔案多時，指令參數會放不下）交給「Stackvane --uninstall」，在更新佇列裡執行，才有進度、紀錄和密碼視窗
     struct Plan: Codable, Equatable {
         var app: String
         var bundleID: String
@@ -407,12 +419,14 @@ extension Uninstaller {
     }
 
     static func job(for item: Item, plan: Plan) -> Item? {
-        guard let exe = Bundle.main.executableURL?.path, let d = try? JSONEncoder().encode(plan) else { return nil }
+        let file = NSTemporaryDirectory() + "stackvane-uninstall-\(UUID().uuidString).json"
+        guard let exe = Bundle.main.executableURL?.path, let d = try? JSONEncoder().encode(plan),
+              FileManager.default.createFile(atPath: file, contents: d, attributes: [.posixPermissions: 0o600]) else { return nil }
         var x = item
         x.latest = nil
         x.action = .remove
         x.mayAskPassword = false      // 真的需要時，密碼視窗會自己出現
-        x.update = Command(program: exe, args: ["--uninstall", d.base64EncodedString()])
+        x.update = Command(program: exe, args: ["--uninstall", file])
         return x
     }
 
