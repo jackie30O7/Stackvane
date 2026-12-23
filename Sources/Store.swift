@@ -17,6 +17,8 @@ final class Store: ObservableObject {
     @Published private(set) var lastChecked: Date?
     @Published private(set) var notes: [Source: String] = [:]
     @Published private(set) var macOSUpdates: [String] = []
+    /// macOS 系統更新查成功了嗎；nil = 還沒查完過
+    @Published private(set) var macOSChecked: Bool?
     @Published private(set) var failedSources: Set<Source> = []   // 上次沒查成功的來源
     @Published private(set) var waitingForNetwork = false          // 沒網路：等連上再查
 
@@ -46,7 +48,11 @@ final class Store: ObservableObject {
     }
 
     /// 有來源沒查成功（不算隱藏的來源）
-    var incomplete: Bool { !failedSources.subtracting(Prefs.hiddenSources).isEmpty }
+    var incomplete: Bool {
+        !failedSources.subtracting(Prefs.hiddenSources).isEmpty || (macOSChecked == false && !Prefs.hiddenSources.contains(.macOS))
+    }
+    /// macOS 系統更新比較慢，其他來源都查完了還在等它
+    private var waitingForMacOS: Bool { checkingMacOS && macOSChecked == nil && !Prefs.hiddenSources.contains(.macOS) }
 
     /// 面板和主視窗共用的狀態文字
     var statusText: String {
@@ -54,13 +60,16 @@ final class Store: ObservableObject {
         if waitingForNetwork { return L("Offline: will check when reconnected") }
         if lastChecked == nil { return L("Not checked yet") }
         if updateCount > 0 { return L("%@ updates available", updateCount) }
+        if waitingForMacOS { return L("Checking for updates…") }
         return incomplete ? L("Some sources couldn't be checked") : L("Everything is up to date ✓")
     }
     /// 只有真的都查過、都沒有更新，才能亮綠燈
-    var confirmedUpToDate: Bool { lastChecked != nil && !waitingForNetwork && !incomplete && updateCount == 0 }
+    var confirmedUpToDate: Bool { lastChecked != nil && !waitingForNetwork && !incomplete && !waitingForMacOS && updateCount == 0 }
 
     /// 這個來源查過而且查成功了，才能說它的項目是最新的
-    func wasChecked(_ source: Source) -> Bool { lastChecked != nil && !failedSources.contains(source) }
+    func wasChecked(_ source: Source) -> Bool {
+        source == .macOS ? macOSChecked == true : lastChecked != nil && !failedSources.contains(source)
+    }
 
     /// 偵測到項目的來源。沒有任何項目的來源視為關閉，等偵測到了才自動出現。
     var availableSources: [Source] {
@@ -162,15 +171,22 @@ final class Store: ObservableObject {
         Task.detached(priority: .utility) {
             let names = UpdateCheck.softwareUpdate()
             if let names { MacOSUpdateCache.save(names) }
-            await MainActor.run {
-                self.checkingMacOS = false
-                if let names { self.applyMacOS(names) } else { Log.info("macOS check failed, keeping the last result") }
-            }
+            await MainActor.run { self.finishMacOS(names) }
         }
+    }
+
+    /// names = nil：沒查成功，沿用上次的結果，但不能說全部都是最新
+    func finishMacOS(_ names: [String]?) {
+        checkingMacOS = false
+        if let names { applyMacOS(names); return }
+        macOSChecked = false
+        Log.info("macOS check failed, keeping the last result")
+        NotificationCenter.default.post(name: .storeDidCheck, object: nil)
     }
 
     private func applyMacOS(_ names: [String]) {
         macOSUpdates = names
+        macOSChecked = true
         if let idx = items.firstIndex(where: { $0.source == .macOS }) {
             items[idx].latest = names.isEmpty ? nil : names.joined(separator: "、")
         }

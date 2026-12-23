@@ -190,7 +190,7 @@ struct MenuPanel: View {
     }
 
     private func row(_ it: Item) -> some View {
-        let job = runner.job(for: it.id)
+        let job = runner.shownJob(for: it)
         return HStack(spacing: 9) {
             Group {
                 if let icon = store.icon(for: it) {

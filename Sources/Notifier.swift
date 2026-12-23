@@ -55,7 +55,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     /// 自動更新做完後的總結
     func postAutoSummary(ok: [String], failed: [String]) {
-        guard Self.enabled else { return }
+        guard Self.enabled, !(ok.isEmpty && failed.isEmpty) else { return }   // 全部被取消：沒有結果可說
         let c = UNMutableNotificationContent()
         c.title = L("Automatically updated %@ developer tools", ok.count)
         var body = ok.prefix(4).joined(separator: ", ")

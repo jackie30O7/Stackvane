@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.24
+- The update button comes back in the main window after an update fails or is cancelled, and when a newer version comes out after an item was updated. Before, the old result stayed until it was cleared.
+- The menu bar light no longer turns green before macOS updates have been checked, or when that check fails.
+- No "updated 0 developer tools" notification when an automatic update is cancelled.
+
 ## 2.32.23
 - After pressing Stop, cancelled items are no longer counted as updated; the summary lists them separately.
 - Items whose source has not been checked yet, or could not be checked, say "Not checked yet" instead of "Up to date".
@@ -222,6 +227,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.24
+- 更新失敗、取消，或更新完之後又出了新版本時，主視窗會重新顯示更新按鈕。以前會一直停在舊的結果，要先清除。
+- 還沒查完 macOS 更新，或查詢失敗時，選單列不會先亮綠燈。
+- 自動更新被取消時，不再發出「已自動更新 0 個」的通知。
 
 ## 2.32.23
 - 按下「停止」後，取消的項目不再算成已更新，摘要會另外列出。

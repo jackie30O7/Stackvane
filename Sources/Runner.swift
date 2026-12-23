@@ -109,6 +109,14 @@ final class Runner: ObservableObject {
 
     func job(for id: String) -> Job? { jobs.first { $0.id == id } }
 
+    /// 清單上要顯示的結果。過時的不顯示，讓更新按鈕回來：之後又出了更新的版本，或這一輪已經結束的「已取消」
+    func shownJob(for item: Item) -> Job? {
+        guard let j = job(for: item.id) else { return nil }
+        guard j.status.finished else { return j }
+        if j.status == .cancelled && !running { return nil }
+        return item.hasUpdate && item.latest != j.item.latest ? nil : j
+    }
+
     /// 把項目加入佇列；正在跑的話接在後面。
     func start(_ items: [Item]) {
         if items.contains(where: { $0.source == .macOS && $0.hasUpdate }) { Updater.openSoftwareUpdate() }

@@ -256,6 +256,11 @@ enum SelfTest {
         check("still queued when Stop was pressed: cancelled", r.job(for: "brewCask:D")?.status == .cancelled)
         check("cancelled items don't count as updated", r.updatedCount == 1 && r.cancelledCount == 1 && r.failedCount == 0
               && r.summary == L("Finished: %@ updated, %@ failed", 1, 0) + " · \(L("Cancelled")) 1", r.summary)
+        // 做完的結果過時了，就要讓更新按鈕回來
+        var newer = make("C", "0"); newer.latest = "3"
+        check("an updated item shows its result", r.shownJob(for: make("C", "0"))?.status == .done)
+        check("a newer version afterwards can be updated", r.shownJob(for: newer) == nil)
+        check("a cancelled item can be updated again", r.job(for: "brewCask:D")?.status == .cancelled && r.shownJob(for: make("D", "0")) == nil)
         // 程序才剛要啟動就按停止：也要真的停下來
         var stopped = false
         let watch = r.$jobs.sink { jobs in
@@ -805,6 +810,11 @@ enum SelfTest {
         wait(50) { s.lastChecked != nil }
         check("back online: checks by itself", s.lastChecked != nil && !s.waitingForNetwork)
         check("a failed source is not called up to date", s.failedSources.contains(.npm) && !s.confirmedUpToDate, s.failedSources)
+        wait(60) { !s.checkingMacOS }
+        s.finishMacOS([])
+        check("macOS checked", s.wasChecked(.macOS))
+        s.finishMacOS(nil)
+        check("a failed macOS check is not called up to date", !s.wasChecked(.macOS) && s.incomplete && !s.confirmedUpToDate)
         check("only checked sources may say up to date", !s.wasChecked(.npm) && s.wasChecked(.brewFormula), s.failedSources)
     }
 }

@@ -272,7 +272,7 @@ struct MainView: View {
                     ScrollView {
                         LazyVStack(spacing: 0) {
                             ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
-                                ItemRow(item: item, checked: store.wasChecked(item.source), job: runner.job(for: item.id), icon: store.icon(for: item),
+                                ItemRow(item: item, checked: store.wasChecked(item.source), job: runner.shownJob(for: item), icon: store.icon(for: item),
                                         striped: i % 2 == 1, selected: vs.selected == item.id)
                                     .onHover { inside in
                                         if inside { vs.hovered = item.id } else if vs.hovered == item.id { vs.hovered = nil }
@@ -593,8 +593,16 @@ struct ItemRow: View {
                 Label(L("Updated"), systemImage: "checkmark.circle.fill").font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Theme.green)
             case .failed(let why):
-                Label(L("Failed"), systemImage: "xmark.octagon.fill").font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(Theme.red).help(why)
+                HStack(spacing: 8) {
+                    Label(L("Failed"), systemImage: "xmark.octagon.fill").font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Theme.red).help(why)
+                    // 失敗後可以直接再試，跟面板一樣
+                    if item.hasUpdate, item.update != nil {
+                        Button { Actions.updateFromRow(item) } label: { Image(systemName: "arrow.down.circle") }
+                            .buttonStyle(NeonButtonStyle(color: item.isMajorUpdate ? Theme.orange : Theme.cyan))
+                            .named(L("Update"))
+                    }
+                }
             case .cancelled:
                 Chip(text: L("Cancelled"), color: Theme.dim)
             }
