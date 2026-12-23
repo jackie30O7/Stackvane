@@ -161,6 +161,7 @@ final class Runner: ObservableObject {
         for i in jobs.indices where jobs[i].status == .queued {
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
+            Uninstaller.discardPlan(jobs[i].item)
         }
         if let p = current { stop(p) }
     }
@@ -265,6 +266,8 @@ final class Runner: ObservableObject {
                 let args = cmd.sudo ? ["-S", "-p", "", "--", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
                 var env = job.item.source == .brewCask || job.item.action == .remove ? Updater.askpassEnv : [:]
                 if job.item.action == .remove { env["HOMEBREW_NO_AUTOREMOVE"] = "1" }   // 只移除使用者確認的這一項
+                // 安裝新軟體要用新的目錄（太舊時 Homebrew 會自己更新），不然會找不到或下載到已經下架的版本
+                if job.item.action == .install { env["HOMEBREW_NO_AUTO_UPDATE"] = "" }
                 var sawWrongPassword = false
                 let code = Shell.stream(program, args, extraEnv: env, input: password,
                                         onStart: { p in DispatchQueue.main.async {
@@ -312,6 +315,7 @@ final class Runner: ObservableObject {
         current = nil
         guard let i = jobs.firstIndex(where: { $0.id == id }) else { return }
         jobs[i].ended = Date()
+        Uninstaller.discardPlan(jobs[i].item)
         if cancelRequested && stopSent && code != 0 {   // 按取消的瞬間剛好做完，還是算完成
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")

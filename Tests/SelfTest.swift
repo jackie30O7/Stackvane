@@ -259,6 +259,18 @@ enum SelfTest {
         check("uninstalling asks for the password again", !Runner.shared.testDeclined)
         wait(10) { !Runner.shared.running }
         Runner.shared.clear()
+        // 計畫檔列出了使用者的檔案：做完或取消都要刪掉
+        for cancel in [false, true] {
+            guard let j = Uninstaller.job(for: gone, plan: .init(app: "/nope", bundleID: "x", brew: nil, leftovers: [])), let file = j.update?.args.last else { check("plan file", false); continue }
+            var first = make("Slow", "3"); first.update = Command(program: "/bin/sleep", args: ["2"])
+            var q = j; q.update = Command(program: "/usr/bin/true", args: ["--uninstall", file])
+            let there = FileManager.default.fileExists(atPath: file)
+            Runner.shared.start(cancel ? [first, q] : [q])
+            if cancel { Runner.shared.cancel() }
+            wait(10) { !Runner.shared.running }
+            check("the plan file is deleted \(cancel ? "when cancelled" : "afterwards")", there && !FileManager.default.fileExists(atPath: file))
+            Runner.shared.clear()
+        }
         // 關掉解除安裝視窗後，不再留在記憶體裡量大小
         weak var closed: UninstallModel?
         autoreleasepool { let m = UninstallModel(item: gone, path: "/Applications/None.app"); closed = m; m.scan() }
@@ -728,6 +740,8 @@ enum SelfTest {
         r.start([one, two])
         wait(20) { !r.running }
         check("remove: only this item, data kept", log().contains("uninstall --formula me/tap/lonely autoremove=1") && log().contains("uninstall --cask gone autoremove=1") && !log().contains("zap"), log())
+        let auto = (try? String(contentsOfFile: NSHomeDirectory() + "/brew-auto", encoding: .utf8)) ?? ""
+        check("only installing lets Homebrew refresh an old catalog", auto.contains("install []\n") && auto.contains("uninstall [1]") && !auto.contains("uninstall []"), auto)
         check("remove: labelled as removed", r.jobs.allSatisfy { $0.status == .done && $0.doneText == L("Removed") })
         check("remove: other sources can't be removed", BrewRemoval.item(Item(name: "x", source: .npm, key: "x", version: "1")) == nil)
         check("remove: lists what still uses it", BrewRemoval.users(of: installed("simdjson", .brewFormula)) == ["node", "some-app"] && BrewRemoval.users(of: installed("lonely", .brewFormula)) == [])
@@ -737,6 +751,7 @@ enum SelfTest {
         typealias Q = BrewCatalog.Query
         check("query: GitHub addresses", Q("https://github.com/cli/cli/releases") == .repo("cli/cli") && Q("github.com/cli/cli") == .repo("cli/cli") && Q("cli/cli") == .repo("cli/cli"))
         check("query: tap item and plain text", Q("me/tap/tool") == .tapItem(tap: "me/tap", name: "tool") && Q(" jq ") == .text("jq"))
+        check("query: full repository name, official library", Q("me/homebrew-tap/tool") == .tapItem(tap: "me/tap", name: "tool") && Q("homebrew/core/wget") == .text("wget") && Q("Homebrew/homebrew-cask/iina") == .text("iina"))
         check("query: nothing that could become an option or a path", Q("-x/--y") == .text("-x/--y") && Q("a/../b") == .text("a/../b") && !BrewPackage.validName("--force") && !BrewPackage.validName("a b"))
         let f: [[String: Any]] = [
             ["name": "gh", "desc": "GitHub command-line tool", "homepage": "https://cli.github.com/", "versions": ["stable": "2.0"], "urls": ["stable": ["url": "https://github.com/cli/cli/archive/v2.tar.gz"]]],

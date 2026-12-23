@@ -42,10 +42,12 @@ struct BrewPackage: Codable, Identifiable, Hashable {
 /// 原始檔很大，所以只有打開安裝視窗時才下載（一天最多一次），整理成小索引，關窗後從記憶體放掉。
 enum BrewCatalog {
     static var indexURL: URL { Updater.folder.appendingPathComponent("brew-catalog.json") }
+    private static let loading = NSLock()
     private static let base = "https://formulae.brew.sh/api/"
 
     /// 讀目錄，太舊就重新下載；下載失敗時沿用舊的。會連網路，要在背景執行緒呼叫
     static func load(maxAge: TimeInterval = 86_400) -> [BrewPackage]? {
+        loading.lock(); defer { loading.unlock() }     // 關窗又馬上打開：等前一次下載完，不要同時寫同一個檔案
         let saved = (try? FileManager.default.attributesOfItem(atPath: indexURL.path))?[.modificationDate] as? Date
         let old = { (try? Data(contentsOf: indexURL)).flatMap { try? JSONDecoder().decode([BrewPackage].self, from: $0) } }
         if let saved, !Age.due(saved, maxAge), let list = old() { return list }
@@ -103,7 +105,12 @@ enum BrewCatalog {
             if let r = CodeRepo.containing(url), r.kind == .github { self = .repo(r.path); return }
             let p = s.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
             if p.count == 2, p.allSatisfy(BrewPackage.validName) { self = .repo(s); return }
-            if p.count == 3, p.allSatisfy(BrewPackage.validName) { self = .tapItem(tap: p[0] + "/" + p[1], name: p[2]); return }
+            if p.count == 3, p.allSatisfy(BrewPackage.validName) {
+                let owner = p[0].lowercased(), short = p[1].lowercased().hasPrefix("homebrew-") ? String(p[1].dropFirst(9)) : p[1]   // Homebrew 也接受專案的全名
+                // 「homebrew/core/名稱」就是官方庫，不是別人的 tap
+                if owner == "homebrew", ["core", "cask"].contains(short.lowercased()) { self = .text(p[2]); return }
+                self = .tapItem(tap: p[0] + "/" + short, name: p[2]); return
+            }
             self = .text(s)
         }
     }

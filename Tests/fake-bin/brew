@@ -3,7 +3,7 @@
 case "$1" in
 outdated) echo '{"formulae":[{"name":"jq","current_version":"2.0","pinned":false},{"name":"me/tap/toolx","current_version":"3.0","pinned":false},{"name":"pinned-one","current_version":"9.0","pinned":true}],"casks":[{"name":"alfred","current_version":"6.0.6,3247","pinned":false},{"name":"pinned-app","current_version":"9.0","pinned":true}]}';;
 info) [ -f "$CFFIXED_USER_HOME/brew-info-broken" ] && { echo 'Error: busy' >&2; exit 1; }; echo '{"formulae":[{"name":"toolx","full_name":"me/tap/toolx","installed":[{"version":"2.0","installed_on_request":true}]}],"casks":[{"token":"studio","name":["Studio"],"version":"1.0","installed":"1.0","artifacts":[{"app":["Studio.app"],"target":"/Applications/Studio.app"}]},{"token":"studio@beta","name":["Studio Beta"],"version":"2.0","installed":"2.0","artifacts":[{"app":["Studio.app",{"target":"Studio Beta.app"}],"target":"/Applications/Studio Beta.app"}]}]}';;
-install|uninstall) echo "$* autoremove=$HOMEBREW_NO_AUTOREMOVE" >> "$CFFIXED_USER_HOME/brew-changes"; [ "$3" = broken ] && { echo 'Error: It seems there is already an App at /Applications/Broken.app.'; exit 1; }; echo "==> Done";;
+install|uninstall) echo "$1 [$HOMEBREW_NO_AUTO_UPDATE]" >> "$CFFIXED_USER_HOME/brew-auto"; echo "$* autoremove=$HOMEBREW_NO_AUTOREMOVE" >> "$CFFIXED_USER_HOME/brew-changes"; [ "$3" = broken ] && { echo 'Error: It seems there is already an App at /Applications/Broken.app.'; exit 1; }; echo "==> Done";;
 uses) case "$*" in *lonely*) exit 0;; esac; printf 'node\n'; case "$*" in *--formula*) ;; *) printf 'some-app\n';; esac;;
 linkage) [ "$3" = node ] && [ ! -f "$CFFIXED_USER_HOME/node-broken" ] || exit 1;;
 reinstall) echo "$*" >> "$CFFIXED_USER_HOME/reinstalled"; rm -f "$CFFIXED_USER_HOME/node-broken";;

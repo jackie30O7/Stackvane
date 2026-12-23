@@ -430,6 +430,12 @@ extension Uninstaller {
         return x
     }
 
+    /// 計畫檔列出了使用者的檔案，用完就刪
+    static func discardPlan(_ it: Item) {
+        guard let a = it.update?.args, a.count == 2, a[0] == "--uninstall" else { return }
+        try? FileManager.default.removeItem(atPath: a[1])
+    }
+
     /// 可以連同殘留檔案一起解除安裝的 App
     static func canUninstall(_ it: Item) -> Bool {
         guard let p = it.path, p.hasSuffix(".app"), p != Bundle.main.bundlePath, !p.hasPrefix("/System/") else { return false }
