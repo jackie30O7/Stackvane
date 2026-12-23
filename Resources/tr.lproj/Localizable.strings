@@ -328,3 +328,8 @@
 "Not Now" = "Şimdi Değil";
 "RubyGems check failed: %@" = "RubyGems denetimi başarısız: %@";
 "pipx check failed: %@" = "pipx denetimi başarısız: %@";
+"What's New" = "Yenilikler";
+"Export List…" = "Listeyi Dışa Aktar…";
+"New version" = "Yeni sürüm";
+"Location" = "Konum";
+"Could not save the list" = "Liste kaydedilemedi";

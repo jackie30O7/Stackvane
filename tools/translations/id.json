@@ -326,5 +326,10 @@
  "Quit and Open Applications": "Keluar dan Buka Aplikasi",
  "Not Now": "Jangan Sekarang",
  "RubyGems check failed: %@": "Pemeriksaan RubyGems gagal: %@",
- "pipx check failed: %@": "Pemeriksaan pipx gagal: %@"
+ "pipx check failed: %@": "Pemeriksaan pipx gagal: %@",
+ "What's New": "Yang Baru",
+ "Export List…": "Ekspor Daftar…",
+ "New version": "Versi baru",
+ "Location": "Lokasi",
+ "Could not save the list": "Tidak dapat menyimpan daftar"
 }

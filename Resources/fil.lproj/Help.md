@@ -16,12 +16,14 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 - Sinasala ng sidebar ayon sa grupo o pinagmulan. Puwedeng i-click ang mga card sa itaas (mga update, malalaking update, at iba pa) para makita ang mga item nila.
 - Ang **⌘F**, **↑ ↓**, **Return**, **double-click** at **right-click** ay gumagana gaya ng sa panel. Inaalis ng **Esc** ang pagpili, tapos ang paghahanap.
 - Nasa **Hindi ma-update** ang mga item na hindi kayang i-update ng Stackvane. Pumili ng isa para makita ang dahilan sa status bar sa ibaba.
+- Sine-save ng **I-export ang Listahan…** sa menu na **I-sort at i-filter** ang nakikitang listahan bilang CSV file para sa Numbers o Excel.
 
 ## Pag-update
 - Tumatakbo ang mga update sa loob ng Stackvane na may progress bar.
 - Kapag kailangan ng update ang iyong password, hihingin ito ng Stackvane sa sarili nitong window. Hindi kailanman ito sine-save.
 - May mga app na kailangang isara bago i-update. Magtatanong muna ang Stackvane.
 - I-right-click ang isang item at piliin ang **Laktawan ang Bersyon …** para hindi ka na paalalahanan tungkol sa bersyong iyon.
+- I-right-click ang isang update at piliin ang **Ano ang Bago** para makita ang mga nagbago bago mag-update. Lumalabas lang ito kapag alam ng Stackvane ang page.
 
 ## Saan nanggagaling ang mga update
 - **Mga package manager**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts at mga extension ng VS Code. Ang mga app mula sa Setapp, pip, Nix at conda ay nakalista lang at ipinauubaya sa sarili nilang mga tool.

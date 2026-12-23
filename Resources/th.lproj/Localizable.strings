@@ -328,3 +328,8 @@
 "Not Now" = "ไว้ทีหลัง";
 "RubyGems check failed: %@" = "ตรวจ RubyGems ไม่สำเร็จ: %@";
 "pipx check failed: %@" = "ตรวจ pipx ไม่สำเร็จ: %@";
+"What's New" = "มีอะไรใหม่";
+"Export List…" = "ส่งออกรายการ…";
+"New version" = "เวอร์ชันใหม่";
+"Location" = "ตำแหน่งที่ตั้ง";
+"Could not save the list" = "ไม่สามารถบันทึกรายการได้";

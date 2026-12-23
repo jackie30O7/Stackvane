@@ -326,5 +326,10 @@
  "Quit and Open Applications": "إنهاء وفتح التطبيقات",
  "Not Now": "ليس الآن",
  "RubyGems check failed: %@": "فشل فحص ‏RubyGems: ‏%@",
- "pipx check failed: %@": "فشل فحص ‏pipx: ‏%@"
+ "pipx check failed: %@": "فشل فحص ‏pipx: ‏%@",
+ "What's New": "ما الجديد",
+ "Export List…": "تصدير القائمة…",
+ "New version": "الإصدار الجديد",
+ "Location": "الموقع",
+ "Could not save the list": "تعذر حفظ القائمة"
 }

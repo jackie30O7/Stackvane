@@ -328,3 +328,8 @@
 "Not Now" = "Не сейчас";
 "RubyGems check failed: %@" = "Ошибка проверки RubyGems: %@";
 "pipx check failed: %@" = "Ошибка проверки pipx: %@";
+"What's New" = "Что нового";
+"Export List…" = "Экспортировать список…";
+"New version" = "Новая версия";
+"Location" = "Расположение";
+"Could not save the list" = "Не удалось сохранить список";

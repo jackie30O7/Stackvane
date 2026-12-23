@@ -16,12 +16,14 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 - Die Seitenleiste filtert nach Gruppe oder Quelle. Die Karten oben (Updates, große Updates usw.) lassen sich anklicken und zeigen ihre Objekte.
 - **⌘F**, **↑ ↓**, **Return**, **Doppelklick** und **Rechtsklick** funktionieren wie im Menüleisten-Fenster. **Esc** hebt die Auswahl auf, danach die Suche.
 - **{{Can't update}}** listet Objekte, die Stackvane nicht aktualisieren kann. Wähle eines aus, um den Grund unten in der Statusleiste zu sehen.
+- **{{Export List…}}** im Menü **{{Sort and filter}}** sichert die angezeigte Liste als CSV-Datei für Numbers oder Excel.
 
 ## Aktualisieren
 - Updates laufen in Stackvane mit einem Fortschrittsbalken.
 - Braucht ein Update dein Passwort, fragt Stackvane in einem eigenen Fenster. Das Passwort wird nie gespeichert.
 - Manche Apps müssen vor dem Update beendet werden. Stackvane fragt dich vorher.
 - Rechtsklicke auf ein Objekt und wähle **{{Skip Version %@}}**, um nicht mehr an diese Version erinnert zu werden.
+- Rechtsklicke auf ein Update und wähle **{{What's New}}**, um die Änderungen vor dem Aktualisieren zu sehen. Der Eintrag erscheint nur, wenn Stackvane die Seite kennt.
 
 ## Woher Updates kommen
 - **Paketmanager**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts und VS-Code-Erweiterungen. Apps aus Setapp, pip, Nix und conda werden nur aufgelistet und ihren eigenen Werkzeugen überlassen.

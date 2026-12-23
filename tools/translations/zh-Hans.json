@@ -326,5 +326,10 @@
  "Quit and Open Applications": "退出并打开“应用程序”",
  "Not Now": "以后再说",
  "RubyGems check failed: %@": "RubyGems 检查失败：%@",
- "pipx check failed: %@": "pipx 检查失败：%@"
+ "pipx check failed: %@": "pipx 检查失败：%@",
+ "What's New": "更新内容",
+ "Export List…": "导出列表…",
+ "New version": "新版本",
+ "Location": "位置",
+ "Could not save the list": "无法存储列表"
 }

@@ -326,5 +326,10 @@
  "Quit and Open Applications": "خروج و باز کردن Applications",
  "Not Now": "الان نه",
  "RubyGems check failed: %@": "بررسی RubyGems ناموفق بود: %@",
- "pipx check failed: %@": "بررسی pipx ناموفق بود: %@"
+ "pipx check failed: %@": "بررسی pipx ناموفق بود: %@",
+ "What's New": "تازه‌ها",
+ "Export List…": "برون‌بری فهرست…",
+ "New version": "نسخهٔ جدید",
+ "Location": "محل",
+ "Could not save the list": "ذخیرهٔ فهرست ممکن نشد"
 }

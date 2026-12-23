@@ -328,3 +328,8 @@
 "Not Now" = "Hindi Ngayon";
 "RubyGems check failed: %@" = "Nabigo ang pag-check sa RubyGems: %@";
 "pipx check failed: %@" = "Nabigo ang pag-check sa pipx: %@";
+"What's New" = "Ano ang Bago";
+"Export List…" = "I-export ang Listahan…";
+"New version" = "Bagong bersyon";
+"Location" = "Lokasyon";
+"Could not save the list" = "Hindi ma-save ang listahan";

@@ -16,12 +16,14 @@ O Stackvane fica na barra de menus. Ele lista todos os apps e pacotes do seu Mac
 - A barra lateral filtra por grupo ou origem. Os cartões no topo (atualizações, atualizações grandes etc.) podem ser clicados para mostrar seus itens.
 - **⌘F**, **↑ ↓**, **Return**, **clique duplo** e **clique direito** funcionam como no painel. **Esc** limpa a seleção e depois a busca.
 - **{{Can't update}}** lista o que o Stackvane não consegue atualizar. Selecione um item para ver o motivo na barra de status embaixo.
+- **{{Export List…}}**, no menu **{{Sort and filter}}**, salva a lista exibida como arquivo CSV para o Numbers ou o Excel.
 
 ## Atualizar
 - As atualizações rodam dentro do Stackvane, com barra de progresso.
 - Quando uma atualização precisa da sua senha, o Stackvane pede numa janela própria. A senha nunca é guardada.
 - Alguns apps precisam ser encerrados antes de serem atualizados. O Stackvane pergunta antes.
 - Clique com o botão direito num item e escolha **{{Skip Version %@}}** para não ser mais avisado dessa versão.
+- Clique com o botão direito em uma atualização e escolha **{{What's New}}** para ver o que mudou antes de atualizar. A opção só aparece quando o Stackvane conhece a página.
 
 ## De onde vêm as atualizações
 - **Gerenciadores de pacotes**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts e extensões do VS Code. Apps do Setapp, pip, Nix e conda são apenas listados e ficam com as próprias ferramentas.

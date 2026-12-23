@@ -326,5 +326,10 @@
  "Quit and Open Applications": "Salir y abrir Aplicaciones",
  "Not Now": "Ahora no",
  "RubyGems check failed: %@": "Falló la comprobación de RubyGems: %@",
- "pipx check failed: %@": "Falló la comprobación de pipx: %@"
+ "pipx check failed: %@": "Falló la comprobación de pipx: %@",
+ "What's New": "Novedades",
+ "Export List…": "Exportar lista…",
+ "New version": "Versión nueva",
+ "Location": "Ubicación",
+ "Could not save the list": "No se pudo guardar la lista"
 }

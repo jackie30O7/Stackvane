@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.33.0
+- New: right-click an update and choose What's New to open its release notes before updating.
+- New: Export List in the sort and filter menu saves the list you are viewing as a CSV file.
+
 ## 2.32.25
 - If the network drops during a check, Stackvane checks again once it is back, instead of waiting for the next scheduled check.
 - An item whose version changes during a check is checked again instead of being shown as up to date.
@@ -232,6 +236,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.33.0
+- 新增：在可更新的項目上按右鍵選「更新內容」，更新前先看改了什麼。
+- 新增：「排序與篩選」選單裡的「匯出清單」，把目前看到的清單存成 CSV 檔。
 
 ## 2.32.25
 - 檢查途中斷網時，連上後會自動再查一次，不用等到下次定時檢查。

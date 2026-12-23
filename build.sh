@@ -14,7 +14,7 @@ preflight_build
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.32.25"
+VERSION="2.33.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 # 已經裝過就裝回原來的位置（不算專案資料夾裡剛編好的那份）

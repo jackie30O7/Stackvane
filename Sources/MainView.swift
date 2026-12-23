@@ -166,6 +166,8 @@ struct MainView: View {
                 .pickerStyle(.inline)
                 Divider()
                 Toggle(L("Show Dependencies"), isOn: $showDeps)
+                Divider()
+                Button(L("Export List…")) { ListExport.save(visible) }.disabled(visible.isEmpty)
             } label: {
                 Image(systemName: "line.3.horizontal.decrease.circle").font(.system(size: 16))
             }
@@ -665,6 +667,7 @@ struct ItemRow: View {
             Divider()
         }
         if item.hasUpdate, let l = item.latest {
+            if ReleaseNotes.page(for: item) != nil { Button(L("What's New")) { ReleaseNotes.open(item) } }
             Button(L("Skip Version %@", l)) { Skips.skip(item) }
             Divider()
         } else if let s = item.skippedVersion {

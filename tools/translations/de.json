@@ -326,5 +326,10 @@
  "Quit and Open Applications": "Beenden und „Programme“ öffnen",
  "Not Now": "Nicht jetzt",
  "RubyGems check failed: %@": "RubyGems-Prüfung fehlgeschlagen: %@",
- "pipx check failed: %@": "pipx-Prüfung fehlgeschlagen: %@"
+ "pipx check failed: %@": "pipx-Prüfung fehlgeschlagen: %@",
+ "What's New": "Neue Funktionen",
+ "Export List…": "Liste exportieren …",
+ "New version": "Neue Version",
+ "Location": "Speicherort",
+ "Could not save the list": "Die Liste konnte nicht gesichert werden"
 }

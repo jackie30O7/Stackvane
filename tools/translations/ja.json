@@ -326,5 +326,10 @@
  "Quit and Open Applications": "終了して「アプリケーション」を開く",
  "Not Now": "今はしない",
  "RubyGems check failed: %@": "RubyGems の確認に失敗しました：%@",
- "pipx check failed: %@": "pipx の確認に失敗しました：%@"
+ "pipx check failed: %@": "pipx の確認に失敗しました：%@",
+ "What's New": "更新内容",
+ "Export List…": "リストを書き出す…",
+ "New version": "新しいバージョン",
+ "Location": "場所",
+ "Could not save the list": "リストを保存できませんでした"
 }

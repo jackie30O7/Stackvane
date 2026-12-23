@@ -124,6 +124,9 @@ struct Item: Identifiable, Hashable {
     var feed: AppFeeds.Feed? = nil  // 從網頁下載的 App：它自己的更新來源
     var downloadPage: String? = nil // 有新版時要去的下載頁面
 
+    var downloadURL: String? = nil  // Homebrew 記錄的下載網址，用來找出專案
+    var notesPage: String? = nil    // 社群食譜記錄的更新說明頁
+
     var hasUpdate: Bool { latest != nil }
 
     /// Stackvane 沒辦法更新這一項的原因；nil 表示可以更新（或隨 macOS 更新的 Apple App）

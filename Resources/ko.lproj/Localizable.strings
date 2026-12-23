@@ -328,3 +328,8 @@
 "Not Now" = "나중에";
 "RubyGems check failed: %@" = "RubyGems 확인 실패: %@";
 "pipx check failed: %@" = "pipx 확인 실패: %@";
+"What's New" = "새로운 기능";
+"Export List…" = "목록 내보내기…";
+"New version" = "새 버전";
+"Location" = "위치";
+"Could not save the list" = "목록을 저장할 수 없음";

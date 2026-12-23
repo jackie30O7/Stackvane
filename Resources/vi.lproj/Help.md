@@ -16,12 +16,14 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 - Thanh bên lọc theo nhóm hoặc nguồn. Có thể bấm vào các thẻ phía trên (bản cập nhật, cập nhật lớn, v.v.) để xem các mục của chúng.
 - **⌘F**, **↑ ↓**, **Return**, **bấm đúp** và **bấm chuột phải** hoạt động như trong bảng. **Esc** bỏ chọn, sau đó xóa tìm kiếm.
 - **Không cập nhật được** liệt kê các mục Stackvane không cập nhật được. Chọn một mục để xem lý do trên thanh trạng thái phía dưới.
+- **Xuất danh sách…** trong menu **Sắp xếp và lọc** lưu danh sách đang xem thành tệp CSV để mở bằng Numbers hoặc Excel.
 
 ## Cập nhật
 - Bản cập nhật chạy bên trong Stackvane với thanh tiến trình.
 - Khi cần mật khẩu, Stackvane hỏi trong cửa sổ riêng. Mật khẩu không bao giờ được lưu.
 - Một số ứng dụng phải thoát trước khi cập nhật. Stackvane sẽ hỏi bạn trước.
 - Bấm chuột phải vào một mục và chọn **Bỏ qua phiên bản …** để không được nhắc về phiên bản đó nữa.
+- Nhấp chuột phải vào một bản cập nhật và chọn **Có gì mới** để xem thay đổi trước khi cập nhật. Mục này chỉ hiện khi Stackvane biết trang đó.
 
 ## Bản cập nhật lấy từ đâu
 - **Trình quản lý gói**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts và tiện ích mở rộng VS Code. Ứng dụng từ Setapp, pip, Nix và conda chỉ được liệt kê và để công cụ riêng của chúng xử lý.

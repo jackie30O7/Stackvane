@@ -326,5 +326,10 @@
  "Quit and Open Applications",
  "Not Now",
  "RubyGems check failed: %@",
- "pipx check failed: %@"
+ "pipx check failed: %@",
+ "What's New",
+ "Export List…",
+ "New version",
+ "Location",
+ "Could not save the list"
 ]

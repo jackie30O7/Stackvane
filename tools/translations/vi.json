@@ -326,5 +326,10 @@
  "Quit and Open Applications": "Thoát và mở Ứng dụng",
  "Not Now": "Để sau",
  "RubyGems check failed: %@": "Kiểm tra RubyGems thất bại: %@",
- "pipx check failed: %@": "Kiểm tra pipx thất bại: %@"
+ "pipx check failed: %@": "Kiểm tra pipx thất bại: %@",
+ "What's New": "Có gì mới",
+ "Export List…": "Xuất danh sách…",
+ "New version": "Phiên bản mới",
+ "Location": "Vị trí",
+ "Could not save the list": "Không thể lưu danh sách"
 }

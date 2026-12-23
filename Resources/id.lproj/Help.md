@@ -16,12 +16,14 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 - Bar samping menyaring menurut grup atau sumber. Kartu di atas (pembaruan, pembaruan besar, dan lainnya) bisa diklik untuk menampilkan itemnya.
 - **⌘F**, **↑ ↓**, **Return**, **klik dua kali**, dan **klik kanan** bekerja seperti di panel. **Esc** membatalkan pilihan, lalu menghapus pencarian.
 - **Tidak dapat diperbarui** menampilkan item yang tidak bisa diperbarui Stackvane. Pilih salah satu untuk melihat alasannya di bar status bawah.
+- **Ekspor Daftar…** di menu **Urutkan dan saring** menyimpan daftar yang sedang dilihat sebagai file CSV untuk Numbers atau Excel.
 
 ## Memperbarui
 - Pembaruan berjalan di dalam Stackvane dengan bilah kemajuan.
 - Jika pembaruan butuh kata sandi, Stackvane memintanya di jendelanya sendiri. Kata sandi tidak pernah disimpan.
 - Beberapa aplikasi harus ditutup sebelum diperbarui. Stackvane akan bertanya dulu.
 - Klik kanan item dan pilih **Lewati Versi …** agar tidak diingatkan lagi tentang versi itu.
+- Klik kanan pembaruan lalu pilih **Yang Baru** untuk melihat perubahannya sebelum memperbarui. Pilihan ini hanya muncul jika Stackvane mengetahui halamannya.
 
 ## Dari mana pembaruan berasal
 - **Pengelola paket**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts, dan ekstensi VS Code. Aplikasi dari Setapp, pip, Nix, dan conda hanya ditampilkan dan diserahkan ke alatnya sendiri.

@@ -275,6 +275,7 @@ enum Inventory {
             item.mayAskPassword = cask.needsPassword
             item.key = cask.token
             item.homepage = cask.homepage
+            item.downloadURL = cask.url
             item.detail = cask.desc
             item.update = Command(program: "brew", args: ["upgrade", "--cask", "--greedy", cask.token])
         } else if FileManager.default.fileExists(atPath: path + "/Contents/_MASReceipt/receipt") {
@@ -315,6 +316,7 @@ enum Inventory {
         case .appStore, .unsigned: item.vendor = copyright ?? (signer == .unsigned ? L("Unsigned") : "")
         }
         if item.source == .appStore, let c = copyright { item.vendor = c }
+        if item.source == .brewCask || item.source == .manual { item.notesPage = RecipeSync.recipe(bundleID: bundleID)?.changelog }
         if item.source == .manual, let f = AppFeeds.feed(bundleID: bundleID, appPath: path, plist: info) {
             item.feed = f.0
             item.downloadPage = f.download ?? item.homepage
@@ -512,11 +514,12 @@ struct BrewInfo {
     struct Cask {
         var token, name, desc, version: String
         var homepage: String?
+        var url: String?
         var needsPassword = false   // 用 pkg 安裝程式、或解除安裝要動到系統：Homebrew 會叫 sudo
         /// 沒有對到任何 App 時，用 cask 本身的資料列一項
         var item: Item {
             var it = Item(name: name, source: .brewCask, key: token, version: version)
-            it.detail = desc; it.homepage = homepage; it.vendor = BrewInfo.host(homepage)
+            it.detail = desc; it.homepage = homepage; it.downloadURL = url; it.vendor = BrewInfo.host(homepage)
             it.update = Command(program: "brew", args: ["upgrade", "--cask", "--greedy", token])
             it.mayAskPassword = needsPassword
             return it
@@ -550,6 +553,7 @@ struct BrewInfo {
             var it = Item(name: name, source: .brewFormula, key: name, version: inst["version"] as? String ?? "—")
             it.detail = f["desc"] as? String ?? ""
             it.homepage = f["homepage"] as? String
+            it.downloadURL = ((f["urls"] as? [String: Any])?["stable"] as? [String: Any])?["url"] as? String
             it.vendor = host(it.homepage)
             it.isDependency = !(inst["installed_on_request"] as? Bool ?? true)
             it.update = Command(program: "brew", args: ["upgrade", "--formula", f["full_name"] as? String ?? name])   // 第三方 tap 的要用全名
@@ -560,7 +564,7 @@ struct BrewInfo {
             guard let token = c["token"] as? String else { continue }
             var cask = Cask(token: token, name: (c["name"] as? [String])?.first ?? token,
                             desc: c["desc"] as? String ?? "", version: c["installed"] as? String ?? "—",
-                            homepage: c["homepage"] as? String)
+                            homepage: c["homepage"] as? String, url: c["url"] as? String)
             // 最新的 cask 定義可能已經換了 App 名稱（例如 Alfred 5 → Alfred 6），
             // 所以也讀安裝當時的紀錄 INSTALL_RECEIPT.json
             var artifacts = c["artifacts"] as? [[String: Any]] ?? []

@@ -326,5 +326,10 @@
  "Quit and Open Applications": "לצאת ולפתוח את היישומים",
  "Not Now": "לא עכשיו",
  "RubyGems check failed: %@": "בדיקת RubyGems נכשלה: %@",
- "pipx check failed: %@": "בדיקת pipx נכשלה: %@"
+ "pipx check failed: %@": "בדיקת pipx נכשלה: %@",
+ "What's New": "מה חדש",
+ "Export List…": "ייצוא הרשימה…",
+ "New version": "גרסה חדשה",
+ "Location": "מיקום",
+ "Could not save the list": "לא ניתן לשמור את הרשימה"
 }

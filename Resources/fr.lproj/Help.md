@@ -16,12 +16,14 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 - La barre latérale filtre par groupe ou par source. Les cartes du haut (mises à jour, mises à jour majeures, etc.) sont cliquables et affichent leurs éléments.
 - **⌘F**, **↑ ↓**, **Retour**, le **double-clic** et le **clic droit** fonctionnent comme dans le panneau. **Échap** annule la sélection, puis la recherche.
 - **Non actualisable** liste les éléments que Stackvane ne peut pas mettre à jour. Sélectionnez-en un pour voir la raison dans la barre d’état en bas.
+- **Exporter la liste…** dans le menu **Trier et filtrer** enregistre la liste affichée dans un fichier CSV pour Numbers ou Excel.
 
 ## Mettre à jour
 - Les mises à jour s’effectuent dans Stackvane avec une barre de progression.
 - Quand une mise à jour demande votre mot de passe, Stackvane le demande dans sa propre fenêtre. Il n’est jamais enregistré.
 - Certaines apps doivent être quittées avant leur mise à jour. Stackvane vous le demande d’abord.
 - Faites un clic droit sur un élément et choisissez **Ignorer la version …** pour ne plus être averti de cette version.
+- Faites un clic droit sur une mise à jour et choisissez **Nouveautés** pour voir ce qui change avant de l’installer. L’option n’apparaît que si Stackvane connaît la page.
 
 ## D’où viennent les mises à jour
 - **Gestionnaires de paquets** : Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts et les extensions VS Code. Les apps de Setapp, pip, Nix et conda sont listées et laissées à leurs propres outils.

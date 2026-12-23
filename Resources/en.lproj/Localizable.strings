@@ -328,3 +328,8 @@
 "Not Now" = "Not Now";
 "RubyGems check failed: %@" = "RubyGems check failed: %@";
 "pipx check failed: %@" = "pipx check failed: %@";
+"What's New" = "What's New";
+"Export List…" = "Export List…";
+"New version" = "New version";
+"Location" = "Location";
+"Could not save the list" = "Could not save the list";

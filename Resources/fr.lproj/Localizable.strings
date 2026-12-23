@@ -328,3 +328,8 @@
 "Not Now" = "Pas maintenant";
 "RubyGems check failed: %@" = "Échec de la vérification RubyGems : %@";
 "pipx check failed: %@" = "Échec de la vérification pipx : %@";
+"What's New" = "Nouveautés";
+"Export List…" = "Exporter la liste…";
+"New version" = "Nouvelle version";
+"Location" = "Emplacement";
+"Could not save the list" = "Impossible d’enregistrer la liste";

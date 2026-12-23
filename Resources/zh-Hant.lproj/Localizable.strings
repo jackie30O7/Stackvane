@@ -328,3 +328,8 @@
 "Not Now" = "稍後再說";
 "RubyGems check failed: %@" = "RubyGems 檢查失敗：%@";
 "pipx check failed: %@" = "pipx 檢查失敗：%@";
+"What's New" = "更新內容";
+"Export List…" = "匯出清單…";
+"New version" = "新版本";
+"Location" = "位置";
+"Could not save the list" = "無法儲存清單";

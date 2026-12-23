@@ -328,3 +328,8 @@
 "Not Now" = "अभी नहीं";
 "RubyGems check failed: %@" = "RubyGems जाँच विफल: %@";
 "pipx check failed: %@" = "pipx जाँच विफल: %@";
+"What's New" = "नया क्या है";
+"Export List…" = "सूची एक्सपोर्ट करें…";
+"New version" = "नया संस्करण";
+"Location" = "स्थान";
+"Could not save the list" = "सूची सहेजी नहीं जा सकी";

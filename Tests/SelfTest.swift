@@ -16,7 +16,7 @@ enum SelfTest {
     static func run(_ suite: String) -> Never {
         MainActor.assumeIsolated {
             switch suite {
-            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver(); history()
+            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver(); history(); notesAndExport()
             case "tools": tools()
             case "shell": shell()
             case "runner": runner()
@@ -496,6 +496,30 @@ enum SelfTest {
         s.checkForUpdates()
         wait(40) { !s.checking }
         check("two entries with the same id don't cause another check", !s.checking && !s.loading)
+    }
+
+    // MARK: release notes, export
+
+    private static func notesAndExport() {
+        func page(_ change: (inout Item) -> Void, _ source: Source = .brewCask) -> String? {
+            var i = Item(name: "X", source: source, key: "pub.ext", version: "1.0"); i.latest = "2.0,99"; change(&i)
+            return ReleaseNotes.page(for: i)?.absoluteString
+        }
+        let gh = "https://github.com/a/b/releases/latest"
+        check("notes: from the download address", page { $0.downloadURL = "https://github.com/a/b/releases/download/v2/x.dmg"; $0.homepage = "https://b.app" } == gh)
+        check("notes: from the homepage", page { $0.homepage = "https://github.com/a/b#readme" } == gh)
+        check("notes: recipe page with a version", page { $0.notesPage = "https://b.app/notes/{version}/" } == "https://b.app/notes/2.0/")
+        check("notes: recipe page with a tag uses the release list", page { $0.notesPage = "https://github.com/a/b/releases/tag/{tag}" } == gh)
+        check("notes: unknown tag elsewhere is not guessed", page { $0.notesPage = "https://b.app/{tag}" } == nil)
+        check("notes: GitLab subgroup", page { $0.downloadURL = "https://gitlab.com/a/b/c/-/archive/x.tgz" } == "https://gitlab.com/a/b/c/-/releases")
+        check("notes: VS Code extension", page({ _ in }, .vscode) == "https://marketplace.visualstudio.com/items/pub.ext/changelog")
+        check("notes: nothing known, nothing shown", page { $0.homepage = "https://b.app" } == nil && page { $0.homepage = "https://github.com/a" } == nil)
+        check("notes: well-known app", page { $0.key = "firefox" } == "https://www.firefox.com/en-US/firefox/2.0/releasenotes/" && page({ $0.key = "firefox" }, .npm) == nil)
+        check("notes: only web addresses", page { $0.notesPage = "file:///etc/hosts" } == nil)
+        check("export: quoting", ListExport.field("a,\"b\"") == "\"a,\"\"b\"\"\"" && ListExport.field("a\nb") == "\"a\nb\"" && ListExport.field("a\r\nb") == "\"a\r\nb\"")
+        check("export: formulas are kept as text", ListExport.field("=HYPERLINK(1)") == "'=HYPERLINK(1)" && ListExport.field("@scope/name") == "@scope/name")
+        let csv = ListExport.csv([Item(name: "測試", source: .npm, key: "@a/b", version: "1")])
+        check("export: header, one row, readable by Excel", csv.unicodeScalars.first?.value == 0xFEFF && csv.components(separatedBy: "\r\n").count == 3 && csv.contains("測試,"), csv)
     }
 
     // MARK: password

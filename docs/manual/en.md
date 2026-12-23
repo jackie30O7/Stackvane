@@ -24,12 +24,14 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 - The sidebar filters by group or source. The cards at the top (updates, major updates and so on) can be clicked to show their items.
 - **⌘F**, **↑ ↓**, **Return**, **double-click** and **right-click** work as in the panel. **Esc** clears the selection, then the search.
 - **Can't update** lists items Stackvane can't update. Select one to see the reason in the status bar at the bottom.
+- **Export List…** in the **Sort and filter** menu saves the list you are viewing as a CSV file for Numbers or Excel.
 
 ## Updating
 - Updates run inside Stackvane with a progress bar.
 - When an update needs your password, Stackvane asks in its own window. The password is never saved.
 - Some apps have to be quit before they can be updated. Stackvane asks you first.
 - Right-click an item and choose **Skip Version …** to stop being told about that version.
+- Right-click an update and choose **What's New** to see what changed before you update. It is only shown when Stackvane knows the page.
 
 ## Where updates come from
 - **Package managers**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts and VS Code extensions. Setapp, pip, Nix and conda items are listed only and are updated with their own tools.
