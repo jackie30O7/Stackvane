@@ -28,6 +28,9 @@ final class Store: ObservableObject {
     private let pathMonitor = NWPathMonitor()
 
     private init() {
+        #if DEBUG
+        if CommandLine.arguments.contains("--self-test") { return }   // 自動測試會模擬斷網，不能被真實的網路狀態蓋掉
+        #endif
         pathMonitor.pathUpdateHandler = { path in
             let ok = path.status != .unsatisfied
             Task { @MainActor in Store.shared.networkChanged(ok) }
