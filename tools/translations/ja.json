@@ -357,5 +357,21 @@
  "Downloads from: %@": "ダウンロード元: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "これは Homebrew 公式ではなく、作者自身の tap のものです。インストールすると、作者が書いたコードがあなたのアカウントの権限で実行されます。信頼するのはこの項目だけで、tap 全体は信頼しません。",
  "Trust and Install": "信頼してインストール",
- "View Source": "ソースを表示"
+ "View Source": "ソースを表示",
+ "Uninstall": "アンインストール",
+ "Uninstall…": "アンインストール…",
+ "Uninstall “%@”": "「%@」をアンインストール",
+ "Looking for files it left behind…": "残されたファイルを探しています…",
+ "Other apps may use this": "ほかのアプリも使っている可能性があります",
+ "May not belong to this app": "このアプリのものではない可能性があります",
+ "Selected: %@": "選択中：%@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "選択したファイルはゴミ箱に移動するので、空にするまでは元に戻せます。アプリの設定、サインイン情報、データが含まれることがあります。",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "アプリ本体は Homebrew が削除するため、ゴミ箱には入りません。",
+ "The app is open and will be quit first.": "アプリが開いています。先に終了します。",
+ "Uninstalled.": "アンインストールしました。",
+ "No other files were found.": "ほかのファイルは見つかりませんでした。",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "アプリは削除しましたが、一部のファイルを移動できませんでした。Stackvane の「フルディスクアクセス」をオンにして、もう一度お試しください。",
+ "The app is still open. Quit it, then try again.": "アプリがまだ開いています。終了してから、もう一度お試しください。",
+ "Removing…": "削除中…",
+ "Close": "閉じる"
 }

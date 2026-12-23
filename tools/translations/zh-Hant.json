@@ -357,5 +357,21 @@
  "Downloads from: %@": "下載來源：%@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "這來自作者自己的 tap，不是 Homebrew 官方。安裝時會以你的帳號權限執行作者寫的程式碼。只會信任這一項，不會信任整個 tap。",
  "Trust and Install": "信任並安裝",
- "View Source": "查看原始碼"
+ "View Source": "查看原始碼",
+ "Uninstall": "解除安裝",
+ "Uninstall…": "解除安裝…",
+ "Uninstall “%@”": "解除安裝「%@」",
+ "Looking for files it left behind…": "正在尋找它留下的檔案…",
+ "Other apps may use this": "其他 App 可能也在用",
+ "May not belong to this app": "不一定屬於這個 App",
+ "Selected: %@": "已選取：%@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "勾選的檔案會移到垃圾桶，清空之前都可以放回原位。裡面可能包含 App 的設定、登入狀態和資料。",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "App 本身由 Homebrew 移除，不會進垃圾桶。",
+ "The app is open and will be quit first.": "App 正在執行，會先把它結束。",
+ "Uninstalled.": "已解除安裝。",
+ "No other files were found.": "沒有找到其他檔案。",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "App 已移除，但有些檔案移不動。請為 Stackvane 打開「完全取用磁碟」，再試一次。",
+ "The app is still open. Quit it, then try again.": "App 還開著。請先結束它，再試一次。",
+ "Removing…": "正在移除…",
+ "Close": "關閉"
 }

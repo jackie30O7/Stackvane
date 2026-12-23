@@ -30,7 +30,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 ## Memasang dan menghapus
 - Klik **+** di bagian atas jendela utama (atau tekan **⌘N**) untuk membuka **Pasang Perangkat Lunak**, lalu ketik nama atau tempel alamat GitHub untuk memasang dengan Homebrew.
 - Jika tidak ada di Homebrew, gunakan **Cari tap milik pembuatnya**. Asalnya ditampilkan sebelum pemasangan, dan hanya item itu yang dipercaya.
-- Klik kanan item Homebrew dan pilih **Hapus…**. Pengaturan dan data app tetap disimpan; item yang masih digunakan paket lain tidak dapat dihapus.
+- Klik ikon tong sampah di akhir baris (atau klik kanan, **Hapus Instalan…**) untuk menghapus instalan. App ditampilkan bersama file yang ditinggalkannya; yang dipilih dipindahkan ke Tong Sampah. Item yang mungkin digunakan app lain tidak langsung dipilih. Data iCloud dan dokumen Anda tidak disentuh. Item Homebrew yang masih digunakan paket lain tidak dapat dihapus.
 
 ## Dari mana pembaruan berasal
 - **Pengelola paket**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts, dan ekstensi VS Code. Aplikasi dari Setapp, pip, Nix, dan conda hanya ditampilkan dan diserahkan ke alatnya sendiri.

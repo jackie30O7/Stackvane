@@ -357,5 +357,21 @@
  "Downloads from: %@": "ดาวน์โหลดจาก: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "รายการนี้มาจาก tap ของผู้พัฒนาเอง ไม่ใช่จาก Homebrew การติดตั้งจะเรียกใช้โค้ดที่ผู้พัฒนาเขียนด้วยสิทธิ์บัญชีของคุณ ระบบจะเชื่อถือเฉพาะรายการนี้ ไม่ใช่ทั้ง tap",
  "Trust and Install": "เชื่อถือและติดตั้ง",
- "View Source": "ดูซอร์สโค้ด"
+ "View Source": "ดูซอร์สโค้ด",
+ "Uninstall": "ถอนการติดตั้ง",
+ "Uninstall…": "ถอนการติดตั้ง…",
+ "Uninstall “%@”": "ถอนการติดตั้ง “%@”",
+ "Looking for files it left behind…": "กำลังค้นหาไฟล์ที่ตกค้าง…",
+ "Other apps may use this": "แอปอื่นอาจใช้อยู่",
+ "May not belong to this app": "อาจไม่ใช่ของแอปนี้",
+ "Selected: %@": "เลือกไว้: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "ไฟล์ที่เลือกจะย้ายไปถังขยะ และนำกลับได้จนกว่าจะล้างถังขยะ อาจมีการตั้งค่า ข้อมูลการลงชื่อเข้า และข้อมูลของแอปรวมอยู่ด้วย",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "Homebrew จะลบตัวแอปเอง แอปจึงไม่ไปอยู่ในถังขยะ",
+ "The app is open and will be quit first.": "แอปเปิดอยู่และจะถูกปิดก่อน",
+ "Uninstalled.": "ถอนการติดตั้งแล้ว",
+ "No other files were found.": "ไม่พบไฟล์อื่น",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "ลบแอปแล้ว แต่ย้ายไฟล์บางส่วนไม่ได้ เปิด “การเข้าถึงดิสก์แบบเต็ม” ให้ Stackvane แล้วลองอีกครั้ง",
+ "The app is still open. Quit it, then try again.": "แอปยังเปิดอยู่ ปิดแอปแล้วลองอีกครั้ง",
+ "Removing…": "กำลังลบ…",
+ "Close": "ปิด"
 }

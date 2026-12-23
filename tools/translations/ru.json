@@ -357,5 +357,21 @@
  "Downloads from: %@": "Источник загрузки: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "Это из собственного tap автора, а не из Homebrew. При установке выполняется код автора с правами вашей учётной записи. Доверие получит только этот объект, а не весь tap.",
  "Trust and Install": "Доверять и установить",
- "View Source": "Показать исходный код"
+ "View Source": "Показать исходный код",
+ "Uninstall": "Удалить",
+ "Uninstall…": "Удалить…",
+ "Uninstall “%@”": "Удаление «%@»",
+ "Looking for files it left behind…": "Поиск оставшихся файлов…",
+ "Other apps may use this": "Может использоваться другими приложениями",
+ "May not belong to this app": "Возможно, не относится к этому приложению",
+ "Selected: %@": "Выбрано: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "Выбранные файлы попадут в Корзину, и их можно вернуть, пока она не очищена. Среди них могут быть настройки, данные для входа и данные приложения.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "Само приложение удаляет Homebrew, поэтому в Корзину оно не попадает.",
+ "The app is open and will be quit first.": "Приложение открыто и сначала будет завершено.",
+ "Uninstalled.": "Удалено.",
+ "No other files were found.": "Других файлов не найдено.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "Приложение удалено, но некоторые его файлы не удалось переместить. Включите для Stackvane полный доступ к диску и повторите попытку.",
+ "The app is still open. Quit it, then try again.": "Приложение ещё открыто. Завершите его и повторите попытку.",
+ "Removing…": "Удаление…",
+ "Close": "Закрыть"
 }

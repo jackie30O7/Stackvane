@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 T=$(mktemp -d /tmp/stackvane.XXXXXX)   # 短路徑：本機 socket 的路徑最長 104 個字元
 # 偏好設定不跟著家目錄走，而是跟著程式名稱：每組測試用自己的名稱，才不會互相影響；前後都清掉
 forget() { for s in $SUITES; do defaults delete "stackvane-tests-$s" >/dev/null 2>&1 || true; rm -f "$HOME/Library/Preferences/stackvane-tests-$s.plist"; done; }
-SUITES="logic tools shell runner offline quit password fuzz bare replace recheck web settings"
+SUITES="logic tools shell runner offline quit password fuzz bare replace recheck web settings uninstall"
 trap 'forget; rm -rf "$T"' EXIT
 forget
 swiftc -DDEBUG -target "$(uname -m)-apple-macos14.0" Sources/*.swift Tests/SelfTest.swift -o "$T/stackvane-tests" 2> "$T/build.log" || { grep error: "$T/build.log"; exit 1; }

@@ -241,6 +241,13 @@ enum TapFinder {
 /// 移除 Homebrew 的項目
 enum BrewRemoval {
     static func item(_ it: Item) -> Item? {
+        if let args = toolArgs(it) {
+            var x = it
+            x.latest = nil
+            x.action = .remove
+            x.update = Command(program: args[0], args: Array(args.dropFirst()))
+            return x
+        }
         guard it.source == .brewCask || it.source == .brewFormula, it.update?.program == "brew", let full = it.update?.args.last else { return nil }
         var x = it
         x.latest = nil
@@ -248,6 +255,19 @@ enum BrewRemoval {
         // 不用 --zap：App 的設定和資料留著
         x.update = Command(program: "brew", args: ["uninstall", it.source == .brewCask ? "--cask" : "--formula", full])
         return x
+    }
+
+    /// 其他工具的解除安裝指令；沒有列的（例如 pip、Rust 工具鏈）可能影響別的東西，不提供
+    private static func toolArgs(_ it: Item) -> [String]? {
+        guard let c = it.update, let last = c.args.last else { return nil }
+        switch c.program {
+        case "npm" where !["npm", "corepack"].contains(it.key): return ["npm", "uninstall", "-g", last.hasSuffix("@latest") ? String(last.dropLast(7)) : last]
+        case "uv": return ["uv", "tool", "uninstall", last]
+        case "pipx": return ["pipx", "uninstall", last]
+        case "cargo": return ["cargo", "uninstall", last]
+        case "code" where c.args.count > 1: return ["code", "--uninstall-extension", c.args[1]]
+        default: return nil
+        }
     }
 
     /// 還有哪些已安裝的項目需要它（會執行 brew，要在背景執行緒呼叫）。查不成功時回傳 nil

@@ -38,7 +38,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 ## Cài đặt và gỡ bỏ
 - Nhấp **+** ở đầu cửa sổ chính (hoặc nhấn **⌘N**) để mở **Cài đặt phần mềm**, rồi nhập tên hoặc dán địa chỉ GitHub để cài đặt bằng Homebrew.
 - Nếu Homebrew không có, hãy dùng **Tìm tap riêng của tác giả**. Nguồn được hiển thị trước khi cài đặt và chỉ mục đó được tin cậy.
-- Nhấp chuột phải vào một mục Homebrew và chọn **Gỡ bỏ…**. Cài đặt và dữ liệu của ứng dụng được giữ lại; không thể gỡ bỏ mục mà gói khác vẫn đang dùng.
+- Bấm biểu tượng thùng rác ở cuối hàng (hoặc bấm chuột phải, chọn **Gỡ cài đặt…**) để gỡ cài đặt. Ứng dụng được liệt kê cùng các tệp nó để lại; những mục đã chọn sẽ vào Thùng rác. Mục mà ứng dụng khác có thể dùng sẽ không được chọn sẵn. Dữ liệu iCloud và tài liệu của bạn không bị động đến. Không thể gỡ các mục Homebrew mà gói khác vẫn cần.
 
 ## Bản cập nhật lấy từ đâu
 - **Trình quản lý gói**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts và tiện ích mở rộng VS Code. Ứng dụng từ Setapp, pip, Nix và conda chỉ được liệt kê và để công cụ riêng của chúng xử lý.

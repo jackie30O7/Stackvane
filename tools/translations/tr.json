@@ -357,5 +357,21 @@
  "Downloads from: %@": "İndirme kaynağı: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "Bu, Homebrew’dan değil geliştiricinin kendi tap’inden geliyor. Yüklemek, geliştiricinin yazdığı kodu hesabınızın yetkileriyle çalıştırır. Tüm tap’e değil, yalnızca bu öğeye güvenilir.",
  "Trust and Install": "Güven ve Yükle",
- "View Source": "Kaynağı Göster"
+ "View Source": "Kaynağı Göster",
+ "Uninstall": "Kaldır",
+ "Uninstall…": "Kaldır…",
+ "Uninstall “%@”": "“%@” uygulamasını kaldır",
+ "Looking for files it left behind…": "Geride bıraktığı dosyalar aranıyor…",
+ "Other apps may use this": "Başka uygulamalar kullanıyor olabilir",
+ "May not belong to this app": "Bu uygulamaya ait olmayabilir",
+ "Selected: %@": "Seçilen: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "Seçilen dosyalar Çöp Sepeti’ne taşınır; boşaltana kadar geri koyabilirsiniz. Uygulamanın ayarlarını, oturumlarını ve verilerini içerebilirler.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "Uygulamanın kendisini Homebrew kaldırır, bu yüzden Çöp Sepeti’ne gitmez.",
+ "The app is open and will be quit first.": "Uygulama açık; önce kapatılacak.",
+ "Uninstalled.": "Kaldırıldı.",
+ "No other files were found.": "Başka dosya bulunamadı.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "Uygulama kaldırıldı ancak bazı dosyaları taşınamadı. Stackvane için Tam Disk Erişimi’ni açıp yeniden deneyin.",
+ "The app is still open. Quit it, then try again.": "Uygulama hâlâ açık. Kapatıp yeniden deneyin.",
+ "Removing…": "Kaldırılıyor…",
+ "Close": "Kapat"
 }

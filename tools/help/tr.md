@@ -30,7 +30,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## Yükleme ve kaldırma
 - Ana pencerenin üstündeki **+** düğmesine tıklayarak (veya **⌘N** ile) **{{Install Software}}** penceresini açın; Homebrew ile yüklemek için bir ad yazın veya GitHub adresi yapıştırın.
 - Homebrew’da yoksa **{{Look for the author's own tap}}** seçeneğini kullanın. Yüklemeden önce kaynak gösterilir ve yalnızca o öğeye güvenilir.
-- Bir Homebrew öğesine sağ tıklayıp **{{Remove…}}** seçeneğini belirleyin. Uygulamanın ayarları ve verileri korunur; başka paketlerin kullandığı öğeler kaldırılamaz.
+- Kaldırmak için satırın sonundaki çöp sepeti simgesine tıklayın (veya sağ tıklayıp **{{Uninstall…}}** seçin). Uygulama, geride bıraktığı dosyalarla birlikte listelenir; seçilenler Çöp Sepeti’ne taşınır. Başka uygulamaların kullanabileceği öğeler önceden seçilmez. iCloud verilerinize ve belgelerinize dokunulmaz. Başka paketlerin kullandığı Homebrew öğeleri kaldırılamaz.
 
 ## Güncellemeler nereden gelir
 - **Paket yöneticileri**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ve VS Code uzantıları. Setapp, pip, Nix ve conda uygulamaları yalnızca listelenir ve kendi araçlarına bırakılır.

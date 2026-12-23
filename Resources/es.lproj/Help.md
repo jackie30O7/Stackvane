@@ -30,7 +30,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 ## Instalar y eliminar
 - Haz clic en **+** en la parte superior de la ventana principal (o pulsa **⌘N**) para abrir **Instalar software** y escribe un nombre o pega una dirección de GitHub para instalar con Homebrew.
 - Si Homebrew no lo tiene, usa **Buscar el tap del autor**. Antes de instalar se muestra la procedencia y solo se confía en ese elemento.
-- Haz clic derecho en un elemento de Homebrew y elige **Eliminar…**. Se conservan los ajustes y datos de la app; no se puede eliminar lo que otros paquetes aún usan.
+- Haz clic en el icono de papelera al final de la fila (o clic derecho y **Desinstalar…**) para desinstalar. La app se muestra junto con los archivos que deja; los seleccionados van a la papelera. Lo que otras apps podrían usar no aparece preseleccionado. Los datos de iCloud y tus documentos no se tocan. Los elementos de Homebrew que otros paquetes siguen usando no se pueden eliminar.
 
 ## De dónde vienen las actualizaciones
 - **Gestores de paquetes**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts y extensiones de VS Code. Las apps de Setapp, pip, Nix y conda solo se muestran y se dejan a sus propias herramientas.

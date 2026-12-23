@@ -291,6 +291,7 @@ struct MainView: View {
                 Text(L("Source")).frame(width: 130, alignment: .leading)
                 Text(L("Version")).frame(width: 170, alignment: .leading)
                 Text(L("Status")).frame(width: 150, alignment: .leading)
+                Color.clear.frame(width: 26, height: 1)
             }
             .font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim)
             .textCase(.uppercase)
@@ -601,6 +602,14 @@ struct ItemRow: View {
             .frame(width: 170, alignment: .leading)
 
             status.frame(width: 150, alignment: .leading)
+
+            Group {
+                if Actions.canRemove(item), job.map({ $0.status.finished }) ?? true {
+                    Button { Actions.confirmRemove(item) } label: { Image(systemName: "trash").font(.system(size: 12)).frame(width: 26, height: 26).contentShape(Rectangle()) }
+                        .buttonStyle(.plain).foregroundStyle(Theme.dim).named(L("Uninstall…"))
+                }
+            }
+            .frame(width: 26)
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
         .background(striped ? Theme.stripe : .clear)
@@ -732,9 +741,9 @@ struct ItemRow: View {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(item.name, forType: .string)
         }
-        if BrewRemoval.item(item) != nil {   // 移除放在最下面，比較不會誤按
+        if Actions.canRemove(item) {   // 移除放在最下面，比較不會誤按
             Divider()
-            Button(L("Remove…"), role: .destructive) { Actions.confirmRemove(item) }.disabled(job.map { !$0.status.finished } ?? false)
+            Button(L("Uninstall…"), role: .destructive) { Actions.confirmRemove(item) }.disabled(job.map { !$0.status.finished } ?? false)
         }
     }
 }

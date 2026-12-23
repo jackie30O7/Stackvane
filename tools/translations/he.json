@@ -357,5 +357,21 @@
  "Downloads from: %@": "הורדה מ: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "הפריט מגיע מה‑tap של היוצר ולא מ‑Homebrew. ההתקנה מריצה קוד שכתב היוצר בהרשאות החשבון שלך. רק פריט זה יסומן כמהימן, לא כל ה‑tap.",
  "Trust and Install": "מתן אמון והתקנה",
- "View Source": "הצגת קוד המקור"
+ "View Source": "הצגת קוד המקור",
+ "Uninstall": "הסרת התקנה",
+ "Uninstall…": "הסרת התקנה…",
+ "Uninstall “%@”": "הסרת ההתקנה של “%@”",
+ "Looking for files it left behind…": "מחפש קבצים שנשארו…",
+ "Other apps may use this": "ייתכן שיישומים אחרים משתמשים בזה",
+ "May not belong to this app": "ייתכן שלא שייך ליישום הזה",
+ "Selected: %@": "נבחר: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "הקבצים שנבחרו עוברים לפח, וניתן להחזיר אותם עד שתרוקן אותו. הם עשויים לכלול הגדרות, פרטי התחברות ונתונים של היישום.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "Homebrew מסיר את היישום עצמו, ולכן היישום לא עובר לפח.",
+ "The app is open and will be quit first.": "היישום פתוח וייסגר תחילה.",
+ "Uninstalled.": "ההתקנה הוסרה.",
+ "No other files were found.": "לא נמצאו קבצים נוספים.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "היישום הוסר, אך לא ניתן היה להעביר חלק מהקבצים שלו. יש להפעיל גישה מלאה לדיסק עבור Stackvane ולנסות שוב.",
+ "The app is still open. Quit it, then try again.": "היישום עדיין פתוח. יש לסגור אותו ולנסות שוב.",
+ "Removing…": "מסיר…",
+ "Close": "סגירה"
 }

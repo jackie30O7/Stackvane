@@ -38,7 +38,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 ## Pag-install at pag-alis
 - I-click ang **+** sa itaas ng pangunahing window (o pindutin ang **⌘N**) para buksan ang **Mag-install ng Software**, saka mag-type ng pangalan o mag-paste ng address sa GitHub para mag-install gamit ang Homebrew.
 - Kung wala ito sa Homebrew, gamitin ang **Hanapin ang sariling tap ng may-akda**. Ipinapakita ang pinagmulan bago mag-install, at ang item na iyon lang ang pinagkakatiwalaan.
-- I-right-click ang item ng Homebrew at piliin ang **Alisin…**. Mananatili ang mga setting at data ng app; hindi maaalis ang mga item na ginagamit pa ng ibang package.
+- I-click ang icon ng basurahan sa dulo ng row (o i-right-click at piliin ang **I-uninstall…**) para mag-uninstall. Ipinapakita ang app kasama ang mga file na iniwan nito; mapupunta sa Trash ang mga napili. Hindi agad napipili ang maaaring ginagamit ng ibang app. Hindi gagalawin ang iCloud data at mga dokumento mo. Hindi maaalis ang mga item ng Homebrew na ginagamit pa ng ibang package.
 
 ## Saan nanggagaling ang mga update
 - **Mga package manager**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts at mga extension ng VS Code. Ang mga app mula sa Setapp, pip, Nix at conda ay nakalista lang at ipinauubaya sa sarili nilang mga tool.

@@ -137,6 +137,7 @@ enum Permissions {
     }
 
     static func openAppManagementSettings() { openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles") }
+    static func openFullDiskAccessSettings() { openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") }
     static func openAutomationSettings() { openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") }
     private static func openLink(_ link: String) { if let u = URL(string: link) { NSWorkspace.shared.open(u) } }
 }

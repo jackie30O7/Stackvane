@@ -38,6 +38,7 @@ The tests run against stub package managers in `Tests/fake-bin` with a temporary
 | `Sources/AppFeeds.swift`, `RecipeSync.swift`, `CaskIndex.swift` | Update lookup for manually installed apps |
 | `Sources/CodeHost.swift` | Release lookup on code hosting services |
 | `Sources/BrewCatalog.swift`, `InstallView.swift` | Homebrew search, author taps, installation and removal |
+| `Sources/Uninstaller.swift`, `UninstallView.swift` | Leftover file search, review window and uninstallation |
 | `Sources/Runner.swift`, `Shell.swift` | Update, install and removal queue; process execution |
 | `Sources/Store.swift` | Application state |
 | `Sources/MainView.swift`, `MenuPanel.swift`, `SettingsView.swift` | User interface |
@@ -83,6 +84,7 @@ Run the executable in `Stackvane.app/Contents/MacOS/Stackvane` with one of these
 | `--dump [--check]` | Prints the inventory, optionally with available updates |
 | `--dump --check --auto` | Also shows which updates automatic updating would select |
 | `--feed <app path>` | Shows the update feed and latest version for an app |
+| `--leftovers <app> [cask]` | Lists the files an app leaves behind (read only) |
 | `--repo <git remote>` | Shows the latest release of a repository |
 | `--recipes [--sync]` | Checks every OpenUpdater recipe |
 | `--diagnose < output.txt` | Shows how a failed update is classified |

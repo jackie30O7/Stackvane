@@ -357,5 +357,21 @@
  "Downloads from: %@": "Diunduh dari: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "Ini berasal dari tap milik pembuatnya, bukan dari Homebrew. Pemasangan menjalankan kode yang ditulis pembuatnya dengan hak akses akun Anda. Hanya item ini yang dipercaya, bukan seluruh tap.",
  "Trust and Install": "Percayai dan Pasang",
- "View Source": "Lihat Kode Sumber"
+ "View Source": "Lihat Kode Sumber",
+ "Uninstall": "Hapus Instalan",
+ "Uninstall…": "Hapus Instalan…",
+ "Uninstall “%@”": "Hapus Instalan “%@”",
+ "Looking for files it left behind…": "Mencari file yang tertinggal…",
+ "Other apps may use this": "Mungkin digunakan app lain",
+ "May not belong to this app": "Mungkin bukan milik app ini",
+ "Selected: %@": "Dipilih: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "File yang dipilih dipindahkan ke Tong Sampah dan dapat dikembalikan sampai Anda mengosongkannya. Isinya bisa mencakup pengaturan, info masuk, dan data app.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "Homebrew menghapus app itu sendiri, jadi app tidak masuk ke Tong Sampah.",
+ "The app is open and will be quit first.": "App sedang terbuka dan akan ditutup dahulu.",
+ "Uninstalled.": "Instalan dihapus.",
+ "No other files were found.": "Tidak ada file lain yang ditemukan.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "App telah dihapus, tetapi beberapa filenya tidak dapat dipindahkan. Aktifkan Akses Disk Penuh untuk Stackvane, lalu coba lagi.",
+ "The app is still open. Quit it, then try again.": "App masih terbuka. Tutup app, lalu coba lagi.",
+ "Removing…": "Menghapus…",
+ "Close": "Tutup"
 }

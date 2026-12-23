@@ -59,7 +59,11 @@ enum Actions {
     }
 
     /// 移除 Homebrew 的項目：先確認沒有別的套件要用，再問一次
+    static func canRemove(_ item: Item) -> Bool { Uninstaller.canUninstall(item) || BrewRemoval.item(item) != nil }
+
+    /// App 開解除安裝視窗（列出殘留檔案）；套件直接確認
     static func confirmRemove(_ item: Item) {
+        if Uninstaller.canUninstall(item) { AppDelegate.shared?.openUninstall(item); return }
         guard let job = BrewRemoval.item(item) else { return }
         if let p = item.path, NSWorkspace.shared.runningApplications.contains(where: { $0.bundleURL?.path == p }) {
             alert(L("Quit “%@” first, then try again.", item.name)); return
@@ -162,6 +166,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var permissionsWindow: NSWindow?
     private var installWindow: NSWindow?
     private let installModel = InstallModel()
+    private var uninstallWindow: NSWindow?
     let permissionsModel = PermissionsModel()
     let viewState = ViewState()
     private var timer: Timer?
@@ -174,7 +179,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 換風格時，視窗的深淺色外觀和底色跟著換（SwiftUI 的內容由 .themed() 重畫）
         NotificationCenter.default.addObserver(forName: .styleDidChange, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
-                for w in [self?.window, self?.permissionsWindow, self?.installWindow].compactMap({ $0 }) {
+                for w in [self?.window, self?.permissionsWindow, self?.installWindow, self?.uninstallWindow].compactMap({ $0 }) {
                     w.appearance = Theme.palette.appearance
                     w.backgroundColor = Theme.windowBackground
                 }
@@ -390,7 +395,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// 有視窗開著時當一般 App（出現在 ⌘Tab 和 Dock），全部關掉就回到只在選單列。
     func updateActivationPolicy() {
-        let open = ([window, settingsWindow, permissionsWindow, installWindow].compactMap { $0 } + DocWindow.all).contains { $0.isVisible || $0.isMiniaturized }
+        let open = ([window, settingsWindow, permissionsWindow, installWindow, uninstallWindow].compactMap { $0 } + DocWindow.all).contains { $0.isVisible || $0.isMiniaturized }
         let want: NSApplication.ActivationPolicy = open ? .regular : .accessory
         if NSApp.activationPolicy() != want {
             NSApp.setActivationPolicy(want)
@@ -462,6 +467,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// 用 Homebrew 安裝軟體
+    func openUninstall(_ item: Item) {
+        guard let path = item.path else { return }
+        if uninstallWindow == nil {
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 560),
+                             styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            w.appearance = Theme.palette.appearance
+            w.backgroundColor = Theme.windowBackground
+            w.isReleasedWhenClosed = false
+            w.center()
+            uninstallWindow = w
+            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { [weak self] _ in
+                Task { @MainActor in self?.uninstallWindow?.contentViewController = nil; self?.updateActivationPolicy() }
+            }
+        }
+        guard let w = uninstallWindow else { return }
+        let model = UninstallModel(item: item, path: path)
+        w.title = L("Uninstall “%@”", item.name)
+        w.contentViewController = NSHostingController(rootView: UninstallView(model: model, close: { [weak w] in w?.close() }))
+        w.setContentSize(NSSize(width: 620, height: 560))
+        w.makeKeyAndOrderFront(nil)
+        updateActivationPolicy()
+        NSApp.activate(ignoringOtherApps: true)
+        model.scan()
+    }
+
     func openInstall() {
         if installWindow == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 560),
@@ -537,6 +567,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 // sudo 要密碼時會用 Stackvane --askpass 叫出密碼視窗（見 Updater.swift）
 if CommandLine.arguments.contains("--askpass") {
     MainActor.assumeIsolated { Updater.runAskpass() }
+}
+
+// Stackvane --uninstall <計畫>：更新佇列用來解除安裝 App（見 Uninstaller.swift）
+if let i = CommandLine.arguments.firstIndex(of: "--uninstall"), i + 1 < CommandLine.arguments.count {
+    guard let d = Data(base64Encoded: CommandLine.arguments[i + 1]), let plan = try? JSONDecoder().decode(Uninstaller.Plan.self, from: d) else { print("error: bad plan"); exit(2) }
+    exit(Uninstaller.perform(plan))
+}
+
+// 測試用：Stackvane --leftovers <App 路徑> [cask 名稱]，列出找到的殘留檔案（只讀取）
+if let i = CommandLine.arguments.firstIndex(of: "--leftovers"), i + 1 < CommandLine.arguments.count {
+    let a = Array(CommandLine.arguments[(i + 1)...])
+    let token = a.count > 1 ? a[1] : CaskIndex.lookup(appPath: a[0], bundleID: nil)?.token
+    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false).compactMap(\.path), token: token) { print("\(f.reason)\t\(f.path)") }
+    exit(0)
 }
 
 // Stackvane --login on|off|status：設定開機自動啟動（跟設定裡的開關相同）

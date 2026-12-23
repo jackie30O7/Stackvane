@@ -357,5 +357,21 @@
  "Downloads from: %@": "Se descarga de: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "Esto procede del tap del autor, no de Homebrew. Al instalarlo se ejecuta código escrito por el autor con los permisos de tu cuenta. Solo se confiará en este elemento, no en todo el tap.",
  "Trust and Install": "Confiar e instalar",
- "View Source": "Ver código fuente"
+ "View Source": "Ver código fuente",
+ "Uninstall": "Desinstalar",
+ "Uninstall…": "Desinstalar…",
+ "Uninstall “%@”": "Desinstalar “%@”",
+ "Looking for files it left behind…": "Buscando los archivos que ha dejado…",
+ "Other apps may use this": "Puede que lo usen otras apps",
+ "May not belong to this app": "Puede que no sea de esta app",
+ "Selected: %@": "Seleccionado: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "Los archivos seleccionados van a la papelera y puedes recuperarlos hasta que la vacíes. Pueden incluir los ajustes, inicios de sesión y datos de la app.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "Homebrew elimina la app, así que esta no va a la papelera.",
+ "The app is open and will be quit first.": "La app está abierta y se cerrará primero.",
+ "Uninstalled.": "Desinstalada.",
+ "No other files were found.": "No se han encontrado otros archivos.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "La app se ha eliminado, pero algunos de sus archivos no se han podido mover. Activa el acceso total al disco para Stackvane e inténtalo de nuevo.",
+ "The app is still open. Quit it, then try again.": "La app sigue abierta. Ciérrala e inténtalo de nuevo.",
+ "Removing…": "Eliminando…",
+ "Close": "Cerrar"
 }

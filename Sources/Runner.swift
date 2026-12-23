@@ -40,7 +40,7 @@ final class Runner: ObservableObject {
 
     /// 失敗原因：從輸出裡認出常見的情況，換成看得懂的說明
     enum Failure: Equatable {
-        case appManagement, automation, password, network, disk, checksum
+        case appManagement, automation, password, network, disk, checksum, stillRunning, leftovers
         case other(String)
 
         /// 是不是權限造成的（可以用權限精靈解決）
@@ -53,6 +53,8 @@ final class Runner: ObservableObject {
             case .password: L("The administrator password was not entered or was wrong.")
             case .network: L("Could not connect to the download server. Check your internet connection and try again.")
             case .disk: L("Not enough disk space.")
+            case .stillRunning: L("The app is still open. Quit it, then try again.")
+            case .leftovers: L("The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.")
             case .checksum: L("The download was damaged. Try again.")
             case .other(let s): s
             }
@@ -62,6 +64,7 @@ final class Runner: ObservableObject {
         static func diagnose(_ lines: [String], app: Bool = true) -> Failure {
             let all = lines.joined(separator: "\n").lowercased()
             let rules: [(Failure, [String])] = [
+                (.stillRunning, ["is still running; nothing was removed"]),
                 (.automation, ["not authorized to send apple events", "-1743", "erraeeventnotpermitted"]),
                 (.appManagement, ["operation not permitted", "not permitted to modify", "apply2files"]),
                 (.password, ["no password was provided", "incorrect password", "a password is required", "sorry, try again",
@@ -72,6 +75,8 @@ final class Runner: ObservableObject {
                             "failed to connect", "network is unreachable", "enotfound", "econnreset", "etimedout",
                             "timed out", "the internet connection appears to be offline"]),
             ]
+            // App 已經移走，只有殘留檔案移不動（沒輸入密碼的另外說明）
+            if all.contains("leftovers-kept:"), !rules.contains(where: { $0.0 == .password && $0.1.contains(where: all.contains) }) { return .leftovers }
             for (f, keys) in rules where keys.contains(where: all.contains) && (app || f != .appManagement) { return f }
             // 認不出來：優先用最後一行 Error，否則用最後一行輸出
             let meaningful = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -212,7 +217,7 @@ final class Runner: ObservableObject {
     nonisolated static func title(_ it: Item) -> String {
         switch it.action {
         case .update: "▶ \(it.name)  \(it.version) → \(it.latest ?? L("latest"))"
-        case .install, .remove: "▶ \(it.update?.shellLine ?? it.name)"
+        case .install, .remove: "▶ \(it.update?.args.first == "--uninstall" ? "\(L("Uninstall")): \(it.name)" : it.update?.shellLine ?? it.name)"
         }
     }
 
@@ -257,7 +262,7 @@ final class Runner: ObservableObject {
                 await MainActor.run { Updater.setAskpassContext(job.item) }
                 let program = cmd.sudo ? Shell.sudo : cmd.program
                 let args = cmd.sudo ? ["-S", "-p", "", "--", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
-                var env = job.item.source == .brewCask ? Updater.askpassEnv : [:]
+                var env = job.item.source == .brewCask || job.item.action == .remove ? Updater.askpassEnv : [:]
                 if job.item.action == .remove { env["HOMEBREW_NO_AUTOREMOVE"] = "1" }   // 只移除使用者確認的這一項
                 var sawWrongPassword = false
                 let code = Shell.stream(program, args, extraEnv: env, input: password,
@@ -286,7 +291,7 @@ final class Runner: ObservableObject {
         jobs[i].lines.append(line)
         if jobs[i].lines.count > 80 { jobs[i].lines.removeFirst(jobs[i].lines.count - 80) }
         let source = jobs[i].item.source
-        if source == .brewCask && Self.startsReplacing(line) || jobs[i].item.update?.program == "/bin/bash" && line == "Installing…" { jobs[i].replacingApp = true }
+        if source == .brewCask && Self.startsReplacing(line) || jobs[i].item.action == .remove && line == "Removing…" || jobs[i].item.update?.program == "/bin/bash" && line == "Installing…" { jobs[i].replacingApp = true }
         if let (p, phase) = Self.parse(line) {
             if p > jobs[i].progress { jobs[i].progress = p }
             if let phase { jobs[i].phase = cancelRequested ? L("Finishing…") : phase }
@@ -370,7 +375,7 @@ final class Runner: ObservableObject {
     private func passwordForSudo(_ job: Job) -> String? {
         if let p = sudoPassword { return p }
         if sudoDeclined { return nil }
-        let rows = jobs.filter { ($0.status == .queued || $0.id == job.id) && ($0.item.update?.sudo == true || $0.item.mayAskPassword) }
+        let rows = jobs.filter { $0.id == job.id || $0.status == .queued && ($0.item.update?.sudo == true || $0.item.mayAskPassword) }
             .map { (name: "\($0.item.name)（\($0.item.source.title)）", path: $0.item.path) }
         let a = NSAlert()
         a.messageText = L("Stackvane needs administrator rights")
@@ -461,7 +466,7 @@ final class Runner: ObservableObject {
             return (0.1 + 0.6 * v / 100, L("Downloading %@%%", Int(v)))
         }
         let steps: [(String, Double, String)] = [
-            ("==> fetching", 0.12, "Downloading…"), ("==> downloading", 0.18, "Downloading…"), ("downloading", 0.2, "Downloading…"),
+            ("removing…", 0.4, "Removing…"), ("==> fetching", 0.12, "Downloading…"), ("==> downloading", 0.18, "Downloading…"), ("downloading", 0.2, "Downloading…"),
             ("==> upgrading", 0.45, "Upgrading…"), ("==> verifying", 0.5, "Verifying…"),
             ("==> pouring", 0.65, "Installing…"), ("==> installing", 0.7, "Installing…"), ("installing", 0.7, "Installing…"),
             ("==> moving", 0.78, "Installing…"), ("==> uninstalling", 0.6, "Removing old version…"),

@@ -38,6 +38,7 @@ bash Tests/run.sh
 | `Sources/AppFeeds.swift`、`RecipeSync.swift`、`CaskIndex.swift` | 查詢手動安裝 App 的更新 |
 | `Sources/CodeHost.swift` | 查詢程式碼託管平台的 Release |
 | `Sources/BrewCatalog.swift`、`InstallView.swift` | Homebrew 搜尋、作者的 tap、安裝與移除 |
+| `Sources/Uninstaller.swift`、`UninstallView.swift` | 殘留檔案搜尋、確認視窗與解除安裝 |
 | `Sources/Runner.swift`、`Shell.swift` | 更新、安裝與移除的佇列；程序執行 |
 | `Sources/Store.swift` | 應用程式狀態 |
 | `Sources/MainView.swift`、`MenuPanel.swift`、`SettingsView.swift` | 使用者介面 |
@@ -83,6 +84,7 @@ defaults write local.stackvane githubAnonymousOnly -bool true
 | `--dump [--check]` | 印出項目清單，可一併檢查更新 |
 | `--dump --check --auto` | 另外列出自動更新會選取的項目 |
 | `--feed <App 路徑>` | 顯示 App 的更新來源與最新版本 |
+| `--leftovers <app> [cask]` | 列出 App 留下的檔案（只讀取） |
 | `--repo <git remote>` | 顯示專案的最新 Release |
 | `--recipes [--sync]` | 檢查所有 OpenUpdater 食譜 |
 | `--diagnose < output.txt` | 顯示更新失敗原因的判斷結果 |

@@ -28,6 +28,7 @@ enum SelfTest {
             case "replace": replace()
             case "recheck": recheck()
             case "settings": settings()
+            case "uninstall": uninstall()
             case "web": web(); choices(); caskDownload(); clocks()
             default: check("unknown suite \(suite)", false)
             }
@@ -548,6 +549,110 @@ enum SelfTest {
         s.checkForUpdates()
         wait(40) { !s.checking }
         check("two entries with the same id don't cause another check", !s.checking && !s.loading)
+    }
+
+    // MARK: uninstall
+
+    @MainActor private static func uninstall() {
+        typealias U = Uninstaller
+        let fm = FileManager.default, top = NSHomeDirectory() + "/un"
+        var p = U.Places(); p.home = top + "/home"; p.root = top + "/root"; p.temp = [top + "/tmp"]
+        func put(_ path: String, _ text: String = "x") {
+            try? fm.createDirectory(atPath: (path as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
+            fm.createFile(atPath: path, contents: Data(text.utf8))
+        }
+        func app(_ name: String, _ id: String, exe: String = "run", nested: [(String, String)] = []) -> String {
+            let a = top + "/root/Applications/\(name).app"
+            func info(_ dir: String, _ d: [String: String]) {
+                try? fm.createDirectory(atPath: dir + "/Contents", withIntermediateDirectories: true)
+                NSDictionary(dictionary: d).write(toFile: dir + "/Contents/Info.plist", atomically: true)
+            }
+            info(a, ["CFBundleIdentifier": id, "CFBundleName": name, "CFBundleExecutable": exe])
+            for (sub, nid) in nested { info(a + "/Contents/" + sub, ["CFBundleIdentifier": nid]) }
+            return a
+        }
+        let L = p.library, S = p.systemLibrary
+        let photo = app("Photon", "com.acme.photon", exe: "PhotonX", nested: [("Library/LoginItems/Agent.app", "com.acme.agent"), ("Frameworks/Updater.app", "org.sparkle-project.Sparkle.Updater"),
+                                                                               ("Frameworks/Kit.app", "net.other.kit")])
+        let pro = app("Photon Pro", "com.acme.photon.pro"), other = app("Electron", "io.else.app")
+        let own = ["\(L)/Application Support/com.acme.photon/a", "\(L)/Application Support/Photon/data", "\(L)/Application Support/Acme/Photon/x", "\(L)/Preferences/com.acme.photon.plist",
+                   "\(L)/Preferences/ByHost/com.acme.photon.AAAA.plist", "\(L)/Preferences/com.acme.agent.plist", "\(L)/Saved Application State/com.acme.photon.savedState/s",
+                   "\(L)/Containers/com.acme.photon/Data/d", "\(L)/Group Containers/ABCDE12345.com.acme.photon/g", "\(L)/HTTPStorages/com.acme.photon.binarycookies",
+                   "\(L)/Logs/DiagnosticReports/PhotonX-2026-01-02.ips", "\(S)/PrivilegedHelperTools/com.acme.photon.helper", "\(p.temp[0])/com.acme.photon/c",
+                   "\(p.temp[0])/com.apple.WebKit.GPU+com.acme.photon/c", "\(L)/Caches/Zapped One/z", "\(p.home)/.photonrc"]
+        let keep = ["\(L)/Preferences/com.acme.photonic.plist", "\(L)/Preferences/com.acme.photon.pro.plist", "\(L)/Application Support/Photon Pro/x", "\(L)/Preferences/net.other.kit.plist",
+                    "\(L)/Preferences/org.sparkle-project.Sparkle.Updater.plist", "\(L)/Preferences/com.apple.photon.plist", "\(p.home)/Documents/Photon/paper.txt", "\(L)/Keychains/com.acme.photon",
+                    "\(L)/Mobile Documents/com.acme.photon/x", "\(L)/Logs/DiagnosticReports/PhotonXY-2026.ips", "\(p.home)/.ssh/id"]
+        for f in own + keep { put(f) }
+        put("\(L)/LaunchAgents/odd-name.plist", "")
+        NSDictionary(dictionary: ["Label": "odd", "ProgramArguments": [photo + "/Contents/MacOS/PhotonX"]]).write(toFile: "\(L)/LaunchAgents/odd-name.plist", atomically: true)
+        put("\(p.home)/.config/photon/c"); put("\(L)/Application Support/Shared Stuff/s")
+        try? fm.createSymbolicLink(atPath: "\(L)/Application Support/Link", withDestinationPath: "\(p.home)/Documents")
+
+        let t = U.trace(photo)!
+        check("uninstall: ids of the app and its login item only", t.ids == ["com.acme.photon", "com.acme.agent"], t.ids)
+        check("uninstall: generic names are not used", U.trace(other)!.names == ["run"], U.trace(other)!.names)
+        let zap = ["~/Library/Caches/Zapped*", "~/.photonrc", "~/Documents/Photon", "~/Library", "~/Library/Preferences", "~/Library/Application Support/", "~/.ssh", "/", "~", "/Applications", "~/Library/Application Support/../../Documents/Photon",
+                   "~/Library/Application Support/Link/Photon", "/Library/Preferences", "/System/Library/Fonts", "~/Library/Application Support/Photon Pro", "~/Library/Keychains/com.acme.photon"]
+        let found = U.find(t, others: [U.trace(pro)!, U.trace(other)!], zap: zap, places: p)
+        let mine = found.filter { $0.reason == .own }.map(\.path)
+        for f in own { check("uninstall: finds \((f as NSString).lastPathComponent)", mine.contains { f == $0 || f.hasPrefix($0 + "/") }, f) }
+        for f in keep { check("uninstall: leaves \((f as NSString).lastPathComponent)", !mine.contains { f == $0 || f.hasPrefix($0 + "/") || $0.hasPrefix(f + "/") }, f) }
+        check("uninstall: finds a launch agent by what it runs", mine.contains("\(L)/LaunchAgents/odd-name.plist"))
+        check("uninstall: the same name in .config is not selected", found.contains { $0.path == "\(p.home)/.config/photon" && $0.reason == .maybe })
+        check("uninstall: another app's folder on the cleanup list is not selected", found.contains { $0.path.hasSuffix("/Photon Pro") && $0.reason == .shared })
+        check("uninstall: nothing outside the allowed places", found.allSatisfy { U.allowed($0.path, p) && U.staysInside($0.path, p) })
+        // 電腦上還有另一份同樣的 App：全部都算共用
+        check("uninstall: a second copy keeps everything unselected", U.find(t, others: [t], zap: [], places: p).allSatisfy { $0.reason != .own || $0.path.hasSuffix("odd-name.plist") })
+        check("uninstall: cleanup list from Homebrew", U.zapPaths(json: #"{"casks":[{"artifacts":[{"app":["A.app"]},{"zap":[{"trash":["~/a","~/b"],"rmdir":"~/c"},{"delete":"~/d"}]}]}]}"#) == ["~/a", "~/b", "~/d"])
+
+        // 執行
+        var calls: [String] = [], brewCode: Int32 = 0, stuck = Set<String>(), quits = true
+        var tools = U.Tools()
+        tools.places = p
+        tools.quit = { _ in quits }
+        tools.trash = { f in
+            if stuck.contains(f) { return "Operation not permitted" }
+            try? fm.createDirectory(atPath: p.home + "/.Trash", withIntermediateDirectories: true)
+            do { try fm.moveItem(atPath: f, toPath: p.home + "/.Trash/" + UUID().uuidString); return nil } catch { return "\(error)" }
+        }
+        tools.run = { prog, args in
+            calls.append(([(prog as NSString).lastPathComponent] + args).joined(separator: " "))
+            if prog == "brew", brewCode == 0 { try? fm.removeItem(atPath: photo) }
+            if args.dropFirst().first == "/bin/mv" { try? fm.moveItem(atPath: args[args.count - 2], toPath: args[args.count - 1]) }
+            return prog == "brew" ? brewCode : 0
+        }
+        var plan = U.Plan(app: photo, bundleID: "com.acme.photon", brew: ["uninstall", "--cask", "photon"], leftovers: mine)
+        quits = false
+        check("uninstall: an app that stays open is left alone", U.perform(plan, tools) == 1 && calls.isEmpty && mine.allSatisfy(U.exists))
+        quits = true; brewCode = 1
+        check("uninstall: when Homebrew fails, the other files are kept", U.perform(plan, tools) == 1 && fm.fileExists(atPath: photo) && mine.allSatisfy(U.exists))
+        brewCode = 0
+        let helper = "\(S)/PrivilegedHelperTools/com.acme.photon.helper", box = "\(L)/Containers/com.acme.photon"
+        stuck = [helper, box]
+        plan.leftovers.append("\(p.home)/Documents/Photon")     // 就算計畫裡有，也不碰
+        check("uninstall: reports files it could not move", U.perform(plan, tools) == 1 && U.exists(box) && !fm.fileExists(atPath: photo))
+        check("uninstall: system files are moved as administrator", !U.exists(helper) && calls.contains { $0.hasPrefix("sudo -A /bin/mv") })
+        check("uninstall: files in the home folder never use administrator rights", !calls.contains { $0.contains("/bin/mv") && $0.contains(box) })
+        check("uninstall: launch agents are stopped first", calls.contains { $0.hasPrefix("launchctl bootout gui/") && $0.hasSuffix("odd-name.plist") })
+        check("uninstall: documents are never touched", keep.allSatisfy(U.exists))
+        stuck = []; plan.brew = nil; plan.leftovers = [box]
+        check("uninstall: trying again finishes the rest", U.perform(plan, tools) == 0 && !U.exists(box))
+        check("uninstall: refuses system apps", U.perform(.init(app: "/System/Applications/Mail.app", bundleID: "", brew: nil, leftovers: []), tools) == 1)
+
+        // 哪些項目可以解除安裝
+        func item(_ s: Source, _ path: String?, _ c: Command? = nil, key: String = "k") -> Item { var i = Item(name: "n", source: s, key: key, version: "1"); i.path = path; i.update = c; return i }
+        check("uninstall: apps", U.canUninstall(item(.manual, "/Applications/A.app")) && U.canUninstall(item(.appStore, "/Applications/A.app")) && !U.canUninstall(item(.apple, "/System/Applications/Mail.app"))
+              && !U.canUninstall(item(.setapp, "/Applications/Setapp/A.app")) && !U.canUninstall(item(.manual, Bundle.main.bundlePath)) && !U.canUninstall(item(.macOS, nil)))
+        for (c, want) in [(Command(program: "npm", args: ["install", "-g", "@a/b@latest"]), "npm uninstall -g @a/b"), (Command(program: "uv", args: ["tool", "upgrade", "ruff"]), "uv tool uninstall ruff"),
+                          (Command(program: "pipx", args: ["upgrade", "x"]), "pipx uninstall x"), (Command(program: "cargo", args: ["install", "x"]), "cargo uninstall x"),
+                          (Command(program: "code", args: ["--install-extension", "a.b", "--force"]), "code --uninstall-extension a.b")] {
+            let r = BrewRemoval.item(item(.npm, nil, c))?.update
+            check("uninstall: \(want)", ([r?.program ?? ""] + (r?.args ?? [])).joined(separator: " ") == want, r as Any)
+        }
+        check("uninstall: npm itself can't be removed", BrewRemoval.item(item(.npm, nil, Command(program: "npm", args: ["install", "-g", "npm@latest"]), key: "npm")) == nil)
+        check("uninstall: failure messages", Runner.Failure.diagnose(["x: Operation not permitted", "leftovers-kept: 2"]) == .leftovers
+              && Runner.Failure.diagnose(["sudo: no password was provided", "leftovers-kept: 1"]) == .password && Runner.Failure.diagnose(["error: A is still running; nothing was removed"]) == .stillRunning)
     }
 
     // MARK: install and remove

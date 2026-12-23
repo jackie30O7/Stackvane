@@ -357,5 +357,21 @@
  "Downloads from: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.",
  "Trust and Install",
- "View Source"
+ "View Source",
+ "Uninstall",
+ "Uninstall…",
+ "Uninstall “%@”",
+ "Looking for files it left behind…",
+ "Other apps may use this",
+ "May not belong to this app",
+ "Selected: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.",
+ "The app is open and will be quit first.",
+ "Uninstalled.",
+ "No other files were found.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.",
+ "The app is still open. Quit it, then try again.",
+ "Removing…",
+ "Close"
 ]

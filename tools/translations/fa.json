@@ -357,5 +357,21 @@
  "Downloads from: %@": "دانلود از: %@",
  "This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.": "این مورد از tap خود سازنده است، نه از Homebrew. نصب آن کد نوشته‌شدهٔ سازنده را با دسترسی حساب شما اجرا می‌کند. فقط به این مورد اعتماد می‌شود، نه به کل tap.",
  "Trust and Install": "اعتماد و نصب",
- "View Source": "مشاهدهٔ کد منبع"
+ "View Source": "مشاهدهٔ کد منبع",
+ "Uninstall": "حذف نصب",
+ "Uninstall…": "حذف نصب…",
+ "Uninstall “%@”": "حذف نصب «%@»",
+ "Looking for files it left behind…": "در حال جستجوی فایل‌های باقی‌مانده…",
+ "Other apps may use this": "ممکن است برنامه‌های دیگر از آن استفاده کنند",
+ "May not belong to this app": "ممکن است متعلق به این برنامه نباشد",
+ "Selected: %@": "انتخاب‌شده: %@",
+ "The selected files go to the Trash, so you can put them back until you empty it. They can include the app's settings, sign-ins and data.": "فایل‌های انتخاب‌شده به سطل زباله می‌روند و تا وقتی آن را خالی نکنید می‌توانید برشان گردانید. ممکن است شامل تنظیمات، ورودها و داده‌های برنامه باشند.",
+ "Homebrew removes the app itself, so the app does not go to the Trash.": "خود برنامه را Homebrew حذف می‌کند، بنابراین برنامه به سطل زباله نمی‌رود.",
+ "The app is open and will be quit first.": "برنامه باز است و ابتدا بسته می‌شود.",
+ "Uninstalled.": "حذف نصب شد.",
+ "No other files were found.": "فایل دیگری پیدا نشد.",
+ "The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.": "برنامه حذف شد، اما برخی از فایل‌های آن جابه‌جا نشدند. دسترسی کامل به دیسک را برای Stackvane روشن کنید و دوباره امتحان کنید.",
+ "The app is still open. Quit it, then try again.": "برنامه هنوز باز است. آن را ببندید و دوباره امتحان کنید.",
+ "Removing…": "در حال حذف…",
+ "Close": "بستن"
 }
