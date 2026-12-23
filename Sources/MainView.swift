@@ -603,7 +603,8 @@ struct ItemRow: View {
 
             status.frame(width: 150, alignment: .leading)
 
-            Group {
+            ZStack {   // 用 ZStack：沒有按鈕的列也要留同樣的寬度，欄位才會對齊
+                Color.clear.frame(height: 1)
                 if Actions.canRemove(item), job.map({ $0.status.finished }) ?? true {
                     Button { Actions.confirmRemove(item) } label: { Image(systemName: "trash").font(.system(size: 12)).frame(width: 26, height: 26).contentShape(Rectangle()) }
                         .buttonStyle(.plain).foregroundStyle(Theme.dim).named(L("Uninstall…"))
