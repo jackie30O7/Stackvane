@@ -34,7 +34,7 @@ final class UninstallModel: ObservableObject {
         let token = item.source == .brewCask ? item.key : CaskIndex.lookup(appPath: path, bundleID: item.source == .manual ? item.detail : nil)?.token
         Task.detached(priority: .userInitiated) { [weak self] in      // 視窗關掉就不用再量
             let found = Uninstaller.scan(path: path, installed: items.compactMap(\.path), token: token)
-            await MainActor.run {
+            await MainActor.run { [weak self] in
                 guard let self else { return }
                 self.rows = found
                 self.checked = Set(found.filter { $0.reason == .own }.map(\.path))
@@ -42,7 +42,7 @@ final class UninstallModel: ObservableObject {
             }
             // 大小慢慢算，不用等
             let app = Uninstaller.size(of: path), all = Uninstaller.canReadPrivateData
-            await MainActor.run { self?.appSize = app }
+            await MainActor.run { [weak self] in self?.appSize = app }
             // 量好的先存著，每 0.2 秒更新畫面一次（檔案可能有好幾千個）
             var sizes: [String: Int64] = [:], shown = Date()
             for (n, f) in found.enumerated() {
@@ -52,7 +52,7 @@ final class UninstallModel: ObservableObject {
                 let batch = sizes
                 sizes = [:]
                 shown = Date()
-                await MainActor.run {
+                await MainActor.run { [weak self] in
                     guard let self else { return }
                     var r = self.rows
                     for i in r.indices { if let s = batch[r[i].path] { r[i].size = s } }
