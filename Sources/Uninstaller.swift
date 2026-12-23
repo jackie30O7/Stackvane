@@ -127,8 +127,17 @@ enum Uninstaller {
 
     static func find(_ app: Trace, others: [Trace], zap: [String], places p: Places = Places()) -> [Leftover] {
         var found: [String: Leftover.Reason] = [:]
+        // 同一個資料夾裡的檔案，上層只要確認一次
+        var insideParents: [String: Bool] = [:]
+        func inside(_ path: String) -> Bool {
+            let parent = (path as NSString).deletingLastPathComponent
+            if let known = insideParents[parent] { return known }
+            let ok = staysInside(path, p)
+            insideParents[parent] = ok
+            return ok
+        }
         func add(_ path: String, _ r: Leftover.Reason) {
-            guard allowed(path, p), exists(path), staysInside(path, p) else { return }
+            guard allowed(path, p), exists(path), inside(path) else { return }
             var r = r
             // 別的 App 在簽章裡宣告要用這個共用資料夾
             if r != .shared, others.contains(where: { $0.groups.contains((path as NSString).lastPathComponent.lowercased()) }) { r = .shared }
@@ -282,8 +291,10 @@ enum Uninstaller {
 
     // MARK: 安全範圍
 
-    private static let keepInLibrary: Set<String> = ["Keychains", "Mobile Documents", "CloudStorage", "Mail", "Messages", "Photos", "Calendars", "Accounts", "Safari",
-                                                     "Fonts", "Metadata", "Reminders", "Contacts", "Passes", "HomeKit", "IdentityServices", "Sharing", "Shortcuts", "Autosave Information"]
+    /// 比對時一律用小寫，先轉好，不要每個檔案都重轉一次
+    private static let keepInLibrary = lowercase(["Keychains", "Mobile Documents", "CloudStorage", "Mail", "Messages", "Photos", "Calendars", "Accounts", "Safari",
+                                                     "Fonts", "Metadata", "Reminders", "Contacts", "Passes", "HomeKit", "IdentityServices", "Sharing", "Shortcuts", "Autosave Information"])
+    private static func lowercase(_ a: [String]) -> Set<String> { Set(a.map { $0.lowercased() }) }
     /// macOS 自己在用、名稱卻沒有「com.apple.」的資料夾
     private static let appleFolders: Set<String> = ["apple", "addressbook", "animoji", "app store", "appstore", "baseband", "callhistorydb", "callhistorytransactions", "clouddocs", "contacts",
                                                     "controlcenter", "crashreporter", "diagnosticreports", "differentialprivacy", "diskimages", "dock", "facetime", "familycircle", "fileprovider", "finder",
@@ -305,8 +316,8 @@ enum Uninstaller {
         if let c = parts(p.library) {
             // 磁碟不分大小寫，比對時也不分
             let c = c.map { $0.lowercased() }
-            guard let first = c.first, !keepInLibrary.contains(where: { $0.lowercased() == first }) else { return false }
-            if c.count == 1 { return !standardLibrary.contains { $0.lowercased() == first } && !first.hasPrefix("com.apple.") }
+            guard let first = c.first, !keepInLibrary.contains(first) else { return false }
+            if c.count == 1 { return !standardLibrary.contains(first) && !first.hasPrefix("com.apple.") }
             if c.count == 2 && c[1] == "byhost" || inAppleFolder(c) { return false }
             // macOS 自己的資料夾裡，只有這兩個地方會替每個 App 各放一個檔案
             if c.contains(where: { $0.hasPrefix("com.apple.") }) {
@@ -339,12 +350,12 @@ enum Uninstaller {
         return false
     }
 
-    private static let standardLibrary: Set<String> = ["Accessibility", "Application Scripts", "Application Support", "Assistant", "Assistants", "Audio", "Biome", "Caches", "ColorPickers",
+    private static let standardLibrary = lowercase(["Accessibility", "Application Scripts", "Application Support", "Assistant", "Assistants", "Audio", "Biome", "Caches", "ColorPickers",
         "Colors", "Compositions", "ContainerManager", "Containers", "Cookies", "CoreFollowUp", "Daemon Containers", "DataDeliveryServices", "Dictionaries", "DoNotDisturb", "DuetExpertCenter",
         "Favorites", "Finance", "FontCollections", "FrontBoard", "GameKit", "Group Containers", "HTTPStorages", "Input Methods", "IntelligencePlatform", "Intents", "Internet Plug-Ins",
         "Keyboard", "Keyboard Layouts", "KeyboardServices", "LanguageModeling", "LaunchAgents", "LockdownMode", "Logs", "MediaAnalysis", "News", "PersonalizationPortrait", "PreferencePanes",
         "Preferences", "Printers", "QuickLook", "ResponseKit", "SafariSafeBrowsing", "Saved Application State", "Screen Savers", "Services", "Sounds", "Spelling", "Spotlight", "StatusKit",
-        "Suggestions", "Translation", "Trial", "UnifiedAssetFramework", "Weather", "WebKit", "Python", "Developer"]
+        "Suggestions", "Translation", "Trial", "UnifiedAssetFramework", "Weather", "WebKit", "Python", "Developer"])
 
     // MARK: Homebrew 的清理清單
 

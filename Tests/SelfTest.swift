@@ -700,8 +700,10 @@ enum SelfTest {
 
         // 檔案很多時：計畫寫進檔案，找和整理都不能變慢
         for i in 0..<3000 { fm.createFile(atPath: "\(L)/Preferences/com.acme.photon.t\(i).plist", contents: nil) }
-        let t0 = Date(), many = U.find(t, others: [], zap: [], places: p)
-        check("uninstall: thousands of files are found quickly", many.count > 3000 && Date().timeIntervalSince(t0) < 5, "\(many.count) \(Date().timeIntervalSince(t0))")
+        // 量這個執行緒真正用掉的 CPU 時間：CI 的機器很忙時，等待排隊的時間不算
+        let t0 = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID), many = U.find(t, others: [], zap: [], places: p)
+        let spent = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - t0) / 1e9
+        check("uninstall: thousands of files are found quickly", many.count > 3000 && spent < 5, "\(many.count) \(spent)")
         let big = U.Plan(app: photo, bundleID: "com.acme.photon", brew: nil, leftovers: many.map(\.path))
         var it = Item(name: "Photon", source: .manual, key: "k", version: "1"); it.path = photo
         let cmd = U.job(for: it, plan: big)?.update
