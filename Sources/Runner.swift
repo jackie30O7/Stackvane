@@ -89,6 +89,13 @@ final class Runner: ObservableObject {
     private var ticker: Timer?
 
     var completedCount: Int { jobs.filter { $0.status.finished }.count }
+    var updatedCount: Int { jobs.filter { $0.status == .done }.count }
+    var cancelledCount: Int { jobs.filter { $0.status == .cancelled }.count }
+    /// 做完後的摘要：取消的另外列，不算成已更新
+    var summary: String {
+        L("Finished: %@ updated, %@ failed", updatedCount, failedCount)
+            + (cancelledCount > 0 ? " · \(L("Cancelled")) \(cancelledCount)" : "")
+    }
     var failedCount: Int { jobs.filter { if case .failed = $0.status { true } else { false } }.count }
     var currentJob: Job? { jobs.first { $0.status == .running } }
     var failedJobs: [Job] { jobs.filter { if case .failed = $0.status { true } else { false } } }
@@ -391,7 +398,7 @@ final class Runner: ObservableObject {
         running = false
         finishedAt = Date()
         current = nil
-        Log.info("updates finished: \(completedCount - failedCount) ok, \(failedCount) failed")
+        Log.info("updates finished: \(updatedCount) ok, \(failedCount) failed, \(cancelledCount) cancelled")
         AutoUpdate.finished(jobs)
         Store.shared.refresh(checkUpdates: true)
     }

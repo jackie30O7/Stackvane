@@ -59,6 +59,9 @@ final class Store: ObservableObject {
     /// 只有真的都查過、都沒有更新，才能亮綠燈
     var confirmedUpToDate: Bool { lastChecked != nil && !waitingForNetwork && !incomplete && updateCount == 0 }
 
+    /// 這個來源查過而且查成功了，才能說它的項目是最新的
+    func wasChecked(_ source: Source) -> Bool { lastChecked != nil && !failedSources.contains(source) }
+
     /// 偵測到項目的來源。沒有任何項目的來源視為關閉，等偵測到了才自動出現。
     var availableSources: [Source] {
         let present = Set(items.map(\.source))

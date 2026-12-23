@@ -272,7 +272,7 @@ struct MainView: View {
                     ScrollView {
                         LazyVStack(spacing: 0) {
                             ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
-                                ItemRow(item: item, job: runner.job(for: item.id), icon: store.icon(for: item),
+                                ItemRow(item: item, checked: store.wasChecked(item.source), job: runner.job(for: item.id), icon: store.icon(for: item),
                                         striped: i % 2 == 1, selected: vs.selected == item.id)
                                     .onHover { inside in
                                         if inside { vs.hovered = item.id } else if vs.hovered == item.id { vs.hovered = nil }
@@ -458,7 +458,7 @@ struct RunnerPanel: View {
             HStack(spacing: 10) {
                 PulseDot(color: runner.running ? Theme.cyan : (runner.failedCount > 0 ? Theme.red : Theme.green), pulsing: runner.running)
                 Text(runner.running ? L("Updating %@ of %@", min(runner.completedCount + 1, runner.jobs.count), runner.jobs.count)
-                     : L("Finished: %@ updated, %@ failed", runner.completedCount - runner.failedCount, runner.failedCount))
+                     : runner.summary)
                     .font(.system(size: 13, weight: .semibold))
                 if let j = runner.currentJob {
                     Text("· \(j.item.name) · \(j.phase)").font(.system(size: 12)).foregroundStyle(Theme.dim).lineLimit(1)
@@ -510,6 +510,7 @@ struct RunnerPanel: View {
 
 struct ItemRow: View {
     var item: Item
+    var checked = true   // 這個來源查成功了
     var job: Runner.Job?
     var icon: NSImage?
     var striped: Bool
@@ -635,8 +636,8 @@ struct ItemRow: View {
             }
         } else {
             HStack(spacing: 5) {
-                Circle().fill(Theme.green.opacity(0.8)).frame(width: 6, height: 6)
-                Text(L("Up to date")).font(.system(size: 11)).foregroundStyle(Theme.dim)
+                Circle().fill(checked ? Theme.green.opacity(0.8) : Theme.dim).frame(width: 6, height: 6)
+                Text(checked ? L("Up to date") : L("Not checked yet")).font(.system(size: 11)).foregroundStyle(Theme.dim)
             }
         }
     }

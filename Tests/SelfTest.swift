@@ -254,6 +254,8 @@ enum SelfTest {
         wait(20) { !r.running }
         check("finished just as Stop was pressed: done", r.job(for: "brewCask:C")?.status == .done, r.jobs.map(\.status))
         check("still queued when Stop was pressed: cancelled", r.job(for: "brewCask:D")?.status == .cancelled)
+        check("cancelled items don't count as updated", r.updatedCount == 1 && r.cancelledCount == 1 && r.failedCount == 0
+              && r.summary == L("Finished: %@ updated, %@ failed", 1, 0) + " · \(L("Cancelled")) 1", r.summary)
         // 程序才剛要啟動就按停止：也要真的停下來
         var stopped = false
         let watch = r.$jobs.sink { jobs in
@@ -787,6 +789,7 @@ enum SelfTest {
         s.networkChanged(false)
         s.checkForUpdates()
         check("offline: waits, no green light", s.waitingForNetwork && !s.checking && !s.confirmedUpToDate)
+        check("before the first check nothing is called up to date", !s.wasChecked(.brewFormula))
         check("offline: says so", s.statusText == L("Offline: will check when reconnected"), s.statusText)
         if let p = ProcessInfo.processInfo.environment["STACKVANE_TEST_SNAPSHOT"] {
             wait(10) { !s.loading }
@@ -802,5 +805,6 @@ enum SelfTest {
         wait(50) { s.lastChecked != nil }
         check("back online: checks by itself", s.lastChecked != nil && !s.waitingForNetwork)
         check("a failed source is not called up to date", s.failedSources.contains(.npm) && !s.confirmedUpToDate, s.failedSources)
+        check("only checked sources may say up to date", !s.wasChecked(.npm) && s.wasChecked(.brewFormula), s.failedSources)
     }
 }

@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.23
+- After pressing Stop, cancelled items are no longer counted as updated; the summary lists them separately.
+- Items whose source has not been checked yet, or could not be checked, say "Not checked yet" instead of "Up to date".
+
 ## 2.32.22
 - Names in the source and lookup channel lists in Settings line up.
 - VoiceOver: buttons in the permissions window say which permission they belong to, the search fields have a name, and the update history says whether each update succeeded or failed.
@@ -218,6 +222,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.23
+- 按下「停止」後，取消的項目不再算成已更新，摘要會另外列出。
+- 還沒檢查或檢查失敗的來源，項目會顯示「尚未檢查」，不再顯示「已是最新」。
 
 ## 2.32.22
 - 設定裡的來源和查詢管道，名稱現在會對齊。

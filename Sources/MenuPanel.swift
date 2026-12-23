@@ -106,7 +106,7 @@ struct MenuPanel: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(runner.running ? L("Updating %@ of %@", min(runner.completedCount + 1, runner.jobs.count), runner.jobs.count)
-                     : L("Finished: %@ updated, %@ failed", runner.completedCount - runner.failedCount, runner.failedCount))
+                     : runner.summary)
                     .font(.system(size: 12, weight: .semibold))
                 Spacer()
                 Text("\(Int(runner.overall * 100))%").font(Theme.mono(12, .bold)).foregroundStyle(Theme.cyan)
