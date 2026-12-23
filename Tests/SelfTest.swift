@@ -27,6 +27,7 @@ enum SelfTest {
             case "bare": bare()
             case "replace": replace()
             case "recheck": recheck()
+            case "settings": settings()
             case "web": web(); choices(); caskDownload(); clocks()
             default: check("unknown suite \(suite)", false)
             }
@@ -377,6 +378,37 @@ enum SelfTest {
     // MARK: recheck
 
     /// 檢查到一半時項目剛好更新完：舊的檢查結果不能蓋到新版本上，也要再檢查一次
+    /// 在設定換語言、隱藏正在看的來源；權限精靈改過的開關，設定要跟著變
+    @MainActor private static func settings() {
+        _ = NSApplication.shared
+        let d = UserDefaults.standard, s = Store.shared
+        d.set("en", forKey: "language"); Localization.apply()
+        let app = AppDelegate()
+        func system() -> String { s.items.first { $0.source == .macOS }?.detail ?? "" }
+        s.refresh(checkUpdates: false)
+        wait(30) { !s.loading && !s.items.isEmpty }
+        let english = system()
+        check("list notes start in English", english.hasPrefix("System updates"), english)
+        d.set("zh-Hant", forKey: "language")
+        app.prefsChanged()
+        wait(30) { !s.loading }
+        check("changing the language changes the notes in the list", system() != english && system() == L("System updates are installed in System Settings › General › Software Update"), system())
+        check("the menu uses the new language", NSApp.mainMenu?.items.dropFirst().first?.submenu?.title == L("Edit") && L("Edit") != "Edit")
+        app.viewState.filter = .source(.npm)
+        d.set("npm", forKey: "hiddenSources")
+        app.prefsChanged()
+        check("hiding the source being viewed goes back to all", app.viewState.filter == .all && !app.viewState.items().isEmpty)
+        app.viewState.filter = .source(.macOS)
+        app.prefsChanged()
+        check("other sources stay selected", app.viewState.filter == .source(.macOS))
+        // 在權限精靈按了「允許」：設定裡的通知開關也要是開的
+        let m = SettingsModel()
+        check("notifications start off", !m.notify)
+        d.set(true, forKey: "notifyNewUpdates")
+        m.reload()
+        check("a switch turned on in the permissions window shows as on in Settings", m.notify)
+    }
+
     @MainActor private static func recheck() {
         let file = NSHomeDirectory() + "/npm-version"
         try? "1.0".write(toFile: file, atomically: true, encoding: .utf8)

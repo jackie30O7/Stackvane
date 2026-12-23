@@ -82,7 +82,7 @@ final class PanelController: NSObject, NSWindowDelegate {
         reposition()
         panel.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
-        Log.info("panel frame \(panel.frame) screen \(panel.screen?.visibleFrame ?? .zero)")
+        Log.debug("panel frame \(panel.frame) screen \(panel.screen?.visibleFrame ?? .zero)")
         // ↑ ↓ 選擇項目、Return 更新選到的項目（游標在搜尋框裡也可以）
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .rightMouseDown]) { [weak self] e in
             guard let self, e.window === self.panel else { return e }

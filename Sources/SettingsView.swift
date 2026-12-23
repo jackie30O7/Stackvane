@@ -36,6 +36,7 @@ final class SettingsModel: ObservableObject {
     }
     @Published var notify = Notifier.enabled {
         didSet {
+            guard notify != Notifier.enabled else { return }   // 只是跟著別處的改變更新顯示
             d.set(notify, forKey: "notifyNewUpdates")
             if notify { Task { await Notifier.request() } }   // 還沒問過時讓 macOS 詢問；已允許或已拒絕時不會再跳
         }
@@ -48,9 +49,13 @@ final class SettingsModel: ObservableObject {
     /// 每次打開設定時重讀：開機啟動可能在系統設定或權限精靈改過，食譜可能在背景同步過
     func reload() {
         if launchAtLogin != LoginItem.isEnabled { launchAtLogin = LoginItem.isEnabled }
+        syncNotify()
         recipeState = RecipeSync.state
         if selfCheck != .checking { selfCheck = .idle }
     }
+
+    /// 通知可能在權限精靈打開過：開關跟著變
+    func syncNotify() { if notify != Notifier.enabled { notify = Notifier.enabled } }
 
     // MARK: 檢查 Stackvane 自己的更新
     enum SelfCheck: Equatable { case idle, checking, upToDate, available(String), failed }

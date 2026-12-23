@@ -90,7 +90,7 @@ Run the executable in `Stackvane.app/Contents/MacOS/Stackvane` with one of these
 To view the log:
 
 ```bash
-log show --predicate 'subsystem == "local.stackvane"' --info --last 1h
+log show --predicate 'subsystem == "local.stackvane"' --last 1d
 ```
 
 ## Data files

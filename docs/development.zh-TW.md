@@ -90,7 +90,7 @@ defaults write local.stackvane githubAnonymousOnly -bool true
 檢視紀錄：
 
 ```bash
-log show --predicate 'subsystem == "local.stackvane"' --info --last 1h
+log show --predicate 'subsystem == "local.stackvane"' --last 1d
 ```
 
 ## 資料檔案

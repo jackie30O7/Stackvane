@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.20
+- After notifications are allowed in the permissions window, the switch in Settings shows as on.
+- Stackvane's entries in the system log are now kept by macOS, so a problem can still be looked up hours later.
+
 ## 2.32.19
 - A check that finishes while the list is being read again no longer loses its results, which could wrongly show everything as up to date.
 - Pressing Stop while a self-made app (or Stackvane itself) is being replaced finishes that app first.
@@ -206,6 +210,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.20
+- 在權限精靈允許通知後，設定裡的開關會正確顯示為開啟。
+- Stackvane 寫到系統紀錄的內容現在會被 macOS 保留，出問題時幾小時後仍然查得到。
 
 ## 2.32.19
 - 重新讀取清單的途中剛好檢查完，結果不會再消失，也不會因此誤顯示全部都是最新。

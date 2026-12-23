@@ -97,7 +97,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settingsModel = SettingsModel()
     private var permissionsWindow: NSWindow?
     let permissionsModel = PermissionsModel()
-    private let viewState = ViewState()
+    let viewState = ViewState()
     private var timer: Timer?
     private var timerHours = -1
     private var language = Prefs.language
@@ -203,8 +203,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return a.runModal() == .alertFirstButtonReturn ? .terminateCancel : .terminateNow
     }
 
-    private func prefsChanged() {
+    func prefsChanged() {
         scheduleTimer()
+        settingsModel.syncNotify()
         if Prefs.language != language {
             language = Prefs.language
             Localization.apply()
