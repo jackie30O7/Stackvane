@@ -33,7 +33,7 @@ final class UninstallModel: ObservableObject {
         let path = path, items = Store.shared.items
         let token = item.source == .brewCask ? item.key : CaskIndex.lookup(appPath: path, bundleID: item.source == .manual ? item.detail : nil)?.token
         Task.detached(priority: .userInitiated) { [weak self] in      // 視窗關掉就不用再量
-            let found = Uninstaller.scan(path: path, installed: items.compactMap(\.path), token: token)
+            let found = Uninstaller.scan(path: path, installed: items, token: token)
             await MainActor.run { [weak self] in
                 guard let self else { return }
                 self.rows = found

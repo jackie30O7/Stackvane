@@ -654,6 +654,11 @@ enum SelfTest {
                     "\(p.root)/usr/local/bin/real", "\(L)/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.FavoriteItems.sfl3"] {
             check("uninstall: never allowed \(bad.dropFirst(top.count))", !U.allowed(bad, p))
         }
+        // 還裝著同名的命令列工具：同名的資料夾不預先勾選，用識別碼認的不受影響
+        let cli = U.toolTrace([Item(name: "photon", source: .brewFormula, key: "me/tap/photon@2", version: "1")])
+        let both = U.find(t, others: [cli], zap: ["~/Library/Application Support/Photon"], places: p)
+        check("uninstall: a tool with the same name keeps its folder unselected", cli.names == ["photon"] && both.first { $0.path == "\(L)/Application Support/Photon" }?.reason == .shared
+              && both.first { $0.path == "\(L)/Preferences/com.acme.photon.plist" }?.reason == .own, both.filter { $0.reason == .shared })
         // 電腦上還有另一份同樣的 App：全部都算共用
         check("uninstall: a second copy keeps everything unselected", U.find(t, others: [t], zap: [], places: p).allSatisfy { $0.reason != .own || $0.path.hasSuffix("odd-name.plist") })
         check("uninstall: cleanup list from Homebrew", U.zapPaths(json: #"{"casks":[{"artifacts":[{"app":["A.app"]},{"zap":[{"trash":["~/a","~/b"],"rmdir":"~/c"},{"delete":"~/d"}]}]}]}"#) == ["~/a", "~/b", "~/d"])

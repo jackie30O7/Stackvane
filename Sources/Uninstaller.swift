@@ -263,14 +263,21 @@ enum Uninstaller {
         return out
     }
 
-    /// 找出一個已安裝的 App 留下的檔案。installed：清單裡所有 App 的路徑。要在背景執行緒呼叫
-    static func scan(path: String, installed: [String], token: String?) -> [Leftover] {
+    /// 不是 App 的已安裝項目（命令列工具等）也可能用同名的資料夾，例如 App 版和命令列版的 Syncthing 共用設定
+    static func toolTrace(_ items: [Item]) -> Trace {
+        let names = items.filter { $0.path?.hasSuffix(".app") != true && $0.source != .macOS }.flatMap { [$0.name, $0.key] }
+            .map { ($0.split(separator: "/").last.map(String.init) ?? $0).split(separator: "@").first.map { $0.lowercased() } ?? "" }
+        return Trace(path: "", ids: [], names: unique(names.filter { $0.count >= 3 }))
+    }
+
+    /// 找出一個已安裝的 App 留下的檔案。installed：清單裡的所有項目。要在背景執行緒呼叫
+    static func scan(path: String, installed: [Item], token: String?) -> [Leftover] {
         guard let app = trace(path) else { return [] }
-        let paths = Array(Set(installed)).filter { $0 != path && !$0.hasPrefix("/System/") && $0.hasSuffix(".app") }
+        let paths = Array(Set(installed.compactMap(\.path))).filter { $0 != path && !$0.hasPrefix("/System/") && $0.hasSuffix(".app") }
         var others = [Trace?](repeating: nil, count: paths.count)
         let lock = NSLock()
         Shell.parallel(paths.count) { i in let t = trace(paths[i]); lock.lock(); others[i] = t; lock.unlock() }
-        return find(app, others: others.compactMap { $0 }, zap: token.map(zapPaths(token:)) ?? [])
+        return find(app, others: others.compactMap { $0 } + [toolTrace(installed)], zap: token.map(zapPaths(token:)) ?? [])
     }
 
     // MARK: 安全範圍

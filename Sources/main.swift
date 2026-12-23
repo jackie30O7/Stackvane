@@ -579,7 +579,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--uninstall"), i + 1 < CommandL
 if let i = CommandLine.arguments.firstIndex(of: "--leftovers"), i + 1 < CommandLine.arguments.count {
     let a = Array(CommandLine.arguments[(i + 1)...])
     let token = a.count > 1 ? a[1] : CaskIndex.lookup(appPath: a[0], bundleID: nil)?.token
-    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false).compactMap(\.path), token: token) { print("\(f.reason)\t\(f.path)") }
+    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false), token: token) { print("\(f.reason)\t\(f.path)") }
     exit(0)
 }
 
