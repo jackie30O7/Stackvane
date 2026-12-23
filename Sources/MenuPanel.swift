@@ -128,6 +128,7 @@ struct MenuPanel: View {
             TextField(L("Search name, vendor, description"), text: $ps.query)
                 .textFieldStyle(.plain).font(.system(size: 12))
                 .focused($searchFocused)
+                .accessibilityLabel(L("Search name, vendor, description"))
             // ⌘F：跳到搜尋框
             Button("") { searchFocused = true }
                 .keyboardShortcut("f", modifiers: .command)

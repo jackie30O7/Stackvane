@@ -309,7 +309,7 @@ struct PermissionsView: View {
 
             // 管理員密碼：不是系統權限，不用設定
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "key").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.dim)
+                Image(systemName: "key").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.dim).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(L("Administrator password")).font(.system(size: 12, weight: .bold))
                     Text(L("Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved."))
@@ -411,7 +411,7 @@ struct PermissionsView: View {
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: 9).fill(Theme.cyan.opacity(0.12)).frame(width: 40, height: 40)
                 Image(systemName: symbol).font(.system(size: 17, weight: .semibold)).foregroundStyle(Theme.cyan)
-                    .frame(width: 40, height: 40)
+                    .frame(width: 40, height: 40).accessibilityHidden(true)
                 // 排序編號
                 Text("\(n)").font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(Theme.onAccent)
                     .frame(width: 16, height: 16).background(Circle().fill(Theme.cyan)).offset(x: -6, y: -6)
@@ -430,7 +430,7 @@ struct PermissionsView: View {
                 }
             }
             Spacer(minLength: 8)
-            action()
+            action().named(for: title)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -247,6 +247,10 @@ extension View {
 
     /// 只有圖示的按鈕：滑鼠停留時的說明，同時也是旁白（VoiceOver）唸的名稱
     func named(_ text: String) -> some View { help(text).accessibilityLabel(text) }
+    /// 旁白先唸這是屬於哪一項的按鈕（好幾個按鈕都叫「已啟用」時才分得出來），再唸按鈕原本的名稱
+    @ViewBuilder func named(for owner: String) -> some View {
+        if #available(macOS 15, *) { accessibilityLabel { label in Text(owner); label } } else { accessibilityHint(owner) }
+    }
 }
 
 /// 發光按鈕

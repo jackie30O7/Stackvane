@@ -189,7 +189,7 @@ struct SettingsView: View {
                     let has = present.contains(s)
                     Toggle(isOn: model.binding(for: s, present: has)) {
                         HStack {
-                            Label(s.title, systemImage: s.symbol)
+                            rowLabel(s.title, s.symbol)
                             if !has, !store.items.isEmpty {
                                 Text(L("None detected")).font(.caption).foregroundStyle(.secondary)
                             }
@@ -253,6 +253,7 @@ struct SettingsView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Image(systemName: e.ok ? "checkmark.circle.fill" : "xmark.octagon.fill")
                             .foregroundStyle(e.ok ? .green : .red)
+                            .accessibilityLabel(e.ok ? L("Updated") : L("Failed"))
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 6) {
                                 Text(e.name)
@@ -330,10 +331,15 @@ struct SettingsView: View {
     private func channelToggle(_ c: Channel, _ count: Int) -> some View {
         Toggle(isOn: model.channelBinding(c)) {
             HStack {
-                Label(c.title, systemImage: c.symbol)
+                rowLabel(c.title, c.symbol)
                 if count > 0 { Text(L("In use: %@", count)).font(.caption).foregroundStyle(Theme.cyan) }
             }
         }
+    }
+
+    /// 圖示有寬有窄，放進一樣寬的格子裡，後面的名稱才會對齊
+    private func rowLabel(_ title: String, _ symbol: String) -> some View {
+        Label { Text(title) } icon: { Image(systemName: symbol).frame(width: 22) }
     }
 
     private func row<V: View>(_ title: String, _ value: V) -> some View {
@@ -353,7 +359,7 @@ struct SettingsView: View {
 
     private func legend(_ s: StatusIcon.State, _ text: String) -> some View {
         HStack(spacing: 10) {
-            Image(nsImage: StatusIcon.image(s))
+            Image(nsImage: StatusIcon.image(s)).accessibilityHidden(true)
             Text(text)
         }
     }

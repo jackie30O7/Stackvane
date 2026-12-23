@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.22
+- Names in the source and lookup channel lists in Settings line up.
+- VoiceOver: buttons in the permissions window say which permission they belong to, the search fields have a name, and the update history says whether each update succeeded or failed.
+
 ## 2.32.21
 - Starting another round of updates while the previous one is still handling a password no longer makes the password request fail at random.
 - "Last checked" shows the date when the last check was not today.
@@ -214,6 +218,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.22
+- 設定裡的來源和查詢管道，名稱現在會對齊。
+- 旁白：權限精靈的按鈕會說明屬於哪個權限，搜尋框有了名稱，更新紀錄會唸出每次更新成功或失敗。
 
 ## 2.32.21
 - 上一輪更新還在處理密碼時就開始下一輪，要求密碼不會再隨機失敗。

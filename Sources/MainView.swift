@@ -145,6 +145,7 @@ struct MainView: View {
                 TextField(L("Search name, vendor, description"), text: $vs.search)
                     .textFieldStyle(.plain).frame(minWidth: 120, maxWidth: 220)
                     .focused($searchFocused)
+                    .accessibilityLabel(L("Search name, vendor, description"))
                 // ⌘F：跳到搜尋框
                 Button("") { searchFocused = true }
                     .keyboardShortcut("f", modifiers: .command)
