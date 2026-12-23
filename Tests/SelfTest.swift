@@ -404,6 +404,13 @@ enum SelfTest {
         wait(30) { !s.loading }
         check("changing the language changes the notes in the list", system() != english && system() == L("System updates are installed in System Settings › General › Software Update"), system())
         check("the menu uses the new language", NSApp.mainMenu?.items.dropFirst().first?.submenu?.title == L("Edit") && L("Edit") != "Edit")
+        // 正在讀清單時換語言：讀完後也要是新的語言
+        s.refresh(checkUpdates: false)
+        d.set("ja", forKey: "language")
+        app.prefsChanged()
+        var n = 0
+        wait(40) { n = s.loading ? 0 : n + 1; return n > 10 }
+        check("changing the language while the list loads", system() == L("System updates are installed in System Settings › General › Software Update"), system())
         app.viewState.filter = .source(.npm)
         d.set("npm", forKey: "hiddenSources")
         app.prefsChanged()
@@ -450,6 +457,45 @@ enum SelfTest {
         s.refresh(checkUpdates: true)
         wait(40) { s.lastChecked != first }
         check("a check asked for while the list loads still happens", s.lastChecked != first)
+        func settle() { var n = 0; wait(50) { n = s.checking || s.loading ? 0 : n + 1; return n > 10 } }
+        settle()
+        // 檢查途中項目換了版本（例如自己在終端機更新）：這次的結果不適用，要再查一次，不能當成已是最新
+        s.checkForUpdates()
+        s.setItemsForTesting(s.items.map { var i = $0; if i.id == "npm:demo" { i.version = "1.5"; i.latest = nil }; return i })
+        let before = s.lastChecked
+        wait(40) { s.lastChecked != before }
+        let once = s.lastChecked
+        wait(20) { s.lastChecked != once }
+        check("an item that changed during the check is checked again", s.lastChecked != once)
+        settle()
+        // 檢查到一半斷網：連上後要自己補查（拿掉 npm-version 後，假的 npm 會說連不上）
+        try? FileManager.default.removeItem(atPath: file)
+        s.checkForUpdates()
+        s.networkChanged(false)
+        wait(40) { !s.checking }
+        check("network lost during a check: waits for it", s.failedSources.contains(.npm) && s.waitingForNetwork, s.failedSources)
+        let lost = s.lastChecked
+        s.networkChanged(true)
+        wait(30) { s.lastChecked != lost }
+        check("network back: checks again by itself", s.lastChecked != lost)
+        settle()
+        // 檢查途中斷了一下又連上：也要補查，而且只補一次
+        s.checkForUpdates()
+        s.networkChanged(false); s.networkChanged(true)
+        let blip = s.lastChecked
+        wait(40) { s.lastChecked != blip }
+        let after = s.lastChecked
+        wait(20) { s.lastChecked != after }
+        check("network dropped briefly during a check: checks again", s.lastChecked != after)
+        settle()
+        let settled = s.lastChecked
+        spin(3)
+        check("and then stops", s.lastChecked == settled && !s.checking && !s.loading)
+        // 兩個項目 id 相同、版本不同：不能因此重查不停
+        s.setItemsForTesting(s.items + ["1", "2"].map { Item(name: "Twin", source: .npm, key: "twin", version: $0) })
+        s.checkForUpdates()
+        wait(40) { !s.checking }
+        check("two entries with the same id don't cause another check", !s.checking && !s.loading)
     }
 
     // MARK: password

@@ -2,6 +2,11 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.25
+- If the network drops during a check, Stackvane checks again once it is back, instead of waiting for the next scheduled check.
+- An item whose version changes during a check is checked again instead of being shown as up to date.
+- Changing the language while the list is loading no longer leaves some notes in the old language.
+
 ## 2.32.24
 - The update button comes back in the main window after an update fails or is cancelled, and when a newer version comes out after an item was updated. Before, the old result stayed until it was cleared.
 - The menu bar light no longer turns green before macOS updates have been checked, or when that check fails.
@@ -227,6 +232,11 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.25
+- 檢查途中斷網時，連上後會自動再查一次，不用等到下次定時檢查。
+- 檢查途中剛好換了版本的項目會再查一次，不會直接顯示「已是最新」。
+- 正在讀取清單時更換語言，部分說明不會再停在舊的語言。
 
 ## 2.32.24
 - 更新失敗、取消，或更新完之後又出了新版本時，主視窗會重新顯示更新按鈕。以前會一直停在舊的結果，要先清除。

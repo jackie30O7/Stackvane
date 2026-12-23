@@ -38,6 +38,7 @@ final class Store: ObservableObject {
     func networkChanged(_ ok: Bool) {
         guard ok != online else { return }
         online = ok
+        if !ok && checking { droppedDuringCheck = true }
         Log.info("network: \(ok ? "online" : "offline")")
         guard ok, waitingForNetwork else { return }
         // 剛連上時 DNS 可能還沒好，等幾秒再查
@@ -100,8 +101,9 @@ final class Store: ObservableObject {
     /// manual：使用者自己按「重新檢查」，連 macOS 系統更新也一定重新查
     func refresh(checkUpdates: Bool, manual: Bool = false) {
         // 正在讀清單：記下來，等它做完再檢查一次
-        guard !loading else { if checkUpdates { recheckNeeded = true }; return }
+        guard !loading else { if checkUpdates { recheckNeeded = true } else { rereadNeeded = true }; return }
         loading = true
+        rereadNeeded = false
         if checkUpdates { recheckNeeded = false }
         Task.detached(priority: .userInitiated) {
             var fresh = Inventory.collect(sync: false)
@@ -119,11 +121,14 @@ final class Store: ObservableObject {
                 self.loading = false
                 Log.info("items: \(list.count)")
                 if checkUpdates { self.checkForUpdates(forceMacOS: manual); self.syncData() } else { self.recheckIfNeeded() }
+                if self.rereadNeeded { self.refresh(checkUpdates: false) }
             }
         }
     }
 
     private var syncing = false
+    private var rereadNeeded = false      // 讀清單的途中又要求重讀（例如換了語言）
+    private var droppedDuringCheck = false   // 這次檢查的途中斷過網路
     private var recheckNeeded = false     // 對照資料換新了，或檢查到一半又要求檢查：等目前的做完再查一次
 
     /// 清單顯示之後才在背景下載對照資料；有換新的話再檢查一次
@@ -152,6 +157,7 @@ final class Store: ObservableObject {
         guard !checking else { recheckNeeded = true; return }
         lastAttempt = Date()
         waitingForNetwork = !online
+        droppedDuringCheck = false
         guard online else { Log.info("check postponed: offline"); return }
         checking = true
         let snapshot = items
@@ -197,15 +203,22 @@ final class Store: ObservableObject {
     }
 
     private func apply(_ o: UpdateCheck.Outcome, checked: [Item]) {
-        let versions = Dictionary(checked.map { ($0.id, $0.version) }, uniquingKeysWith: { a, _ in a })
+        // 用「id＋版本」的集合比對：就算有兩個項目 id 相同、版本不同，也不會一直以為版本變了而重查不停
+        let seen = Set(checked.map { [$0.id, $0.version] })
         for i in items.indices where items[i].source != .macOS {   // macOS 由 checkMacOS 另外填
             // 檢查途中剛好更新完的項目：這次查的是舊版本，不能套用
-            guard versions[items[i].id] == items[i].version else { continue }
+            // 那就再查一次，不然會沒查過就顯示已是最新
+            guard seen.contains([items[i].id, items[i].version]) else { recheckNeeded = true; continue }
             // 沒查成功的來源沿用上次的結果，不要讓更新憑空消失
             let kept = o.failed.contains(items[i].source) ? items[i].latest : nil
             items[i].latest = o.latest[items[i].id] ?? kept
         }
         failedSources = o.failed
+        // 檢查途中斷過網路：連上了就再查一次，還沒連上就等連上
+        if droppedDuringCheck && !o.failed.isEmpty {
+            if online { recheckNeeded = true } else { waitingForNetwork = true }
+        }
+        droppedDuringCheck = false
         notes = o.notes
         lastChecked = Date()
         checking = false
