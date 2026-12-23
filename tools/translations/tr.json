@@ -331,5 +331,6 @@
  "Export List…": "Listeyi Dışa Aktar…",
  "New version": "Yeni sürüm",
  "Location": "Konum",
- "Could not save the list": "Liste kaydedilemedi"
+ "Could not save the list": "Liste kaydedilemedi",
+ "Never Show Updates": "Güncellemeleri Asla Gösterme"
 }

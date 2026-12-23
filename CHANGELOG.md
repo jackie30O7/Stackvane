@@ -2,6 +2,12 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.34.0
+- New: ⌘-click or ⇧-click selects several items in the main window, so you can update just those.
+- New: Never Show Updates hides every update of an item. Undo it in Settings › Skipped Versions.
+- Improved: a server that doesn't respond no longer holds up the whole update check.
+- Fixed: the help now says where the reason an item can't be updated is shown.
+
 ## 2.33.0
 - New: right-click an update and choose What's New to open its release notes before updating.
 - New: Export List in the sort and filter menu saves the list you are viewing as a CSV file.
@@ -236,6 +242,12 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.34.0
+- 新增：在主視窗按住 ⌘ 或 ⇧ 再點，可以選取好幾個項目，只更新這幾個。
+- 新增：「永遠不顯示更新」，隱藏某個項目的所有更新；到「設定 › 略過的版本」可以取消。
+- 改善：某個伺服器連不上時，不會再拖慢整輪檢查。
+- 修正：使用說明改為正確寫出「無法更新」的原因顯示在哪裡。
 
 ## 2.33.0
 - 新增：在可更新的項目上按右鍵選「更新內容」，更新前先看改了什麼。

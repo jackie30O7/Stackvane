@@ -276,6 +276,7 @@ struct MenuPanel: View {
         if let l = it.latest {
             if ReleaseNotes.page(for: it) != nil { Button(L("What's New")) { close(); ReleaseNotes.open(it) } }
             Button(L("Skip Version %@", l)) { Skips.skip(it) }
+            Button(L("Never Show Updates")) { Skips.skipAll(it) }
             Divider()
         }
         if let p = it.path {

@@ -65,13 +65,24 @@ enum Shell {
     private static let testPath: [String] = []
     #endif
 
+    /// 同時做好幾件「大多在等待」的工作（連網路、等指令）。
+    /// 不用 concurrentPerform：巢狀使用時裡面那層常常變成一個一個做，等待的時間會加起來
+    static func parallel(_ count: Int, max: Int = 8, _ work: @escaping (Int) -> Void) {
+        let q = OperationQueue()
+        q.maxConcurrentOperationCount = max
+        q.qualityOfService = .utility
+        for i in 0..<count { q.addOperation { work(i) } }
+        q.waitUntilAllOperationsAreFinished()
+    }
+
     /// 網址只能是 http/https：curl 不接受 file://、ftp:// 等，跳轉也一樣；網址前加「--」，不會被當成選項
     static func isWebURL(_ s: String) -> Bool {
         let l = s.lowercased(); return l.hasPrefix("https://") || l.hasPrefix("http://")
     }
     private static func safeCurl(_ args: [String]) -> [String]? {
         guard let url = args.last, isWebURL(url) else { return nil }
-        return ["--proto", "=http,https", "--proto-redir", "=http,https"] + Array(args.dropLast()) + ["--", url]
+        // 8 秒內連不上就放棄，不要讓一台壞掉的伺服器拖慢整輪檢查
+        return ["--connect-timeout", "8", "--proto", "=http,https", "--proto-redir", "=http,https"] + Array(args.dropLast()) + ["--", url]
     }
 
     /// 邊讀邊存一個管道的輸出。

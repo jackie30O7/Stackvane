@@ -24,7 +24,33 @@ final class ViewState: ObservableObject {
     @Published var sort: SortOrder = .updatesFirst
     @Published var showLog = false
     /// 用上下鍵選到的項目（Item.id）
-    @Published var selected: String?
+    @Published var selected: String? { didSet { extra = [] } }
+    /// 用 ⌘ 或 ⇧ 點選了好幾個時，全部選到的項目（包含 selected）
+    @Published private(set) var extra: Set<String> = []
+    var picks: Set<String> { extra.isEmpty ? Set([selected].compactMap { $0 }) : extra }
+
+    /// 點一下選取；⌘ 加選或取消，⇧ 選到這一列為止
+    func click(_ id: String, command: Bool = false, shift: Bool = false) {
+        if shift, let s = selected {
+            let ids = items().map(\.id)
+            guard let a = ids.firstIndex(of: s), let b = ids.firstIndex(of: id) else { selected = id; return }
+            extra = Set(ids[min(a, b)...max(a, b)])
+        } else if command {
+            var p = picks
+            if p.remove(id) == nil { p.insert(id) }
+            selected = p.contains(id) ? id : items().first { p.contains($0.id) }?.id
+            if p.count > 1 { extra = p }
+        } else {
+            selected = id
+        }
+    }
+
+    /// 選了兩個以上時，其中可以更新、又還沒在排隊的項目；只選一個時是空的
+    var pickedUpdates: [Item] {
+        guard extra.count > 1 else { return [] }
+        return items().filter { extra.contains($0.id) && $0.hasUpdate && ($0.update != nil || $0.source == .macOS)
+            && Runner.shared.job(for: $0.id).map { $0.status.finished } ?? true }
+    }
     /// 滑鼠目前停在哪一列；按右鍵時把它設為選取
     var hovered: String?
 
@@ -74,6 +100,11 @@ final class ViewState: ObservableObject {
 
     /// Return：更新選到的項目。回傳 true 表示有處理
     func activate() -> Bool {
+        if extra.count > 1 {
+            let ups = pickedUpdates
+            if !ups.isEmpty { Actions.confirmAndUpdate(ups) }
+            return true
+        }
         guard let s = selected, let it = items().first(where: { $0.id == s }) else { return false }
         guard it.hasUpdate else { return true }
         if it.source == .macOS { Updater.openSoftwareUpdate(); return true }
@@ -181,11 +212,13 @@ struct MainView: View {
             }
             .layoutPriority(1)
 
-            Button { Actions.confirmAndUpdate(store.updatable) } label: {
-                Label(L("Update All"), systemImage: "bolt.fill").fixedSize()
+            // 選了好幾個時，只更新選到的
+            let several = vs.extra.count > 1, picked = vs.pickedUpdates
+            Button { Actions.confirmAndUpdate(several ? picked : store.updatable) } label: {
+                Label(several ? L("Update These %@…", picked.count) : L("Update All"), systemImage: "bolt.fill").fixedSize()
             }
             .buttonStyle(NeonButtonStyle(color: Theme.green, filled: true))
-            .disabled(store.updatable.isEmpty || runner.running)
+            .disabled(several ? picked.isEmpty : store.updatable.isEmpty || runner.running)
 
             Button { AppDelegate.shared.openSettings() } label: { Image(systemName: "gearshape") }
                 .buttonStyle(NeonButtonStyle(color: Theme.dim))
@@ -270,18 +303,23 @@ struct MainView: View {
                 Text(vs.search.isEmpty ? L("Nothing here") : L("Nothing matches “%@”", vs.search))
                     .foregroundStyle(Theme.dim).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
+                let picked = vs.pickedUpdates
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 0) {
                             ForEach(Array(visible.enumerated()), id: \.element.id) { i, item in
                                 ItemRow(item: item, checked: store.wasChecked(item.source), job: runner.shownJob(for: item), icon: store.icon(for: item),
-                                        striped: i % 2 == 1, selected: vs.selected == item.id)
+                                        striped: i % 2 == 1, selected: vs.picks.contains(item.id), picked: picked)
                                     .onHover { inside in
                                         if inside { vs.hovered = item.id } else if vs.hovered == item.id { vs.hovered = nil }
                                     }
-                                    // 點一下選取、點兩下更新
-                                    .onTapGesture { vs.selected = item.id }
+                                    // 點一下選取（⌘、⇧ 可以選好幾個）、點兩下更新
+                                    .onTapGesture {
+                                        let k = NSEvent.modifierFlags
+                                        vs.click(item.id, command: k.contains(.command), shift: k.contains(.shift))
+                                    }
                                     .simultaneousGesture(TapGesture(count: 2).onEnded {
+                                        guard NSEvent.modifierFlags.isDisjoint(with: [.command, .shift]) else { return }
                                         vs.selected = item.id
                                         _ = vs.activate()
                                     })
@@ -517,6 +555,7 @@ struct ItemRow: View {
     var icon: NSImage?
     var striped: Bool
     var selected = false
+    var picked: [Item] = []   // 選了好幾個時，其中可以更新的
 
     var body: some View {
         HStack(spacing: 12) {
@@ -626,12 +665,12 @@ struct ItemRow: View {
             } else if let m = item.managedBy {
                 Text(m).font(.system(size: 10)).foregroundStyle(Theme.dim).lineLimit(2)
             }
-        } else if item.skippedVersion != nil {
+        } else if item.skippedVersion != nil || item.neverUpdates {
             Button { Skips.unskip(item.id) } label: {
                 Label(L("Skipped"), systemImage: "forward.end")
             }
             .buttonStyle(NeonButtonStyle(color: Theme.dim))
-            .help(L("Click to stop skipping this version"))
+            .help(item.neverUpdates ? L("Stop Skipping") : L("Click to stop skipping this version"))
         } else if let why = item.cantUpdateReason {
             HStack(alignment: .top, spacing: 5) {
                 Image(systemName: "nosign").font(.system(size: 10)).foregroundStyle(Theme.orange.opacity(0.8)).padding(.top, 1)
@@ -653,6 +692,10 @@ struct ItemRow: View {
     }
 
     @ViewBuilder private var menu: some View {
+        if selected, picked.count > 1 {
+            Button(L("Update These %@…", picked.count)) { Actions.confirmAndUpdate(picked) }
+            Divider()
+        }
         if item.hasUpdate, item.update != nil {
             Button(L("Update…")) { Actions.updateFromRow(item) }
             Divider()
@@ -669,9 +712,13 @@ struct ItemRow: View {
         if item.hasUpdate, let l = item.latest {
             if ReleaseNotes.page(for: item) != nil { Button(L("What's New")) { ReleaseNotes.open(item) } }
             Button(L("Skip Version %@", l)) { Skips.skip(item) }
+            Button(L("Never Show Updates")) { Skips.skipAll(item) }
             Divider()
         } else if let s = item.skippedVersion {
-            Button(L("Stop Skipping %@", s)) { Skips.unskip(item.id) }
+            Button(item.neverUpdates ? L("Stop Skipping") : L("Stop Skipping %@", s)) { Skips.unskip(item.id) }
+            Divider()
+        } else if item.neverUpdates {
+            Button(L("Stop Skipping")) { Skips.unskip(item.id) }
             Divider()
         }
         if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }

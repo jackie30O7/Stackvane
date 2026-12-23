@@ -31,7 +31,8 @@ enum UpdateCheck {
         ] + MoreManagers.checks.map { c in (c.0, { c.1(items) }) }
         var out = Outcome()
         let lock = NSLock()
-        DispatchQueue.concurrentPerform(iterations: checks.count + (includeMacOS ? 1 : 0)) { i in
+        let n = checks.count + (includeMacOS ? 1 : 0)
+        Shell.parallel(n, max: n) { i in
             let t0 = Date()
             defer { timing(i == checks.count ? "macOS" : checks[i].0.rawValue, Date().timeIntervalSince(t0)) }
             if i == checks.count {
@@ -71,7 +72,7 @@ enum UpdateCheck {
         let mine = items.filter { $0.source == .manual && $0.feed != nil }
         var m: [String: String] = [:]
         let lock = NSLock()
-        DispatchQueue.concurrentPerform(iterations: mine.count) { i in
+        Shell.parallel(mine.count) { i in
             let it = mine[i]
             let v: String
             if let new = AppFeeds.update(it.feed!, installed: it.version, build: build(of: it.path)) {
@@ -107,7 +108,7 @@ enum UpdateCheck {
         let repos = Array(Set(mine.compactMap(\.repo))).filter { !off.contains(Channel.of($0)) }   // 關掉的管道不查
         var results: [CodeRepo: CodeRepo.Latest] = [:]
         let lock = NSLock()
-        DispatchQueue.concurrentPerform(iterations: repos.count) { i in
+        Shell.parallel(repos.count) { i in
             let r = repos[i].latest()
             lock.lock(); results[repos[i]] = r; lock.unlock()
         }

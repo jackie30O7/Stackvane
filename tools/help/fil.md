@@ -15,7 +15,8 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 ## Ang pangunahing window
 - Sinasala ng sidebar ayon sa grupo o pinagmulan. Puwedeng i-click ang mga card sa itaas (mga update, malalaking update, at iba pa) para makita ang mga item nila.
 - Ang **⌘F**, **↑ ↓**, **Return**, **double-click** at **right-click** ay gumagana gaya ng sa panel. Inaalis ng **Esc** ang pagpili, tapos ang paghahanap.
-- Nasa **{{Can't update}}** ang mga item na hindi kayang i-update ng Stackvane. Pumili ng isa para makita ang dahilan sa status bar sa ibaba.
+- Mag-**⌘-click** o **⇧-click** para pumili ng ilang item; ang **Return** o ang button sa kanang itaas ay mag-a-update lang sa mga iyon.
+- Nakalista sa **{{Can't update}}** ang mga item na hindi maa-update ng Stackvane, at nasa column na **{{Status}}** ang dahilan.
 - Sine-save ng **{{Export List…}}** sa menu na **{{Sort and filter}}** ang nakikitang listahan bilang CSV file para sa Numbers o Excel.
 
 ## Pag-update
@@ -23,6 +24,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 - Kapag kailangan ng update ang iyong password, hihingin ito ng Stackvane sa sarili nitong window. Hindi kailanman ito sine-save.
 - May mga app na kailangang isara bago i-update. Magtatanong muna ang Stackvane.
 - I-right-click ang isang item at piliin ang **{{Skip Version %@}}** para hindi ka na paalalahanan tungkol sa bersyong iyon.
+- Piliin ang **{{Never Show Updates}}** para itago ang lahat ng update ng isang item. Ibalik ito sa {{Settings}} › **{{Skipped Versions}}**.
 - I-right-click ang isang update at piliin ang **{{What's New}}** para makita ang mga nagbago bago mag-update. Lumalabas lang ito kapag alam ng Stackvane ang page.
 
 ## Saan nanggagaling ang mga update

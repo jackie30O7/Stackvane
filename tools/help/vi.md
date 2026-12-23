@@ -15,7 +15,8 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 ## Cửa sổ chính
 - Thanh bên lọc theo nhóm hoặc nguồn. Có thể bấm vào các thẻ phía trên (bản cập nhật, cập nhật lớn, v.v.) để xem các mục của chúng.
 - **⌘F**, **↑ ↓**, **Return**, **bấm đúp** và **bấm chuột phải** hoạt động như trong bảng. **Esc** bỏ chọn, sau đó xóa tìm kiếm.
-- **{{Can't update}}** liệt kê các mục Stackvane không cập nhật được. Chọn một mục để xem lý do trên thanh trạng thái phía dưới.
+- Giữ **⌘** hoặc **⇧** rồi nhấp để chọn nhiều mục; nhấn **Return** hoặc nút ở góc trên bên phải để chỉ cập nhật các mục đó.
+- **{{Can't update}}** liệt kê các mục Stackvane không thể cập nhật, lý do nằm ở cột **{{Status}}**.
 - **{{Export List…}}** trong menu **{{Sort and filter}}** lưu danh sách đang xem thành tệp CSV để mở bằng Numbers hoặc Excel.
 
 ## Cập nhật
@@ -23,6 +24,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 - Khi cần mật khẩu, Stackvane hỏi trong cửa sổ riêng. Mật khẩu không bao giờ được lưu.
 - Một số ứng dụng phải thoát trước khi cập nhật. Stackvane sẽ hỏi bạn trước.
 - Bấm chuột phải vào một mục và chọn **{{Skip Version %@}}** để không được nhắc về phiên bản đó nữa.
+- Chọn **{{Never Show Updates}}** để ẩn mọi bản cập nhật của một mục. Hoàn tác trong {{Settings}} › **{{Skipped Versions}}**.
 - Nhấp chuột phải vào một bản cập nhật và chọn **{{What's New}}** để xem thay đổi trước khi cập nhật. Mục này chỉ hiện khi Stackvane biết trang đó.
 
 ## Bản cập nhật lấy từ đâu

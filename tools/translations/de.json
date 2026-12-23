@@ -331,5 +331,6 @@
  "Export List…": "Liste exportieren …",
  "New version": "Neue Version",
  "Location": "Speicherort",
- "Could not save the list": "Die Liste konnte nicht gesichert werden"
+ "Could not save the list": "Die Liste konnte nicht gesichert werden",
+ "Never Show Updates": "Updates nie anzeigen"
 }

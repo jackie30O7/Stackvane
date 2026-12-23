@@ -83,7 +83,7 @@ enum MoreManagers {
         var m: [String: String] = [:]
         var failure: String?
         let lock = NSLock()
-        DispatchQueue.concurrentPerform(iterations: list.count) { i in
+        Shell.parallel(list.count) { i in
             let it = list[i], pkg = it.detail.isEmpty ? it.key : it.detail
             let r = Shell.run("curl", ["-sS", "-m", "20", "-A", "Stackvane", "https://pypi.org/pypi/\(pkg)/json"], timeout: 30)
             guard let obj = Inventory.json(r.out) as? [String: Any], let info = obj["info"] as? [String: Any],

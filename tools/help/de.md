@@ -15,7 +15,8 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 ## Das Hauptfenster
 - Die Seitenleiste filtert nach Gruppe oder Quelle. Die Karten oben (Updates, große Updates usw.) lassen sich anklicken und zeigen ihre Objekte.
 - **⌘F**, **↑ ↓**, **Return**, **Doppelklick** und **Rechtsklick** funktionieren wie im Menüleisten-Fenster. **Esc** hebt die Auswahl auf, danach die Suche.
-- **{{Can't update}}** listet Objekte, die Stackvane nicht aktualisieren kann. Wähle eines aus, um den Grund unten in der Statusleiste zu sehen.
+- Mit **⌘-Klick** oder **⇧-Klick** wählst du mehrere Objekte aus; **Return** oder die Taste oben rechts aktualisiert dann nur diese.
+- **{{Can't update}}** listet Objekte, die Stackvane nicht aktualisieren kann. Der Grund steht in der Spalte **{{Status}}**.
 - **{{Export List…}}** im Menü **{{Sort and filter}}** sichert die angezeigte Liste als CSV-Datei für Numbers oder Excel.
 
 ## Aktualisieren
@@ -23,6 +24,7 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 - Braucht ein Update dein Passwort, fragt Stackvane in einem eigenen Fenster. Das Passwort wird nie gespeichert.
 - Manche Apps müssen vor dem Update beendet werden. Stackvane fragt dich vorher.
 - Rechtsklicke auf ein Objekt und wähle **{{Skip Version %@}}**, um nicht mehr an diese Version erinnert zu werden.
+- **{{Never Show Updates}}** blendet alle Updates eines Objekts aus. Rückgängig machen kannst du das unter {{Settings}} › **{{Skipped Versions}}**.
 - Rechtsklicke auf ein Update und wähle **{{What's New}}**, um die Änderungen vor dem Aktualisieren zu sehen. Der Eintrag erscheint nur, wenn Stackvane die Seite kennt.
 
 ## Woher Updates kommen

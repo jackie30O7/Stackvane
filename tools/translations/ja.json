@@ -331,5 +331,6 @@
  "Export List…": "リストを書き出す…",
  "New version": "新しいバージョン",
  "Location": "場所",
- "Could not save the list": "リストを保存できませんでした"
+ "Could not save the list": "リストを保存できませんでした",
+ "Never Show Updates": "アップデートを常に非表示"
 }

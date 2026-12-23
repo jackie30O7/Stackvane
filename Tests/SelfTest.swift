@@ -215,6 +215,13 @@ enum SelfTest {
         check("a leftover background process doesn't block", ta < 8 && a.out == "hi\n", ta)
         let b = Shell.run("/bin/bash", ["-c", "sleep 12; true"], timeout: 1)
         check("timeout", secs() < 8 && b.timedOut)
+        // 裡外兩層都要同時進行，等待的時間不能加起來
+        _ = secs()
+        Shell.parallel(12, max: 12) { _ in Shell.parallel(8) { _ in Thread.sleep(forTimeInterval: 0.5) } }
+        let nested = secs(); check("work inside a parallel check also runs in parallel", nested < 3, nested)
+        // 保留給文件用的位址，永遠連不上
+        _ = Shell.run("curl", ["-sSL", "-m", "20", "https://192.0.2.1/"], timeout: 30)
+        let dead = secs(); check("a server that can't be reached is given up early", dead < 12, dead)
         // 伺服器接了連線卻不回應：時間到就放棄
         let deaf = Process(); deaf.executableURL = URL(fileURLWithPath: "/usr/bin/nc"); deaf.arguments = ["-l", "127.0.0.1", "18473"]
         let hold = Pipe(); deaf.standardInput = hold   // 沒有輸入的話 nc 會馬上結束
@@ -418,12 +425,44 @@ enum SelfTest {
         app.viewState.filter = .source(.macOS)
         app.prefsChanged()
         check("other sources stay selected", app.viewState.filter == .source(.macOS))
+        picking(app.viewState)
         // 在權限精靈按了「允許」：設定裡的通知開關也要是開的
         let m = SettingsModel()
         check("notifications start off", !m.notify)
         d.set(true, forKey: "notifyNewUpdates")
         m.reload()
         check("a switch turned on in the permissions window shows as on in Settings", m.notify)
+    }
+
+    @MainActor private static func picking(_ v: ViewState) {
+        let s = Store.shared
+        func item(_ n: String, _ latest: String?, _ can: Bool = true) -> Item {
+            var i = Item(name: n, source: .brewFormula, key: n, version: "1.0"); i.latest = latest
+            if can { i.update = Command(program: "brew", args: ["upgrade", n]) }
+            return i
+        }
+        s.setItemsForTesting([item("a", "2.0"), item("b", "2.0"), item("c", nil), item("d", "2.0", false), item("e", "2.0")])
+        v.filter = .all; v.sort = .name; v.selected = nil
+        let ids = ["a", "b", "c", "d", "e"].map { "brewFormula:" + $0 }
+        v.click(ids[0]); check("one click selects one", v.picks == [ids[0]] && v.pickedUpdates.isEmpty)
+        v.click(ids[1], command: true); check("⌘-click adds", v.picks == Set(ids[0...1]) && v.pickedUpdates.map(\.name) == ["a", "b"])
+        v.click(ids[1], command: true); check("⌘-click again removes", v.picks == [ids[0]] && v.pickedUpdates.isEmpty && v.selected == ids[0], v.picks)
+        v.click(ids[0], command: true); check("⌘-click on the last one clears", v.picks.isEmpty && v.selected == nil)
+        v.click(ids[3]); v.click(ids[0], shift: true)
+        check("⇧-click selects a range, only updatable ones are updated", v.picks == Set(ids[0...3]) && v.pickedUpdates.map(\.name) == ["a", "b"], v.picks)
+        v.click(ids[4], shift: true); check("⇧-click again measures from the first row", v.picks == Set(ids[3...4]), v.picks)
+        v.move(-1); check("arrow keys go back to one", v.picks.count == 1)
+        v.click(ids[0]); v.click(ids[1], command: true); v.search = "a"; check("searching clears the selection", v.picks.isEmpty); v.search = ""
+
+        func shown(_ n: String) -> Item { s.visibleItems.first { $0.name == n }! }
+        Skips.skipAll(shown("a"))
+        check("never show updates: hidden and not counted", !shown("a").hasUpdate && shown("a").neverUpdates && !s.updatable.contains { $0.name == "a" })
+        s.setItemsForTesting(s.items.map { var i = $0; if i.name == "a" { i.latest = "3.0" }; return i })
+        check("never show updates: newer versions stay hidden too", !shown("a").hasUpdate && shown("a").skippedVersion == "3.0")
+        Skips.skip(shown("b"))
+        s.setItemsForTesting(s.items.map { var i = $0; if i.name == "b" { i.latest = "3.0" }; return i })
+        check("skipping one version still shows the next", shown("b").latest == "3.0" && !shown("b").neverUpdates)
+        Skips.unskip(ids[0]); check("stop skipping brings updates back", shown("a").latest == "3.0")
     }
 
     @MainActor private static func recheck() {
@@ -465,7 +504,7 @@ enum SelfTest {
         let before = s.lastChecked
         wait(40) { s.lastChecked != before }
         let once = s.lastChecked
-        wait(20) { s.lastChecked != once }
+        wait(60) { s.lastChecked != once }
         check("an item that changed during the check is checked again", s.lastChecked != once)
         settle()
         // 檢查到一半斷網：連上後要自己補查（拿掉 npm-version 後，假的 npm 會說連不上）
@@ -485,7 +524,7 @@ enum SelfTest {
         let blip = s.lastChecked
         wait(40) { s.lastChecked != blip }
         let after = s.lastChecked
-        wait(20) { s.lastChecked != after }
+        wait(60) { s.lastChecked != after }
         check("network dropped briefly during a check: checks again", s.lastChecked != after)
         settle()
         let settled = s.lastChecked

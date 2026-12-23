@@ -15,7 +15,8 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 ## The main window
 - The sidebar filters by group or source. The cards at the top (updates, major updates and so on) can be clicked to show their items.
 - **⌘F**, **↑ ↓**, **Return**, **double-click** and **right-click** work as in the panel. **Esc** clears the selection, then the search.
-- **Can't update** lists items Stackvane can't update. Select one to see the reason in the status bar at the bottom.
+- **⌘-click** or **⇧-click** selects several items; **Return** or the button at the top right then updates just those.
+- **Can't update** lists items Stackvane can't update, with the reason in the **Status** column.
 - **Export List…** in the **Sort and filter** menu saves the list you are viewing as a CSV file for Numbers or Excel.
 
 ## Updating
@@ -23,6 +24,7 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 - When an update needs your password, Stackvane asks in its own window. The password is never saved.
 - Some apps have to be quit before they can be updated. Stackvane asks you first.
 - Right-click an item and choose **Skip Version …** to stop being told about that version.
+- Choose **Never Show Updates** to hide every update of an item. Undo it under Settings › **Skipped Versions**.
 - Right-click an update and choose **What's New** to see what changed before you update. It is only shown when Stackvane knows the page.
 
 ## Where updates come from

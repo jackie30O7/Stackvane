@@ -228,7 +228,7 @@ struct SettingsView: View {
             }
 
             Section {
-                let skipped = store.visibleItems.filter { $0.skippedVersion != nil }.sorted { $0.sortName < $1.sortName }
+                let skipped = store.visibleItems.filter { $0.skippedVersion != nil || $0.neverUpdates }.sorted { $0.sortName < $1.sortName }
                 if skipped.isEmpty {
                     Text(L("No skipped versions. Right-click an update and choose Skip Version to hide it until a newer one comes out."))
                         .font(.caption).foregroundStyle(.secondary)
@@ -236,7 +236,7 @@ struct SettingsView: View {
                 ForEach(skipped) { it in
                     HStack {
                         Text(it.name)
-                        Text("\(it.version) → \(it.skippedVersion ?? "")").font(.system(.caption, design: .monospaced)).foregroundStyle(.secondary)
+                        Text(it.neverUpdates ? L("Never Show Updates") : "\(it.version) → \(it.skippedVersion ?? "")").font(.system(.caption, design: .monospaced)).foregroundStyle(.secondary)
                         Spacer()
                         Button(L("Stop Skipping")) { Skips.unskip(it.id) }
                     }

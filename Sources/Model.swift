@@ -109,6 +109,7 @@ struct Item: Identifiable, Hashable {
     var version: String
     var latest: String? = nil       // 有新版本時才有值
     var skippedVersion: String? = nil  // 使用者略過的新版本（見 Skips）
+    var neverUpdates = false        // 使用者選了「永遠不顯示更新」（見 Skips）
     var vendor: String = ""
     var path: String? = nil         // App 所在位置
     var homepage: String? = nil

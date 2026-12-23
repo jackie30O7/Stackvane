@@ -23,7 +23,8 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## Ana pencere
 - Kenar çubuğu gruba ya da kaynağa göre süzer. Üstteki kartlar (güncellemeler, büyük güncellemeler vb.) tıklanınca öğelerini gösterir.
 - **⌘F**, **↑ ↓**, **Return**, **çift tıklama** ve **sağ tıklama** paneldeki gibi çalışır. **Esc** önce seçimi, sonra aramayı temizler.
-- **Güncellenemez**, Stackvane’in güncelleyemediği öğeleri listeler. Birini seçince nedeni alttaki durum çubuğunda görünür.
+- **⌘** veya **⇧** basılıyken tıklayarak birden çok öğe seçin; **Return** ya da sağ üstteki düğme yalnızca bunları günceller.
+- **Güncellenemez**, Stackvane'in güncelleyemediği öğeleri listeler; nedeni **Durum** sütununda yazar.
 - **Sırala ve filtrele** menüsündeki **Listeyi Dışa Aktar…**, görüntülediğiniz listeyi Numbers veya Excel için CSV dosyası olarak kaydeder.
 
 ## Güncelleme
@@ -31,6 +32,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 - Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola asla kaydedilmez.
 - Bazı uygulamaların güncellenmeden önce kapatılması gerekir. Stackvane önce size sorar.
 - Bir öğeye sağ tıklayıp **… Sürümünü Atla** seçeneğini seçerseniz o sürüm için artık hatırlatma almazsınız.
+- Bir öğenin tüm güncellemelerini gizlemek için **Güncellemeleri Asla Gösterme** seçeneğini kullanın. Ayarlar › **Atlanan Sürümler** bölümünden geri alabilirsiniz.
 - Güncellemeden önce nelerin değiştiğini görmek için bir güncellemeye sağ tıklayıp **Yenilikler** seçeneğini kullanın. Yalnızca Stackvane sayfayı biliyorsa görünür.
 
 ## Güncellemeler nereden gelir

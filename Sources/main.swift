@@ -155,7 +155,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard let self, let w = self.window, e.window === w else { return e }
             // 右鍵：先選取滑鼠下的那一列，再交給右鍵選單
             if e.type == .rightMouseDown {
-                if let h = self.viewState.hovered { self.viewState.selected = h }
+                if let h = self.viewState.hovered, !self.viewState.picks.contains(h) { self.viewState.selected = h }
                 return e
             }
             // 注音等輸入法正在選字時，方向鍵和 Return 交給輸入法

@@ -15,7 +15,8 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 ## Jendela utama
 - Bar samping menyaring menurut grup atau sumber. Kartu di atas (pembaruan, pembaruan besar, dan lainnya) bisa diklik untuk menampilkan itemnya.
 - **⌘F**, **↑ ↓**, **Return**, **klik dua kali**, dan **klik kanan** bekerja seperti di panel. **Esc** membatalkan pilihan, lalu menghapus pencarian.
-- **{{Can't update}}** menampilkan item yang tidak bisa diperbarui Stackvane. Pilih salah satu untuk melihat alasannya di bar status bawah.
+- **⌘-klik** atau **⇧-klik** untuk memilih beberapa item; **Return** atau tombol di kanan atas hanya memperbarui item tersebut.
+- **{{Can't update}}** berisi item yang tidak dapat diperbarui Stackvane, dengan alasannya di kolom **{{Status}}**.
 - **{{Export List…}}** di menu **{{Sort and filter}}** menyimpan daftar yang sedang dilihat sebagai file CSV untuk Numbers atau Excel.
 
 ## Memperbarui
@@ -23,6 +24,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 - Jika pembaruan butuh kata sandi, Stackvane memintanya di jendelanya sendiri. Kata sandi tidak pernah disimpan.
 - Beberapa aplikasi harus ditutup sebelum diperbarui. Stackvane akan bertanya dulu.
 - Klik kanan item dan pilih **{{Skip Version %@}}** agar tidak diingatkan lagi tentang versi itu.
+- Pilih **{{Never Show Updates}}** untuk menyembunyikan semua pembaruan suatu item. Batalkan di {{Settings}} › **{{Skipped Versions}}**.
 - Klik kanan pembaruan lalu pilih **{{What's New}}** untuk melihat perubahannya sebelum memperbarui. Pilihan ini hanya muncul jika Stackvane mengetahui halamannya.
 
 ## Dari mana pembaruan berasal

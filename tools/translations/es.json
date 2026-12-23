@@ -331,5 +331,6 @@
  "Export List…": "Exportar lista…",
  "New version": "Versión nueva",
  "Location": "Ubicación",
- "Could not save the list": "No se pudo guardar la lista"
+ "Could not save the list": "No se pudo guardar la lista",
+ "Never Show Updates": "No mostrar nunca actualizaciones"
 }

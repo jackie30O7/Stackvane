@@ -15,7 +15,8 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## Ana pencere
 - Kenar çubuğu gruba ya da kaynağa göre süzer. Üstteki kartlar (güncellemeler, büyük güncellemeler vb.) tıklanınca öğelerini gösterir.
 - **⌘F**, **↑ ↓**, **Return**, **çift tıklama** ve **sağ tıklama** paneldeki gibi çalışır. **Esc** önce seçimi, sonra aramayı temizler.
-- **{{Can't update}}**, Stackvane’in güncelleyemediği öğeleri listeler. Birini seçince nedeni alttaki durum çubuğunda görünür.
+- **⌘** veya **⇧** basılıyken tıklayarak birden çok öğe seçin; **Return** ya da sağ üstteki düğme yalnızca bunları günceller.
+- **{{Can't update}}**, Stackvane'in güncelleyemediği öğeleri listeler; nedeni **{{Status}}** sütununda yazar.
 - **{{Sort and filter}}** menüsündeki **{{Export List…}}**, görüntülediğiniz listeyi Numbers veya Excel için CSV dosyası olarak kaydeder.
 
 ## Güncelleme
@@ -23,6 +24,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 - Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola asla kaydedilmez.
 - Bazı uygulamaların güncellenmeden önce kapatılması gerekir. Stackvane önce size sorar.
 - Bir öğeye sağ tıklayıp **{{Skip Version %@}}** seçeneğini seçerseniz o sürüm için artık hatırlatma almazsınız.
+- Bir öğenin tüm güncellemelerini gizlemek için **{{Never Show Updates}}** seçeneğini kullanın. {{Settings}} › **{{Skipped Versions}}** bölümünden geri alabilirsiniz.
 - Güncellemeden önce nelerin değiştiğini görmek için bir güncellemeye sağ tıklayıp **{{What's New}}** seçeneğini kullanın. Yalnızca Stackvane sayfayı biliyorsa görünür.
 
 ## Güncellemeler nereden gelir

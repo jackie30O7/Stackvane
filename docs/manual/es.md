@@ -23,7 +23,8 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 ## La ventana principal
 - La barra lateral filtra por grupo u origen. Las tarjetas de arriba (actualizaciones, actualizaciones importantes, etc.) se pueden pulsar para ver sus elementos.
 - **⌘F**, **↑ ↓**, **Retorno**, **doble clic** y **clic derecho** funcionan igual que en el panel. **Esc** quita la selección y después la búsqueda.
-- **No se puede actualizar** muestra lo que Stackvane no puede actualizar. Selecciona un elemento para ver el motivo en la barra de estado inferior.
+- **⌘-clic** o **⇧-clic** selecciona varios elementos; **Retorno** o el botón de arriba a la derecha actualiza solo esos.
+- **No se puede actualizar** muestra los elementos que Stackvane no puede actualizar, con el motivo en la columna **Estado**.
 - **Exportar lista…**, en el menú **Ordenar y filtrar**, guarda la lista que estás viendo como archivo CSV para Numbers o Excel.
 
 ## Actualizar
@@ -31,6 +32,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 - Si una actualización necesita tu contraseña, Stackvane la pide en su propia ventana. Nunca se guarda.
 - Algunas apps deben cerrarse antes de actualizarse. Stackvane te lo pregunta primero.
 - Haz clic derecho en un elemento y elige **Omitir versión …** para que no te avise más de esa versión.
+- Elige **No mostrar nunca actualizaciones** para ocultar todas las actualizaciones de un elemento. Puedes deshacerlo en Ajustes › **Versiones omitidas**.
 - Haz clic derecho en una actualización y elige **Novedades** para ver los cambios antes de actualizar. Solo aparece si Stackvane conoce la página.
 
 ## De dónde vienen las actualizaciones

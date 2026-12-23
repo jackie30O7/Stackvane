@@ -14,6 +14,15 @@ enum Skips {
         save(m)
     }
 
+    /// 記在版本號的位置，表示這個項目的所有更新都不顯示
+    private static let every = "*"
+
+    /// 「永遠不顯示更新」
+    static func skipAll(_ it: Item) {
+        var m = map; m[it.id] = every
+        save(m)
+    }
+
     static func unskip(_ id: String) {
         var m = map; m[id] = nil
         save(m)
@@ -29,10 +38,11 @@ enum Skips {
         let m = map
         guard !m.isEmpty else { return items }
         return items.map { it in
-            guard let l = it.latest, m[it.id] == l else { return it }
+            guard let s = m[it.id], s == every || s == it.latest else { return it }
             var x = it
             x.latest = nil
-            x.skippedVersion = l
+            x.skippedVersion = it.latest
+            x.neverUpdates = s == every
             return x
         }
     }
