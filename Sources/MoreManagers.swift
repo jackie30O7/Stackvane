@@ -86,11 +86,12 @@ enum MoreManagers {
         Shell.parallel(list.count) { i in
             let it = list[i], pkg = it.detail.isEmpty ? it.key : it.detail
             let r = Shell.run("curl", ["-sS", "-m", "20", "-A", "Stackvane", "https://pypi.org/pypi/\(pkg)/json"], timeout: 30)
-            guard let obj = Inventory.json(r.out) as? [String: Any], let info = obj["info"] as? [String: Any],
-                  let new = info["version"] as? String else {
+            let obj = Inventory.json(r.out) as? [String: Any]
+            guard let info = obj?["info"] as? [String: Any], let new = info["version"] as? String else {
                 lock.lock()
                 if let old = it.latest { m[it.id] = old }   // 這次連不上
-                if !r.ok { failure = UpdateCheck.firstLine(r.err) }   // PyPI 上沒有這個套件（例如從 Git 裝的）不算失敗
+                // PyPI 上沒有這個套件（例如從 Git 裝的）會回一份 JSON，不算失敗；連不上或回錯誤網頁才算
+                if !r.ok { failure = UpdateCheck.firstLine(r.err) } else if obj == nil { failure = "pypi.org" }
                 lock.unlock()
                 return
             }
@@ -189,9 +190,11 @@ enum MoreManagers {
         let hist = Shell.run(exe, ["env", "export", "-n", "base", "--from-history", "--json"], timeout: 120)
         let list = Shell.run(exe, ["list", "-n", "base", "--json"], timeout: 120)
         guard let h = Inventory.json(hist.out) as? [String: Any],
-              let deps = h["dependencies"] as? [String],
+              let deps = h["dependencies"] as? [Any],     // 裡面可能夾著 {"pip": […]}
               let all = Inventory.json(list.out) as? [[String: Any]] else { return [] }
-        let wanted = Set(deps.map { String($0.split(whereSeparator: { "=<> ".contains($0) }).first ?? "") })
+        // 「numpy>=1.26」「conda-forge::numpy[version='>=1.26']」→ numpy
+        let wanted = Set(deps.compactMap { ($0 as? String)?.components(separatedBy: "::").last?
+            .split(whereSeparator: { "=<>~![ ".contains($0) }).first.map(String.init) })
         return all.compactMap { p in
             guard let n = p["name"] as? String, wanted.contains(n), let v = p["version"] as? String else { return nil }
             var it = Item(name: n, source: .conda, key: n, version: v, vendor: p["channel"] as? String ?? "conda")

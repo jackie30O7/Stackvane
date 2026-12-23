@@ -1048,7 +1048,11 @@ enum SelfTest {
         check("recipe that runs a command is refused", recipe("id: z\ncheck:\n  type: html\n  url: https://x\ninstalled_version:\n  command: rm\n") == nil)
         // 其他套件管理工具
         page("https://pypi.org/pypi/black/json", #"{"info":{"version":"24.10.0"}}"#)
+        page("https://pypi.org/pypi/mine/json", #"{"message": "Not Found"}"#)   // PyPI 對不存在的套件的回答
         let px = MoreManagers.pipx(), pu = MoreManagers.pipxOutdated(px)
+        page("https://pypi.org/pypi/black/json", "<html>503</html>")
+        check("pipx: an error page is a failed check", MoreManagers.pipxOutdated(px).1 != nil)
+        page("https://pypi.org/pypi/black/json", #"{"info":{"version":"24.10.0"}}"#)
         check("pipx", px.count == 2 && pu.0 == ["pipx:black": "24.10.0"] && pu.1 == nil, pu)
         let mi = MoreManagers.mise(), mu = MoreManagers.miseOutdated(mi)
         check("mise", mi.count == 2 && mu.0 == ["mise:node@22.1.0": "22.9.0"], mu)
