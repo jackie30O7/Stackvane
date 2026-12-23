@@ -306,16 +306,16 @@ enum SelfTest {
         // 要密碼的項目：「請稍後再試」不是密碼錯，下一個不用再問；按停止要用管理員權限才停得下來
         func root(_ n: String, _ args: [String]) -> Item { var i = make(n, "0"); i.update = Command(program: "brew", args: args, sudo: true); return i }
         asked = 0
-        r.start([root("J", ["upgrade", "busy"]), root("K", ["upgrade", "x", "9"])])
+        r.start([root("J", ["upgrade", "busy"]), root("K", ["upgrade", "x", "40"])])
         r.testPassword("pw")
         wait(10) { r.job(for: "brewCask:K")?.status == .running || asked > 0 }
         check("\"try again later\" isn't a wrong password", asked == 0 && r.job(for: "brewCask:J")?.status != .done, asked)
         spin(1)
         r.cancel()
         let t2 = Date()
-        wait(12) { r.job(for: "brewCask:K")?.status.finished == true }
+        wait(20) { r.job(for: "brewCask:K")?.status.finished == true }   // 沒停成的話要 40 秒才會結束
         let sudoLog = (try? String(contentsOfFile: NSHomeDirectory() + "/sudo.log", encoding: .utf8)) ?? ""
-        check("Stop reaches an update that runs as administrator", sudoLog.contains("pw /bin/kill -TERM") && Date().timeIntervalSince(t2) < 5, sudoLog)
+        check("Stop reaches an update that runs as administrator", sudoLog.contains("pw /bin/kill -TERM") && Date().timeIntervalSince(t2) < 15, "\(Date().timeIntervalSince(t2)) \(sudoLog)")
         wait(20) { !r.running }
         check("which line starts replacing an app", Runner.startsReplacing("==> Upgrading 1password") && !Runner.startsReplacing("==> Upgrading 1 outdated package:")
               && !Runner.startsReplacing("==> Fetching downloads for: alfred") && !Runner.startsReplacing("==> Downloading https://x.y/z"))
