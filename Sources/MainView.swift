@@ -325,7 +325,7 @@ struct MainView: View {
                 header(L("Source"), .source).frame(width: 130, alignment: .leading)
                 header(L("Version"), .version).frame(width: 150, alignment: .leading)
                 header(L("Status"), .updatesFirst).frame(width: 150, alignment: .leading)
-                Text(L("Uninstall")).lineLimit(1).minimumScaleFactor(0.6).frame(width: 60)
+                Text(L("Uninstall")).lineLimit(1).minimumScaleFactor(0.6).frame(width: 74)
             }
             .font(Theme.mono(10, .semibold)).foregroundStyle(Theme.dim)
             .textCase(.uppercase)
@@ -644,7 +644,7 @@ struct ItemRow: View {
                         .buttonStyle(.plain).foregroundStyle(Theme.dim).named(L("Uninstall…"))
                 }
             }
-            .frame(width: 60)
+            .frame(width: 74)
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
         .background(striped ? Theme.stripe : .clear)

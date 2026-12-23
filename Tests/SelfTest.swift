@@ -252,6 +252,18 @@ enum SelfTest {
     @MainActor private static func wait(_ max: Double, _ done: () -> Bool) { let t = Date(); while !done(), Date().timeIntervalSince(t) < max { spin(0.1) } }
 
     @MainActor private static func runner() {
+        // 取消過密碼之後又按解除安裝：要能再問一次
+        var gone = Item(name: "G", source: .manual, key: "G", version: "1"); gone.action = .remove; gone.update = Command(program: "/usr/bin/true", args: [])
+        Runner.shared.testDeclined = true
+        Runner.shared.start([gone])
+        check("uninstalling asks for the password again", !Runner.shared.testDeclined)
+        wait(10) { !Runner.shared.running }
+        Runner.shared.clear()
+        // 關掉解除安裝視窗後，不再留在記憶體裡量大小
+        weak var closed: UninstallModel?
+        autoreleasepool { let m = UninstallModel(item: gone, path: "/Applications/None.app"); closed = m; m.scan() }
+        wait(10) { closed == nil }
+        check("closing the uninstall window stops its work", closed == nil)
         func make(_ n: String, _ secs: String) -> Item {
             var i = Item(name: n, source: .brewCask, key: n, version: "1")
             i.latest = "2"; i.update = Command(program: "brew", args: ["upgrade", "x", secs]); return i

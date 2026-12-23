@@ -145,8 +145,8 @@ final class Runner: ObservableObject {
         let isSelf: (Item) -> Bool = { $0.path == Bundle.main.bundlePath }
         new = new.filter { !isSelf($0) } + new.filter(isSelf)
         guard !new.isEmpty else { return }
-        // 之前按了取消密碼，現在又自己加了要密碼的項目：再問一次
-        if new.contains(where: { $0.update?.sudo == true || $0.mayAskPassword }) { sudoDeclined = false }
+        // 之前按了取消密碼，現在又自己加了要密碼的項目：再問一次（解除安裝事先不知道要不要密碼，一律可以再問）
+        if new.contains(where: { $0.update?.sudo == true || $0.mayAskPassword || $0.action == .remove }) { sudoDeclined = false }
         if !running { jobs.removeAll { $0.status.finished }; log.removeAll(); finishedAt = nil }
         for it in new {
             jobs.removeAll { $0.id == it.id }
@@ -203,6 +203,7 @@ final class Runner: ObservableObject {
     }
 
     #if DEBUG
+    var testDeclined: Bool { get { sudoDeclined } set { sudoDeclined = newValue } }
     func testPassword(_ p: String) { sudoPassword = p }   // 自動測試用：不跳出密碼視窗
     #endif
 

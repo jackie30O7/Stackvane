@@ -25,6 +25,7 @@
 | H13 | 從作者的 tap 安裝 | 來源警告實際看過，在警告視窗按了取消；沒有按過安裝 | 在安裝視窗貼上你信任、但 Homebrew 沒有收錄的 GitHub 專案，按「找作者自己的 tap」 | 先跳出來源警告；確認後只信任那一項（`brew trust` 可以查） |
 | H14 | 以 Homebrew 安裝的 Stackvane 更新自己 | 自動測試確認會用內建的更新方式；沒有實際更新過 | 用 Homebrew 安裝 Stackvane，等下一個版本發布後到「設定 > 檢查更新」更新 | 更新後自動重新打開，版本正確 |
 | H15 | 解除安裝需要管理員密碼的 App | 以假的 sudo 測過移到垃圾桶的步驟，沒用真的密碼試過 | 解除安裝一個不再需要、從 App Store 安裝的 App，跳出密碼視窗時輸入密碼 | App 與勾選的檔案都在垃圾桶裡 |
+| H16 | 解除安裝 Mac 上的 iPhone、iPad App | 這台 Mac 沒有裝這種 App；macOS 可能用一串代號替它的資料夾命名，Stackvane 會認不出來 | 從 App Store 裝一個 iPhone App，打開一次，再按解除安裝看清單 | 清單裡有它的資料夾（`~/Library/Containers` 底下）；沒有的話請回報 |
 
 ## 需要長時間觀察
 
