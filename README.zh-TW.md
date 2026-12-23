@@ -47,13 +47,23 @@ Stackvane 是 macOS 選單列 App，列出已安裝的 App 與套件及其來源
 
 ## 安裝
 
+使用 [Homebrew](https://brew.sh/zh-tw/)：
+
+```bash
+brew install --cask jackie30O7/tap/stackvane
+```
+
+不使用 Homebrew：
+
 1. 從[最新版本](https://github.com/jackie30O7/Stackvane/releases/latest)下載 `Stackvane.dmg`。
 2. 開啟磁碟映像檔，將 Stackvane 拖曳到「應用程式」。
-3. 開啟 Stackvane。本程式使用自簽憑證且未經 Apple 公證，因此 macOS 會阻擋首次開啟。請到 **系統設定 > 隱私權與安全性**，按 **強制打開**。
+3. 開啟 Stackvane。
+
+本程式使用自簽憑證且未經 Apple 公證，因此 macOS 會阻擋首次開啟。請到 **系統設定 > 隱私權與安全性**，按 **強制打開**。
 
 首次啟動時，設定視窗會列出 Stackvane 使用的權限。更新 Homebrew cask 需要「App 管理」權限，其餘為選用。
 
-若要更新 Stackvane，請到 **設定 > 檢查更新**。
+若要更新 Stackvane，請到 **設定 > 檢查更新**。以 Homebrew 安裝的版本也適用。
 
 ## 從原始碼建置
 

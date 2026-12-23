@@ -91,9 +91,9 @@ enum UpdateCheck {
     /// 1. 本機原始碼資料夾裡已 commit 的 build.sh 版本（不用連網路，沒有 remote 也能用）
     /// 2. 程式碼託管平台上最新的 Release（origin 指向 GitHub、Gitee、Codeberg、GitLab… 時）
     /// 版本比已安裝的新才算有更新
-    /// evenIfOff：使用者自己按了檢查，關掉的管道也查（不然會沒查就說「已是最新」）
+    /// evenIfOff：使用者自己按了檢查，關掉的管道也查（不然會沒查就說「已是最新」）；用 Homebrew 裝的 Stackvane 也查
     static func codeHosts(_ items: [Item], evenIfOff: Bool = false) -> ([String: String], String?) {
-        let mine = items.filter { $0.source == .selfMade && ($0.sourceDir != nil || $0.repo != nil) }
+        let mine = items.filter { ($0.source == .selfMade || evenIfOff) && ($0.sourceDir != nil || $0.repo != nil) }
         let off = evenIfOff ? [] : Channel.disabled
         guard !mine.isEmpty else { return ([:], nil) }
         var m: [String: String] = [:]

@@ -6,6 +6,8 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 - New: Install Software (the + button in the main window) installs apps and command-line tools with Homebrew. Type a name or paste a GitHub address.
 - New: when Homebrew doesn't have a GitHub project, Stackvane can look for the author's own tap. It shows where the software comes from before installing, and only that item is trusted.
 - New: right-click a Homebrew item and choose Remove. Settings and data are kept, and items that other packages still use are not removed.
+- New: Stackvane itself can be installed with Homebrew: `brew install --cask jackie30O7/tap/stackvane`.
+- Fixed: ⌘-click and ⇧-click work when the key is released quickly.
 
 ## 2.34.0
 - New: ⌘-click or ⇧-click selects several items in the main window, so you can update just those.
@@ -252,6 +254,8 @@ Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
 - 新增：「安裝軟體」（主視窗的 + 按鈕），輸入名稱或貼上 GitHub 網址，就能用 Homebrew 安裝 App 和命令列工具。
 - 新增：Homebrew 沒有收錄的 GitHub 專案，可以找作者自己的 tap。安裝前會先顯示來源，而且只信任那一項。
 - 新增：在 Homebrew 項目上按右鍵可以移除。設定和資料會保留，其他套件還在用的項目不會移除。
+- 新增：Stackvane 本身也能用 Homebrew 安裝：`brew install --cask jackie30O7/tap/stackvane`。
+- 修正：很快放開 ⌘ 或 ⇧ 時，多選也能正常作用。
 
 ## 2.34.0
 - 新增：在主視窗按住 ⌘ 或 ⇧ 再點，可以選取好幾個項目，只更新這幾個。

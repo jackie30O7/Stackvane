@@ -16,3 +16,11 @@ NOTES="$EN"
 bash build.sh --release
 gh release create "v$VERSION" Stackvane.dmg Stackvane.zip --title "Stackvane $VERSION" --notes "$NOTES"
 echo "Released v$VERSION"
+
+# Homebrew tap：更新 cask 的版本和 sha256。不會自動推上去，確認後再自己 push
+CASK=../homebrew-tap/Casks/stackvane.rb
+if [ -f "$CASK" ]; then
+    SHA=$(shasum -a 256 Stackvane.dmg | cut -d' ' -f1)
+    sed -i '' -e "s/^  version \".*\"/  version \"$VERSION\"/" -e "s/^  sha256 \".*\"/  sha256 \"$SHA\"/" "$CASK"
+    echo "Updated $CASK. Commit and push it to publish the new version on Homebrew."
+fi

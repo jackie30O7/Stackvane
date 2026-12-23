@@ -135,5 +135,6 @@ python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-re
 1. 更新 `build.sh` 中的 `VERSION`，並在 `CHANGELOG.md` 新增內容。
 2. 推送到 `main`，等待 CI 通過。
 3. 執行 `bash release.sh "英文說明" "繁體中文說明"`。
+4. 若有 `../homebrew-tap`，指令碼會更新其中的 `Casks/stackvane.rb`。確認後再 commit 並推送該 tap。
 
 新版本必須使用與先前版本相同的憑證簽章。若下載檔案的簽章與已安裝的版本不符，內建更新程式會拒絕安裝。

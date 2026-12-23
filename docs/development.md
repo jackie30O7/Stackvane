@@ -135,5 +135,6 @@ python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-re
 1. Update `VERSION` in `build.sh` and add an entry to `CHANGELOG.md`.
 2. Push to `main` and wait for CI to pass.
 3. Run `bash release.sh "English notes" "Traditional Chinese notes"`.
+4. If `../homebrew-tap` exists, the script updates `Casks/stackvane.rb` there. Review it, then commit and push the tap.
 
 Releases must be signed with the same certificate as earlier ones. The built-in updater rejects a download whose signature does not match the installed copy.

@@ -167,6 +167,16 @@ enum SelfTest {
         install("2.0")
         let v2 = Inventory.appItem(app, brew: nil)?.version
         check("an app's new version is read after it is updated", v1 == "1.0" && v2 == "2.0", [v1, v2])
+        // 用 Homebrew 裝的 Stackvane：更新自己時不能交給 Homebrew（它會先關掉 Stackvane）
+        let own = NSHomeDirectory() + "/Own.app"
+        try? FileManager.default.createDirectory(atPath: own + "/Contents", withIntermediateDirectories: true)
+        for (id, viaBrew) in [("local.stackvane", false), ("com.example.other", true)] {
+            NSDictionary(dictionary: ["CFBundleIdentifier": id, "CFBundleShortVersionString": "1.0"]).write(toFile: own + "/Contents/Info.plist", atomically: true)
+            var b = BrewInfo(); b.caskByPath[own] = .init(token: "own", name: "Own", desc: "", version: "1.0")
+            let it = Inventory.appItem(own, brew: b)
+            check("installed with Homebrew: \(id)", it?.source == .brewCask && (it?.update?.program == "brew") == viaBrew && (it.flatMap(BrewRemoval.item) != nil) == viaBrew && (it?.repo == nil) == viaBrew, it?.update?.program ?? "nil")
+        }
+        try? FileManager.default.removeItem(atPath: own)
         check("a folder that is gone is not an app", Inventory.appItem(app + "x", brew: nil) == nil)
         check("cask build number hidden", b["brewCask:alfred"] == "6.0.6", b)
         let c = Inventory.cargo()
@@ -471,6 +481,8 @@ enum SelfTest {
         try? "1.0".write(toFile: file, atomically: true, encoding: .utf8)
         let s = Store.shared
         func demo() -> Item? { s.items.first { $0.id == "npm:demo" } }
+        // 先把對照資料同步完：測試途中才下載好的話，App 會正常地多查一次，看起來像停不下來
+        _ = Inventory.syncData()
         s.refresh(checkUpdates: true)
         wait(30) { s.checking }
         spin(0.5)

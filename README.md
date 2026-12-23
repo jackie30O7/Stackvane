@@ -47,13 +47,23 @@ Package managers that are not installed are ignored.
 
 ## Installation
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask jackie30O7/tap/stackvane
+```
+
+Or without Homebrew:
+
 1. Download `Stackvane.dmg` from the [latest release](https://github.com/jackie30O7/Stackvane/releases/latest).
 2. Open the disk image and drag Stackvane to Applications.
-3. Open Stackvane. macOS blocks the first launch because the app is signed with a self-signed certificate and is not notarized. To allow it, go to **System Settings > Privacy & Security** and click **Open Anyway**.
+3. Open Stackvane.
+
+macOS blocks the first launch because the app is signed with a self-signed certificate and is not notarized. To allow it, go to **System Settings > Privacy & Security** and click **Open Anyway**.
 
 On first launch, a setup window lists the permissions Stackvane uses. App Management is required to update Homebrew casks; the others are optional.
 
-To update Stackvane, go to **Settings > Check for Updates**.
+To update Stackvane, go to **Settings > Check for Updates**. This also works for Homebrew installations.
 
 ## Building from source
 

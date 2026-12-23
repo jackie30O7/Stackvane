@@ -241,7 +241,7 @@ enum TapFinder {
 /// 移除 Homebrew 的項目
 enum BrewRemoval {
     static func item(_ it: Item) -> Item? {
-        guard it.source == .brewCask || it.source == .brewFormula, let full = it.update?.args.last else { return nil }
+        guard it.source == .brewCask || it.source == .brewFormula, it.update?.program == "brew", let full = it.update?.args.last else { return nil }
         var x = it
         x.latest = nil
         x.action = .remove

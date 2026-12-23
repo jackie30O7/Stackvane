@@ -319,7 +319,8 @@ struct MainView: View {
                                     }
                                     // 點一下選取（⌘、⇧ 可以選好幾個）、點兩下更新
                                     .onTapGesture {
-                                        let k = NSEvent.modifierFlags
+                                        // 點一下的當時有沒有按著 ⌘、⇧：輪到這裡執行時，按鍵可能已經放開了
+                                        let k = NSEvent.modifierFlags.union(NSApp.currentEvent?.modifierFlags ?? [])
                                         vs.click(item.id, command: k.contains(.command), shift: k.contains(.shift))
                                     }
                                     .simultaneousGesture(TapGesture(count: 2).onEnded {
@@ -725,15 +726,15 @@ struct ItemRow: View {
             Button(L("Stop Skipping")) { Skips.unskip(item.id) }
             Divider()
         }
-        if BrewRemoval.item(item) != nil {
-            Button(L("Remove…")) { Actions.confirmRemove(item) }.disabled(job.map { !$0.status.finished } ?? false)
-            Divider()
-        }
         if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }
         if let h = item.homepage, Shell.isWebURL(h), let u = URL(string: h) { Button(L("Open Website")) { NSWorkspace.shared.open(u) } }
         Button(L("Copy Name")) {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(item.name, forType: .string)
+        }
+        if BrewRemoval.item(item) != nil {   // 移除放在最下面，比較不會誤按
+            Divider()
+            Button(L("Remove…"), role: .destructive) { Actions.confirmRemove(item) }.disabled(job.map { !$0.status.finished } ?? false)
         }
     }
 }

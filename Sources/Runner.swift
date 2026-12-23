@@ -286,7 +286,7 @@ final class Runner: ObservableObject {
         jobs[i].lines.append(line)
         if jobs[i].lines.count > 80 { jobs[i].lines.removeFirst(jobs[i].lines.count - 80) }
         let source = jobs[i].item.source
-        if source == .brewCask && Self.startsReplacing(line) || source == .selfMade && line == "Installing…" { jobs[i].replacingApp = true }
+        if source == .brewCask && Self.startsReplacing(line) || jobs[i].item.update?.program == "/bin/bash" && line == "Installing…" { jobs[i].replacingApp = true }
         if let (p, phase) = Self.parse(line) {
             if p > jobs[i].progress { jobs[i].progress = p }
             if let phase { jobs[i].phase = cancelRequested ? L("Finishing…") : phase }

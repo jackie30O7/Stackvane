@@ -278,6 +278,8 @@ enum Inventory {
             item.downloadURL = cask.url
             item.detail = cask.desc
             item.update = Command(program: "brew", args: ["upgrade", "--cask", "--greedy", cask.token])
+            // Stackvane 自己：Homebrew 換 App 前會先關掉它，正在執行的更新就會中斷，所以用內建的更新方式
+            if bundleID == "local.stackvane" { item.mayAskPassword = false; updateFromRelease(&item, path: path) }
         } else if FileManager.default.fileExists(atPath: path + "/Contents/_MASReceipt/receipt") {
             item.source = .appStore
             if let id = appStoreID(path) {
@@ -297,12 +299,8 @@ enum Inventory {
                 var args = ["-c", selfMadeUpdateScript, "stackvane-update", path, s.dir]
                 if bundleID == "local.stackvane" { args.append("self") }
                 item.update = Command(program: "/bin/bash", args: args)
-            } else if bundleID == "local.stackvane", let repo = CodeRepo.parse(remote: Self.stackvaneRepo) {
-                // 從 .dmg 安裝、電腦上沒有原始碼：查 GitHub Release，下載 Stackvane.zip 來更新
-                item.repo = repo
-                item.homepage = repo.web
-                item.update = Command(program: "/bin/bash", args: ["-c", selfMadeUpdateScript, "stackvane-update", path,
-                                                                    Self.stackvaneRepo + "/releases/latest/download/Stackvane.zip", "self"])
+            } else if bundleID == "local.stackvane" {
+                updateFromRelease(&item, path: path)   // 從 .dmg 安裝、電腦上沒有原始碼
             }
         } else if FileManager.default.fileExists(atPath: path + "/Contents/Frameworks/Sparkle.framework") {
             item.detail = L("Updates itself (Sparkle)")
@@ -324,6 +322,15 @@ enum Inventory {
             if case .recipe(let r) = f.0, let v = r.installedVersion(plist: info) { item.version = v }
         }
         return item
+    }
+
+    /// Stackvane 自己：查 GitHub Release，下載 Stackvane.zip 來更新
+    private static func updateFromRelease(_ item: inout Item, path: String) {
+        guard let repo = CodeRepo.parse(remote: stackvaneRepo) else { return }
+        item.repo = repo
+        item.homepage = repo.web
+        item.update = Command(program: "/bin/bash", args: ["-c", selfMadeUpdateScript, "stackvane-update", path,
+                                                            stackvaneRepo + "/releases/latest/download/Stackvane.zip", "self"])
     }
 
     static func appStoreID(_ path: String) -> Int? {
