@@ -2,6 +2,10 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.32.21
+- Starting another round of updates while the previous one is still handling a password no longer makes the password request fail at random.
+- "Last checked" shows the date when the last check was not today.
+
 ## 2.32.20
 - After notifications are allowed in the permissions window, the switch in Settings shows as on.
 - Stackvane's entries in the system log are now kept by macOS, so a problem can still be looked up hours later.
@@ -210,6 +214,10 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.32.21
+- 上一輪更新還在處理密碼時就開始下一輪，要求密碼不會再隨機失敗。
+- 最後一次檢查不是今天時，「上次檢查」會顯示日期。
 
 ## 2.32.20
 - 在權限精靈允許通知後，設定裡的開關會正確顯示為開啟。

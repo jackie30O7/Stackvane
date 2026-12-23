@@ -211,7 +211,7 @@ struct MainView: View {
                      symbol: "nosign", color: Theme.dim))
                 .help(L("Show the items Stackvane can't update, and why"))
             StatCard(title: L("Last checked"),
-                     value: store.checking ? "…" : (store.lastChecked.map { Self.hhmm.string(from: $0) } ?? "—"),
+                     value: store.checking ? "…" : (store.lastChecked.map { Age.stamp($0) } ?? "—"),
                      symbol: "clock", color: Theme.purple, busy: store.checking || store.loading)
         }
         .fixedSize(horizontal: false, vertical: true)   // 每張卡一樣高
@@ -227,7 +227,6 @@ struct MainView: View {
         .onHover { $0 ? NSCursor.pointingHand.push() : NSCursor.pop() }
     }
 
-    private static let hhmm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
 
     @ViewBuilder private var notesBanner: some View {
         let notes = store.notes.filter { !Prefs.hiddenSources.contains($0.key) }

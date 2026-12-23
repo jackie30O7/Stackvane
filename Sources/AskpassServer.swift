@@ -10,7 +10,15 @@ import Darwin
 /// 密碼只在記憶體裡傳遞，不寫進任何檔案；這一輪結束 socket 就關掉。
 final class AskpassServer: @unchecked Sendable {
     static let shared = AskpassServer()
-    private var fd: Int32 = -1
+    /// 一輪的開關。監聽的 socket 只由那一輪自己的執行緒關掉：從外面關的話，
+    /// 編號可能馬上被下一輪拿去用，舊的執行緒就會搶走新一輪的連線
+    private final class Round: @unchecked Sendable {
+        private let lock = NSLock()
+        private var over = false
+        var isOver: Bool { lock.lock(); defer { lock.unlock() }; return over }
+        func end() { lock.lock(); over = true; lock.unlock() }
+    }
+    private var round: Round?
     private(set) var token = ""
     static var path: String { Updater.folder.appendingPathComponent("askpass.sock").path }
 
@@ -31,13 +39,19 @@ final class AskpassServer: @unchecked Sendable {
         var on: Int32 = 1
         setsockopt(s, SOL_SOCKET, SO_NOSIGPIPE, &on, socklen_t(MemoryLayout<Int32>.size))
         guard listen(s, 4) == 0 else { close(s); unlink(path); return }
-        fd = s
+        let me = Round()
+        round = me
         let tok = UUID().uuidString
         token = tok
         Thread.detachNewThread {
-            while true {
+            defer { close(s) }
+            while !me.isOver {
+                var p = pollfd(fd: s, events: Int16(POLLIN), revents: 0)
+                let ready = poll(&p, 1, 250)      // 定時醒來看這一輪是不是結束了
+                if ready == 0 || (ready < 0 && errno == EINTR) { continue }
+                if ready < 0 || me.isOver { break }
                 let c = accept(s, nil, nil)
-                if c < 0 { break }   // socket 關掉了：這一輪結束
+                if c < 0 { if errno == EINTR || errno == ECONNABORTED { continue }; break }
                 var limit = timeval(tv_sec: 5, tv_usec: 0)   // 連上來卻不說話的，不要一直等
                 setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &limit, socklen_t(MemoryLayout<timeval>.size))
                 var uid: uid_t = 0, gid: gid_t = 0
@@ -46,14 +60,15 @@ final class AskpassServer: @unchecked Sendable {
                 let parts = line.split(separator: " ")
                 var reply = ""
                 if parts.count == 2, String(parts[0]) == tok, let ppid = Int32(parts[1]) { reply = answer(ppid) ?? "" }
-                if !reply.isEmpty { Self.writeAll(c, reply + "\n") }
+                if !reply.isEmpty, !me.isOver { Self.writeAll(c, reply + "\n") }
                 close(c)
             }
         }
     }
 
     func stop() {
-        if fd >= 0 { close(fd); fd = -1 }
+        round?.end()
+        round = nil
         unlink(Self.path)
         token = ""
     }

@@ -341,6 +341,13 @@ enum Age {
         let age = Date().timeIntervalSince(last)
         return age >= interval || age < -60
     }
+
+    /// 「上次檢查」的短寫：今天的寫時間；不是今天的寫日期，不然昨天的「14:44」看起來像剛查過
+    static func stamp(_ d: Date, now: Date = Date()) -> String {
+        Calendar.current.isDate(d, inSameDayAs: now) ? clock.string(from: d) : day.string(from: d)
+    }
+    private static let clock: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
+    private static let day: DateFormatter = { let f = DateFormatter(); f.setLocalizedDateFormatFromTemplate("Md"); return f }()
 }
 
 /// macOS 系統更新的檢查結果快取

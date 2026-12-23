@@ -72,6 +72,9 @@ enum SelfTest {
 
     private static func sparkle() {
         func item(_ v: String, _ extra: String = "") -> String { "<item><sparkle:shortVersionString>\(v)</sparkle:shortVersionString>\(extra)</item>" }
+        let noon = Calendar.current.date(bySettingHour: 12, minute: 5, second: 0, of: Date())!
+        check("last check today: the time", Age.stamp(noon, now: noon.addingTimeInterval(60)).contains(":"), Age.stamp(noon, now: noon))
+        check("last check on another day: the date", !Age.stamp(noon, now: noon.addingTimeInterval(86_400)).contains(":"), Age.stamp(noon, now: noon.addingTimeInterval(86_400)))
         check("highest version", AppFeeds.sparkle(item("1.2") + item("1.10") + item("1.9"), installed: "1.0") == "1.10")
         check("needs a newer macOS", AppFeeds.sparkle(item("2.0", "<sparkle:minimumSystemVersion>99.0</sparkle:minimumSystemVersion>") + item("1.5", "<sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>"), installed: "1.0") == "1.5")
         check("other systems", AppFeeds.sparkle(item("3.0", #"<enclosure sparkle:os="windows" />"#) + item("1.5", #"<enclosure sparkle:os="macos" />"#), installed: "1.0") == "1.5")
@@ -467,6 +470,14 @@ enum SelfTest {
         _ = connect("\(server.token) 1\n", thenClose: true)
         Thread.sleep(forTimeInterval: 1)
         check("installer gone before the answer: still running", connect("\(server.token) 1\n", thenClose: false) == "secret\n")
+        // 上一輪還在處理時就換了下一輪：新的一輪不能被舊的搶走（會變成像是按了取消）
+        let old = server.token
+        DispatchQueue.global().async { _ = connect("\(old) 1\n", thenClose: false) }
+        Thread.sleep(forTimeInterval: 0.2)
+        server.start { _ in "second" }
+        Thread.sleep(forTimeInterval: 0.6)
+        let replies = (0..<6).map { _ in connect("\(server.token) 1\n", thenClose: false) ?? "nil" }
+        check("a new round always gets its own answer", replies.allSatisfy { $0 == "second\n" }, replies)
         server.stop()
         check("closed after the round", connect("x 1\n", thenClose: false) == nil)
     }

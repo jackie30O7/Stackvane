@@ -62,7 +62,6 @@ struct MenuPanel: View {
     private var q: String { ps.trimmed }
     private var ups: [Item] { ps.items }
     private var busy: Bool { store.loading || store.checking }
-    private static let hhmm: DateFormatter = { let f = DateFormatter(); f.dateFormat = "HH:mm"; return f }()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -97,7 +96,7 @@ struct MenuPanel: View {
                 VStack(alignment: .trailing, spacing: 1) {
                     Text(L("Last checked")).font(Theme.mono(9, .semibold)).foregroundStyle(Theme.dim).textCase(.uppercase)
                         .lineLimit(1).minimumScaleFactor(0.6)
-                    Text(Self.hhmm.string(from: d)).font(Theme.mono(13, .bold)).foregroundStyle(Theme.cyan)
+                    Text(Age.stamp(d)).font(Theme.mono(13, .bold)).foregroundStyle(Theme.cyan)
                 }
             }
         }
