@@ -475,7 +475,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.appearance = Theme.palette.appearance
             w.backgroundColor = Theme.windowBackground
             w.isReleasedWhenClosed = false
-            w.center()
             uninstallWindow = w
             NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { [weak self] _ in
                 Task { @MainActor in self?.uninstallWindow?.contentViewController = nil; self?.updateActivationPolicy() }
@@ -484,8 +483,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let w = uninstallWindow else { return }
         let model = UninstallModel(item: item, path: path)
         w.title = L("Uninstall “%@”", item.name)
+        // 放進內容時視窗會先縮小再放大，位置會跑掉：已經開著就留在原位，不然放到螢幕中央
+        let old = w.isVisible ? w.frame : nil
         w.contentViewController = NSHostingController(rootView: UninstallView(model: model, close: { [weak w] in w?.close() }))
         w.setContentSize(NSSize(width: 620, height: 560))
+        if let old { w.setFrame(old, display: true) } else { w.centerOnScreen() }
         w.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)
@@ -502,7 +504,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.contentViewController = NSHostingController(rootView: InstallView(model: installModel))
             w.setContentSize(NSSize(width: 640, height: 560))
             w.isReleasedWhenClosed = false
-            w.center()
+            w.centerOnScreen()
             installWindow = w
             NotificationCenter.default.publisher(for: NSWindow.willCloseNotification, object: w)
                 .sink { [weak self] _ in self?.installModel.close() }
@@ -533,14 +535,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         permissionsModel.start()
         if let w = permissionsWindow {
-            // 放在螢幕正中央（系統的 center() 會偏上）；用滑鼠所在的螢幕
             // 先依內容算出視窗大小，否則第一次打開時大小還是 0，會算錯位置
             if let fit = w.contentViewController?.view.fittingSize, fit.width > 0, fit.height > 0 { w.setContentSize(fit) }
-            let mouse = NSEvent.mouseLocation
-            if let vis = (NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main)?.visibleFrame {
-                let size = w.frame.size
-                w.setFrameOrigin(NSPoint(x: (vis.midX - size.width / 2).rounded(), y: (vis.midY - size.height / 2).rounded()))
-            }
+            w.centerOnScreen()
             w.makeKeyAndOrderFront(nil)
         }
         updateActivationPolicy()
@@ -553,14 +550,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
             w.title = L("Stackvane Settings")
             w.contentViewController = NSHostingController(rootView: SettingsView(model: settingsModel))
+            if let fit = w.contentViewController?.view.fittingSize, fit.width > 0, fit.height > 0 { w.setContentSize(fit) }
             w.isReleasedWhenClosed = false
-            w.center()
+            w.centerOnScreen()
             settingsWindow = w
         }
         settingsModel.reload()
         settingsWindow?.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)
+    }
+}
+
+extension NSWindow {
+    /// 放在螢幕正中央（系統的 center() 會偏上）；用滑鼠所在的螢幕。視窗大小要先設好
+    func centerOnScreen() {
+        let mouse = NSEvent.mouseLocation
+        guard let vis = (NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main)?.visibleFrame else { return center() }
+        setFrameOrigin(NSPoint(x: (vis.midX - frame.width / 2).rounded(), y: (vis.midY - frame.height / 2).rounded()))
     }
 }
 

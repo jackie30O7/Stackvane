@@ -7,6 +7,7 @@ final class UninstallModel: ObservableObject {
 
     let item: Item
     let path: String
+    let icon: NSImage?      // 先記下來：App 移走後就讀不到了
     @Published private(set) var phase = Phase.scanning
     @Published private(set) var rows: [Uninstaller.Leftover] = []
     @Published private(set) var appSize: Int64?
@@ -18,6 +19,7 @@ final class UninstallModel: ObservableObject {
     init(item: Item, path: String) {
         self.item = item
         self.path = path
+        icon = Uninstaller.exists(path) ? NSWorkspace.shared.icon(forFile: path) : nil
         Runner.shared.$jobs.receive(on: RunLoop.main).sink { [weak self] _ in self?.follow() }.store(in: &bag)
     }
 
@@ -100,7 +102,7 @@ struct UninstallView: View {
             TechBackground()
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 12) {
-                    if model.appIsThere { Image(nsImage: NSWorkspace.shared.icon(forFile: model.path)).resizable().frame(width: 44, height: 44) }
+                    if let i = model.icon { Image(nsImage: i).resizable().frame(width: 44, height: 44) }
                     VStack(alignment: .leading, spacing: 3) {
                         Text(model.item.name).font(.system(size: 17, weight: .semibold))
                         Text("\(model.item.version) · \(model.item.source.title)").font(.system(size: 12)).foregroundStyle(Theme.dim)
