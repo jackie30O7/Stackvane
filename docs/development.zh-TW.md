@@ -37,7 +37,8 @@ bash Tests/run.sh
 | `Sources/UpdateCheck.swift` | 檢查各來源的更新 |
 | `Sources/AppFeeds.swift`、`RecipeSync.swift`、`CaskIndex.swift` | 查詢手動安裝 App 的更新 |
 | `Sources/CodeHost.swift` | 查詢程式碼託管平台的 Release |
-| `Sources/Runner.swift`、`Shell.swift` | 更新佇列與程序執行 |
+| `Sources/BrewCatalog.swift`、`InstallView.swift` | Homebrew 搜尋、作者的 tap、安裝與移除 |
+| `Sources/Runner.swift`、`Shell.swift` | 更新、安裝與移除的佇列；程序執行 |
 | `Sources/Store.swift` | 應用程式狀態 |
 | `Sources/MainView.swift`、`MenuPanel.swift`、`SettingsView.swift` | 使用者介面 |
 | `Sources/Theme.swift` | 介面風格的色彩定義 |

@@ -105,7 +105,7 @@ struct MenuPanel: View {
     private var progress: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text(runner.running ? L("Updating %@ of %@", min(runner.completedCount + 1, runner.jobs.count), runner.jobs.count)
+                Text(runner.running ? runner.headline
                      : runner.summary)
                     .font(.system(size: 12, weight: .semibold))
                 Spacer()

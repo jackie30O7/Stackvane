@@ -16,7 +16,7 @@ enum SelfTest {
     static func run(_ suite: String) -> Never {
         MainActor.assumeIsolated {
             switch suite {
-            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver(); history(); notesAndExport()
+            case "logic": defaults(); versions(); tags(); sparkle(); gems(); diagnose(); yaml(); contrast(); semver(); history(); notesAndExport(); catalog()
             case "tools": tools()
             case "shell": shell()
             case "runner": runner()
@@ -317,6 +317,7 @@ enum SelfTest {
         let sudoLog = (try? String(contentsOfFile: NSHomeDirectory() + "/sudo.log", encoding: .utf8)) ?? ""
         check("Stop reaches an update that runs as administrator", sudoLog.contains("pw /bin/kill -TERM") && Date().timeIntervalSince(t2) < 15, "\(Date().timeIntervalSince(t2)) \(sudoLog)")
         wait(20) { !r.running }
+        installAndRemove(r)
         check("which line starts replacing an app", Runner.startsReplacing("==> Upgrading 1password") && !Runner.startsReplacing("==> Upgrading 1 outdated package:")
               && !Runner.startsReplacing("==> Fetching downloads for: alfred") && !Runner.startsReplacing("==> Downloading https://x.y/z"))
         check("sudo's own words mean a wrong password", Runner.isWrongPassword("Sorry, try again.") && Runner.isWrongPassword("sudo: 1 incorrect password attempt") && !Runner.isWrongPassword("Please try again later"))
@@ -535,6 +536,59 @@ enum SelfTest {
         s.checkForUpdates()
         wait(40) { !s.checking }
         check("two entries with the same id don't cause another check", !s.checking && !s.loading)
+    }
+
+    // MARK: install and remove
+
+    @MainActor private static func installAndRemove(_ r: Runner) {
+        func log() -> String { (try? String(contentsOfFile: NSHomeDirectory() + "/brew-changes", encoding: .utf8)) ?? "" }
+        let official = BrewPackage(name: "tool", isApp: false, title: "tool", desc: "", version: "1.2")
+        let tapped = BrewPackage(name: "app", isApp: true, title: "App", desc: "", version: "", tap: "me/tap")
+        let broken = BrewPackage(name: "broken", isApp: true, title: "Broken", desc: "", version: "1")
+        r.start([official.installItem, tapped.installItem, broken.installItem])
+        wait(20) { !r.running }
+        check("install: official by name, taps by full name", log().contains("install --formula tool ") && log().contains("install --cask me/tap/app "), log())
+        check("install: finished and labelled as installed", r.job(for: "brewFormula:tool")?.status == .done && r.job(for: "brewFormula:tool")?.doneText == L("Installed"))
+        if case .failed(let why)? = r.job(for: "brewCask:broken")?.status { check("install: failure shows Homebrew's reason", why.contains("already an App"), why) } else { check("install: failure is reported", false) }
+        check("install: summary doesn't say updated", r.summary.contains(L("Finished: %@ done, %@ failed", 2, 1)), r.summary)
+        check("install: written to the history", UpdateHistory.shared.entries.contains { $0.name == "tool" && $0.action == "install" && $0.change.hasSuffix("1.2") })
+        func installed(_ n: String, _ s: Source) -> Item {
+            var i = Item(name: n, source: s, key: n, version: "1.0"); i.latest = "2.0"
+            i.update = Command(program: "brew", args: s == .brewCask ? ["upgrade", "--cask", "--greedy", n] : ["upgrade", "--formula", "me/tap/" + n]); return i
+        }
+        let one = BrewRemoval.item(installed("lonely", .brewFormula))!, two = BrewRemoval.item(installed("gone", .brewCask))!
+        r.start([one, two])
+        wait(20) { !r.running }
+        check("remove: only this item, data kept", log().contains("uninstall --formula me/tap/lonely autoremove=1") && log().contains("uninstall --cask gone autoremove=1") && !log().contains("zap"), log())
+        check("remove: labelled as removed", r.jobs.allSatisfy { $0.status == .done && $0.doneText == L("Removed") })
+        check("remove: other sources can't be removed", BrewRemoval.item(Item(name: "x", source: .npm, key: "x", version: "1")) == nil)
+        check("remove: lists what still uses it", BrewRemoval.users(of: installed("simdjson", .brewFormula)) == ["node", "some-app"] && BrewRemoval.users(of: installed("lonely", .brewFormula)) == [])
+    }
+
+    private static func catalog() {
+        typealias Q = BrewCatalog.Query
+        check("query: GitHub addresses", Q("https://github.com/cli/cli/releases") == .repo("cli/cli") && Q("github.com/cli/cli") == .repo("cli/cli") && Q("cli/cli") == .repo("cli/cli"))
+        check("query: tap item and plain text", Q("me/tap/tool") == .tapItem(tap: "me/tap", name: "tool") && Q(" jq ") == .text("jq"))
+        check("query: nothing that could become an option or a path", Q("-x/--y") == .text("-x/--y") && Q("a/../b") == .text("a/../b") && !BrewPackage.validName("--force") && !BrewPackage.validName("a b"))
+        let f: [[String: Any]] = [
+            ["name": "gh", "desc": "GitHub command-line tool", "homepage": "https://cli.github.com/", "versions": ["stable": "2.0"], "urls": ["stable": ["url": "https://github.com/cli/cli/archive/v2.tar.gz"]]],
+            ["name": "old", "deprecated": true], ["name": "--bad"]]
+        let c: [[String: Any]] = [["token": "studio", "name": ["Studio"], "desc": "Editor", "version": "1.0,55", "url": "https://github.com/Me/Studio/x.dmg", "artifacts": [["pkg": ["a.pkg"]]]],
+                                  ["token": "studio@beta", "name": ["Studio Beta"], "version": "2.0", "url": "https://github.com/me/studio/y.dmg"]]
+        let list = f.compactMap(BrewCatalog.formula) + c.compactMap(BrewCatalog.cask)
+        check("catalog: leaves out deprecated and odd names", list.map(\.name) == ["gh", "studio", "studio@beta"], list.map(\.name))
+        check("catalog: finds a project under another name", BrewCatalog.search(list, .repo("cli/cli")).map(\.name) == ["gh"])
+        check("catalog: stable first, version without build number", BrewCatalog.search(list, .repo("me/STUDIO")).first.map { $0.name == "studio" && $0.version == "1.0" && $0.mayAskPassword } == true)
+        check("catalog: text search", BrewCatalog.search(list, .text("studio")).first?.name == "studio" && BrewCatalog.search(list, .text("command-line")).map(\.name) == ["gh"])
+        // tap 的檔案：只認 Homebrew 會用的位置
+        let p = TapFinder.packages(paths: ["Formula/a.rb", "Formula/b/bee.rb", "root.rb", "Casks/app.rb", "lib/x.rb", "Formula/-x.rb", "README.md"], tap: "me/tap")
+        check("tap: formula and cask folders", p.map(\.fullName) == ["me/tap/a", "me/tap/bee", "me/tap/app"] && p.last?.isApp == true, p.map(\.fullName))
+        check("tap: files at the top when there is no folder", TapFinder.packages(paths: ["root.rb", "lib/x.rb"], tap: "me/tap").map(\.name) == ["root"])
+        let o: [String: Any] = ["items": [["full_name": "Me/homebrew-tap"], ["full_name": "Me/homebrew-old", "archived": true], ["full_name": "other/homebrew-tap"], ["full_name": "me/homebrewer"]]]
+        check("tap: only the author's own", TapFinder.taps(o, owner: "me") == ["me/tap"])
+        let rb = "cask \"app\" do\n  version \"1.5,7\"\n  url \"https://github.com/me/app/releases/download/v#{version}/a.dmg\",\n      verified: \"github.com/me/app/\"\n  name \"My App\"\n  desc \"Does things\"\n  homepage \"javascript:alert(1)\"\n  pkg \"a.pkg\"\nend\nsystem \"touch /tmp/x\"\n"
+        let d = TapFinder.describe(p[2], ruby: rb)
+        check("tap: reads the definition as text", d.title == "My App" && d.desc == "Does things" && d.version == "1.5" && d.repos == ["me/app"] && d.homepage == nil && d.mayAskPassword, d)
     }
 
     // MARK: release notes, export

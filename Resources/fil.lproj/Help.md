@@ -27,6 +27,11 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 - Piliin ang **Huwag Kailanman Ipakita ang mga Update** para itago ang lahat ng update ng isang item. Ibalik ito sa Mga Setting › **Mga Nilaktawang Bersyon**.
 - I-right-click ang isang update at piliin ang **Ano ang Bago** para makita ang mga nagbago bago mag-update. Lumalabas lang ito kapag alam ng Stackvane ang page.
 
+## Pag-install at pag-alis
+- I-click ang **+** sa itaas ng pangunahing window (o pindutin ang **⌘N**) para buksan ang **Mag-install ng Software**, saka mag-type ng pangalan o mag-paste ng address sa GitHub para mag-install gamit ang Homebrew.
+- Kung wala ito sa Homebrew, gamitin ang **Hanapin ang sariling tap ng may-akda**. Ipinapakita ang pinagmulan bago mag-install, at ang item na iyon lang ang pinagkakatiwalaan.
+- I-right-click ang item ng Homebrew at piliin ang **Alisin…**. Mananatili ang mga setting at data ng app; hindi maaalis ang mga item na ginagamit pa ng ibang package.
+
 ## Saan nanggagaling ang mga update
 - **Mga package manager**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts at mga extension ng VS Code. Ang mga app mula sa Setapp, pip, Nix at conda ay nakalista lang at ipinauubaya sa sarili nilang mga tool.
 - **Mga app na na-download sa web**: ang sariling update feed ng app (Sparkle o Electron), ang server ng gumawa, mga recipe ng komunidad mula sa OpenUpdater (na-si-sync isang beses sa isang araw), mga patakaran ng Installomator at data ng Homebrew Cask.

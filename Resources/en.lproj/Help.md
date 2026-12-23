@@ -27,6 +27,11 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 - Choose **Never Show Updates** to hide every update of an item. Undo it under Settings › **Skipped Versions**.
 - Right-click an update and choose **What's New** to see what changed before you update. It is only shown when Stackvane knows the page.
 
+## Installing and removing
+- Click **+** at the top of the main window (or press **⌘N**) to open **Install Software**, then type a name or paste a GitHub address to install with Homebrew.
+- If Homebrew doesn't have it, use **Look for the author's own tap**. Stackvane shows where it comes from before installing, and only that item is trusted.
+- Right-click a Homebrew item and choose **Remove…** to remove it. The app's settings and data are kept; items that other packages still use can't be removed.
+
 ## Where updates come from
 - **Package managers**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts and VS Code extensions. Setapp, pip, Nix and conda items are listed only and are updated with their own tools.
 - **Apps downloaded from the web**: the app's own update feed (Sparkle or Electron), its maker's server, community recipes from OpenUpdater (synced once a day), Installomator rules and Homebrew Cask data.

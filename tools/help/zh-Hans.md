@@ -27,6 +27,11 @@ Stackvane 常驻在菜单栏，列出你 Mac 上所有的 App 和软件包，以
 - 选择“**{{Never Show Updates}}**”会隐藏该项目的所有更新，之后可以到 {{Settings}} ›“**{{Skipped Versions}}**”取消。
 - 在可更新的项目上点按右键，选择“**{{What's New}}**”，可以在更新前先看改了什么。找不到说明页面的项目不会显示此选项。
 
+## 安装与移除
+- 点按主窗口上方的 **+**（或 **⌘N**）打开“**{{Install Software}}**”，输入名称或粘贴 GitHub 网址，即可用 Homebrew 安装。
+- Homebrew 没有收录时，可以点按“**{{Look for the author's own tap}}**”。安装前会先显示来源供你确认，并且只信任那一项。
+- 右键点按 Homebrew 项目，选择“**{{Remove…}}**”即可移除。App 的设置和数据会保留；仍被其他软件包使用的项目无法移除。
+
 ## 更新来源
 - **软件包管理工具**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 扩展。Setapp、pip、Nix、conda 的项目只列出，交给它们自己的工具更新。
 - **从网页下载的 App**：App 自带的更新源（Sparkle 或 Electron）、开发商的服务器、OpenUpdater 社区配方（每天同步一次）、Installomator 规则，以及 Homebrew Cask 的数据。

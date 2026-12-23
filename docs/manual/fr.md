@@ -35,6 +35,11 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 - Choisissez **Ne jamais afficher les mises à jour** pour masquer toutes les mises à jour d’un élément. Pour annuler : Réglages › **Versions ignorées**.
 - Faites un clic droit sur une mise à jour et choisissez **Nouveautés** pour voir ce qui change avant de l’installer. L’option n’apparaît que si Stackvane connaît la page.
 
+## Installer et supprimer
+- Cliquez sur **+** en haut de la fenêtre principale (ou **⌘N**) pour ouvrir **Installer un logiciel**, puis saisissez un nom ou collez une adresse GitHub pour installer avec Homebrew.
+- Si Homebrew ne le propose pas, utilisez **Chercher le tap de l’auteur**. La provenance s’affiche avant l’installation et seul cet élément est approuvé.
+- Faites un clic droit sur un élément Homebrew et choisissez **Supprimer…**. Les réglages et données de l’app sont conservés ; un élément encore utilisé par d’autres paquets ne peut pas être supprimé.
+
 ## D’où viennent les mises à jour
 - **Gestionnaires de paquets** : Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts et les extensions VS Code. Les apps de Setapp, pip, Nix et conda sont listées et laissées à leurs propres outils.
 - **Apps téléchargées sur le web** : le flux de mise à jour de l’app (Sparkle ou Electron), le serveur de l’éditeur, les recettes communautaires d’OpenUpdater (synchronisées une fois par jour), les règles d’Installomator et les données de Homebrew Cask.

@@ -25,7 +25,8 @@ enum GitHubAPI {
         if useGH {
             let r = Shell.run("gh", ["api", "-H", "Accept: application/vnd.github+json", path], timeout: 30)
             if r.ok { return .ok(r.out) }
-            if r.err.contains("HTTP 404") || r.out.contains("\"Not Found\"") { return .notFound }
+            if r.err.contains("HTTP 404") || r.err.contains("HTTP 422") ||   // 422：搜尋的帳號不存在
+                 r.out.contains("\"Not Found\"") { return .notFound }
             // gh 失敗（例如登入過期）時退回匿名查
             if !r.err.contains("HTTP 403") && !r.err.contains("HTTP 429") {
                 lock.lock(); checked = (Date(), false); lock.unlock()
@@ -35,7 +36,7 @@ enum GitHubAPI {
                                    "-w", "\n%{http_code}", "https://api.github.com/" + path], timeout: 30)
         var lines = r.out.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
         let code = Int(lines.popLast() ?? "") ?? 0
-        if code == 404 { return .notFound }
+        if code == 404 || code == 422 { return .notFound }
         return code == 200 ? .ok(lines.joined(separator: "\n")) : .failed
     }
 

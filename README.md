@@ -17,6 +17,7 @@ Stackvane is a macOS menu bar app that lists installed apps and packages with th
 - Update everything, a selection, or a single item
 - Skipped versions or items, update history, and a warning before major upgrades of paid apps
 - Links to release notes before updating
+- Homebrew install by name or GitHub address, including the author's own tap, and removal
 - Export of the list as CSV
 - Update checks for apps installed outside a package manager
 - Localized in 20 languages

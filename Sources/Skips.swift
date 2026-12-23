@@ -62,6 +62,16 @@ final class UpdateHistory: ObservableObject {
         var to: String
         var ok: Bool
         var reason: String?
+        var action: String?      // 「install」或「remove」；nil 是更新
+
+        /// 顯示用：版本的變化，或安裝、移除了哪一版
+        var change: String {
+            switch action {
+            case "install": L("Installed") + (to.isEmpty ? "" : " " + to)
+            case "remove": L("Removed") + " " + from
+            default: to.isEmpty ? from : "\(from) → \(to)"
+            }
+        }
     }
 
     @Published private(set) var entries: [Entry] = []

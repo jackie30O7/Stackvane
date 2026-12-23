@@ -35,6 +35,11 @@ Stackvane 常駐在選單列，列出你 Mac 上所有的 App 和套件，以及
 - 選「**永遠不顯示更新**」會隱藏這個項目的所有更新，之後可以到 設定 ›「**略過的版本**」取消。
 - 在可更新的項目上按右鍵，選「**更新內容**」，可以在更新前先看改了什麼。找不到說明頁的項目不會顯示這個選項。
 
+## 安裝與移除
+- 按主視窗上方的 **+**（或 **⌘N**）打開「**安裝軟體**」，輸入名稱或貼上 GitHub 網址，就能用 Homebrew 安裝。
+- Homebrew 沒有收錄時，可以按「**找作者自己的 tap**」。安裝前會先顯示來源讓你確認，而且只信任那一項。
+- 在 Homebrew 項目上按右鍵，選「**移除…**」就能移除。App 的設定和資料會保留；還有其他套件在用的項目不能移除。
+
 ## 更新來源
 - **套件管理工具**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 擴充套件。Setapp、pip、Nix、conda 的項目只列出，交給它們自己的工具更新。
 - **從網頁下載的 App**：App 自己的更新來源（Sparkle 或 Electron）、開發公司的伺服器、OpenUpdater 社群食譜（每天同步一次）、Installomator 規則，以及 Homebrew Cask 的資料。

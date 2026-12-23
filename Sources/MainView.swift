@@ -220,6 +220,10 @@ struct MainView: View {
             .buttonStyle(NeonButtonStyle(color: Theme.green, filled: true))
             .disabled(several ? picked.isEmpty : store.updatable.isEmpty || runner.running)
 
+            Button { AppDelegate.shared.openInstall() } label: { Image(systemName: "plus") }
+                .buttonStyle(NeonButtonStyle(color: Theme.dim))
+                .named(L("Install Software"))
+
             Button { AppDelegate.shared.openSettings() } label: { Image(systemName: "gearshape") }
                 .buttonStyle(NeonButtonStyle(color: Theme.dim))
                 .named(L("Settings…"))
@@ -497,7 +501,7 @@ struct RunnerPanel: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 PulseDot(color: runner.running ? Theme.cyan : (runner.failedCount > 0 ? Theme.red : Theme.green), pulsing: runner.running)
-                Text(runner.running ? L("Updating %@ of %@", min(runner.completedCount + 1, runner.jobs.count), runner.jobs.count)
+                Text(runner.running ? runner.headline
                      : runner.summary)
                     .font(.system(size: 13, weight: .semibold))
                 if let j = runner.currentJob {
@@ -631,7 +635,7 @@ struct ItemRow: View {
                     .font(Theme.mono(10)).foregroundStyle(Theme.cyan)
                 }
             case .done:
-                Label(L("Updated"), systemImage: "checkmark.circle.fill").font(.system(size: 12, weight: .semibold))
+                Label(job.doneText, systemImage: "checkmark.circle.fill").font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Theme.green)
             case .failed(let why):
                 HStack(spacing: 8) {
@@ -719,6 +723,10 @@ struct ItemRow: View {
             Divider()
         } else if item.neverUpdates {
             Button(L("Stop Skipping")) { Skips.unskip(item.id) }
+            Divider()
+        }
+        if BrewRemoval.item(item) != nil {
+            Button(L("Remove…")) { Actions.confirmRemove(item) }.disabled(job.map { !$0.status.finished } ?? false)
             Divider()
         }
         if let p = item.path { Button(L("Show in Finder")) { NSWorkspace.shared.selectFile(p, inFileViewerRootedAtPath: "") } }

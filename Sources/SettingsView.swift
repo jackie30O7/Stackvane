@@ -257,7 +257,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(spacing: 6) {
                                 Text(e.name)
-                                Text(e.to.isEmpty ? e.from : "\(e.from) → \(e.to)")
+                                Text(e.change)
                                     .font(.system(.caption, design: .monospaced)).foregroundStyle(.secondary)
                             }
                             if let r = e.reason, !e.ok { Text(r).font(.caption).foregroundStyle(.red) }

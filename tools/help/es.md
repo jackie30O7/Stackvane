@@ -27,6 +27,11 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 - Elige **{{Never Show Updates}}** para ocultar todas las actualizaciones de un elemento. Puedes deshacerlo en {{Settings}} › **{{Skipped Versions}}**.
 - Haz clic derecho en una actualización y elige **{{What's New}}** para ver los cambios antes de actualizar. Solo aparece si Stackvane conoce la página.
 
+## Instalar y eliminar
+- Haz clic en **+** en la parte superior de la ventana principal (o pulsa **⌘N**) para abrir **{{Install Software}}** y escribe un nombre o pega una dirección de GitHub para instalar con Homebrew.
+- Si Homebrew no lo tiene, usa **{{Look for the author's own tap}}**. Antes de instalar se muestra la procedencia y solo se confía en ese elemento.
+- Haz clic derecho en un elemento de Homebrew y elige **{{Remove…}}**. Se conservan los ajustes y datos de la app; no se puede eliminar lo que otros paquetes aún usan.
+
 ## De dónde vienen las actualizaciones
 - **Gestores de paquetes**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts y extensiones de VS Code. Las apps de Setapp, pip, Nix y conda solo se muestran y se dejan a sus propias herramientas.
 - **Apps descargadas de la web**: el canal de actualización de la propia app (Sparkle o Electron), el servidor del fabricante, las recetas de la comunidad de OpenUpdater (sincronizadas una vez al día), las reglas de Installomator y los datos de Homebrew Cask.

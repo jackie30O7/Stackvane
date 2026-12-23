@@ -35,6 +35,11 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 - Bir öğenin tüm güncellemelerini gizlemek için **Güncellemeleri Asla Gösterme** seçeneğini kullanın. Ayarlar › **Atlanan Sürümler** bölümünden geri alabilirsiniz.
 - Güncellemeden önce nelerin değiştiğini görmek için bir güncellemeye sağ tıklayıp **Yenilikler** seçeneğini kullanın. Yalnızca Stackvane sayfayı biliyorsa görünür.
 
+## Yükleme ve kaldırma
+- Ana pencerenin üstündeki **+** düğmesine tıklayarak (veya **⌘N** ile) **Yazılım Yükle** penceresini açın; Homebrew ile yüklemek için bir ad yazın veya GitHub adresi yapıştırın.
+- Homebrew’da yoksa **Geliştiricinin kendi tap’ini ara** seçeneğini kullanın. Yüklemeden önce kaynak gösterilir ve yalnızca o öğeye güvenilir.
+- Bir Homebrew öğesine sağ tıklayıp **Kaldır…** seçeneğini belirleyin. Uygulamanın ayarları ve verileri korunur; başka paketlerin kullandığı öğeler kaldırılamaz.
+
 ## Güncellemeler nereden gelir
 - **Paket yöneticileri**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ve VS Code uzantıları. Setapp, pip, Nix ve conda uygulamaları yalnızca listelenir ve kendi araçlarına bırakılır.
 - **Web’den indirilen uygulamalar**: uygulamanın kendi güncelleme kaynağı (Sparkle veya Electron), geliştiricinin sunucusu, OpenUpdater topluluk tarifleri (günde bir kez eşzamanlanır), Installomator kuralları ve Homebrew Cask verileri.

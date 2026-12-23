@@ -27,6 +27,11 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 - Chọn **{{Never Show Updates}}** để ẩn mọi bản cập nhật của một mục. Hoàn tác trong {{Settings}} › **{{Skipped Versions}}**.
 - Nhấp chuột phải vào một bản cập nhật và chọn **{{What's New}}** để xem thay đổi trước khi cập nhật. Mục này chỉ hiện khi Stackvane biết trang đó.
 
+## Cài đặt và gỡ bỏ
+- Nhấp **+** ở đầu cửa sổ chính (hoặc nhấn **⌘N**) để mở **{{Install Software}}**, rồi nhập tên hoặc dán địa chỉ GitHub để cài đặt bằng Homebrew.
+- Nếu Homebrew không có, hãy dùng **{{Look for the author's own tap}}**. Nguồn được hiển thị trước khi cài đặt và chỉ mục đó được tin cậy.
+- Nhấp chuột phải vào một mục Homebrew và chọn **{{Remove…}}**. Cài đặt và dữ liệu của ứng dụng được giữ lại; không thể gỡ bỏ mục mà gói khác vẫn đang dùng.
+
 ## Bản cập nhật lấy từ đâu
 - **Trình quản lý gói**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts và tiện ích mở rộng VS Code. Ứng dụng từ Setapp, pip, Nix và conda chỉ được liệt kê và để công cụ riêng của chúng xử lý.
 - **Ứng dụng tải từ web**: nguồn cập nhật của chính ứng dụng (Sparkle hoặc Electron), máy chủ của nhà phát triển, công thức cộng đồng OpenUpdater (đồng bộ mỗi ngày một lần), quy tắc Installomator và dữ liệu Homebrew Cask.

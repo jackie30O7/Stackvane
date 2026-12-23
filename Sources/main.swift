@@ -50,6 +50,70 @@ enum Actions {
         if item.isMajorUpdate { confirmAndUpdate([item], fromPanel: fromPanel) } else { run([item], fromPanel: fromPanel) }
     }
 
+    static func alert(_ title: String, _ text: String = "") {
+        let a = NSAlert()
+        a.messageText = title
+        a.informativeText = text
+        NSApp.activate(ignoringOtherApps: true)
+        a.runModal()
+    }
+
+    /// 移除 Homebrew 的項目：先確認沒有別的套件要用，再問一次
+    static func confirmRemove(_ item: Item) {
+        guard let job = BrewRemoval.item(item) else { return }
+        if let p = item.path, NSWorkspace.shared.runningApplications.contains(where: { $0.bundleURL?.path == p }) {
+            alert(L("Quit “%@” first, then try again.", item.name)); return
+        }
+        Task.detached(priority: .userInitiated) {
+            let users = BrewRemoval.users(of: item)
+            await MainActor.run {
+                guard let users else { alert(L("Homebrew check failed: %@", item.name)); return }
+                guard users.isEmpty else {
+                    let more = users.count > 8 ? "\n" + L("…and %@ more", users.count - 8) : ""
+                    alert(L("“%@” can't be removed because these still use it:", item.name), users.prefix(8).joined(separator: "\n") + more); return
+                }
+                let a = NSAlert()
+                a.alertStyle = .warning
+                a.messageText = L("Remove “%@”?", item.name)
+                a.informativeText = "\(item.source.title) · \(item.version)" + (item.source == .brewCask ? "\n\n" + L("Its settings and data are kept.") : "")
+                a.addButton(withTitle: L("Remove"))
+                a.addButton(withTitle: L("Cancel"))
+                a.buttons[0].hasDestructiveAction = true
+                a.buttons[0].keyEquivalent = ""
+                a.buttons[1].keyEquivalent = "\r"
+                NSApp.activate(ignoringOtherApps: true)
+                if a.runModal() == .alertFirstButtonReturn { Runner.shared.start([job]) }
+            }
+        }
+    }
+
+    /// 安裝前確認。Homebrew 從 App 裡執行時不會自己問；第三方 tap 用完整名稱安裝就等於信任它
+    static func confirmInstall(_ p: BrewPackage) {
+        let a = NSAlert()
+        a.messageText = L("Install “%@”?", p.title)
+        var t = [p.fullName, p.desc, p.homepage ?? ""].filter { !$0.isEmpty }.joined(separator: "\n")
+        if let h = p.url.flatMap({ URL(string: $0)?.host }) { t += "\n" + L("Downloads from: %@", h) }
+        if p.tap == nil {
+            a.addButton(withTitle: L("Install"))
+            a.addButton(withTitle: L("Cancel"))
+        } else {
+            a.alertStyle = .warning
+            t += "\n\n" + L("This comes from the author's own tap, not from Homebrew. Installing it runs code written by the author with your account's access. Only this item will be trusted, not the whole tap.")
+            a.addButton(withTitle: L("Trust and Install"))
+            a.addButton(withTitle: L("Cancel"))
+            a.addButton(withTitle: L("View Source"))
+            a.buttons[0].keyEquivalent = ""
+            a.buttons[1].keyEquivalent = "\r"
+        }
+        a.informativeText = t
+        NSApp.activate(ignoringOtherApps: true)
+        switch a.runModal() {
+        case .alertFirstButtonReturn: Runner.shared.start([p.installItem])
+        case .alertThirdButtonReturn: if let s = p.sourcePage, let u = URL(string: s) { NSWorkspace.shared.open(u) }
+        default: break
+        }
+    }
+
     static func showError(_ title: String, _ error: Error) {
         let a = NSAlert()
         a.messageText = title
@@ -96,6 +160,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: NSWindow?
     private let settingsModel = SettingsModel()
     private var permissionsWindow: NSWindow?
+    private var installWindow: NSWindow?
+    private let installModel = InstallModel()
     let permissionsModel = PermissionsModel()
     let viewState = ViewState()
     private var timer: Timer?
@@ -108,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // 換風格時，視窗的深淺色外觀和底色跟著換（SwiftUI 的內容由 .themed() 重畫）
         NotificationCenter.default.addObserver(forName: .styleDidChange, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
-                for w in [self?.window, self?.permissionsWindow].compactMap({ $0 }) {
+                for w in [self?.window, self?.permissionsWindow, self?.installWindow].compactMap({ $0 }) {
                     w.appearance = Theme.palette.appearance
                     w.backgroundColor = Theme.windowBackground
                 }
@@ -215,6 +281,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window?.title = L("Stackvane")
             settingsWindow?.title = L("Stackvane Settings")
             permissionsWindow?.title = L("Stackvane Permissions")
+            installWindow?.title = L("Install Software")
             // 項目裡的說明（例如「由 Homebrew 管理」）是讀清單時翻好的：重讀一次才會換成新語言
             store.refresh(checkUpdates: false)
         }
@@ -274,6 +341,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         if u.host == "settings" { openSettings() }
+        if u.host == "install" { openInstall() }
         if u.host == "help" { DocWindow.showHelp() }
         if u.host == "style", let s = UIStyle(rawValue: String(u.path.dropFirst())) { StyleStore.shared.current = s }   // 測試用：stackvane://style/obsidian
         if u.host == "changelog" { DocWindow.showChangelog() }
@@ -317,11 +385,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func openWindowAction() { openWindow() }
     @objc private func openSettingsAction() { openSettings() }
+    @objc private func openInstallAction() { openInstall() }
     @objc private func openPermissionsAction() { openPermissions() }
 
     /// 有視窗開著時當一般 App（出現在 ⌘Tab 和 Dock），全部關掉就回到只在選單列。
     func updateActivationPolicy() {
-        let open = ([window, settingsWindow, permissionsWindow].compactMap { $0 } + DocWindow.all).contains { $0.isVisible || $0.isMiniaturized }
+        let open = ([window, settingsWindow, permissionsWindow, installWindow].compactMap { $0 } + DocWindow.all).contains { $0.isVisible || $0.isMiniaturized }
         let want: NSApplication.ActivationPolicy = open ? .regular : .accessory
         if NSApp.activationPolicy() != want {
             NSApp.setActivationPolicy(want)
@@ -336,6 +405,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let appMenu = NSMenu()
         let s = appMenu.addItem(withTitle: L("Settings…"), action: #selector(openSettingsAction), keyEquivalent: ",")
         s.target = self
+        appMenu.addItem(withTitle: L("Install Software") + "…", action: #selector(openInstallAction), keyEquivalent: "n").target = self
         appMenu.addItem(withTitle: L("Permissions…"), action: #selector(openPermissionsAction), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: L("Quit Stackvane"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
@@ -387,6 +457,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             window = w
         }
         window?.makeKeyAndOrderFront(nil)
+        updateActivationPolicy()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    /// 用 Homebrew 安裝軟體
+    func openInstall() {
+        if installWindow == nil {
+            let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 560),
+                             styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+            w.title = L("Install Software")
+            w.appearance = Theme.palette.appearance
+            w.backgroundColor = Theme.windowBackground
+            w.contentViewController = NSHostingController(rootView: InstallView(model: installModel))
+            w.setContentSize(NSSize(width: 640, height: 560))
+            w.isReleasedWhenClosed = false
+            w.center()
+            installWindow = w
+            NotificationCenter.default.publisher(for: NSWindow.willCloseNotification, object: w)
+                .sink { [weak self] _ in self?.installModel.close() }
+                .store(in: &bag)
+        }
+        installModel.open()
+        installWindow?.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)
     }

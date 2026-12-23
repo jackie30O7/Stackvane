@@ -27,6 +27,11 @@ Stackvane はメニューバーに常駐し、Mac にあるすべての App と�
 - 「**{{Never Show Updates}}**」を選ぶと、その項目のアップデートをすべて隠します。{{Settings}} ›「**{{Skipped Versions}}**」で元に戻せます。
 - アップデートを右クリックして「**{{What's New}}**」を選ぶと、アップデート前に変更点を確認できます。ページが分かる項目にだけ表示されます。
 
+## インストールと削除
+- メインウインドウ上部の **+**(または **⌘N**)で「**{{Install Software}}**」を開き、名前を入力するか GitHub のアドレスを貼り付けると、Homebrew でインストールできます。
+- Homebrew にない場合は「**{{Look for the author's own tap}}**」を使えます。インストール前に提供元を確認でき、信頼するのはその項目だけです。
+- Homebrew の項目を右クリックして「**{{Remove…}}**」を選ぶと削除できます。App の設定とデータは残ります。ほかのパッケージが使っている項目は削除できません。
+
 ## アップデートの入手元
 - **パッケージマネージャ**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 拡張機能。Setapp、pip、Nix、conda の項目は一覧表示のみで、それぞれのツールに任せます。
 - **Web からダウンロードした App**：App 自身の更新フィード（Sparkle または Electron）、開発元のサーバ、OpenUpdater のコミュニティレシピ（1 日 1 回同期）、Installomator のルール、Homebrew Cask のデータ。

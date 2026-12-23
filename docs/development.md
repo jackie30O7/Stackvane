@@ -37,7 +37,8 @@ The tests run against stub package managers in `Tests/fake-bin` with a temporary
 | `Sources/UpdateCheck.swift` | Checks each source for updates |
 | `Sources/AppFeeds.swift`, `RecipeSync.swift`, `CaskIndex.swift` | Update lookup for manually installed apps |
 | `Sources/CodeHost.swift` | Release lookup on code hosting services |
-| `Sources/Runner.swift`, `Shell.swift` | Update queue and process execution |
+| `Sources/BrewCatalog.swift`, `InstallView.swift` | Homebrew search, author taps, installation and removal |
+| `Sources/Runner.swift`, `Shell.swift` | Update, install and removal queue; process execution |
 | `Sources/Store.swift` | Application state |
 | `Sources/MainView.swift`, `MenuPanel.swift`, `SettingsView.swift` | User interface |
 | `Sources/Theme.swift` | Color palettes for the interface styles |

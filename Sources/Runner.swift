@@ -28,6 +28,14 @@ final class Runner: ObservableObject {
         var failure: Failure?
         /// 已經開始換掉 App（舊的移走、新的還沒裝好）
         var replacingApp = false
+        /// 做完後顯示的字
+        var doneText: String {
+            switch item.action {
+            case .update: L("Updated")
+            case .install: L("Installed")
+            case .remove: L("Removed")
+            }
+        }
     }
 
     /// 失敗原因：從輸出裡認出常見的情況，換成看得懂的說明
@@ -92,8 +100,15 @@ final class Runner: ObservableObject {
     var updatedCount: Int { jobs.filter { $0.status == .done }.count }
     var cancelledCount: Int { jobs.filter { $0.status == .cancelled }.count }
     /// 做完後的摘要：取消的另外列，不算成已更新
+    /// 全部都是更新，沒有安裝或移除
+    private var onlyUpdates: Bool { jobs.allSatisfy { $0.item.action == .update } }
+    /// 進行中的標題
+    var headline: String {
+        let n = min(completedCount + 1, jobs.count)
+        return onlyUpdates ? L("Updating %@ of %@", n, jobs.count) : L("In progress: %@ of %@", n, jobs.count)
+    }
     var summary: String {
-        L("Finished: %@ updated, %@ failed", updatedCount, failedCount)
+        (onlyUpdates ? L("Finished: %@ updated, %@ failed", updatedCount, failedCount) : L("Finished: %@ done, %@ failed", updatedCount, failedCount))
             + (cancelledCount > 0 ? " · \(L("Cancelled")) \(cancelledCount)" : "")
     }
     var failedCount: Int { jobs.filter { if case .failed = $0.status { true } else { false } }.count }
@@ -194,6 +209,13 @@ final class Runner: ObservableObject {
         finishedAt = nil
     }
 
+    nonisolated static func title(_ it: Item) -> String {
+        switch it.action {
+        case .update: "▶ \(it.name)  \(it.version) → \(it.latest ?? L("latest"))"
+        case .install, .remove: "▶ \(it.update?.shellLine ?? it.name)"
+        }
+    }
+
     private func runQueue() {
         running = true
         cancelRequested = false
@@ -216,7 +238,7 @@ final class Runner: ObservableObject {
                     return Runner.shared.jobs[i]
                 }
                 guard let job = next, let cmd = job.item.update else { break }
-                await MainActor.run { Runner.shared.append("▶ \(job.item.name)  \(job.item.version) → \(job.item.latest ?? L("latest"))") }
+                await MainActor.run { Runner.shared.append(Runner.title(job.item)) }
 
                 await MainActor.run { Runner.shared.currentJobID = job.id }
                 // 需要 sudo 的項目：這一輪第一次用到時問一次密碼（視窗會列出是哪些項目要用），之後沿用
@@ -235,7 +257,8 @@ final class Runner: ObservableObject {
                 await MainActor.run { Updater.setAskpassContext(job.item) }
                 let program = cmd.sudo ? Shell.sudo : cmd.program
                 let args = cmd.sudo ? ["-S", "-p", "", "--", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
-                let env = job.item.source == .brewCask ? Updater.askpassEnv : [:]
+                var env = job.item.source == .brewCask ? Updater.askpassEnv : [:]
+                if job.item.action == .remove { env["HOMEBREW_NO_AUTOREMOVE"] = "1" }   // 只移除使用者確認的這一項
                 var sawWrongPassword = false
                 let code = Shell.stream(program, args, extraEnv: env, input: password,
                                         onStart: { p in DispatchQueue.main.async {
@@ -290,7 +313,7 @@ final class Runner: ObservableObject {
             jobs[i].status = .done
             jobs[i].progress = 1
             jobs[i].phase = L("Done")
-            if jobs[i].item.source == .brewCask { Permissions.record(caskUpdateSucceeded: true, blockedByAppManagement: false) }
+            if jobs[i].item.source == .brewCask, jobs[i].item.action == .update { Permissions.record(caskUpdateSucceeded: true, blockedByAppManagement: false) }
             record(jobs[i], ok: true)
         } else {
             let f = Failure.diagnose(jobs[i].lines, app: jobs[i].item.source.group == .apps)
@@ -331,7 +354,8 @@ final class Runner: ObservableObject {
 
     private func record(_ j: Job, ok: Bool) {
         UpdateHistory.shared.add(.init(date: j.ended ?? Date(), name: j.item.name, source: j.item.source.title,
-                                       from: j.item.version, to: j.item.latest ?? "", ok: ok, reason: j.failure?.text))
+                                       from: j.item.version, to: j.item.latest ?? "", ok: ok, reason: j.failure?.text,
+                                       action: j.item.action == .update ? nil : j.item.action.rawValue))
     }
 
     /// 問管理員密碼。視窗會列出這一輪所有需要密碼的項目；按取消就這一輪都不再問
@@ -350,7 +374,7 @@ final class Runner: ObservableObject {
             .map { (name: "\($0.item.name)（\($0.item.source.title)）", path: $0.item.path) }
         let a = NSAlert()
         a.messageText = L("Stackvane needs administrator rights")
-        a.informativeText = (wrongPassword ? L("The password was incorrect. Try again.") + "\n\n" : "") + L(rows.count == 1 ? "This update needs your login password to install:" : "These updates need your login password to install:")
+        a.informativeText = (wrongPassword ? L("The password was incorrect. Try again.") + "\n\n" : "") + L(!onlyUpdates ? "These items need your login password:" : rows.count == 1 ? "This update needs your login password to install:" : "These updates need your login password to install:")
             + "\n" + L("You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.")
         let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
         field.placeholderString = L("Login password")
@@ -381,8 +405,8 @@ final class Runner: ObservableObject {
         AskpassServer.shared.stop()
         Updater.setAskpassContext(nil)
         // 用到 Homebrew 時：先確認相依的套件還能用，再清掉舊版本
-        if jobs.contains(where: { $0.status == .done && $0.item.update?.program == "brew" }) {
-            let formulas = jobs.filter { $0.status == .done && $0.item.source == .brewFormula }.map(\.item.key)
+        if jobs.contains(where: { $0.status == .done && $0.item.action == .update && $0.item.update?.program == "brew" }) {
+            let formulas = jobs.filter { $0.status == .done && $0.item.action == .update && $0.item.source == .brewFormula }.map(\.item.key)
             Task.detached {
                 if !formulas.isEmpty {
                     await MainActor.run { Runner.shared.append("🔗 " + L("Checking packages that depend on the updated ones…")) }
