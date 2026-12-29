@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fake mas for Tests/run.sh / 測試用的假 mas
+echo "$*" >> "$CFFIXED_USER_HOME/mas.log"
+case "$1" in
+search|lookup) [ -f "$CFFIXED_USER_HOME/appstore.jsonl" ] || { echo 'Error: Failed to search' >&2; exit 1; }
+    case "$*" in *nothing*) echo 'Error: No apps found' >&2; exit 1;; *lookup*) grep "\"adamID\":$3," "$CFFIXED_USER_HOME/appstore.jsonl";; *) cat "$CFFIXED_USER_HOME/appstore.jsonl";; esac;;
+esac

@@ -17,7 +17,9 @@ Stackvane is a macOS menu bar app that lists installed apps and packages with th
 - Update everything, a selection, or a single item
 - Skipped versions or items, update history, and a warning before major upgrades of paid apps
 - Links to release notes before updating
-- Homebrew install by name or GitHub address, including the author's own tap
+- Software search and install: Homebrew by name, description or GitHub address (including the author's own tap), and optionally the App Store
+- Guided installation of Homebrew on Macs that don't have it
+- `stackvane` command for use in Terminal
 - Uninstalling apps together with their leftover files, after a review of what will be moved to the Trash
 - Export of the list as CSV
 - Update checks for apps installed outside a package manager
@@ -63,6 +65,22 @@ Or without Homebrew:
 macOS blocks the first launch because the app is signed with a self-signed certificate and is not notarized. To allow it, go to **System Settings > Privacy & Security** and click **Open Anyway**.
 
 On first launch, a setup window lists the permissions Stackvane uses. App Management is required to update Homebrew casks; the others are optional.
+
+### Terminal
+
+Turn on **Settings > General > Use the "stackvane" command in Terminal**, then:
+
+```bash
+stackvane search video player    # add --app-store to search the App Store too
+stackvane install iina
+stackvane updates
+stackvane update --all
+stackvane uninstall iina
+```
+
+Installing, updating and uninstalling list what will change and ask for confirmation. Run `stackvane help` for all commands.
+
+### Updating
 
 To update Stackvane, go to **Settings > Check for Updates**. This also works for Homebrew installations.
 

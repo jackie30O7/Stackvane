@@ -31,6 +31,9 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## Yükleme ve kaldırma
 - Ana pencerenin üstündeki **+** düğmesine tıklayarak (veya **⌘N** ile) **{{Install Software}}** penceresini açın; Homebrew ile yüklemek için bir ad yazın veya GitHub adresi yapıştırın.
 - Homebrew’da yoksa **{{Look for the author's own tap}}** seçeneğini kullanın. Yüklemeden önce kaynak gösterilir ve yalnızca o öğeye güvenilir.
+- App Store sonuçlarını da görmek için **{{Also search the App Store}}** seçeneğini açın. Arama metniniz o zaman Apple’a gönderilir. Ücretsiz uygulamalar buradan yüklenir, ücretli olanlar App Store’da açılır. Ücretsiz mas aracı gerekir.
+- Kenar çubuğundaki **{{More from the author of Stackvane}}** geliştiricinin diğer uygulamalarını listeler. Mac’inizde Homebrew yoksa Stackvane resmi yükleyiciyi indirmeyi önerir.
+- Terminal’den kullanmak için {{Settings}} › {{General}} bölümünde **{{Use the “stackvane” command in Terminal}}** seçeneğini açın, ardından `stackvane help` yazın.
 - Kaldırmak için satırın sonundaki çöp sepeti simgesine tıklayın (veya sağ tıklayıp **{{Uninstall…}}** seçin). Uygulama, geride bıraktığı dosyalarla birlikte listelenir; seçilenler Çöp Sepeti’ne taşınır. Başka uygulamaların kullanabileceği öğeler önceden seçilmez. iCloud verilerinize ve belgelerinize dokunulmaz. Başka paketlerin kullandığı Homebrew öğeleri kaldırılamaz.
 
 ## Güncellemeler nereden gelir

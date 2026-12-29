@@ -31,6 +31,9 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 ## Installer et supprimer
 - Cliquez sur **+** en haut de la fenêtre principale (ou **⌘N**) pour ouvrir **Installer un logiciel**, puis saisissez un nom ou collez une adresse GitHub pour installer avec Homebrew.
 - Si Homebrew ne le propose pas, utilisez **Chercher le tap de l’auteur**. La provenance s’affiche avant l’installation et seul cet élément est approuvé.
+- Activez **Chercher aussi dans l’App Store** pour inclure les résultats de l’App Store. Le texte recherché est alors envoyé à Apple. Les apps gratuites s’installent ici ; les apps payantes s’ouvrent dans l’App Store. L’outil gratuit mas est nécessaire.
+- **Autres apps de l’auteur de Stackvane** dans la barre latérale présente les autres apps de l’auteur. Si Homebrew manque sur votre Mac, Stackvane propose de télécharger son programme d’installation officiel.
+- Pour utiliser le Terminal, activez **Utiliser la commande « stackvane » dans le Terminal** dans Réglages › Général, puis saisissez `stackvane help`.
 - Cliquez sur l’icône de corbeille en fin de ligne (ou clic droit, **Désinstaller…**) pour désinstaller. L’app est présentée avec les fichiers qu’elle laisse ; ceux que vous sélectionnez vont dans la corbeille. Ce que d’autres apps pourraient utiliser n’est pas présélectionné. Vos données iCloud et vos documents ne sont pas touchés. Les éléments Homebrew encore utilisés par d’autres paquets ne peuvent pas être supprimés.
 
 ## D’où viennent les mises à jour

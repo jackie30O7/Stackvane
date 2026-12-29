@@ -2,6 +2,13 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.37.0
+- New: Install Software can also search the App Store. Free apps are installed from the window; paid apps open in the App Store. It is off until you turn it on, because the search text is sent to Apple.
+- New: when a Mac has no Homebrew, Stackvane offers to download its official installer, checks it and opens it. You confirm each step in the macOS installer.
+- New: the `stackvane` command searches, installs, updates and uninstalls from Terminal. Turn it on in Settings › General.
+- New: the author's other apps are listed in Install Software and can be installed from there.
+- Improved: search matches several words in any order, understands common Chinese words, puts popular software first and can be limited to apps or command-line tools. Click a result for details.
+
 ## 2.36.0
 - New: every app has an uninstall button at the end of its row. Stackvane lists the app together with the files it leaves behind, with their sizes, and moves what you select to the Trash.
 - New: files that other installed apps or command-line tools may also use are listed but not selected. iCloud data, passwords and your documents are never touched.
@@ -259,6 +266,13 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.37.0
+- 新增：「安裝軟體」可以一起搜尋 App Store。免費 App 直接在視窗裡安裝，付費 App 會在 App Store 中打開。搜尋文字會傳給 Apple，所以預設關閉。
+- 新增：Mac 上沒有 Homebrew 時，可以由 Stackvane 下載官方安裝程式，核對後打開。每個步驟都由你在 macOS 的安裝程式裡確認。
+- 新增：可以在終端機用 `stackvane` 指令搜尋、安裝、更新和解除安裝。請到「設定」›「一般」打開。
+- 新增：「安裝軟體」會列出作者的其他 App，可以直接安裝。
+- 改善：搜尋可以輸入好幾個字、不分先後順序，看得懂常用的中文詞，熱門軟體排在前面，也能只看 App 或命令列工具。點一下結果會顯示詳細資料。
 
 ## 2.36.0
 - 新增：每個 App 那一列的最後面有解除安裝按鈕。Stackvane 會列出 App 和它留下的檔案與大小，勾選的會移到垃圾桶。

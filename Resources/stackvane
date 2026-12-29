@@ -1,0 +1,4 @@
+#!/bin/sh
+# Terminal command for Stackvane / 在終端機使用 Stackvane：stackvane help
+# 可能是從捷徑執行的：先找出真正的位置
+exec "$(dirname "$(/bin/realpath "$0")")/../MacOS/Stackvane" --cli "$@"

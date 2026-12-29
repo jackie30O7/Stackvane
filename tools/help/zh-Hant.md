@@ -31,6 +31,9 @@ Stackvane 常駐在選單列，列出你 Mac 上所有的 App 和套件，以及
 ## 安裝與移除
 - 按主視窗上方的 **+**（或 **⌘N**）打開「**{{Install Software}}**」，輸入名稱或貼上 GitHub 網址，就能用 Homebrew 安裝。
 - Homebrew 沒有收錄時，可以按「**{{Look for the author's own tap}}**」。安裝前會先顯示來源讓你確認，而且只信任那一項。
+- 打開「**{{Also search the App Store}}**」就會一起顯示 App Store 的結果，搜尋文字會傳給 Apple。免費 App 可以直接安裝，付費 App 會在 App Store 中打開。這個功能需要免費工具 mas。
+- 側欄的「**{{More from the author of Stackvane}}**」列出作者的其他 App。Mac 上沒有 Homebrew 時，Stackvane 會提供下載它的官方安裝程式。
+- 想在終端機使用 Stackvane，請到 {{Settings}} › {{General}} 打開「**{{Use the “stackvane” command in Terminal}}**」，再輸入 `stackvane help`。
 - 按清單最後面的垃圾桶圖示（或按右鍵選「**{{Uninstall…}}**」）就能解除安裝。App 會連同它留下的檔案一起列出，勾選的會移到垃圾桶；可能和別的 App 共用的不會預先勾選。iCloud 裡的資料和你的文件不會動到。還有其他套件在用的 Homebrew 項目不能移除。
 
 ## 更新來源

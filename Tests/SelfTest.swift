@@ -29,6 +29,7 @@ enum SelfTest {
             case "recheck": recheck()
             case "settings": settings()
             case "uninstall": uninstall()
+            case "cli": search(); appStore(); homebrewSetup(); cli()
             case "web": web(); choices(); caskDownload(); clocks()
             default: check("unknown suite \(suite)", false)
             }
@@ -752,6 +753,100 @@ enum SelfTest {
         check("remove: labelled as removed", r.jobs.allSatisfy { $0.status == .done && $0.doneText == L("Removed") })
         check("remove: other sources can't be removed", BrewRemoval.item(Item(name: "x", source: .npm, key: "x", version: "1")) == nil)
         check("remove: lists what still uses it", BrewRemoval.users(of: installed("simdjson", .brewFormula)) == ["node", "some-app"] && BrewRemoval.users(of: installed("lonely", .brewFormula)) == [])
+    }
+
+    private static func pkg(_ name: String, app: Bool = true, _ desc: String, _ n: Int? = nil) -> BrewPackage {
+        BrewPackage(name: name, isApp: app, title: name, desc: desc, version: "1.0", homepage: nil, installs: n)
+    }
+
+    private static func search() {
+        let list = [pkg("zeta-note", "Tiny notes", 5), pkg("bignote", "Popular note app", 90_000), pkg("clip", "Video and audio player", 100),
+                    pkg("vidtool", app: false, "Convert video", 50), pkg("visual-studio-code", "Open-source code editor", 9), pkg("mail", "Available mail client", 1), pkg("helper", "Tools using ai", 1)]
+        func names(_ q: String, _ k: BrewCatalog.Kind = .all) -> [String] { BrewCatalog.search(list, .text(q), kind: k).map(\.name) }
+        check("search: words in any order", names("player video") == ["clip"] && names("video player") == ["clip"], names("player video"))
+        check("search: every word has to match", names("video banana").isEmpty)
+        check("search: popular first", names("note") == ["bignote", "zeta-note"], names("note"))
+        check("search: exact name beats popular", BrewCatalog.search([pkg("note-x", "", 90_000), pkg("note", "", nil)], .text("note")).first?.name == "note")
+        check("search: Chinese words", names("筆記") == names("note") && names("笔记软件") == names("note") && names("影片播放器") == ["clip"], names("影片播放器"))
+        check("search: unknown Chinese finds nothing", names("鱷魚").isEmpty && names("影片鱷魚").isEmpty)
+        check("search: apps or tools only", names("video", .apps) == ["clip"] && names("video", .tools) == ["vidtool"])
+        check("search: nicknames and separators", names("vscode") == ["visual-studio-code"] && names("visual studio").count == 1 && names("visual_studio-code").count == 1)
+        check("search: short words match only the start", names("ai") == ["helper"], names("ai"))
+        check("search: blank", names("  ").isEmpty && names("a").isEmpty)
+        let c = BrewCatalog.counts(["formulae": ["node": [["formula": "node", "count": "604,279"], ["formula": "node --HEAD", "count": "3"]], "bad": []]])
+        check("search: install counts", c == ["node": 604_279], c)
+        check("search: odd counts are ignored", BrewCatalog.counts(nil).isEmpty && BrewCatalog.counts([1, 2]).isEmpty)
+    }
+
+    private static let storeLines = """
+    {"adamID":11,"name":"Paper：Notes","price":0,"formattedPrice":"Free","sellerName":"Me","version":"2","appStorePageURL":"https://apps.apple.com/us/app/id11","bundleID":"me.paper","icon100URL":"https://is1-ssl.mzstatic.com/a.png","kind":"mac-software","minimumOSVersion":"14.0"}
+    {"adamID":12,"name":"Paid","price":9.9,"formattedPrice":"$9.90","appStorePageURL":"https://apps.apple.com/us/app/id12","bundleID":"me.paid","icon100URL":"https://evil.example/a.png"}
+    {"adamID":13,"name":"Phone only","price":0,"appStorePageURL":"https://apps.apple.com/us/app/id13","supportedDevices":["iPhone5s-iPhone5s"]}
+    {"adamID":14,"name":"No price","appStorePageURL":"https://apps.apple.com/us/app/id14"}
+    {"adamID":15,"name":"Bad page","price":0,"appStorePageURL":"file:///etc/passwd"}
+    not json
+    """
+
+    private static func appStore() {
+        let l = AppStoreSearch.parse(storeLines)
+        check("app store: only Mac apps with a known price and page", l.map(\.id) == [11, 12], l.map(\.id))
+        check("app store: icons only from Apple", l[0].icon != nil && l[1].icon == nil)
+        check("app store: free apps install with mas", l[0].installItem?.update?.args == ["get", "11"] && l[0].installItem?.update?.sudo == true && l[0].installItem?.id == "appStore:11")
+        check("app store: paid apps are never installed", l[1].installItem == nil && l[1].storeURL?.scheme == "macappstore")
+        let rows = AppStoreSearch.mix([pkg("a", ""), pkg("paper", ""), pkg("b", "")], l).map(\.id)
+        check("app store: same app side by side, nothing lost", rows.count == 5 && rows.firstIndex(of: "appStore:11") == rows.firstIndex(of: "|brewCask:paper").map { $0 + 1 }, rows)
+        let home = ProcessInfo.processInfo.environment["CFFIXED_USER_HOME"]!
+        check("app store: a failed search is not “nothing found”", AppStoreSearch.find("paper") == .failed)
+        try? storeLines.write(toFile: home + "/appstore.jsonl", atomically: true, encoding: .utf8)
+        check("app store: search", AppStoreSearch.find("--paper") == .apps(l) && AppStoreSearch.find("nothing") == .apps([]))
+        let log = (try? String(contentsOfFile: home + "/mas.log", encoding: .utf8)) ?? ""
+        check("app store: text can't become an option", log.contains("search --json --price -- --paper"), log)
+        check("app store: off by default", MainActor.assumeIsolated { !InstallModel().withStore })
+    }
+
+    private static func homebrewSetup() {
+        let sha = String(repeating: "a", count: 64)
+        func json(_ url: String, _ digest: String) -> String { #"{"tag_name":"7.0","assets":[{"name":"Homebrew.pkg","size":10,"digest":"\#(digest)","browser_download_url":"\#(url)"}]}"# }
+        let good = "https://github.com/Homebrew/brew/releases/download/7.0/Homebrew.pkg"
+        check("homebrew: official package", HomebrewSetup.package(json(good, "sha256:" + sha)) == .init(url: good, size: 10, sha256: sha, version: "7.0"))
+        check("homebrew: other addresses or no checksum are refused", HomebrewSetup.package(json("https://github.com/evil/brew/releases/download/7.0/Homebrew.pkg", "sha256:" + sha)) == nil
+            && HomebrewSetup.package(json(good, "")) == nil && HomebrewSetup.package("[]") == nil)
+        let f = FileManager.default.temporaryDirectory.appendingPathComponent("svtest-\(getpid()).pkg")
+        try? Data("abc".utf8).write(to: f)
+        defer { try? FileManager.default.removeItem(at: f) }
+        let abc = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        check("homebrew: checksum", HomebrewSetup.sha256(f) == abc, HomebrewSetup.sha256(f) ?? "")
+        check("homebrew: a wrong checksum is refused", !HomebrewSetup.verified(f, .init(url: good, size: 3, sha256: sha, version: "7.0")))
+        check("homebrew: an unsigned package is refused", !HomebrewSetup.verified(f, .init(url: good, size: 3, sha256: abc, version: "7.0")))
+    }
+
+    private static func cli() {
+        let home = ProcessInfo.processInfo.environment["CFFIXED_USER_HOME"]!, fm = FileManager.default
+        try? fm.createDirectory(atPath: home + "/web", withIntermediateDirectories: true)     // 不連網路
+        func log(_ f: String) -> String { (try? String(contentsOfFile: home + "/" + f, encoding: .utf8)) ?? "" }
+        let o = CLI.parse(["install", "-y", "a", "--", "--json"])
+        check("cli: options", o.command == "install" && o.names == ["a", "--json"] && o.yes && !o.json && CLI.parse(["--wat"]).bad == "--wat" && CLI.parse([]).command == "help" && CLI.parse(["-v"]).command == "version")
+        check("cli: wide characters line up", CLI.width("筆記a") == 5 && CLI.table([["筆記", "x"], ["abcd", "y"]]) == "筆記  x\nabcd  y")
+        check("cli: control characters are removed", CLI.clean("a\u{1B}[31mb\u{202E}") == "a [31mb ")
+        try? JSONEncoder().encode([pkg("tool", app: false, "A tool"), pkg("both", app: false, ""), pkg("both", "")]).write(to: Updater.folder.appendingPathComponent("brew-catalog-2.json"))
+        check("cli: unknown command and option", CLI.run(["frob"]) == 1 && CLI.run(["list", "--wat"]) == 1)
+        check("cli: search", CLI.run(["search", "tool"]) == 0 && CLI.run(["search", "zzzz"]) == 1)
+        check("cli: nothing is installed without an answer", CLI.run(["install", "tool"]) == 1 && log("brew-changes").isEmpty)
+        check("cli: same name twice needs an ID", CLI.run(["install", "both", "--yes"]) == 1 && log("brew-changes").isEmpty)
+        check("cli: install", CLI.run(["install", "tool", "--yes"]) == 0 && log("brew-changes").contains("install --formula tool"), log("brew-changes"))
+        check("cli: installing uses a current catalog", log("brew-auto").contains("install []"), log("brew-auto"))
+        check("cli: free App Store app", CLI.run(["install", "appStore:11", "--yes"]) == 0 && log("mas.log").contains("get 11"), log("mas.log"))
+        check("cli: paid App Store app is refused", CLI.run(["install", "appStore:12", "--yes"]) == 1 && !log("mas.log").contains("get 12"))
+        check("cli: packages in use stay", CLI.run(["uninstall", "toolx", "--yes"]) == 1 && !log("brew-changes").contains("uninstall"), log("brew-changes"))
+        check("cli: update one item", CLI.run(["update", "toolx", "--yes"]) == 0 && CLI.run(["update"]) == 1 && CLI.run(["update", "no-such-thing"]) == 1)
+        // 捷徑：只換掉自己的
+        let d = home + "/bin", a = "/x/Stackvane.app/Contents/Resources/stackvane"
+        try? fm.createDirectory(atPath: d, withIntermediateDirectories: true)
+        check("cli: link", CLI.link(true, folder: d, script: a) && CLI.link(true, folder: d, script: "/y/S.app/Contents/Resources/stackvane")
+            && (try? fm.destinationOfSymbolicLink(atPath: d + "/stackvane")) == "/y/S.app/Contents/Resources/stackvane")
+        check("cli: unlink", CLI.link(false, folder: d) && !Uninstaller.exists(d + "/stackvane"))
+        fm.createFile(atPath: d + "/stackvane", contents: Data("mine".utf8))
+        check("cli: someone else's command is left alone", !CLI.link(true, folder: d, script: a) && !CLI.link(false, folder: d) && fm.contents(atPath: d + "/stackvane") == Data("mine".utf8))
     }
 
     private static func catalog() {

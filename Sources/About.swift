@@ -6,6 +6,8 @@ enum About {
     static let authorPage = URL(string: "https://github.com/jackie30O7")!
     static let repository = URL(string: "https://github.com/jackie30O7/Stackvane")!
     static let bugReport = URL(string: "https://github.com/jackie30O7/Stackvane/issues/new/choose")!
+    /// 作者的 Homebrew tap：「作者的軟體」從這裡讀，新軟體放上去就會自動出現
+    static let tap = "jackie30O7/tap"
     static var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—" }
 
     struct Credit { let name: String; let url: URL; let what: String }

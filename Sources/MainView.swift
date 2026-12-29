@@ -400,6 +400,16 @@ struct Sidebar: View {
                     row(.all, L("All"), "square.grid.2x2", base.filter { showDeps || !$0.isDependency || $0.hasUpdate }.count, 0, Theme.cyan)
                     row(.updates, L("Updates"), "arrow.down.circle", store.updateCount, store.updateCount, Theme.red)
                     row(.cantUpdate, L("Can't update"), "nosign", base.filter { $0.cantUpdateReason != nil }.count, 0, Theme.orange)
+                    Button { AppDelegate.shared.openInstall(byAuthor: true) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "sparkles").frame(width: 18).foregroundStyle(Theme.dim)
+                            Text(L("More from the author of Stackvane")).lineLimit(1).minimumScaleFactor(0.65).foregroundStyle(Theme.text.opacity(0.8))
+                            Spacer(minLength: 4)
+                            Image(systemName: "arrow.up.forward").font(.system(size: 9, weight: .bold)).foregroundStyle(Theme.dim)
+                        }
+                        .font(.system(size: 13)).padding(.horizontal, 12).padding(.vertical, 7).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).padding(.horizontal, 8)
                     ForEach(Source.Group.allCases, id: \.self) { g in
                         let sources = store.availableSources.filter { $0.group == g && !Prefs.hiddenSources.contains($0) }
                         if !sources.isEmpty {

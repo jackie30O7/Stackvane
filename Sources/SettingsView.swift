@@ -25,6 +25,9 @@ final class SettingsModel: ObservableObject {
     @Published var launchAtLogin = LoginItem.isEnabled {
         didSet { if launchAtLogin != LoginItem.isEnabled { LoginItem.set(launchAtLogin); launchAtLogin = LoginItem.isEnabled } }
     }
+    @Published var terminalCommand = CLI.isLinked {
+        didSet { if terminalCommand != CLI.isLinked { _ = CLI.link(terminalCommand); terminalCommand = CLI.isLinked } }
+    }
     @Published var interval = Prefs.checkIntervalHours {
         didSet { d.set(interval, forKey: "checkIntervalHours") }
     }
@@ -49,6 +52,7 @@ final class SettingsModel: ObservableObject {
     /// 每次打開設定時重讀：開機啟動可能在系統設定或權限精靈改過，食譜可能在背景同步過
     func reload() {
         if launchAtLogin != LoginItem.isEnabled { launchAtLogin = LoginItem.isEnabled }
+        if terminalCommand != CLI.isLinked { terminalCommand = CLI.isLinked }
         syncNotify()
         recipeState = RecipeSync.state
         if selfCheck != .checking { selfCheck = .idle }
@@ -153,6 +157,11 @@ struct SettingsView: View {
                 }
                 Toggle(L("Launch at login"), isOn: $model.launchAtLogin)
                 Button(L("Permissions…")) { AppDelegate.shared.openPermissions() }
+                VStack(alignment: .leading, spacing: 3) {
+                    Toggle(L("Use the “stackvane” command in Terminal"), isOn: $model.terminalCommand).disabled(CLI.linkFolder == nil)
+                    Text(CLI.linkFolder == nil ? L("Homebrew is not installed. Get it from brew.sh first.") : L("Search, install, update and uninstall from Terminal. Type “stackvane help” to start."))
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
             }
 
             Section(L("Update Checks")) {

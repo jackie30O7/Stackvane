@@ -31,6 +31,9 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 ## Cài đặt và gỡ bỏ
 - Nhấp **+** ở đầu cửa sổ chính (hoặc nhấn **⌘N**) để mở **Cài đặt phần mềm**, rồi nhập tên hoặc dán địa chỉ GitHub để cài đặt bằng Homebrew.
 - Nếu Homebrew không có, hãy dùng **Tìm tap riêng của tác giả**. Nguồn được hiển thị trước khi cài đặt và chỉ mục đó được tin cậy.
+- Bật **Tìm cả trong App Store** để hiển thị cả kết quả từ App Store. Khi đó nội dung tìm kiếm được gửi đến Apple. Ứng dụng miễn phí được cài đặt tại đây; ứng dụng trả phí mở trong App Store. Cần công cụ miễn phí mas.
+- **Ứng dụng khác của tác giả Stackvane** ở thanh bên liệt kê các ứng dụng khác của tác giả. Nếu máy Mac chưa có Homebrew, Stackvane sẽ đề nghị tải trình cài đặt chính thức.
+- Để dùng trong Terminal, hãy bật **Dùng lệnh “stackvane” trong Terminal** trong Cài đặt › Cài đặt chung, rồi gõ `stackvane help`.
 - Bấm biểu tượng thùng rác ở cuối hàng (hoặc bấm chuột phải, chọn **Gỡ cài đặt…**) để gỡ cài đặt. Ứng dụng được liệt kê cùng các tệp nó để lại; những mục đã chọn sẽ vào Thùng rác. Mục mà ứng dụng khác có thể dùng sẽ không được chọn sẵn. Dữ liệu iCloud và tài liệu của bạn không bị động đến. Không thể gỡ các mục Homebrew mà gói khác vẫn cần.
 
 ## Bản cập nhật lấy từ đâu

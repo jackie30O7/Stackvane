@@ -17,7 +17,9 @@ Stackvane 是 macOS 選單列 App，列出已安裝的 App 與套件及其來源
 - 一次更新全部、選取的幾個或單一項目
 - 略過版本或隱藏項目的所有更新、更新紀錄，以及付費 App 大版本升級前的警示
 - 更新前開啟版本說明頁
-- 以名稱或 GitHub 網址透過 Homebrew 安裝軟體（包含作者自己的 tap）
+- 搜尋並安裝軟體：以名稱、說明或 GitHub 網址搜尋 Homebrew（包含作者自己的 tap），也可選擇一併搜尋 App Store
+- Mac 上沒有 Homebrew 時，引導安裝
+- 可在終端機使用的 `stackvane` 指令
 - 解除安裝 App 並清理殘留檔案，移到垃圾桶前可逐項確認
 - 將清單匯出為 CSV
 - 檢查非套件管理工具安裝的 App 是否有新版本
@@ -63,6 +65,22 @@ brew install --cask jackie30O7/tap/stackvane
 本程式使用自簽憑證且未經 Apple 公證，因此 macOS 會阻擋首次開啟。請到 **系統設定 > 隱私權與安全性**，按 **強制打開**。
 
 首次啟動時，設定視窗會列出 Stackvane 使用的權限。更新 Homebrew cask 需要「App 管理」權限，其餘為選用。
+
+### 終端機
+
+到 **設定 > 一般** 打開「在終端機使用『stackvane』指令」，之後即可使用：
+
+```bash
+stackvane search video player    # 加上 --app-store 會一併搜尋 App Store
+stackvane install iina
+stackvane updates
+stackvane update --all
+stackvane uninstall iina
+```
+
+安裝、更新與解除安裝前，會先列出變更內容並要求確認。所有指令請見 `stackvane help`。
+
+### 更新
 
 若要更新 Stackvane，請到 **設定 > 檢查更新**。以 Homebrew 安裝的版本也適用。
 

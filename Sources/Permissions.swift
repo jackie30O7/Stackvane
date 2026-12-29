@@ -219,7 +219,9 @@ final class PermissionsModel: ObservableObject {
 
 struct PermissionsView: View {
     @ObservedObject var model: PermissionsModel
+    @ObservedObject var setup = HomebrewSetup.shared
     var done: () -> Void
+    var hadHomebrew = Shell.which("brew") != nil      // 打開精靈時就有的話，不用列出來
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -232,6 +234,14 @@ struct PermissionsView: View {
                 }
             }
             .padding(.bottom, 2)
+
+            if !hadHomebrew {
+                card(n: 0, title: "Homebrew", tag: L("Recommended"), tagColor: Theme.cyan, symbol: "mug",
+                     detail: L("Homebrew installs and updates most apps and tools. Stackvane can download its official installer for you."), steps: nil) { EmptyView() } action: {
+                    if setup.installed { Label(L("Installed"), systemImage: "checkmark.circle.fill").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.green) }
+                    else { HomebrewSetupButton() }
+                }
+            }
 
             // 1. App 管理
             card(n: 1, title: L("App Management"), tag: L("Required"), tagColor: Theme.orange, symbol: "app.badge.checkmark",
@@ -414,8 +424,10 @@ struct PermissionsView: View {
                 Image(systemName: symbol).font(.system(size: 17, weight: .semibold)).foregroundStyle(Theme.cyan)
                     .frame(width: 40, height: 40).accessibilityHidden(true)
                 // 排序編號
-                Text("\(n)").font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(Theme.onAccent)
-                    .frame(width: 16, height: 16).background(Circle().fill(Theme.cyan)).offset(x: -6, y: -6)
+                if n > 0 {
+                    Text("\(n)").font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(Theme.onAccent)
+                        .frame(width: 16, height: 16).background(Circle().fill(Theme.cyan)).offset(x: -6, y: -6)
+                }
             }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {

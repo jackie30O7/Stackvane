@@ -31,6 +31,9 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 ## Installieren und entfernen
 - Klicke oben im Hauptfenster auf **+** (oder drücke **⌘N**), um **Software installieren** zu öffnen. Gib einen Namen ein oder füge eine GitHub-Adresse ein, um mit Homebrew zu installieren.
 - Wenn Homebrew es nicht führt, nutze **Eigenen Tap des Autors suchen**. Vor der Installation wird die Quelle angezeigt, und nur diesem Objekt wird vertraut.
+- Aktiviere **Auch im App Store suchen**, um auch Ergebnisse aus dem App Store zu sehen. Dein Suchtext wird dann an Apple gesendet. Kostenlose Apps lassen sich hier installieren, kostenpflichtige öffnen sich im App Store. Dafür ist das kostenlose Werkzeug mas nötig.
+- **Mehr vom Autor von Stackvane** in der Seitenleiste zeigt weitere Apps des Autors. Fehlt Homebrew auf deinem Mac, bietet Stackvane an, das offizielle Installationsprogramm zu laden.
+- Für das Terminal aktivierst du **Befehl „stackvane“ im Terminal verwenden** unter Einstellungen › Allgemein und gibst dann `stackvane help` ein.
 - Klicke auf das Papierkorb-Symbol am Zeilenende (oder per Rechtsklick auf **Deinstallieren …**), um etwas zu deinstallieren. Apps werden mit den Dateien angezeigt, die sie hinterlassen; Ausgewähltes kommt in den Papierkorb. Was andere Apps mitbenutzen könnten, ist nicht vorausgewählt. iCloud-Daten und deine Dokumente bleiben unberührt. Homebrew-Objekte, die andere Pakete noch brauchen, lassen sich nicht entfernen.
 
 ## Woher Updates kommen

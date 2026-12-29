@@ -118,6 +118,19 @@ enum Actions {
         }
     }
 
+    /// App Store 的免費 App：說明要登入和輸入密碼
+    static func confirmInstall(_ p: StoreApp) {
+        guard let it = p.installItem else { return }
+        let a = NSAlert()
+        a.messageText = L("Install “%@”?", p.name)
+        a.informativeText = ["App Store · " + p.priceText, p.seller].filter { !$0.isEmpty }.joined(separator: "\n")
+            + "\n\n" + L("You need to be signed in to the App Store. macOS needs your login password to install.")
+        a.addButton(withTitle: L("Install"))
+        a.addButton(withTitle: L("Cancel"))
+        NSApp.activate(ignoringOtherApps: true)
+        if a.runModal() == .alertFirstButtonReturn { Runner.shared.start([it]) }
+    }
+
     static func showError(_ title: String, _ error: Error) {
         let a = NSAlert()
         a.messageText = title
@@ -346,7 +359,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         if u.host == "settings" { openSettings() }
-        if u.host == "install" { openInstall() }
+        if u.host == "install" {
+            openInstall(byAuthor: u.path == "/author")
+            // 測試用：stackvane://install?q=note
+            if let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value { installModel.text = q }
+        }
         if u.host == "help" { DocWindow.showHelp() }
         if u.host == "style", let s = UIStyle(rawValue: String(u.path.dropFirst())) { StyleStore.shared.current = s }   // 測試用：stackvane://style/obsidian
         if u.host == "changelog" { DocWindow.showChangelog() }
@@ -494,7 +511,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.scan()
     }
 
-    func openInstall() {
+    func openInstall(byAuthor: Bool = false) {
         if installWindow == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 560),
                              styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
@@ -510,6 +527,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 .sink { [weak self] _ in self?.installModel.close() }
                 .store(in: &bag)
         }
+        if byAuthor { installModel.text = "" }
         installModel.open()
         installWindow?.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
@@ -570,6 +588,9 @@ extension NSWindow {
         setFrameOrigin(NSPoint(x: (vis.midX - frame.width / 2).rounded(), y: (vis.midY - frame.height / 2).rounded()))
     }
 }
+
+// 終端機指令「stackvane」（Contents/Resources/stackvane）。要放在最前面：後面的文字是使用者輸入的
+if CommandLine.arguments.count > 1, CommandLine.arguments[1] == "--cli" { exit(CLI.run(Array(CommandLine.arguments.dropFirst(2)))) }
 
 // sudo 要密碼時會用 Stackvane --askpass 叫出密碼視窗（見 Updater.swift）
 if CommandLine.arguments.contains("--askpass") {

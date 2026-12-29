@@ -13,6 +13,7 @@ struct BrewPackage: Codable, Identifiable, Hashable {
     var mayAskPassword = false
     var tap: String?                // 第三方 tap（「擁有者/名稱」）；nil 是官方庫
     var sourcePage: String?         // 第三方 tap：這份定義檔在 GitHub 上的頁面
+    var installs: Int? = nil        // 最近 30 天的安裝次數（Homebrew 公開的統計），用來把熱門的排前面
 
     var source: Source { isApp ? .brewCask : .brewFormula }
     var id: String { (tap ?? "") + "|" + itemID }
@@ -41,7 +42,7 @@ struct BrewPackage: Codable, Identifiable, Hashable {
 /// Homebrew 官方庫的目錄（formulae.brew.sh 的公開資料）。
 /// 原始檔很大，所以只有打開安裝視窗時才下載（一天最多一次），整理成小索引，關窗後從記憶體放掉。
 enum BrewCatalog {
-    static var indexURL: URL { Updater.folder.appendingPathComponent("brew-catalog.json") }
+    static var indexURL: URL { Updater.folder.appendingPathComponent("brew-catalog-2.json") }
     private static let loading = NSLock()
     private static let base = "https://formulae.brew.sh/api/"
 
@@ -52,17 +53,31 @@ enum BrewCatalog {
         let old = { (try? Data(contentsOf: indexURL)).flatMap { try? JSONDecoder().decode([BrewPackage].self, from: $0) } }
         if let saved, !Age.due(saved, maxAge), let list = old() { return list }
         guard let f = download("formula.json"), let c = download("cask.json"), f.count > 1000, c.count > 1000 else { return old() }
-        let list = f.compactMap(formula) + c.compactMap(cask)
+        // 安裝次數只影響排序，拿不到也沒關係
+        let tools = installs("analytics/install-on-request/homebrew-core/30d.json"), apps = installs("analytics/cask-install/homebrew-cask/30d.json")
+        let list = (f.compactMap(formula) + c.compactMap(cask)).map { var p = $0; p.installs = (p.isApp ? apps : tools)[p.name]; return p }
+        try? FileManager.default.removeItem(at: Updater.folder.appendingPathComponent("brew-catalog.json"))     // 2.36 以前的格式
         if let d = try? JSONEncoder().encode(list) { try? d.write(to: indexURL, options: .atomic) }
         return list
     }
 
-    private static func download(_ file: String) -> [[String: Any]]? {
-        let tmp = Updater.folder.appendingPathComponent(file + ".download")
+    private static func installs(_ file: String) -> [String: Int] { counts(fetch(file)) }
+
+    /// {"formulae": {"node": [{"formula": "node", "count": "604,279"}, …]}}：第一筆是一般安裝
+    static func counts(_ json: Any?) -> [String: Int] {
+        ((json as? [String: Any])?["formulae"] as? [String: [[String: Any]]] ?? [:]).compactMapValues { l in
+            (l.first?["count"] as? String).flatMap { Int($0.replacingOccurrences(of: ",", with: "")) }
+        }
+    }
+
+    private static func download(_ file: String) -> [[String: Any]]? { fetch(file) as? [[String: Any]] }
+
+    private static func fetch(_ file: String) -> Any? {
+        let tmp = Updater.folder.appendingPathComponent(file.replacingOccurrences(of: "/", with: "-") + ".download")
         defer { try? FileManager.default.removeItem(at: tmp) }
         let r = Shell.run("curl", ["-sSfL", "--compressed", "-m", "120", "-A", "Stackvane", "-o", tmp.path, base + file], timeout: 150)
         guard r.ok, let d = try? Data(contentsOf: tmp) else { return nil }
-        return try? JSONSerialization.jsonObject(with: d) as? [[String: Any]]
+        return try? JSONSerialization.jsonObject(with: d)
     }
 
     /// 已停用或準備移除的不列
@@ -115,26 +130,45 @@ enum BrewCatalog {
         }
     }
 
-    static func search(_ list: [BrewPackage], _ query: Query, limit: Int = 60) -> [BrewPackage] {
+    enum Kind: String, CaseIterable { case all, apps, tools }
+
+    static func search(_ list: [BrewPackage], _ query: Query, kind: Kind = .all, limit: Int = 60) -> [BrewPackage] {
         switch query {
         case .repo(let r):
             let k = r.lowercased(), name = k.split(separator: "/").last.map(String.init) ?? k
             // 名稱跟專案一樣的排前面；測試版（名稱有 @）排後面
             func rank(_ p: BrewPackage) -> Int { (p.name == name ? 0 : 1) + (p.name.contains("@") ? 2 : 0) }
-            return Array(list.filter { $0.repos.contains(k) }.sorted { (rank($0), $0.name) < (rank($1), $1.name) }.prefix(limit))
+            return Array(list.filter { $0.repos.contains(k) && (kind == .all || $0.isApp == (kind == .apps)) }.sorted { (rank($0), $0.name) < (rank($1), $1.name) }.prefix(limit))
         case .tapItem: return []
         case .text(let t):
-            let q = t.lowercased()
-            guard q.count > 1 else { return [] }
-            var hits: [(Int, BrewPackage)] = []
-            for p in list {
-                let n = p.name, title = p.title.lowercased()
-                let r: Int
-                if n == q || title == q { r = 0 } else if n.hasPrefix(q) || title.hasPrefix(q) { r = 1 }
-                else if n.contains(q) || title.contains(q) { r = 2 } else if p.desc.lowercased().contains(q) { r = 3 } else { continue }
-                hits.append((r + (n.contains("@") ? 1 : 0), p))
+            let q = SearchWords.plain(t), groups = SearchWords.groups(t)
+            guard t.trimmingCharacters(in: .whitespaces).count > 1, !groups.isEmpty else { return [] }
+            var hits: [(Double, BrewPackage)] = []
+            for p in list where kind == .all || p.isApp == (kind == .apps) {
+                let name = SearchWords.plain(p.name), title = p.isApp ? SearchWords.plain(p.title) : name, desc = SearchWords.plain(p.desc)
+                if name == q || title == q { hits.append((-100, p)); continue }      // 完全一樣的一定在最前面
+                /// 1 名稱裡某個字的開頭、2 名稱裡、3 說明裡某個字的開頭、4 說明裡、nil 沒有
+                func rank(_ w: String) -> Int? {
+                    let start = " " + w
+                    if name.hasPrefix(w) || title.hasPrefix(w) || name.contains(start) || title.contains(start) { return 1 }
+                    let long = w.count > 3 || !w.allSatisfy(\.isASCII)      // 很短的字（ai、zip）只比開頭，不然什麼都符合
+                    if long, name.contains(w) || title.contains(w) { return 2 }
+                    if desc.hasPrefix(w) || desc.contains(start) { return 3 }
+                    return long && desc.contains(w) ? 4 : nil
+                }
+                // 每一組字都要有；名次看最差的那一組
+                var worst = 0
+                for g in groups {
+                    guard let r = g.compactMap(rank).min() else { worst = -1; break }
+                    worst = max(worst, r)
+                }
+                // 熱門的往前：安裝次數每多十倍，大約抵兩個名次
+                if worst > 0 { hits.append((Double(worst + (p.name.contains("@") ? 2 : 0)) / 2 + (p.isApp ? 0 : 0.7) - log10(Double(p.installs ?? 0) + 1), p)) }      // 命令列工具的次數含自動化環境，會偏高
             }
-            return hits.sorted { ($0.0, $0.1.name.count, $0.1.name) < ($1.0, $1.1.name.count, $1.1.name) }.prefix(limit).map(\.1)
+            return hits.sorted { a, b in
+                if a.0 != b.0 { return a.0 < b.0 }
+                return (a.1.name.count, a.1.name) < (b.1.name.count, b.1.name)
+            }.prefix(limit).map(\.1)
         }
     }
 }
@@ -171,6 +205,9 @@ enum TapFinder {
             return .items(details(found).filter { $0.repos.contains(r.lowercased()) })
         }
     }
+
+    /// 一個 tap 裡的所有軟體
+    static func all(in tap: String) -> Found { contents(of: tap).map { .items(details($0)) } ?? .failed }
 
     /// 搜尋結果裡屬於這位作者的 tap（「擁有者/去掉 homebrew- 的名稱」）
     static func taps(_ o: [String: Any], owner: String) -> [String] {

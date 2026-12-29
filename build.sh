@@ -14,7 +14,7 @@ preflight_build
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.36.0"
+VERSION="2.37.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 # 已經裝過就裝回原來的位置（不算專案資料夾裡剛編好的那份）
@@ -41,6 +41,7 @@ cp Icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp Resources/vendor-recipes.json "$APP/Contents/Resources/"
 cp Resources/installomator-recipes.json "$APP/Contents/Resources/"
 cp CHANGELOG.md "$APP/Contents/Resources/"
+cp Resources/stackvane "$APP/Contents/Resources/"
 rm -rf "$APP/Contents/Resources/OpenUpdaterRecipes" && cp -R Resources/OpenUpdaterRecipes "$APP/Contents/Resources/"
 
 # 翻譯：Resources/<語言>.lproj 會自動放進 App

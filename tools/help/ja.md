@@ -31,6 +31,9 @@ Stackvane はメニューバーに常駐し、Mac にあるすべての App と�
 ## インストールと削除
 - メインウインドウ上部の **+**(または **⌘N**)で「**{{Install Software}}**」を開き、名前を入力するか GitHub のアドレスを貼り付けると、Homebrew でインストールできます。
 - Homebrew にない場合は「**{{Look for the author's own tap}}**」を使えます。インストール前に提供元を確認でき、信頼するのはその項目だけです。
+- **{{Also search the App Store}}** をオンにすると App Store の結果も表示されます。検索した文字は Apple に送信されます。無料の App はここでインストールでき、有料の App は App Store で開きます。無料ツール mas が必要です。
+- サイドバーの **{{More from the author of Stackvane}}** には作者のほかの App が表示されます。Mac に Homebrew がない場合は、公式インストーラのダウンロードを案内します。
+- ターミナルで使うには、{{Settings}} › {{General}} で **{{Use the “stackvane” command in Terminal}}** をオンにして、`stackvane help` と入力します。
 - 行の右端にあるゴミ箱アイコン（または右クリックの「**{{Uninstall…}}**」）でアンインストールできます。アプリは残したファイルと一緒に一覧表示され、選択したものがゴミ箱に移動します。ほかのアプリと共有の可能性があるものは、最初は選択されません。iCloud のデータと書類には触れません。ほかのパッケージが使っている Homebrew の項目は削除できません。
 
 ## アップデートの入手元
