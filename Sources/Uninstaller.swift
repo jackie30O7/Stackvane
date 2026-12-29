@@ -33,10 +33,39 @@ enum Uninstaller {
 
     struct Leftover: Identifiable, Equatable {
         enum Reason { case own, maybe, shared }
+        /// 為什麼認為它屬於這個 App
+        enum Why: String, CaseIterable {
+            case id, name, company, group, team, component, runs, link, crash, zap, download
+            var text: String {
+                switch self {
+                case .id: L("Named with the app's identifier")
+                case .name: L("Has the same name as the app")
+                case .company: L("In the developer's folder, named after the app")
+                case .group: L("Listed in the app's signature")
+                case .team: L("From the same developer")
+                case .component: L("Belongs to a component inside the app")
+                case .runs: L("Starts a program inside the app")
+                case .link: L("A shortcut into the app")
+                case .crash: L("Crash report from the app")
+                case .zap: L("On Homebrew's cleanup list for this app")
+                case .download: L("Installer downloaded by Homebrew")
+                }
+            }
+        }
         var path: String
         var reason: Reason
+        var why = Why.id
+        var keep = false           // 可能有拿不回來的資料（見 Keepsakes）
         var size: Int64?           // nil：沒有權限，或還沒算
         var id: String { path }
+        /// 預先勾選：確定是它的，而且刪了不會少掉重要的資料
+        var preselected: Bool { reason == .own && !keep }
+        /// 顯示用的名稱：Homebrew 下載檔前面有一長串代碼
+        var title: String {
+            let n = (path as NSString).lastPathComponent
+            guard why == .download, let r = n.range(of: "--"), n[..<r.lowerBound].count == 64 else { return n }
+            return String(n[r.upperBound...])
+        }
     }
 
     /// 要找的地方。測試時換成暫時的資料夾
@@ -125,8 +154,8 @@ enum Uninstaller {
         return t.ids.filter { matches(n, $0) || matches(u, $0) }.map(\.count).max() ?? 0
     }
 
-    static func find(_ app: Trace, others: [Trace], zap: [String], places p: Places = Places()) -> [Leftover] {
-        var found: [String: Leftover.Reason] = [:]
+    static func find(_ app: Trace, others: [Trace], zap: [String], downloads: [String] = [], canRead: Bool = true, places p: Places = Places()) -> [Leftover] {
+        var found: [String: Leftover.Reason] = [:], whys: [String: Leftover.Why] = [:]
         // 同一個資料夾裡的檔案，上層只要確認一次
         var insideParents: [String: Bool] = [:]
         func inside(_ path: String) -> Bool {
@@ -136,7 +165,7 @@ enum Uninstaller {
             insideParents[parent] = ok
             return ok
         }
-        func add(_ path: String, _ r: Leftover.Reason) {
+        func add(_ path: String, _ r: Leftover.Reason, _ why: Leftover.Why) {
             guard allowed(path, p), exists(path), inside(path) else { return }
             var r = r
             // 別的 App 在簽章裡宣告要用這個共用資料夾
@@ -144,7 +173,9 @@ enum Uninstaller {
             // 同一個檔案用不同方法找到時：說是共用的優先，再來是確定的
             switch (found[path], r) {
             case (.shared?, _): break
-            case (_, .shared), (nil, _), (.maybe?, .own): found[path] = r
+            case (_, .shared), (nil, _), (.maybe?, .own):
+                if whys[path] == nil || found[path] == .maybe { whys[path] = why }
+                found[path] = r
             default: break
             }
         }
@@ -152,7 +183,7 @@ enum Uninstaller {
             for f in list(dir) {
                 let mine = strength(f, app)
                 guard mine > 0 else { continue }
-                add(dir + "/" + f, others.contains { strength(f, $0) >= mine } ? .shared : .own)
+                add(dir + "/" + f, others.contains { strength(f, $0) >= mine } ? .shared : .own, .id)
             }
         }
         /// 和 App 同名的資料夾也可能是公司的資料夾，裡面放著同公司其他 App 的東西
@@ -168,14 +199,14 @@ enum Uninstaller {
                 n = String(n.dropFirst(prefix.count))
                 if n.hasSuffix(".plist") { n = String(n.dropLast(6)) }
                 guard app.names.contains(where: { same($0, n) }) else { continue }
-                add(dir + "/" + f, others.contains { o in o.names.contains { same($0, n) } } || holdsOthers(dir + "/" + f) ? .shared : r)
+                add(dir + "/" + f, others.contains { o in o.names.contains { same($0, n) } } || holdsOthers(dir + "/" + f) ? .shared : r, .name)
             }
         }
         let lib = p.library, sys = p.systemLibrary
         for d in ["Application Support", "Caches", "HTTPStorages", "WebKit", "Preferences", "Preferences/ByHost", "Saved Application State", "Logs", "Containers",
                   "Group Containers", "Application Scripts", "LaunchAgents", "Cookies", "Services", "Internet Plug-Ins", "PreferencePanes", "QuickLook", "Spotlight",
                   "Screen Savers", "Input Methods", "Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments",
-                  "Caches/com.plausiblelabs.crashreporter.data"] { byID(lib + "/" + d) }
+                  "Caches/com.plausiblelabs.crashreporter.data", "Caches/com.apple.helpd/Generated"] { byID(lib + "/" + d) }
         for d in ["Application Support", "Caches", "Preferences", "Logs", "LaunchAgents", "LaunchDaemons", "PrivilegedHelperTools", "Internet Plug-Ins",
                   "PreferencePanes", "QuickLook", "Screen Savers", "Extensions"] { byID(sys + "/" + d) }
         for d in p.temp {
@@ -184,7 +215,7 @@ enum Uninstaller {
             for f in list(d) {
                 guard let plus = f.firstIndex(of: "+") else { continue }
                 let owner = String(f[f.index(after: plus)...]), mine = strength(owner, app)
-                if mine > 0 { add(d + "/" + f, others.contains { strength(owner, $0) >= mine } ? .shared : .own) }
+                if mine > 0 { add(d + "/" + f, others.contains { strength(owner, $0) >= mine } ? .shared : .own, .id) }
             }
         }
         for d in ["Application Support", "Caches", "Logs", "Preferences"] { byName(lib + "/" + d, .own); byName(sys + "/" + d, .own) }
@@ -201,28 +232,28 @@ enum Uninstaller {
                     for f in inside where app.productNames.contains(where: { same($0, f) }) {
                         let shared = others.contains { o in o.vendor == vendor && o.productNames.contains { same($0, f) } }
                         // 公司資料夾裡只剩這一個時，連外層一起移走，不留空資料夾
-                        add(inside.count == 1 && !shared ? dir : dir + "/" + f, shared ? .shared : .own)
+                        add(inside.count == 1 && !shared ? dir : dir + "/" + f, shared ? .shared : .own, .company)
                     }
                 }
             }
         }
         // 「安裝指令列工具」留下的捷徑：指向這個 App 裡面，App 移走後就壞了
         for d in [p.root + "/usr/local/bin", p.home + "/.local/bin"] {
-            for f in list(d) where (linkTarget(d + "/" + f) ?? "").hasPrefix(app.path + "/") { add(d + "/" + f, .own) }
+            for f in list(d) where (linkTarget(d + "/" + f) ?? "").hasPrefix(app.path + "/") { add(d + "/" + f, .own, .link) }
         }
         // 內附元件的沙盒資料夾：識別碼要完全相同，別的 App 也有同樣元件時算共用
         for d in ["Containers", "Application Scripts"] {
             for f in list(lib + "/" + d) where app.parts.contains(f.lowercased()) {
                 let n = f.lowercased()
-                add("\(lib)/\(d)/\(f)", others.contains { $0.parts.contains(n) || $0.ids.contains(n) } ? .shared : .own)
+                add("\(lib)/\(d)/\(f)", others.contains { $0.parts.contains(n) || $0.ids.contains(n) } ? .shared : .own, .component)
             }
         }
         // 簽章裡宣告的共用資料夾
         for d in ["Group Containers", "Application Scripts"] {
             for f in list(lib + "/" + d) {
                 let n = f.lowercased()
-                if app.groups.contains(n) { add("\(lib)/\(d)/\(f)", others.contains { $0.groups.contains(n) } ? .shared : .own) }
-                else if !app.team.isEmpty, n.hasPrefix(app.team + "."), strength(f, app) == 0 { add("\(lib)/\(d)/\(f)", others.contains { $0.team == app.team } ? .shared : .maybe) }
+                if app.groups.contains(n) { add("\(lib)/\(d)/\(f)", others.contains { $0.groups.contains(n) } ? .shared : .own, .group) }
+                else if !app.team.isEmpty, n.hasPrefix(app.team + "."), strength(f, app) == 0 { add("\(lib)/\(d)/\(f)", others.contains { $0.team == app.team } ? .shared : .maybe, .team) }
             }
         }
         // 開機項目：執行的程式在這個 App 裡面
@@ -230,16 +261,18 @@ enum Uninstaller {
             for f in list(d) where f.hasSuffix(".plist") {
                 guard let j = plist(d + "/" + f) else { continue }
                 let prog = j["Program"] as? String ?? (j["ProgramArguments"] as? [String])?.first ?? ""
-                if prog.hasPrefix(app.path + "/") || found.contains(where: { $0.value == .own && prog.hasPrefix($0.key + "/") }) { add(d + "/" + f, .own) }
+                if prog.hasPrefix(app.path + "/") || found.contains(where: { $0.value == .own && prog.hasPrefix($0.key + "/") }) { add(d + "/" + f, .own, .runs) }
             }
         }
         // 當機報告：「執行檔-日期.ips」、「執行檔_代號.plist」
         if app.executable.count >= 3 {
             for d in [lib + "/Logs/DiagnosticReports", sys + "/Logs/DiagnosticReports", lib + "/Application Support/CrashReporter"] {
                 for f in list(d) where f.hasPrefix(app.executable) {
-                    let rest = f.dropFirst(app.executable.count)
+                    var rest = f.dropFirst(app.executable.count)
+                    // 「App Helper」、「App Helper (GPU)」也是它的
+                    if rest.hasPrefix(" Helper") { rest = rest.dropFirst(7); if rest.hasPrefix(" ("), let end = rest.firstIndex(of: ")") { rest = rest[rest.index(after: end)...] } }
                     if rest.hasPrefix("_") || rest.hasPrefix("-") && rest.dropFirst().first?.isNumber == true {
-                        add(d + "/" + f, others.contains { $0.executable == app.executable } ? .shared : .own)
+                        add(d + "/" + f, others.contains { $0.executable == app.executable } ? .shared : .own, .crash)
                     }
                 }
             }
@@ -250,12 +283,13 @@ enum Uninstaller {
             for path in expand(z, p) {
                 let n = (path as NSString).lastPathComponent, mine = strength(n, app)
                 let bare = n.lowercased()
-                if others.contains(where: { strength(n, $0) > 0 && strength(n, $0) >= mine || $0.names.contains(bare) && !app.names.contains(bare) || $0.groups.contains(bare) }) { add(path, .shared) }
+                if others.contains(where: { strength(n, $0) > 0 && strength(n, $0) >= mine || $0.names.contains(bare) && !app.names.contains(bare) || $0.groups.contains(bare) }) { add(path, .shared, .zap) }
                 // 同一家公司還有別的 App：不是明顯屬於這個 App 的，可能是共用的
-                else if family && mine == 0 && !app.names.contains(bare) { add(path, .shared) }
-                else { add(path, path.hasPrefix(p.library + "/") || path.hasPrefix(p.systemLibrary + "/") || (path as NSString).lastPathComponent.hasPrefix(".") ? .own : .maybe) }
+                else if family && mine == 0 && !app.names.contains(bare) { add(path, .shared, .zap) }
+                else { add(path, path.hasPrefix(p.library + "/") || path.hasPrefix(p.systemLibrary + "/") || (path as NSString).lastPathComponent.hasPrefix(".") ? .own : .maybe, .zap) }
             }
         }
+        for d in downloads { add(d, .own, .download) }
         // 上層已經列了，裡面的就不用再列；裡面有共用的，上層也不預先勾選
         var out: [Leftover] = [], index: [String: Int] = [:]
         for path in found.keys.sorted(by: { ($0.utf8.count, $0) < ($1.utf8.count, $1) }) {     // 上層一定比裡面的短，先處理
@@ -266,7 +300,7 @@ enum Uninstaller {
                 continue
             }
             index[path] = out.count
-            out.append(Leftover(path: path, reason: found[path]!))
+            out.append(Leftover(path: path, reason: found[path]!, why: whys[path] ?? .id, keep: Keepsakes.holds(path, p, canRead: canRead)))
         }
         out.sort { $0.path < $1.path }
         return out
@@ -286,7 +320,8 @@ enum Uninstaller {
         var others = [Trace?](repeating: nil, count: paths.count)
         let lock = NSLock()
         Shell.parallel(paths.count) { i in let t = trace(paths[i]); lock.lock(); others[i] = t; lock.unlock() }
-        return find(app, others: others.compactMap { $0 } + [toolTrace(installed)], zap: token.map(zapPaths(token:)) ?? [])
+        return find(app, others: others.compactMap { $0 } + [toolTrace(installed)], zap: token.map(zapPaths(token:)) ?? [],
+                    downloads: token.map { downloads(token: $0) } ?? [], canRead: canReadPrivateData)
     }
 
     // MARK: 安全範圍
@@ -318,6 +353,8 @@ enum Uninstaller {
             let c = c.map { $0.lowercased() }
             guard let first = c.first, !keepInLibrary.contains(first) else { return false }
             if c.count == 1 { return !standardLibrary.contains(first) && !first.hasPrefix("com.apple.") }
+            // Homebrew 的下載檔：只有「代碼--檔名」和「cask 名稱--版本」這兩種
+            if c.count == 4, c[0] == "caches", c[1] == "homebrew" { return ["downloads", "cask"].contains(c[2]) && c[3].contains("--") }
             if c.count == 2 && c[1] == "byhost" || inAppleFolder(c) { return false }
             // macOS 自己的資料夾裡，只有這兩個地方會替每個 App 各放一個檔案
             if c.contains(where: { $0.hasPrefix("com.apple.") }) {
@@ -358,6 +395,14 @@ enum Uninstaller {
         "Suggestions", "Translation", "Trial", "UnifiedAssetFramework", "Weather", "WebKit", "Python", "Developer"])
 
     // MARK: Homebrew 的清理清單
+
+    /// Homebrew 替這個 cask 下載的安裝檔，還有指向它的捷徑。別的 cask 也在用的不算
+    static func downloads(token: String, _ p: Places = Places()) -> [String] {
+        let cache = p.library + "/Caches/Homebrew", links = list(cache + "/Cask")
+        func target(_ l: String) -> String? { linkTarget("\(cache)/Cask/\(l)").map { ($0 as NSString).lastPathComponent } }
+        let mine = links.filter { $0.hasPrefix(token + "--") }, others = Set(links.filter { !$0.hasPrefix(token + "--") }.compactMap(target))
+        return mine.map { "\(cache)/Cask/\($0)" } + Set(mine.compactMap(target)).subtracting(others).sorted().map { "\(cache)/downloads/\($0)" }.filter(exists)
+    }
 
     /// 向 Homebrew 問這個 App 的 zap 清單（用本機的資料，不用已安裝）。會執行 brew，要在背景執行緒呼叫
     static func zapPaths(token: String) -> [String] {
@@ -466,13 +511,15 @@ extension Uninstaller {
 
     /// 每一步怎麼做；測試時換成假的
     struct Tools {
-        var trash: (String) -> String? = { p in            // nil = 成功，否則是原因
-            do { try FileManager.default.trashItem(at: URL(fileURLWithPath: p), resultingItemURL: nil); return nil }
-            catch { return ((error as NSError).userInfo[NSUnderlyingErrorKey] as? NSError)?.localizedDescription ?? error.localizedDescription }
+        var trash: (String) -> (to: String?, why: String?) = { p in            // why：nil = 成功，否則是原因；to：在垃圾桶裡的位置
+            var to: NSURL?
+            do { try FileManager.default.trashItem(at: URL(fileURLWithPath: p), resultingItemURL: &to); return (to?.path, nil) }
+            catch { return (nil, ((error as NSError).userInfo[NSUnderlyingErrorKey] as? NSError)?.localizedDescription ?? error.localizedDescription) }
         }
         var run: (String, [String]) -> Int32 = { prog, args in Shell.stream(prog, args, onStart: { _ in }, onLine: { print($0); fflush(stdout) }) }
         var quit: (Plan) -> Bool = { Uninstaller.quit($0) }
         var places = Places()
+        var save: (Removal) -> Bool = { Uninstaller.save($0) }
     }
 
     /// 回傳結束代碼。App 移除不了就停下，殘留檔案都不動
@@ -483,16 +530,26 @@ extension Uninstaller {
         guard t.quit(plan) else { say("error: \(name) is still running; nothing was removed"); return 1 }
         say("Removing…")
         let trashDir = t.places.home + "/.Trash"
+        var removal = Removal(name: name, app: plan.app, byHomebrew: plan.brew != nil)
+        /// 記下移到哪裡，之後才放得回去。中途失敗也要記
+        func remember() {
+            guard !removal.moves.isEmpty, t.save(removal) else { return }
+            say("put-back: \(removal.id)")
+        }
         /// 一般身分移不動時（例如 App Store 裝的 App 屬於 root），用管理員身分移到垃圾桶
         func toTrash(_ p: String) -> String? {
             guard exists(p) else { return nil }
-            guard let why = t.trash(p) else { return nil }
+            let r = t.trash(p)
+            guard let why = r.why else { if let to = r.to { removal.moves.append(.init(from: p, to: to)) }; return nil }
             guard !p.hasPrefix(t.places.home + "/") else { return why }
             let base = (p as NSString).lastPathComponent
             var dest = trashDir + "/" + base, n = 2
             while exists(dest) { dest = trashDir + "/\((base as NSString).deletingPathExtension) \(n)" + ((base as NSString).pathExtension.isEmpty ? "" : "." + (base as NSString).pathExtension); n += 1 }
+            var st = stat()
+            let owner = lstat(p, &st) == 0 ? "\(st.st_uid):\(st.st_gid)" : nil
             guard t.run(Shell.sudo, ["-A", "/bin/mv", "-n", "--", p, dest]) == 0, !exists(p) else { return why }
             _ = t.run(Shell.sudo, ["-A", "/usr/sbin/chown", "-hR", "\(getuid())", dest])   // 才能自己清空垃圾桶
+            removal.moves.append(.init(from: p, to: dest, owner: owner))
             return nil
         }
         if let b = plan.brew {
@@ -513,6 +570,7 @@ extension Uninstaller {
             say("🗑 \(p)")
         }
         _ = t.run("/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", ["-u", plan.app])
+        remember()
         if !failed.isEmpty { say("leftovers-kept: \(failed.count)"); return 1 }
         say("Done: \(moved) other files moved to the Trash")
         return 0

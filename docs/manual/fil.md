@@ -43,6 +43,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 - Nakalista sa **Iba pa mula sa gumawa ng Stackvane** sa sidebar ang iba pang app ng gumawa. Kung walang Homebrew ang Mac mo, iaalok ng Stackvane na i-download ang opisyal na installer nito.
 - Para magamit sa Terminal, i-on ang **Gamitin ang command na “stackvane” sa Terminal** sa Mga Setting › Pangkalahatan, saka i-type ang `stackvane help`.
 - I-click ang icon ng basurahan sa dulo ng row (o i-right-click at piliin ang **I-uninstall…**) para mag-uninstall. Ipinapakita ang app kasama ang mga file na iniwan nito; mapupunta sa Trash ang mga napili. Hindi agad napipili ang maaaring ginagamit ng ibang app. Hindi gagalawin ang iCloud data at mga dokumento mo. Hindi maaalis ang mga item ng Homebrew na ginagamit pa ng ibang package.
+- Ipinapakita ng bawat file kung bakit itinuring itong sa app. Nakalista pero hindi nakapili ang data na maaaring nasa Mac na ito lang, tulad ng mga mensahe, bookmark o virtual machine. Pagkatapos mag-uninstall, i-click ang **Ibalik** sa parehong window o sa **Kasaysayan ng Update** para maibalik ang mga file hangga’t hindi mo inaalisan ng laman ang Trash. Kailangang i-install muli ang app na inalis ng Homebrew.
 
 ## Saan nanggagaling ang mga update
 - **Mga package manager**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts at mga extension ng VS Code. Ang mga app mula sa Setapp, pip, Nix at conda ay nakalista lang at ipinauubaya sa sarili nilang mga tool.

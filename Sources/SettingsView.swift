@@ -272,6 +272,9 @@ struct SettingsView: View {
                             if let r = e.reason, !e.ok { Text(r).font(.caption).foregroundStyle(.red) }
                         }
                         Spacer()
+                        if Uninstaller.canPutBack(e.undo), let u = e.undo {
+                            Button(L("Put Back")) { if let j = Uninstaller.putBackJob(u) { Runner.shared.start([j]) } }.controlSize(.small)
+                        }
                         Text(e.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
                     }
                 }

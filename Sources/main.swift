@@ -603,11 +603,14 @@ if let i = CommandLine.arguments.firstIndex(of: "--uninstall"), i + 1 < CommandL
     exit(Uninstaller.perform(plan))
 }
 
+// Stackvane --put-back <紀錄編號>：把解除安裝的東西從垃圾桶放回去（見 PutBack.swift）
+if let i = CommandLine.arguments.firstIndex(of: "--put-back"), i + 1 < CommandLine.arguments.count { exit(Uninstaller.putBack(CommandLine.arguments[i + 1])) }
+
 // 測試用：Stackvane --leftovers <App 路徑> [cask 名稱]，列出找到的殘留檔案（只讀取）
 if let i = CommandLine.arguments.firstIndex(of: "--leftovers"), i + 1 < CommandLine.arguments.count {
     let a = Array(CommandLine.arguments[(i + 1)...])
     let token = a.count > 1 ? a[1] : CaskIndex.lookup(appPath: a[0], bundleID: nil)?.token
-    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false), token: token) { print("\(f.reason)\t\(f.path)") }
+    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false), token: token) { print("\(f.reason)\(f.keep ? "+keep" : "")\t\(f.why)\t\(f.path)") }
     exit(0)
 }
 

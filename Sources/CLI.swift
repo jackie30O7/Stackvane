@@ -272,8 +272,9 @@ enum CLI {
             if Uninstaller.canUninstall(it), let path = it.path {
                 let token = it.source == .brewCask ? it.key : CaskIndex.lookup(appPath: path, bundleID: it.source == .manual ? it.detail : nil)?.token
                 let found = Uninstaller.scan(path: path, installed: items, token: token)
-                let mine = found.filter { $0.reason == .own }.map(\.path), others = found.filter { $0.reason != .own }.map(\.path)
+                let mine = found.filter(\.preselected).map(\.path), kept = found.filter { $0.reason == .own && $0.keep }.map(\.path), others = found.filter { $0.reason != .own }.map(\.path)
                 print(([path] + mine).map { "  " + clean($0) }.joined(separator: "\n"))
+                if !kept.isEmpty { print(L("Left alone, because they may hold data that exists only on this Mac:") + "\n" + kept.map { "  " + clean($0) }.joined(separator: "\n")) }
                 if !others.isEmpty { print(L("Left alone, because other apps may use them:") + "\n" + others.map { "  " + clean($0) }.joined(separator: "\n")) }
                 guard confirm(L("Move “%@” and the files listed first to the Trash?", it.name), yes: o.yes) else { return 1 }
                 var t = Uninstaller.Tools()

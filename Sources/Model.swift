@@ -101,7 +101,7 @@ enum Source: String, CaseIterable, Identifiable, Hashable {
 /// 一個已安裝的項目（App、套件、擴充套件…）。
 struct Item: Identifiable, Hashable {
     /// 這個項目排進佇列時要做的事（清單裡的項目都是 update）
-    enum Action: String { case update, install, remove }
+    enum Action: String { case update, install, remove, restore }
     var action = Action.update
     var id: String { baseID + (copy > 0 ? "#\(copy)" : "") }
     var baseID: String { source.rawValue + ":" + key }

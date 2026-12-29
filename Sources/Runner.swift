@@ -26,6 +26,8 @@ final class Runner: ObservableObject {
         var ended: Date?
         var lines: [String] = []          // 這一項自己的輸出（最後 80 行），用來判斷失敗原因
         var failure: Failure?
+        /// 解除安裝的紀錄編號：可以用來放回去
+        var undo: String? { lines.last { $0.hasPrefix("put-back: ") }.map { String($0.dropFirst(10)) } }
         /// 已經開始換掉 App（舊的移走、新的還沒裝好）
         var replacingApp = false
         /// 做完後顯示的字
@@ -34,13 +36,14 @@ final class Runner: ObservableObject {
             case .update: L("Updated")
             case .install: L("Installed")
             case .remove: L("Removed")
+            case .restore: L("Put back")
             }
         }
     }
 
     /// 失敗原因：從輸出裡認出常見的情況，換成看得懂的說明
     enum Failure: Equatable {
-        case appManagement, automation, password, network, disk, checksum, stillRunning, leftovers
+        case appManagement, automation, password, network, disk, checksum, stillRunning, leftovers, notPutBack
         case other(String)
 
         /// 是不是權限造成的（可以用權限精靈解決）
@@ -55,6 +58,7 @@ final class Runner: ObservableObject {
             case .disk: L("Not enough disk space.")
             case .stillRunning: L("The app is still open. Quit it, then try again.")
             case .leftovers: L("The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.")
+            case .notPutBack: L("Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.")
             case .checksum: L("The download was damaged. Try again.")
             case .other(let s): s
             }
@@ -77,6 +81,7 @@ final class Runner: ObservableObject {
             ]
             // App 已經移走，只有殘留檔案移不動（沒輸入密碼的另外說明）
             if all.contains("leftovers-kept:"), !rules.contains(where: { $0.0 == .password && $0.1.contains(where: all.contains) }) { return .leftovers }
+            if all.contains("not-put-back:"), !rules.contains(where: { $0.0 == .password && $0.1.contains(where: all.contains) }) { return .notPutBack }
             for (f, keys) in rules where keys.contains(where: all.contains) && (app || f != .appManagement) { return f }
             // 認不出來：優先用最後一行 Error，否則用最後一行輸出
             let meaningful = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -146,7 +151,7 @@ final class Runner: ObservableObject {
         new = new.filter { !isSelf($0) } + new.filter(isSelf)
         guard !new.isEmpty else { return }
         // 之前按了取消密碼，現在又自己加了要密碼的項目：再問一次（解除安裝事先不知道要不要密碼，一律可以再問）
-        if new.contains(where: { $0.update?.sudo == true || $0.mayAskPassword || $0.action == .remove }) { sudoDeclined = false }
+        if new.contains(where: { $0.update?.sudo == true || $0.mayAskPassword || $0.action == .remove || $0.action == .restore }) { sudoDeclined = false }
         if !running { jobs.removeAll { $0.status.finished }; log.removeAll(); finishedAt = nil }
         for it in new {
             jobs.removeAll { $0.id == it.id }
@@ -219,6 +224,7 @@ final class Runner: ObservableObject {
     nonisolated static func title(_ it: Item) -> String {
         switch it.action {
         case .update: "▶ \(it.name)  \(it.version) → \(it.latest ?? L("latest"))"
+        case .restore: "▶ \(L("Put Back")): \(it.name)"
         case .install, .remove: "▶ \(it.update?.args.first == "--uninstall" ? "\(L("Uninstall")): \(it.name)" : it.update?.shellLine ?? it.name)"
         }
     }
@@ -264,7 +270,7 @@ final class Runner: ObservableObject {
                 await MainActor.run { Updater.setAskpassContext(job.item) }
                 let program = cmd.sudo ? Shell.sudo : cmd.program
                 let args = cmd.sudo ? ["-S", "-p", "", "--", Shell.which(cmd.program) ?? cmd.program] + cmd.args : cmd.args
-                var env = job.item.source == .brewCask || job.item.action == .remove ? Updater.askpassEnv : [:]
+                var env = job.item.source == .brewCask || job.item.action == .remove || job.item.action == .restore ? Updater.askpassEnv : [:]
                 if job.item.action == .remove { env["HOMEBREW_NO_AUTOREMOVE"] = "1" }   // 只移除使用者確認的這一項
                 // 安裝新軟體要用新的目錄（太舊時 Homebrew 會自己更新），不然會找不到或下載到已經下架的版本
                 if job.item.action == .install { env["HOMEBREW_NO_AUTO_UPDATE"] = "" }
@@ -295,7 +301,7 @@ final class Runner: ObservableObject {
         jobs[i].lines.append(line)
         if jobs[i].lines.count > 80 { jobs[i].lines.removeFirst(jobs[i].lines.count - 80) }
         let source = jobs[i].item.source
-        if source == .brewCask && Self.startsReplacing(line) || jobs[i].item.action == .remove && line == "Removing…" || jobs[i].item.update?.program == "/bin/bash" && line == "Installing…" { jobs[i].replacingApp = true }
+        if source == .brewCask && Self.startsReplacing(line) || jobs[i].item.action == .remove && line == "Removing…" || jobs[i].item.action == .restore && line == "Putting back…" || jobs[i].item.update?.program == "/bin/bash" && line == "Installing…" { jobs[i].replacingApp = true }
         if let (p, phase) = Self.parse(line) {
             if p > jobs[i].progress { jobs[i].progress = p }
             if let phase { jobs[i].phase = cancelRequested ? L("Finishing…") : phase }
@@ -365,7 +371,7 @@ final class Runner: ObservableObject {
     private func record(_ j: Job, ok: Bool) {
         UpdateHistory.shared.add(.init(date: j.ended ?? Date(), name: j.item.name, source: j.item.source.title,
                                        from: j.item.version, to: j.item.latest ?? "", ok: ok, reason: j.failure?.text,
-                                       action: j.item.action == .update ? nil : j.item.action.rawValue))
+                                       action: j.item.action == .update ? nil : j.item.action.rawValue, undo: j.undo))
     }
 
     /// 問管理員密碼。視窗會列出這一輪所有需要密碼的項目；按取消就這一輪都不再問
@@ -471,7 +477,7 @@ final class Runner: ObservableObject {
             return (0.1 + 0.6 * v / 100, L("Downloading %@%%", Int(v)))
         }
         let steps: [(String, Double, String)] = [
-            ("removing…", 0.4, "Removing…"), ("==> fetching", 0.12, "Downloading…"), ("==> downloading", 0.18, "Downloading…"), ("downloading", 0.2, "Downloading…"),
+            ("removing…", 0.4, "Removing…"), ("putting back…", 0.4, "Putting back…"), ("==> fetching", 0.12, "Downloading…"), ("==> downloading", 0.18, "Downloading…"), ("downloading", 0.2, "Downloading…"),
             ("==> upgrading", 0.45, "Upgrading…"), ("==> verifying", 0.5, "Verifying…"),
             ("==> pouring", 0.65, "Installing…"), ("==> installing", 0.7, "Installing…"), ("installing", 0.7, "Installing…"),
             ("==> moving", 0.78, "Installing…"), ("==> uninstalling", 0.6, "Removing old version…"),

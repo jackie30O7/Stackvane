@@ -35,6 +35,7 @@ Stackvane はメニューバーに常駐し、Mac にあるすべての App と�
 - サイドバーの **{{More from the author of Stackvane}}** には作者のほかの App が表示されます。Mac に Homebrew がない場合は、公式インストーラのダウンロードを案内します。
 - ターミナルで使うには、{{Settings}} › {{General}} で **{{Use the “stackvane” command in Terminal}}** をオンにして、`stackvane help` と入力します。
 - 行の右端にあるゴミ箱アイコン（または右クリックの「**{{Uninstall…}}**」）でアンインストールできます。アプリは残したファイルと一緒に一覧表示され、選択したものがゴミ箱に移動します。ほかのアプリと共有の可能性があるものは、最初は選択されません。iCloud のデータと書類には触れません。ほかのパッケージが使っている Homebrew の項目は削除できません。
+- 各ファイルには、この App のものと判断した理由が表示されます。メッセージ、ブックマーク、仮想マシンなど、この Mac にしかない可能性のあるデータは一覧に表示されますが、最初は選択されていません。アンインストール後は、ゴミ箱を空にするまで、同じウインドウまたは「**{{Update History}}**」の「**{{Put Back}}**」でファイルを戻せます。Homebrew が削除した App は再インストールが必要です。
 
 ## アップデートの入手元
 - **パッケージマネージャ**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 拡張機能。Setapp、pip、Nix、conda の項目は一覧表示のみで、それぞれのツールに任せます。

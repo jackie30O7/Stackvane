@@ -20,7 +20,7 @@ Stackvane is a macOS menu bar app that lists installed apps and packages with th
 - Software search and install: Homebrew by name, description or GitHub address (including the author's own tap), and optionally the App Store
 - Guided installation of Homebrew on Macs that don't have it
 - `stackvane` command for use in Terminal
-- Uninstalling apps together with their leftover files, after a review of what will be moved to the Trash
+- Uninstalling apps together with their leftover files, after a review of what will be moved to the Trash, with the option to put them back
 - Export of the list as CSV
 - Update checks for apps installed outside a package manager
 - Localized in 20 languages

@@ -35,6 +35,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 - Kenar çubuğundaki **Stackvane’in geliştiricisinden diğerleri** geliştiricinin diğer uygulamalarını listeler. Mac’inizde Homebrew yoksa Stackvane resmi yükleyiciyi indirmeyi önerir.
 - Terminal’den kullanmak için Ayarlar › Genel bölümünde **Terminal’de “stackvane” komutunu kullan** seçeneğini açın, ardından `stackvane help` yazın.
 - Kaldırmak için satırın sonundaki çöp sepeti simgesine tıklayın (veya sağ tıklayıp **Kaldır…** seçin). Uygulama, geride bıraktığı dosyalarla birlikte listelenir; seçilenler Çöp Sepeti’ne taşınır. Başka uygulamaların kullanabileceği öğeler önceden seçilmez. iCloud verilerinize ve belgelerinize dokunulmaz. Başka paketlerin kullandığı Homebrew öğeleri kaldırılamaz.
+- Her dosyanın neden bu uygulamayla eşleştirildiği gösterilir. Mesajlar, yer imleri veya sanal makineler gibi yalnızca bu Mac’te bulunabilecek veriler listelenir ama seçilmez. Kaldırdıktan sonra, Çöp Sepeti’ni boşaltana kadar aynı pencerede veya **Güncelleme Geçmişi** bölümünde **Geri Koy** düğmesini tıklayarak dosyaları geri yükleyebilirsiniz. Homebrew’un kaldırdığı uygulama yeniden yüklenmelidir.
 
 ## Güncellemeler nereden gelir
 - **Paket yöneticileri**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts ve VS Code uzantıları. Setapp, pip, Nix ve conda uygulamaları yalnızca listelenir ve kendi araçlarına bırakılır.

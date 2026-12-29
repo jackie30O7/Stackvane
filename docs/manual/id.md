@@ -43,6 +43,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 - **Lainnya dari pembuat Stackvane** di bar samping menampilkan app lain dari pembuatnya. Jika Mac Anda tidak memiliki Homebrew, Stackvane menawarkan untuk mengunduh penginstal resminya.
 - Untuk memakainya dari Terminal, aktifkan **Gunakan perintah “stackvane” di Terminal** di Pengaturan › Umum, lalu ketik `stackvane help`.
 - Klik ikon tong sampah di akhir baris (atau klik kanan, **Hapus Instalan…**) untuk menghapus instalan. App ditampilkan bersama file yang ditinggalkannya; yang dipilih dipindahkan ke Tong Sampah. Item yang mungkin digunakan app lain tidak langsung dipilih. Data iCloud dan dokumen Anda tidak disentuh. Item Homebrew yang masih digunakan paket lain tidak dapat dihapus.
+- Setiap file menampilkan alasan mengapa dianggap milik app. Data yang mungkin hanya ada di Mac ini, seperti pesan, penanda, atau mesin virtual, dicantumkan tetapi tidak dipilih. Setelah menghapus instalasi, klik **Kembalikan** di jendela yang sama atau di **Riwayat Pembaruan** untuk memulihkan file sampai Anda mengosongkan Tong Sampah. App yang dihapus Homebrew harus diinstal lagi.
 
 ## Dari mana pembaruan berasal
 - **Pengelola paket**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts, dan ekstensi VS Code. Aplikasi dari Setapp, pip, Nix, dan conda hanya ditampilkan dan diserahkan ke alatnya sendiri.

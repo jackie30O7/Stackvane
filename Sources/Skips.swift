@@ -62,13 +62,15 @@ final class UpdateHistory: ObservableObject {
         var to: String
         var ok: Bool
         var reason: String?
-        var action: String?      // 「install」或「remove」；nil 是更新
+        var action: String?      // 「install」、「remove」或「restore」；nil 是更新
+        var undo: String?        // 解除安裝的紀錄編號，用來放回去（見 PutBack.swift）
 
         /// 顯示用：版本的變化，或安裝、移除了哪一版
         var change: String {
             switch action {
             case "install": L("Installed") + (to.isEmpty ? "" : " " + to)
             case "remove": L("Removed") + " " + from
+            case "restore": L("Put back")
             default: to.isEmpty ? from : "\(from) → \(to)"
             }
         }
@@ -100,7 +102,7 @@ final class UpdateHistory: ObservableObject {
         save()
     }
 
-    func clear() { entries = []; save() }
+    func clear() { entries.compactMap(\.undo).forEach { Uninstaller.forget($0) }; entries = []; save() }
 
     private func save() {
         let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601; enc.outputFormatting = .prettyPrinted

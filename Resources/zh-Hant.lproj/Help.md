@@ -35,6 +35,7 @@ Stackvane 常駐在選單列，列出你 Mac 上所有的 App 和套件，以及
 - 側欄的「**Stackvane 作者的其他軟體**」列出作者的其他 App。Mac 上沒有 Homebrew 時，Stackvane 會提供下載它的官方安裝程式。
 - 想在終端機使用 Stackvane，請到 設定 › 一般 打開「**在終端機使用「stackvane」指令**」，再輸入 `stackvane help`。
 - 按清單最後面的垃圾桶圖示（或按右鍵選「**解除安裝…**」）就能解除安裝。App 會連同它留下的檔案一起列出，勾選的會移到垃圾桶；可能和別的 App 共用的不會預先勾選。iCloud 裡的資料和你的文件不會動到。還有其他套件在用的 Homebrew 項目不能移除。
+- 每個檔案都會說明為什麼認為它屬於這個 App。可能只存在這台 Mac 上的資料（例如訊息、書籤或虛擬機）會列出來，但不預先勾選。解除安裝後，在清空垃圾桶之前，可以在原視窗或「**更新紀錄**」按「**放回去**」還原檔案。由 Homebrew 移除的 App 要重新安裝。
 
 ## 更新來源
 - **套件管理工具**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 擴充套件。Setapp、pip、Nix、conda 的項目只列出，交給它們自己的工具更新。

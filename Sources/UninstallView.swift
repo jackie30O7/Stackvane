@@ -3,7 +3,7 @@ import SwiftUI
 
 @MainActor
 final class UninstallModel: ObservableObject {
-    enum Phase { case scanning, ready, running, done }
+    enum Phase { case scanning, ready, running, done, restoring, restored }
 
     let item: Item
     let path: String
@@ -14,6 +14,7 @@ final class UninstallModel: ObservableObject {
     @Published var checked = Set<String>()
     @Published private(set) var problem: String?
     @Published private(set) var needsAccess = false     // 有檔案因為權限移不動
+    @Published private(set) var undo: String?           // 這次解除安裝的紀錄編號
     private var bag = Set<AnyCancellable>()
 
     init(item: Item, path: String) {
@@ -38,8 +39,8 @@ final class UninstallModel: ObservableObject {
             let found = Uninstaller.scan(path: path, installed: items, token: token)
             await MainActor.run { [weak self] in
                 guard let self else { return }
-                self.rows = found
-                self.checked = Set(found.filter { $0.reason == .own }.map(\.path))
+                self.rows = found.filter(\.keep) + found.filter { !$0.keep }      // 重要資料放最前面，不用捲動就看得到
+                self.checked = Set(found.filter(\.preselected).map(\.path))
                 self.phase = .ready
             }
             // 大小慢慢算，不用等
@@ -75,9 +76,23 @@ final class UninstallModel: ObservableObject {
         Runner.shared.start([job])
     }
 
+    /// 從垃圾桶放回去
+    func putBack() {
+        guard phase == .done, let undo, let j = Uninstaller.putBackJob(undo) else { return }
+        problem = nil
+        phase = .restoring
+        Runner.shared.start([j])
+    }
+
     /// 跟著佇列的進度走
     private func follow() {
+        if phase == .restoring, let undo, let j = Runner.shared.job(for: Uninstaller.putBackJobID(undo)), j.status.finished {
+            if case .failed(let why) = j.status { problem = why }
+            phase = j.status == .done ? .restored : .done
+            return
+        }
         guard phase == .running, let j = Runner.shared.job(for: item.id), j.status.finished else { return }
+        undo = j.undo ?? undo
         // 移走的不再列；剩下的可以再試一次
         rows.removeAll { !Uninstaller.exists($0.path) }
         switch j.status {
@@ -122,17 +137,32 @@ struct UninstallView: View {
         if model.phase == .scanning {
             HStack(spacing: 8) { ProgressView().controlSize(.small); Text(L("Looking for files it left behind…")).foregroundStyle(Theme.dim) }
                 .frame(maxWidth: .infinity).padding(.top, 30)
+        } else if model.phase == .restoring || model.phase == .restored {
+            VStack(spacing: 10) {
+                if model.phase == .restoring { ProgressView().controlSize(.small); Text(L("Putting back…")).foregroundStyle(Theme.dim) }
+                else {
+                    Image(systemName: "arrow.uturn.backward.circle.fill").font(.system(size: 34)).foregroundStyle(Theme.green)
+                    Text(L("Put back")).font(.system(size: 14, weight: .medium))
+                }
+            }
+            .frame(maxWidth: .infinity).padding(.top, 50)
         } else if model.phase == .done {
             VStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill").font(.system(size: 34)).foregroundStyle(Theme.green)
                 Text(L("Uninstalled.")).font(.system(size: 14, weight: .medium))
+                if let p = model.problem { Text(p).font(.system(size: 12)).foregroundStyle(Theme.red).multilineTextAlignment(.center) }
+                else if model.undo != nil {
+                    Text(model.byHomebrew ? L("Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.")
+                                          : L("Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History."))
+                        .font(.system(size: 12)).foregroundStyle(Theme.dim).multilineTextAlignment(.center).frame(maxWidth: 400)
+                }
             }
             .frame(maxWidth: .infinity).padding(.top, 50)
         } else {
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    if model.appIsThere { row(model.path, size: model.appSize, reason: .own, fixed: true) }
-                    ForEach(model.rows) { row($0.path, size: $0.size, reason: $0.reason, fixed: false) }
+                    if model.appIsThere { row(.init(path: model.path, reason: .own, size: model.appSize), fixed: true) }
+                    ForEach(model.rows) { row($0, fixed: false) }
                     if model.rows.isEmpty { Text(L("No other files were found.")).foregroundStyle(Theme.dim).padding(16) }
                 }
             }
@@ -141,8 +171,8 @@ struct UninstallView: View {
         }
     }
 
-    private func row(_ path: String, size: Int64?, reason: Uninstaller.Leftover.Reason, fixed: Bool) -> some View {
-        let name = (path as NSString).lastPathComponent
+    private func row(_ f: Uninstaller.Leftover, fixed: Bool) -> some View {
+        let path = f.path, reason = f.reason, size = f.size, name = f.title
         return HStack(spacing: 10) {
             Toggle(name, isOn: Binding(get: { fixed || model.checked.contains(path) },
                                        set: { on in if on { model.checked.insert(path) } else { model.checked.remove(path) } }))
@@ -151,6 +181,8 @@ struct UninstallView: View {
                 Text(name).font(.system(size: 12, weight: .medium)).lineLimit(1).truncationMode(.middle)
                 Text(((path as NSString).deletingLastPathComponent as NSString).abbreviatingWithTildeInPath)
                     .font(.system(size: 10)).foregroundStyle(Theme.dim).lineLimit(1).truncationMode(.middle)
+                if !fixed { Text(f.why.text).font(.system(size: 10)).foregroundStyle(Theme.dim) }
+                if f.keep { Text(L("May hold data that exists only on this Mac, such as messages, bookmarks or projects")).font(.system(size: 10)).foregroundStyle(Theme.orange) }
                 if reason != .own {
                     Text(reason == .shared ? L("Other apps may use this") : L("May not belong to this app")).font(.system(size: 10)).foregroundStyle(Theme.orange)
                 }
@@ -170,8 +202,12 @@ struct UninstallView: View {
                 NeonProgress(value: j.progress, scanning: true)
                 Text(j.phase.isEmpty ? L("Queued") : j.phase).font(.system(size: 11)).foregroundStyle(Theme.dim)
             }
-        } else if model.phase == .done {
-            HStack { Spacer(); Button(L("Close")) { close() }.buttonStyle(NeonButtonStyle()).keyboardShortcut(.defaultAction) }
+        } else if model.phase == .done || model.phase == .restored {
+            HStack {
+                Spacer()
+                if model.phase == .done, model.undo != nil { Button(L("Put Back")) { model.putBack() }.buttonStyle(NeonButtonStyle(color: Theme.dim)) }
+                Button(L("Close")) { close() }.buttonStyle(NeonButtonStyle()).keyboardShortcut(.defaultAction)
+            }
         } else if model.phase == .ready {
             VStack(alignment: .leading, spacing: 6) {
                 if let p = model.problem {

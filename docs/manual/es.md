@@ -43,6 +43,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 - **Más del autor de Stackvane**, en la barra lateral, muestra otras apps del autor. Si tu Mac no tiene Homebrew, Stackvane ofrece descargar su instalador oficial.
 - Para usar Terminal, activa **Usar el comando “stackvane” en Terminal** en Ajustes › General y escribe `stackvane help`.
 - Haz clic en el icono de papelera al final de la fila (o clic derecho y **Desinstalar…**) para desinstalar. La app se muestra junto con los archivos que deja; los seleccionados van a la papelera. Lo que otras apps podrían usar no aparece preseleccionado. Los datos de iCloud y tus documentos no se tocan. Los elementos de Homebrew que otros paquetes siguen usando no se pueden eliminar.
+- Cada archivo indica por qué se ha asociado a la app. Los datos que quizá solo existan en este Mac, como mensajes, marcadores o máquinas virtuales, aparecen en la lista pero no se seleccionan. Tras desinstalar, haz clic en **Devolver a su sitio** en la misma ventana o en **Historial de actualizaciones** para restaurar los archivos hasta que vacíes la papelera. Una app eliminada por Homebrew hay que volver a instalarla.
 
 ## De dónde vienen las actualizaciones
 - **Gestores de paquetes**: Homebrew, App Store, npm, uv, pipx, Cargo, Go, Rust (rustup), RubyGems, mise, MacPorts y extensiones de VS Code. Las apps de Setapp, pip, Nix y conda solo se muestran y se dejan a sus propias herramientas.

@@ -670,9 +670,10 @@ enum SelfTest {
         tools.places = p
         tools.quit = { _ in quits }
         tools.trash = { f in
-            if stuck.contains(f) { return "Operation not permitted" }
+            if stuck.contains(f) { return (nil, "Operation not permitted") }
             try? fm.createDirectory(atPath: p.home + "/.Trash", withIntermediateDirectories: true)
-            do { try fm.moveItem(atPath: f, toPath: p.home + "/.Trash/" + UUID().uuidString); return nil } catch { return "\(error)" }
+            let to = p.home + "/.Trash/" + UUID().uuidString
+            do { try fm.moveItem(atPath: f, toPath: to); return (to, nil) } catch { return (nil, "\(error)") }
         }
         tools.run = { prog, args in
             calls.append(([(prog as NSString).lastPathComponent] + args).joined(separator: " "))
@@ -680,6 +681,8 @@ enum SelfTest {
             if args.dropFirst().first == "/bin/mv" { try? fm.moveItem(atPath: args[args.count - 2], toPath: args[args.count - 1]) }
             return prog == "brew" ? brewCode : 0
         }
+        var saved: [U.Removal] = []
+        tools.save = { saved.append($0); return U.save($0, in: top + "/records") }
         var plan = U.Plan(app: photo, bundleID: "com.acme.photon", brew: ["uninstall", "--cask", "photon"], leftovers: mine)
         quits = false
         check("uninstall: an app that stays open is left alone", U.perform(plan, tools) == 1 && calls.isEmpty && mine.allSatisfy(U.exists))
@@ -697,6 +700,7 @@ enum SelfTest {
         check("uninstall: documents are never touched", keep.allSatisfy(U.exists))
         stuck = []; plan.brew = nil; plan.leftovers = [box]
         check("uninstall: trying again finishes the rest", U.perform(plan, tools) == 0 && !U.exists(box))
+        putBackAndKeep(p, tools, photo, solo, { saved }, put)
         check("uninstall: refuses system apps", U.perform(.init(app: "/System/Applications/Mail.app", bundleID: "", brew: nil, leftovers: []), tools) == 1)
 
         // 檔案很多時：計畫寫進檔案，找和整理都不能變慢
@@ -724,6 +728,62 @@ enum SelfTest {
         check("uninstall: npm itself can't be removed", BrewRemoval.item(item(.npm, nil, Command(program: "npm", args: ["install", "-g", "npm@latest"]), key: "npm")) == nil)
         check("uninstall: failure messages", Runner.Failure.diagnose(["x: Operation not permitted", "leftovers-kept: 2"]) == .leftovers
               && Runner.Failure.diagnose(["sudo: no password was provided", "leftovers-kept: 1"]) == .password && Runner.Failure.diagnose(["error: A is still running; nothing was removed"]) == .stillRunning)
+    }
+
+    /// 放回去、不預先勾選重要資料、Homebrew 下載檔、判斷理由
+    @MainActor private static func putBackAndKeep(_ p: Uninstaller.Places, _ tools: Uninstaller.Tools, _ photo: String, _ solo: String, _ saved: () -> [Uninstaller.Removal], _ put: (String, String) -> Void) {
+        typealias U = Uninstaller
+        let fm = FileManager.default, L = p.library, S = p.systemLibrary, dir = (p.home as NSString).deletingLastPathComponent + "/records"
+        // 第一次移除：App 由 Homebrew 移走，系統檔案沒移成功；其他的都有記下來
+        let first = saved().first!
+        check("put back: Homebrew's app isn't in the record", first.byHomebrew && !first.moves.contains { $0.from == photo })
+        let helper = first.moves.first { $0.from.hasSuffix("/com.acme.photon.helper") }
+        check("put back: remembers who owned a system file", helper?.owner != nil && first.moves.filter { $0.from.hasPrefix(p.home) }.allSatisfy { $0.owner == nil }, helper as Any)
+        put("\(L)/Preferences/com.acme.photon.plist", "new")       // 原位已經有新的檔案
+        check("put back: reports what stayed in the Trash", U.putBack(first.id, tools, in: dir) == 1)
+        check("put back: never overwrites", (try? String(contentsOfFile: "\(L)/Preferences/com.acme.photon.plist", encoding: .utf8)) == "new")
+        check("put back: the rest is back", first.moves.filter { !$0.from.hasSuffix("/Preferences/com.acme.photon.plist") }.allSatisfy { U.exists($0.from) && !U.exists($0.to) }, first.moves.filter { !U.exists($0.from) })
+        check("put back: only the rest is remembered", U.removal(first.id, in: dir)?.moves.map(\.from) == ["\(L)/Preferences/com.acme.photon.plist"], U.removal(first.id, in: dir) as Any)
+        try? fm.removeItem(atPath: "\(L)/Preferences/com.acme.photon.plist")
+        check("put back: trying again finishes, then forgets", U.putBack(first.id, tools, in: dir) == 0 && U.removal(first.id, in: dir) == nil && U.putBack(first.id, tools, in: dir) == 1)
+        // App 自己也放回去
+        let r0 = U.perform(.init(app: solo, bundleID: "com.initech.suite", brew: nil, leftovers: []), tools), gone = !U.exists(solo), last = saved().last!
+        check("put back: the app itself", r0 == 0 && gone && U.putBack(last.id, tools, in: dir) == 0 && U.exists(solo + "/Contents/Info.plist"))
+        // 被改過的紀錄：不能拿來把東西放到別的地方
+        put("\(p.home)/.Trash/evil", "x")
+        for to in ["\(p.home)/Documents/evil", "\(p.home)/.ssh/evil", "\(L)/Preferences/../../Documents/evil", "/etc/evil"] {
+            let bad = U.Removal(name: "x", app: solo, byHomebrew: false, moves: [.init(from: to, to: "\(p.home)/.Trash/evil")])
+            check("put back: refuses \((to as NSString).lastPathComponent) in \(((to as NSString).deletingLastPathComponent as NSString).lastPathComponent)", U.save(bad, in: dir) && U.putBack(bad.id, tools, in: dir) == 1 && U.exists("\(p.home)/.Trash/evil") && !U.exists(to))
+        }
+        let outside = U.Removal(name: "x", app: solo, byHomebrew: false, moves: [.init(from: "\(L)/Caches/taken", to: "\(p.home)/Documents/Photon/paper.txt")])
+        check("put back: only from the Trash", U.save(outside, in: dir) && U.putBack(outside.id, tools, in: dir) == 1 && U.exists("\(p.home)/Documents/Photon/paper.txt"))
+        check("put back: record names can't be paths", U.removal("../../x", in: dir) == nil)
+
+        // 重要資料
+        for f in ["Application Support/Signal/db", "Application Support/Thing/Backups/b", "Application Support/Machines/vm/disk.qcow2", "Containers/a.b.notes/Data/Documents/n.txt", "Containers/a.b.empty/Data/Documents/.DS_Store",
+                  "Containers/a.b.empty/Data/tmp", "Group Containers/group.com.docker/x", "Caches/Firefox/c", "Application Support/Plain/config.json", "Preferences/signal/x"] { put("\(L)/" + f, "x") }
+        for f in ["Application Support/Signal", "Application Support/Thing", "Application Support/Machines", "Containers/a.b.notes", "Group Containers/group.com.docker"] { check("keep: \(f)", Keepsakes.holds("\(L)/" + f, p)) }
+        for f in ["Containers/a.b.empty", "Caches/Firefox", "Application Support/Plain", "Preferences/signal"] { check("keep: not \(f)", !Keepsakes.holds("\(L)/" + f, p)) }
+        check("keep: other apps' folders aren't read without permission", !Keepsakes.holds("\(L)/Containers/a.b.notes", p, canRead: false) && Keepsakes.holds("\(L)/Group Containers/group.com.docker", p, canRead: false))
+        check("keep: listed but not selected", !U.Leftover(path: "a", reason: .own, keep: true).preselected && U.Leftover(path: "a", reason: .own).preselected)
+
+        // Homebrew 的下載檔
+        let c = "\(L)/Caches/Homebrew", h = String(repeating: "a", count: 64), h2 = String(repeating: "b", count: 64)
+        for f in [h + "--Photon.dmg", h2 + "--Both.dmg", h + "--Other.dmg"] { put("\(c)/downloads/\(f)", "x") }
+        try? fm.createDirectory(atPath: c + "/Cask", withIntermediateDirectories: true)
+        for (n, to) in [("photon--1.dmg", h + "--Photon.dmg"), ("photon--0.dmg", h2 + "--Both.dmg"), ("photon-pro--1.dmg", h2 + "--Both.dmg")] { try? fm.createSymbolicLink(atPath: "\(c)/Cask/\(n)", withDestinationPath: "../downloads/" + to) }
+        let d = U.downloads(token: "photon", p)
+        check("downloads: this app's only, shared files stay", Set(d) == ["\(c)/Cask/photon--1.dmg", "\(c)/Cask/photon--0.dmg", "\(c)/downloads/\(h)--Photon.dmg"], d)
+        // 放回來的 App 才找得到
+        put("\(L)/Caches/com.apple.helpd/Generated/com.initech.suite.help*1.0/x", "x")
+        put("\(L)/Application Support/CrashReporter/Initech Helper (GPU)_AAAA.plist", "x"); put("\(L)/Application Support/CrashReporter/Initech Helpers_AAAA.plist", "x")
+        var t = U.trace(solo)!; t.executable = "Initech"
+        let f = U.find(t, others: [], zap: ["~/Library/Caches/Zapped*"], downloads: d, places: p)
+        func why(_ s: String) -> U.Leftover.Why? { f.first { $0.path.contains(s) }?.why }
+        check("downloads: found and selected", f.filter { $0.why == .download }.count == 3 && f.filter { $0.why == .download }.allSatisfy(\.preselected) && f.first { $0.path.contains("/downloads/") }?.title == "Photon.dmg", f)
+        check("reasons: help cache, helper crash reports", why("com.initech.suite.help") == .id && why("Initech Helper (GPU)_") == .crash && why("Initech Helpers_") == nil, f)
+        check("downloads: nothing else in Homebrew's folder is allowed", !U.allowed("\(c)/downloads", p) && !U.allowed("\(c)/api", p) && !U.allowed("\(c)/downloads/x", p) && !U.allowed("\(c)/api/a--b", p) && !U.allowed(c, p))
+        _ = S
     }
 
     // MARK: install and remove

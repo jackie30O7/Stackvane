@@ -43,6 +43,7 @@ Stackvane 常驻在菜单栏，列出你 Mac 上所有的 App 和软件包，以
 - 边栏的“**Stackvane 作者的其他软件**”列出作者的其他 App。Mac 上没有 Homebrew 时，Stackvane 会提供下载它的官方安装程序。
 - 想在终端使用 Stackvane，请到 设置 › 通用 打开“**在终端使用“stackvane”命令**”，再输入 `stackvane help`。
 - 点按列表最后面的废纸篓图标（或右键选“**卸载…**”）即可卸载。App 会连同它留下的文件一起列出，勾选的会移到废纸篓；可能与其他 App 共用的不会预先勾选。iCloud 中的数据和你的文稿不会受影响。仍被其他软件包使用的 Homebrew 项目无法移除。
+- 每个文件都会说明为什么认为它属于这个 App。可能只存在于这台 Mac 上的数据（例如消息、书签或虚拟机）会列出来，但不预先勾选。卸载后，在清空废纸篓之前，可以在原窗口或“**更新记录**”点按“**放回原处**”恢复文件。由 Homebrew 移除的 App 需要重新安装。
 
 ## 更新来源
 - **软件包管理工具**：Homebrew、App Store、npm、uv、pipx、Cargo、Go、Rust（rustup）、RubyGems、mise、MacPorts、VS Code 扩展。Setapp、pip、Nix、conda 的项目只列出，交给它们自己的工具更新。
