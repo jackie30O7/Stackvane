@@ -6,6 +6,8 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 - New: after uninstalling an app, Put Back restores its files from the Trash, in the same window or later in Settings › Update History. An app that Homebrew removed has to be installed again.
 - New: uninstalling lists data that may exist only on this Mac, such as messages, bookmarks, password vaults and virtual machines, without selecting it.
 - New: each file says why it was matched to the app.
+- Improved: when the App Store fails without giving a reason, Stackvane says what to try next and offers to open the app in the App Store.
+- Fixed: while installing from the App Store, Stackvane no longer covers Apple's Touch ID or password window.
 - Improved: uninstalling also finds the installer Homebrew downloaded, help caches and crash reports from an app's helpers.
 
 ## 2.37.0
@@ -277,6 +279,8 @@ Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
 - 新增：解除安裝後可以按「放回去」，把檔案從垃圾桶還原；在原視窗，或之後到「設定」›「更新紀錄」都能操作。由 Homebrew 移除的 App 要重新安裝。
 - 新增：解除安裝時，可能只存在這台 Mac 上的資料（例如訊息、書籤、密碼庫和虛擬機）會列出來，但不預先勾選。
 - 新增：每個檔案都會說明為什麼認為它屬於這個 App。
+- 改善：App Store 安裝失敗卻沒說明原因時，會告訴你接下來可以怎麼做，並提供「在 App Store 中打開」。
+- 修正：從 App Store 安裝時，Stackvane 的視窗不會再蓋住 Apple 的 Touch ID 或密碼視窗。
 - 改善：解除安裝也會找出 Homebrew 下載的安裝檔、說明文件快取，以及 App 小工具的當機報告。
 
 ## 2.37.0

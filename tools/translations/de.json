@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "Einige Dateien konnten nicht zurückgelegt werden. Sie liegen noch im Papierkorb, sofern er nicht geleert wurde. Du kannst sie im Finder herausziehen.",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "Die Dateien lassen sich zurücklegen, bis du den Papierkorb leerst. Die App selbst hat Homebrew entfernt; installiere sie dafür neu.",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "Alles lässt sich zurücklegen, bis du den Papierkorb leerst. Das geht auch später unter „Einstellungen“ › „Updateverlauf“.",
- "Left alone, because they may hold data that exists only on this Mac:": "Bleibt erhalten, weil es Daten enthalten kann, die es nur auf diesem Mac gibt:"
+ "Left alone, because they may hold data that exists only on this Mac:": "Bleibt erhalten, weil es Daten enthalten kann, die es nur auf diesem Mac gibt:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "Der App Store hat den Vorgang nicht abgeschlossen und keinen Grund genannt. Prüfe, ob du im App Store angemeldet bist, und versuche es erneut, oder nutze direkt den App Store.",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple fragt eventuell nach Touch ID oder dem Passwort deines Apple Accounts. Das Fenster kann hinter anderen Fenstern liegen."
 }

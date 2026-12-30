@@ -43,7 +43,7 @@ final class Runner: ObservableObject {
 
     /// 失敗原因：從輸出裡認出常見的情況，換成看得懂的說明
     enum Failure: Equatable {
-        case appManagement, automation, password, network, disk, checksum, stillRunning, leftovers, notPutBack
+        case appManagement, automation, password, network, disk, checksum, stillRunning, leftovers, notPutBack, appStore
         case other(String)
 
         /// 是不是權限造成的（可以用權限精靈解決）
@@ -60,6 +60,7 @@ final class Runner: ObservableObject {
             case .leftovers: L("The app was removed, but some of its files could not be moved. Turn on Full Disk Access for Stackvane, then try again.")
             case .notPutBack: L("Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.")
             case .checksum: L("The download was damaged. Try again.")
+            case .appStore: L("The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.") + " " + L("Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.")
             case .other(let s): s
             }
         }
@@ -78,6 +79,7 @@ final class Runner: ObservableObject {
                 (.network, ["could not resolve host", "curl: (6)", "curl: (7)", "curl: (28)", "curl: (35)", "curl: (56)",
                             "failed to connect", "network is unreachable", "enotfound", "econnreset", "etimedout",
                             "timed out", "the internet connection appears to be offline"]),
+                (.appStore, ["iserrordomain", "no downloads initiated"]),      // Apple 只回錯誤碼；完整內容留在紀錄裡
             ]
             // App 已經移走，只有殘留檔案移不動（沒輸入密碼的另外說明）
             if all.contains("leftovers-kept:"), !rules.contains(where: { $0.0 == .password && $0.1.contains(where: all.contains) }) { return .leftovers }
@@ -101,6 +103,7 @@ final class Runner: ObservableObject {
     /// 這一輪更新的管理員密碼：只放在記憶體，這一輪結束就清掉；一輪只問一次
     private var sudoPassword: String?
     private var sudoDeclined = false
+    private let prompts = PromptWatcher()
     private var wrongPassword = false
     private var currentJobID: String?
     private var askpassPIDs = Set<Int32>()   // 同一個 sudo 又來要密碼 = 上一次的密碼錯了
@@ -275,6 +278,8 @@ final class Runner: ObservableObject {
                 // 安裝新軟體要用新的目錄（太舊時 Homebrew 會自己更新），不然會找不到或下載到已經下架的版本
                 if job.item.action == .install { env["HOMEBREW_NO_AUTO_UPDATE"] = "" }
                 var sawWrongPassword = false
+                let fromStore = job.item.source == .appStore && job.item.action != .remove && job.item.action != .restore
+                if fromStore { await MainActor.run { Runner.shared.prompts.start() } }
                 let code = Shell.stream(program, args, extraEnv: env, input: password,
                                         onStart: { p in DispatchQueue.main.async {
                                             Runner.shared.current = p
@@ -287,6 +292,7 @@ final class Runner: ObservableObject {
                                         })
                 let wrong = sawWrongPassword
                 await MainActor.run {
+                    if fromStore { Runner.shared.prompts.stop() }
                     if cmd.sudo && code != 0 && wrong { Runner.shared.sudoPassword = nil; Runner.shared.wrongPassword = true }   // 密碼錯了：下一個項目再問一次
                     Runner.shared.finish(job.id, code: code)
                 }

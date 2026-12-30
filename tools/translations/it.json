@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "Non è stato possibile ripristinare alcuni file. Sono ancora nel Cestino, se non è stato svuotato. Puoi trascinarli fuori nel Finder.",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "I suoi file possono essere ripristinati finché non svuoti il Cestino. L’app è stata rimossa da Homebrew; per riaverla, installala di nuovo.",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "Puoi ripristinare tutto finché non svuoti il Cestino. Puoi farlo anche in seguito in Impostazioni › Cronologia aggiornamenti.",
- "Left alone, because they may hold data that exists only on this Mac:": "Lasciati al loro posto perché possono contenere dati presenti solo su questo Mac:"
+ "Left alone, because they may hold data that exists only on this Mac:": "Lasciati al loro posto perché possono contenere dati presenti solo su questo Mac:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "L’App Store non ha completato l’operazione e non ha indicato il motivo. Verifica di aver effettuato l’accesso all’App Store e riprova, oppure procedi direttamente nell’App Store.",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple potrebbe chiedere il Touch ID o la password del tuo account Apple. La finestra può trovarsi dietro le altre."
 }

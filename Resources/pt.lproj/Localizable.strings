@@ -434,3 +434,5 @@
 "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back." = "Os arquivos podem ser devolvidos até você esvaziar o Lixo. O app foi removido pelo Homebrew; instale-o de novo para tê-lo de volta.";
 "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History." = "Tudo pode ser devolvido até você esvaziar o Lixo. Você também pode fazer isso depois em Ajustes › Histórico de atualizações.";
 "Left alone, because they may hold data that exists only on this Mac:" = "Mantidos, pois podem conter dados que só existem neste Mac:";
+"The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store." = "A App Store não concluiu a operação e não informou o motivo. Verifique se você iniciou a sessão na App Store e tente de novo, ou faça isso diretamente na App Store.";
+"Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others." = "A Apple pode pedir o Touch ID ou a senha da sua conta Apple. Essa janela pode ficar atrás de outras.";

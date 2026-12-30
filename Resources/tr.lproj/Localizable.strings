@@ -434,3 +434,5 @@
 "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back." = "Çöp Sepeti’ni boşaltana kadar dosyaları geri konabilir. Uygulamayı Homebrew kaldırdı; geri almak için yeniden yükleyin.";
 "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History." = "Çöp Sepeti’ni boşaltana kadar her şey geri konabilir. Bunu daha sonra Ayarlar › Güncelleme Geçmişi’nden de yapabilirsiniz.";
 "Left alone, because they may hold data that exists only on this Mac:" = "Yalnızca bu Mac’te bulunan veriler içerebileceği için bırakılanlar:";
+"The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store." = "App Store işlemi tamamlamadı ve nedenini belirtmedi. App Store’da oturum açtığınızdan emin olup yeniden deneyin veya işlemi doğrudan App Store’da yapın.";
+"Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others." = "Apple, Touch ID veya Apple Hesabı parolanızı isteyebilir. Bu pencere diğer pencerelerin arkasında kalabilir.";

@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "Một số tệp không thể đặt lại. Chúng vẫn ở trong Thùng rác, trừ khi đã được làm trống. Bạn có thể kéo chúng ra trong Finder.",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "Các tệp có thể được đặt lại cho đến khi bạn làm trống Thùng rác. Homebrew đã xóa ứng dụng; hãy cài đặt lại để dùng tiếp.",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "Mọi thứ có thể được đặt lại cho đến khi bạn làm trống Thùng rác. Bạn cũng có thể làm sau trong Cài đặt › Lịch sử cập nhật.",
- "Left alone, because they may hold data that exists only on this Mac:": "Được giữ lại vì có thể chứa dữ liệu chỉ có trên máy Mac này:"
+ "Left alone, because they may hold data that exists only on this Mac:": "Được giữ lại vì có thể chứa dữ liệu chỉ có trên máy Mac này:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "App Store không hoàn tất thao tác và không cho biết lý do. Hãy kiểm tra xem bạn đã đăng nhập App Store chưa rồi thử lại, hoặc thực hiện trực tiếp trong App Store.",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple có thể yêu cầu Touch ID hoặc mật khẩu tài khoản Apple. Cửa sổ đó có thể bị các cửa sổ khác che khuất."
 }

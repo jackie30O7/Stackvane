@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "कुछ फ़ाइलें वापस नहीं रखी जा सकीं। अगर ट्रैश ख़ाली नहीं किया गया है, तो वे अब भी वहीं हैं। आप उन्हें Finder में खींचकर निकाल सकते हैं।",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "ट्रैश ख़ाली करने तक इसकी फ़ाइलें वापस रखी जा सकती हैं। ऐप को Homebrew ने हटाया है; उसे वापस पाने के लिए फिर से इंस्टॉल करें।",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "ट्रैश ख़ाली करने तक सब कुछ वापस रखा जा सकता है। यह बाद में सेटिंग › अपडेट इतिहास में भी किया जा सकता है।",
- "Left alone, because they may hold data that exists only on this Mac:": "इन्हें छोड़ दिया जाएगा, क्योंकि इनमें ऐसा डेटा हो सकता है जो सिर्फ़ इस Mac पर है:"
+ "Left alone, because they may hold data that exists only on this Mac:": "इन्हें छोड़ दिया जाएगा, क्योंकि इनमें ऐसा डेटा हो सकता है जो सिर्फ़ इस Mac पर है:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "App Store ने यह काम पूरा नहीं किया और कारण भी नहीं बताया। जाँचें कि आपने App Store में साइन इन किया है और फिर से कोशिश करें, या सीधे App Store में करें।",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple आपसे Touch ID या Apple खाते का पासवर्ड माँग सकता है। वह विंडो दूसरी विंडो के पीछे छिपी हो सकती है।"
 }

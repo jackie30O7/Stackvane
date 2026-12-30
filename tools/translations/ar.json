@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "تعذّر إرجاع بعض الملفات. ما زالت في سلة المهملات ما لم تُفرَّغ، ويمكنك سحبها منها في Finder.",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "يمكن إرجاع ملفاته حتى تفرغ سلة المهملات. أزال Homebrew التطبيق نفسه؛ ثبّته مجددًا لاستعادته.",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "يمكن إرجاع كل شيء حتى تفرغ سلة المهملات. ويمكنك فعل ذلك لاحقًا من الإعدادات › سجل التحديثات.",
- "Left alone, because they may hold data that exists only on this Mac:": "ستبقى كما هي لأنها قد تحتوي على بيانات لا توجد إلا على هذا الـ Mac:"
+ "Left alone, because they may hold data that exists only on this Mac:": "ستبقى كما هي لأنها قد تحتوي على بيانات لا توجد إلا على هذا الـ Mac:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "لم يُكمل App Store العملية ولم يذكر السبب. تأكد من تسجيل دخولك إلى App Store ثم حاول مجددًا، أو أتمم ذلك مباشرة في App Store.",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "قد يطلب Apple بصمة Touch ID أو كلمة سر حساب Apple. وقد تكون تلك النافذة مخفية خلف نوافذ أخرى."
 }

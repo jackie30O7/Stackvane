@@ -124,7 +124,7 @@ enum Actions {
         let a = NSAlert()
         a.messageText = L("Install “%@”?", p.name)
         a.informativeText = ["App Store · " + p.priceText, p.seller].filter { !$0.isEmpty }.joined(separator: "\n")
-            + "\n\n" + L("You need to be signed in to the App Store. macOS needs your login password to install.")
+            + "\n\n" + L("You need to be signed in to the App Store. macOS needs your login password to install.") + " " + L("Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.")
         a.addButton(withTitle: L("Install"))
         a.addButton(withTitle: L("Cancel"))
         NSApp.activate(ignoringOtherApps: true)

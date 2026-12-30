@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "นำบางไฟล์กลับไม่ได้ ไฟล์ยังอยู่ในถังขยะหากยังไม่ได้ล้างถังขยะ คุณลากออกมาได้ใน Finder",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "นำไฟล์กลับได้จนกว่าจะล้างถังขยะ ส่วนตัวแอปถูก Homebrew เอาออกแล้ว ต้องติดตั้งใหม่จึงจะใช้ได้อีก",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "นำทุกอย่างกลับได้จนกว่าจะล้างถังขยะ และทำภายหลังได้ที่ การตั้งค่า › ประวัติการอัพเดท",
- "Left alone, because they may hold data that exists only on this Mac:": "เก็บไว้เพราะอาจมีข้อมูลที่มีอยู่เฉพาะบน Mac เครื่องนี้:"
+ "Left alone, because they may hold data that exists only on this Mac:": "เก็บไว้เพราะอาจมีข้อมูลที่มีอยู่เฉพาะบน Mac เครื่องนี้:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "App Store ดำเนินการไม่สำเร็จและไม่ได้แจ้งเหตุผล ตรวจสอบว่าลงชื่อเข้า App Store แล้วลองอีกครั้ง หรือดำเนินการใน App Store โดยตรง",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple อาจขอ Touch ID หรือรหัสผ่านบัญชี Apple หน้าต่างนั้นอาจถูกหน้าต่างอื่นบังอยู่"
 }

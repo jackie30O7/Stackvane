@@ -344,7 +344,12 @@ struct InstallView: View {
                         Chip(text: "App Store", color: Source.appStore.color)
                     }
                     Text([a.priceText, a.seller].filter { !$0.isEmpty }.joined(separator: " · ")).font(.system(size: 11)).foregroundStyle(Theme.dim).lineLimit(1)
-                    if case .failed(let why)? = runner.job(for: a.itemID)?.status { Text(why).font(.system(size: 11)).foregroundStyle(Theme.red).lineLimit(3) }
+                    if case .failed(let why)? = runner.job(for: a.itemID)?.status {
+                        Text(why).font(.system(size: 11)).foregroundStyle(Theme.red).lineLimit(6).fixedSize(horizontal: false, vertical: true)
+                        if let u = a.storeURL { Button(L("Open in App Store")) { NSWorkspace.shared.open(u) }.buttonStyle(.link).font(.system(size: 11)) }
+                    } else if runner.job(for: a.itemID)?.status == .running {
+                        Text(L("Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.")).font(.system(size: 11)).foregroundStyle(Theme.dim).lineLimit(3).fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 action(a)

@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "有些檔案沒辦法放回去。只要還沒清空垃圾桶，它們就還在裡面，可以在 Finder 裡拖出來。",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "清空垃圾桶之前，它的檔案都可以放回去。App 本身已由 Homebrew 移除，要重新安裝才會回來。",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "清空垃圾桶之前都可以全部放回去，之後也能到「設定」›「更新紀錄」操作。",
- "Left alone, because they may hold data that exists only on this Mac:": "以下可能有只存在這台 Mac 上的資料，會保留不動："
+ "Left alone, because they may hold data that exists only on this Mac:": "以下可能有只存在這台 Mac 上的資料，會保留不動：",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "App Store 沒有完成這個動作，也沒有說明原因。請確認已登入 App Store 再試一次，或直接在 App Store 裡操作。",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple 可能會要求用 Touch ID 或 Apple 帳號密碼驗證，那個視窗可能被其他視窗蓋住。"
 }

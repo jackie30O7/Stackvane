@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "Certains fichiers n’ont pas pu être remis en place. Ils sont encore dans la corbeille, sauf si elle a été vidée. Vous pouvez les en sortir dans le Finder.",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "Ses fichiers peuvent être remis en place tant que la corbeille n’est pas vidée. L’app elle-même a été supprimée par Homebrew ; réinstallez-la pour la récupérer.",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "Tout peut être remis en place tant que la corbeille n’est pas vidée. Vous pourrez aussi le faire plus tard dans Réglages › Historique des mises à jour.",
- "Left alone, because they may hold data that exists only on this Mac:": "Conservés, car ils peuvent contenir des données présentes uniquement sur ce Mac :"
+ "Left alone, because they may hold data that exists only on this Mac:": "Conservés, car ils peuvent contenir des données présentes uniquement sur ce Mac :",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "L’App Store n’a pas terminé l’opération et n’a pas indiqué pourquoi. Vérifiez que vous êtes connecté à l’App Store et réessayez, ou passez directement par l’App Store.",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple peut demander Touch ID ou le mot de passe de votre compte Apple. Cette fenêtre peut être cachée derrière d’autres."
 }

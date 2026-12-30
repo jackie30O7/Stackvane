@@ -125,6 +125,10 @@ enum SelfTest {
 
     @MainActor private static func diagnose() {
         check("network failure", Runner.Failure.diagnose(["curl: (6) Could not resolve host: x"]) == .network)
+        check("App Store error code is explained", Runner.Failure.diagnose(["Error Domain=ISErrorDomain Code=4 \"x\" UserInfo={NSLocalizedDescription=x}"]) == .appStore
+              && Runner.Failure.diagnose(["Error: No downloads initiated for ADAM ID 1"]) == .appStore)
+        let ws = [(1, 1, 0, 400.0), (2, 1, 0, 400), (3, 1, 25, 400), (4, 2, 0, 400), (5, 3, 0, 400), (6, 1, 0, 20)].map { PromptWatcher.Window(id: $0.0, pid: pid_t($0.1), layer: $0.2, width: $0.3, height: 200) }
+        check("only new prompts from system helpers are raised", PromptWatcher.prompts(ws, seen: [1]) { [1: ("/System/Library/X/agent", false), 2: ("/System/Library/CoreServices/Finder", true), 3: ("/Applications/A.app/A", false)][$0] }.map(\.id) == [2])
         check("disk full", Runner.Failure.diagnose(["No space left on device"]) == .disk)
         check("App Management", Runner.Failure.diagnose(["mv: Operation not permitted"]) == .appManagement)
         check("a developer tool's permission error is not App Management",

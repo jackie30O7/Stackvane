@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "Некоторые файлы не удалось вернуть. Они всё ещё в Корзине, если её не очистили. Их можно перетащить оттуда в Finder.",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "Файлы можно вернуть, пока Корзина не очищена. Само приложение удалено через Homebrew; чтобы вернуть его, установите его снова.",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "Всё можно вернуть, пока Корзина не очищена. Это можно сделать и позже: «Настройки» › «История обновлений».",
- "Left alone, because they may hold data that exists only on this Mac:": "Останется на месте, так как здесь могут быть данные, которые есть только на этом Mac:"
+ "Left alone, because they may hold data that exists only on this Mac:": "Останется на месте, так как здесь могут быть данные, которые есть только на этом Mac:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "App Store не завершил операцию и не сообщил причину. Убедитесь, что вы вошли в App Store, и повторите попытку или сделайте это прямо в App Store.",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Apple может запросить Touch ID или пароль аккаунта Apple. Это окно может быть закрыто другими окнами."
 }

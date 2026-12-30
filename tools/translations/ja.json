@@ -432,5 +432,7 @@
  "Some files could not be put back. They are still in the Trash, unless it was emptied. You can drag them out in Finder.": "一部のファイルを元に戻せませんでした。ゴミ箱を空にしていなければ、まだゴミ箱にあります。Finder でドラッグして取り出せます。",
  "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back.": "ゴミ箱を空にするまで、ファイルは元に戻せます。App 本体は Homebrew が削除したため、使うには再インストールが必要です。",
  "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History.": "ゴミ箱を空にするまで、すべて元に戻せます。あとから「設定」›「アップデート履歴」でも行えます。",
- "Left alone, because they may hold data that exists only on this Mac:": "この Mac にしかないデータが含まれる可能性があるため残すもの:"
+ "Left alone, because they may hold data that exists only on this Mac:": "この Mac にしかないデータが含まれる可能性があるため残すもの:",
+ "The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store.": "App Store で処理が完了せず、理由も示されませんでした。App Store にサインインしていることを確認してもう一度試すか、App Store で直接操作してください。",
+ "Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others.": "Touch ID または Apple Account のパスワードによる確認を求められることがあります。その画面はほかのウインドウの後ろに隠れている場合があります。"
 }

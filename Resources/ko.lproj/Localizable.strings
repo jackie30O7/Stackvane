@@ -434,3 +434,5 @@
 "Its files can be put back until you empty the Trash. Homebrew removed the app itself; install it again to get it back." = "휴지통을 비우기 전까지 파일을 되돌릴 수 있습니다. 앱 자체는 Homebrew가 제거했으므로 다시 설치해야 합니다.";
 "Everything can be put back until you empty the Trash. You can also do this later in Settings › Update History." = "휴지통을 비우기 전까지 모두 되돌릴 수 있습니다. 나중에 설정 › 업데이트 기록에서도 할 수 있습니다.";
 "Left alone, because they may hold data that exists only on this Mac:" = "이 Mac에만 있는 데이터가 들어 있을 수 있어 그대로 두는 항목:";
+"The App Store did not complete this and gave no reason. Make sure you are signed in to the App Store and try again, or do it in the App Store." = "App Store에서 작업을 완료하지 못했고 이유도 알려 주지 않았습니다. App Store에 로그인했는지 확인한 뒤 다시 시도하거나 App Store에서 직접 진행하세요.";
+"Apple may ask for Touch ID or your Apple Account password. That window can be hidden behind others." = "Apple이 Touch ID 또는 Apple 계정 암호를 요청할 수 있습니다. 해당 창이 다른 창 뒤에 가려져 있을 수 있습니다.";
