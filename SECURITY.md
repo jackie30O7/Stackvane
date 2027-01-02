@@ -12,7 +12,7 @@ Report vulnerabilities through [GitHub private vulnerability reporting](https://
 
 ## Data handling
 
-- **Administrator password:** kept in memory for one update session and passed to `sudo` through standard input or a local socket restricted to the current user. It is not written to disk or logs.
+- **Administrator password:** kept in memory for one update session and passed to `sudo` through standard input or a local socket restricted to processes that Stackvane itself started. By default it is not written to disk or logs. If you choose to save it, it is stored in the login Keychain of this Mac, readable only by Stackvane, and never synced. Choose **Ask every time** to delete it.
 - **Remote data:** recipes, feeds and release data are parsed as data and never executed. Only HTTP and HTTPS URLs are accepted. OpenUpdater recipes are verified with SHA-256.
 - **GitHub credentials:** if the GitHub CLI is signed in, Stackvane calls `gh api`. It does not read or store the token.
 - **Search text**: the Homebrew catalog is searched on the Mac. Search text is sent to Apple only when "Also search the App Store" is on. Pasting a GitHub address queries GitHub.
@@ -34,7 +34,7 @@ Report vulnerabilities through [GitHub private vulnerability reporting](https://
 
 ## 資料處理
 
-- **管理員密碼**：僅在單輪更新期間保留於記憶體，透過標準輸入或限目前使用者存取的本機 socket 傳給 `sudo`，不寫入磁碟或紀錄。
+- **管理員密碼**：僅在單輪更新期間保留於記憶體，透過標準輸入或只接受 Stackvane 自己啟動的程式連線的本機 socket 傳給 `sudo`。預設不寫入磁碟或紀錄。選擇儲存時，會存在這台 Mac 的登入鑰匙圈，只有 Stackvane 讀得到，也不會同步；選「每次都詢問」即可刪除。
 - **遠端資料**：食譜、更新來源與 Release 資料僅作為資料解析，不會執行。只接受 HTTP 與 HTTPS 網址。OpenUpdater 食譜以 SHA-256 驗證。
 - **GitHub 憑證**：若已登入 GitHub CLI，Stackvane 會呼叫 `gh api`，不讀取或儲存 token。
 - **搜尋文字**：Homebrew 目錄在本機搜尋。只有開啟「也搜尋 App Store」時，搜尋文字才會傳給 Apple。貼上 GitHub 網址時會查詢 GitHub。

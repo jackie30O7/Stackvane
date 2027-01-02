@@ -22,7 +22,7 @@ Stackvane은 메뉴 막대에 상주하며, Mac에 있는 모든 앱과 패키�
 
 ## 업데이트
 - 업데이트는 Stackvane 안에서 진행 막대와 함께 실행됩니다.
-- 암호가 필요하면 Stackvane이 자체 윈도우로 묻습니다. 암호는 저장되지 않습니다.
+- 암호가 필요하면 Stackvane이 자체 윈도우로 묻습니다. **{{Save in Keychain}}**을 선택한 경우에만 저장됩니다.
 - 일부 앱은 종료해야 업데이트할 수 있습니다. 그런 경우 먼저 물어봅니다.
 - 항목을 오른쪽 클릭하고 **{{Skip Version %@}}**를 선택하면 그 버전은 더 이상 알리지 않습니다.
 - **{{Never Show Updates}}**를 선택하면 그 항목의 모든 업데이트를 숨깁니다. {{Settings}} › **{{Skipped Versions}}**에서 되돌릴 수 있습니다.
@@ -53,6 +53,7 @@ Stackvane은 메뉴 막대에 상주하며, Mac에 있는 모든 앱과 패키�
 ## 권한
 - 권한 마법사는 Stackvane을 처음 실행할 때 열립니다. 나중에는 **{{Settings}} › {{General}} › {{Permissions…}}**에서 열 수 있습니다.
 - **{{App Management}}**는 업데이트할 때 앱을 교체하기 위해, **{{Automation}}**는 업데이트 전에 앱을 종료하기 위해, **{{Notifications}}**은 새 업데이트를 알려 주기 위해 필요합니다.
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - 각 버튼은 시스템 설정의 해당 페이지를 엽니다. 권한이 켜지면 초록색 **{{Enabled}}**이 표시됩니다.
 
 ## 팁

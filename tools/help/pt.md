@@ -22,7 +22,7 @@ O Stackvane fica na barra de menus. Ele lista todos os apps e pacotes do seu Mac
 
 ## Atualizar
 - As atualizações rodam dentro do Stackvane, com barra de progresso.
-- Quando uma atualização precisa da sua senha, o Stackvane pede numa janela própria. A senha nunca é guardada.
+- Quando uma atualização precisa da sua senha, o Stackvane pede numa janela própria. Ela só é salva se você escolher **{{Save in Keychain}}**.
 - Alguns apps precisam ser encerrados antes de serem atualizados. O Stackvane pergunta antes.
 - Clique com o botão direito num item e escolha **{{Skip Version %@}}** para não ser mais avisado dessa versão.
 - Escolha **{{Never Show Updates}}** para ocultar todas as atualizações de um item. Desfaça em {{Settings}} › **{{Skipped Versions}}**.
@@ -53,6 +53,7 @@ O Stackvane fica na barra de menus. Ele lista todos os apps e pacotes do seu Mac
 ## Permissões
 - O assistente de permissões abre na primeira vez que você inicia o Stackvane. Depois, abra em **{{Settings}} › {{General}} › {{Permissions…}}**.
 - **{{App Management}}** permite que o Stackvane substitua apps ao atualizar. **{{Automation}}** permite encerrar apps antes de atualizá-los. As **{{Notifications}}** avisam sobre novas atualizações.
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - Cada botão abre a página certa dos Ajustes do Sistema. Quando a permissão está ativa, aparece um **{{Enabled}}** verde.
 
 ## Dicas

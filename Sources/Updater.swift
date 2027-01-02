@@ -41,7 +41,7 @@ enum Updater {
 
     /// 密碼視窗的內容：每個項目一列（App 圖示 + 名稱 + 來源），下面是密碼欄
     @MainActor
-    static func passwordAccessory(_ rows: [(name: String, path: String?)], field: NSSecureTextField) -> NSView {
+    static func passwordAccessory(_ rows: [(name: String, path: String?)], field: NSSecureTextField, remember: NSButton? = nil) -> NSView {
         let stack = NSStackView()
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -64,6 +64,7 @@ enum Updater {
         field.widthAnchor.constraint(equalToConstant: 280).isActive = true
         stack.setCustomSpacing(12, after: stack.arrangedSubviews.last ?? stack)
         stack.addArrangedSubview(field)
+        if let remember { stack.addArrangedSubview(remember) }
         stack.frame = NSRect(origin: .zero, size: stack.fittingSize)
         return stack
     }

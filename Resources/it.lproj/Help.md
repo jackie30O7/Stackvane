@@ -22,7 +22,7 @@ Stackvane vive nella barra dei menu. Elenca tutte le app e i pacchetti del tuo M
 
 ## Aggiornare
 - Gli aggiornamenti avvengono in Stackvane con una barra di avanzamento.
-- Se un aggiornamento richiede la password, Stackvane la chiede in una sua finestra. Non viene mai salvata.
+- Se un aggiornamento richiede la password, Stackvane la chiede in una sua finestra. Viene salvata solo se scegli **Salva nel portachiavi**.
 - Alcune app vanno chiuse prima di essere aggiornate. Stackvane te lo chiede prima.
 - Fai clic destro su un elemento e scegli **Salta versione …** per non ricevere più avvisi su quella versione.
 - Scegli **Non mostrare mai gli aggiornamenti** per nascondere tutti gli aggiornamenti di un elemento. Per annullare: Impostazioni › **Versioni saltate**.
@@ -53,6 +53,7 @@ Stackvane vive nella barra dei menu. Elenca tutte le app e i pacchetti del tuo M
 ## Permessi
 - L’assistente dei permessi si apre al primo avvio. In seguito aprilo da **Impostazioni › Generali › Permessi…**.
 - **Gestione app** permette a Stackvane di sostituire le app durante l’aggiornamento. **Automazione** gli permette di chiudere le app prima di aggiornarle. Le **Notifiche** ti avvisano dei nuovi aggiornamenti.
+- **Accesso completo al disco**: Serve per rimuovere tutto ciò che un’app lascia. Senza, macOS non permette di toccare i dati delle altre app.
 - Ogni pulsante apre la pagina giusta di Impostazioni di Sistema. Quando un permesso è attivo compare un **Attivato** verde.
 
 ## Suggerimenti

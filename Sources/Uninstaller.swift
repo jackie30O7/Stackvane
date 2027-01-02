@@ -55,11 +55,20 @@ enum Uninstaller {
         var path: String
         var reason: Reason
         var why = Why.id
-        var keep = false           // 可能有拿不回來的資料（見 Keepsakes）
+        var data = Keepsakes.Verdict.none      // 有沒有拿不回來的資料
+        var keep: Bool { data == .found }
+        /// 沒辦法確認有沒有重要資料的原因
+        var unchecked: String? {
+            switch data {
+            case .noAccess: L("Not checked for important data: Stackvane has no permission to look inside")
+            case .tooMany: L("Not checked for important data: it has too many files")
+            case .none, .found: nil
+            }
+        }
         var size: Int64?           // nil：沒有權限，或還沒算
         var id: String { path }
-        /// 預先勾選：確定是它的，而且刪了不會少掉重要的資料
-        var preselected: Bool { reason == .own && !keep }
+        /// 預先勾選：確定是它的，而且確定刪了不會少掉重要的資料
+        var preselected: Bool { reason == .own && data == .none }
         /// 顯示用的名稱：Homebrew 下載檔前面有一長串代碼
         var title: String {
             let n = (path as NSString).lastPathComponent
@@ -300,7 +309,7 @@ enum Uninstaller {
                 continue
             }
             index[path] = out.count
-            out.append(Leftover(path: path, reason: found[path]!, why: whys[path] ?? .id, keep: Keepsakes.holds(path, p, canRead: canRead)))
+            out.append(Leftover(path: path, reason: found[path]!, why: whys[path] ?? .id, data: Keepsakes.check(path, p, canRead: canRead)))
         }
         out.sort { $0.path < $1.path }
         return out
@@ -479,6 +488,7 @@ extension Uninstaller {
         var bundleID: String
         var brew: [String]?        // 用 Homebrew 裝的：brew 的參數
         var leftovers: [String]
+        var record: String? = nil  // 接續之前沒做完的：移走的檔案記在同一份紀錄裡
     }
 
     static func job(for item: Item, plan: Plan) -> Item? {
@@ -520,6 +530,7 @@ extension Uninstaller {
         var quit: (Plan) -> Bool = { Uninstaller.quit($0) }
         var places = Places()
         var save: (Removal) -> Bool = { Uninstaller.save($0) }
+        var load: (String) -> Removal? = { Uninstaller.removal($0) }
     }
 
     /// 回傳結束代碼。App 移除不了就停下，殘留檔案都不動
@@ -530,7 +541,7 @@ extension Uninstaller {
         guard t.quit(plan) else { say("error: \(name) is still running; nothing was removed"); return 1 }
         say("Removing…")
         let trashDir = t.places.home + "/.Trash"
-        var removal = Removal(name: name, app: plan.app, byHomebrew: plan.brew != nil)
+        var removal = plan.record.flatMap(t.load).flatMap { $0.app == plan.app ? $0 : nil } ?? Removal(name: name, app: plan.app, byHomebrew: plan.brew != nil)
         /// 記下移到哪裡，之後才放得回去。中途失敗也要記
         func remember() {
             guard !removal.moves.isEmpty, t.save(removal) else { return }

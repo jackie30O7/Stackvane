@@ -22,7 +22,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 
 ## Memperbarui
 - Pembaruan berjalan di dalam Stackvane dengan bilah kemajuan.
-- Jika pembaruan butuh kata sandi, Stackvane memintanya di jendelanya sendiri. Kata sandi tidak pernah disimpan.
+- Jika pembaruan butuh kata sandi, Stackvane memintanya di jendelanya sendiri. Kata sandi hanya disimpan jika Anda memilih **Simpan di Rantai Kunci**.
 - Beberapa aplikasi harus ditutup sebelum diperbarui. Stackvane akan bertanya dulu.
 - Klik kanan item dan pilih **Lewati Versi …** agar tidak diingatkan lagi tentang versi itu.
 - Pilih **Jangan Pernah Tampilkan Pembaruan** untuk menyembunyikan semua pembaruan suatu item. Batalkan di Pengaturan › **Versi yang Dilewati**.
@@ -53,6 +53,7 @@ Stackvane ada di bar menu. Aplikasi ini menampilkan semua aplikasi dan paket di 
 ## Izin
 - Asisten izin terbuka saat Stackvane pertama kali dijalankan. Setelahnya buka dari **Pengaturan › Umum › Izin…**.
 - **Manajemen App** memungkinkan Stackvane mengganti aplikasi saat memperbarui. **Otomatisasi** memungkinkan menutup aplikasi sebelum memperbaruinya. **Pemberitahuan** memberi tahu Anda tentang pembaruan baru.
+- **Akses Disk Penuh**: Diperlukan untuk menghapus semua yang ditinggalkan aplikasi. Tanpanya, macOS menutup akses ke data aplikasi lain.
 - Setiap tombol membuka halaman yang tepat di Pengaturan Sistem. Begitu izin aktif, muncul **Aktif** berwarna hijau.
 
 ## Tips

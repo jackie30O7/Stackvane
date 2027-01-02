@@ -6,9 +6,10 @@ import UserNotifications
 /// Stackvane 需要的權限，以及怎麼檢查。（做法參考 Hopsheet 的權限精靈）
 /// 依照「Stackvane 有多依賴它」由上到下排列：
 /// 1. App 管理（必要）：沒有它就不能替換 App
-/// 2. 自動化（需要時）：有些 App 要先結束才能替換，brew 用 AppleScript 叫它結束
-/// 3. 開機時自動啟動（選用）
-/// 4. 管理員密碼：不是系統權限，只是說明
+/// 2. 完全取用磁碟：解除安裝時要移走其他 App 的資料
+/// 3. 自動化（需要時）：有些 App 要先結束才能替換，brew 用 AppleScript 叫它結束
+/// 4. 通知、5. 開機時自動啟動（選用）
+/// 6. 管理員密碼：不是系統權限，選擇每次詢問或存在鑰匙圈
 enum Permissions {
     enum State: Equatable { case checking, granted, denied, notNeeded, unknown }
 
@@ -137,7 +138,11 @@ enum Permissions {
     }
 
     static func openAppManagementSettings() { openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles") }
-    static func openFullDiskAccessSettings() { openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") }
+    static func openFullDiskAccessSettings() {
+        // 試著讀一次受保護的檔案（會被拒絕），Stackvane 才會出現在系統設定的清單裡
+        let f = open(Shell.home + "/Library/Application Support/com.apple.TCC/TCC.db", O_RDONLY)
+        if f >= 0 { close(f) }
+        openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") }
     static func openAutomationSettings() { openLink("x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") }
     private static func openLink(_ link: String) { if let u = URL(string: link) { NSWorkspace.shared.open(u) } }
 }
@@ -151,8 +156,70 @@ final class PermissionsModel: ObservableObject {
     @Published var requesting = false
     @Published var login: SMAppService.Status = SMAppService.mainApp.status
     @Published var notifications: UNAuthorizationStatus = .notDetermined
+    @Published var fullDisk: Permissions.State = .checking
     private var timer: Timer?
     private var automationRunning = false
+
+    // MARK: 一步一步引導
+
+    /// 依序打開。前兩個要在系統設定裡打開，打開後自動跳到下一個；後兩個由 macOS 直接詢問
+    enum Step: String, CaseIterable { case appManagement, fullDisk, automation, notifications }
+    @Published private(set) var step: Step? { didSet { UserDefaults.standard.set(step?.rawValue, forKey: Self.stepKey) } }
+    private static let stepKey = "permissionsStep"
+    private var asked: Step?              // 這一步已經帶使用者去打開了
+    private var notificationsKnown = false
+    var savedStep: Step? { UserDefaults.standard.string(forKey: Self.stepKey).flatMap(Step.init) }
+
+    func guide() {
+        asked = nil
+        step = savedStep ?? .appManagement
+        advance()
+    }
+    func endGuide() { if step != nil { step = nil } }
+
+    /// 這一步不用做了嗎；nil = 還在檢查
+    private func settled(_ s: Step) -> Bool? {
+        switch s {
+        case .appManagement: appManagement == .checking ? nil : appManagement == .granted || appManagement == .notNeeded
+        case .fullDisk: fullDisk == .checking ? nil : fullDisk == .granted
+        // 以前拒絕過的是使用者的決定，不再問
+        case .automation: automationChecked ? automation.notAsked.isEmpty : nil
+        case .notifications: notificationsKnown ? notifications != .notDetermined : nil
+        }
+    }
+
+    private func advance() {
+        while let s = step {
+            guard let ok = settled(s) else { return }      // 下次檢查再看
+            if ok { move(past: s); continue }
+            guard asked != s else { return }
+            asked = s
+            switch s {
+            case .appManagement: Permissions.openAppManagementSettings()
+            case .fullDisk: Permissions.openFullDiskAccessSettings()
+            case .automation: requestAutomation()
+            case .notifications: requestNotifications()
+            }
+            return
+        }
+    }
+
+    private func move(past s: Step) {
+        let all = Step.allCases
+        step = all.firstIndex(of: s).flatMap { $0 + 1 < all.count ? all[$0 + 1] : nil }
+        if step == nil { AppDelegate.shared.openPermissions() }      // 做完了，回到精靈
+    }
+
+    func skip() { if let s = step { move(past: s); advance() } }
+
+    /// 在這裡按「允許」就是要收到通知：同時打開設定裡的開關（預設關閉）
+    func requestNotifications() {
+        Task { @MainActor in
+            if await Notifier.request() { UserDefaults.standard.set(true, forKey: "notifyNewUpdates") }
+            notifications = await Notifier.status()
+            if step == .notifications { skip() }
+        }
+    }
 
     func start() {
         if !automationRunning { Permissions.forgetQuitTargets() }
@@ -175,7 +242,12 @@ final class PermissionsModel: ObservableObject {
         Task { @MainActor in
             let s = await Notifier.status()
             if s != self.notifications { self.notifications = s }
+            self.notificationsKnown = true
         }
+        let fd: Permissions.State = Uninstaller.canReadPrivateData ? .granted : .denied
+        if fd != fullDisk { fullDisk = fd }
+        PasswordVault.shared.refresh()
+        defer { advance() }
         let store = Store.shared
         if store.items.isEmpty && store.loading { appManagement = .checking; return }
         let items = store.items
@@ -206,6 +278,7 @@ final class PermissionsModel: ObservableObject {
             await MainActor.run {
                 let m = AppDelegate.shared.permissionsModel
                 m.requesting = false
+                if m.step == .automation { m.skip() }      // 沒回答的不要一直問
                 m.refresh()
             }
         }
@@ -214,12 +287,13 @@ final class PermissionsModel: ObservableObject {
     /// 自動化真的打開了：有已允許的 App，而且沒有被拒絕或還沒問過的
     var automationOK: Bool { !automation.granted.isEmpty && automation.denied.isEmpty && automation.notAsked.isEmpty }
 
-    var allGood: Bool { appManagement != .denied && automation.denied.isEmpty && automation.notAsked.isEmpty }
+    var allGood: Bool { appManagement != .denied && fullDisk == .granted && automation.denied.isEmpty && automation.notAsked.isEmpty }
 }
 
 struct PermissionsView: View {
     @ObservedObject var model: PermissionsModel
     @ObservedObject var setup = HomebrewSetup.shared
+    @ObservedObject var vault = PasswordVault.shared
     var done: () -> Void
     var hadHomebrew = Shell.which("brew") != nil      // 打開精靈時就有的話，不用列出來
 
@@ -235,6 +309,37 @@ struct PermissionsView: View {
             }
             .padding(.bottom, 2)
 
+            // 卡片比螢幕高時可以捲動，引導時捲到目前這一步
+            ScrollViewReader { scroll in
+                ScrollView { VStack(alignment: .leading, spacing: 14) { cards }.padding(.horizontal, 8).padding(.vertical, 7) }
+                    .frame(height: min(700, (NSScreen.main?.visibleFrame.height ?? 800) - 220))
+                    .padding(.horizontal, -8)
+                    .onChange(of: model.step) { _, s in if let s { withAnimation { scroll.scrollTo(AnyHashable(s), anchor: .center) } } }
+            }
+
+            HStack {
+                Text(L("You can open this again from Settings or the menu bar panel."))
+                    .font(.system(size: 11)).foregroundStyle(Theme.dim)
+                Spacer()
+                if model.step == nil, !model.allGood {
+                    Button(L("Set Up Everything")) { model.guide() }.buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                }
+                Button { model.refresh() } label: { Label(L("Check Again"), systemImage: "arrow.clockwise") }
+                    .buttonStyle(NeonButtonStyle(color: Theme.dim))
+                Button(L("Done")) { done() }
+                    .buttonStyle(NeonButtonStyle(color: Theme.green, filled: model.allGood))
+                    .keyboardShortcut(.defaultAction)
+            }
+            .padding(.top, 2)
+        }
+        .padding(.horizontal, 22).padding(.bottom, 20).padding(.top, 34)
+        .frame(width: 600)
+        .background(TechBackground())
+        .foregroundStyle(Theme.text)
+        .themed()
+    }
+
+    @ViewBuilder private var cards: some View {
             if !hadHomebrew {
                 card(n: 0, title: "Homebrew", tag: L("Recommended"), tagColor: Theme.cyan, symbol: "mug",
                      detail: L("Homebrew installs and updates most apps and tools. Stackvane can download its official installer for you."), steps: nil) { EmptyView() } action: {
@@ -244,7 +349,7 @@ struct PermissionsView: View {
             }
 
             // 1. App 管理
-            card(n: 1, title: L("App Management"), tag: L("Required"), tagColor: Theme.orange, symbol: "app.badge.checkmark",
+            card(n: 1, step: .appManagement, title: L("App Management"), tag: L("Required"), tagColor: Theme.orange, symbol: "app.badge.checkmark",
                  detail: L("Required to update Homebrew apps: macOS only lets apps with this permission replace other apps in the Applications folder."),
                  steps: appOK ? nil : L("In the page that opens, turn on Stackvane. If it isn't listed, click + and choose Stackvane.app.")) {
                 if !appOK { appStatus }
@@ -255,8 +360,20 @@ struct PermissionsView: View {
                 }
             }
 
-            // 2. 自動化
-            card(n: 2, title: L("Automation"), tag: L("Recommended"), tagColor: Theme.cyan, symbol: "gearshape.2",
+            // 2. 完全取用磁碟
+            card(n: 2, step: .fullDisk, title: L("Full Disk Access"), tag: L("Recommended"), tagColor: Theme.cyan, symbol: "internaldrive",
+                 detail: L("Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach."),
+                 steps: model.fullDisk == .granted ? nil : L("In the page that opens, turn on Stackvane. If macOS asks to quit Stackvane, choose Quit & Reopen: it continues where it left off.")) {
+                if model.fullDisk == .denied { status(L("Not enabled yet"), Theme.orange, "exclamationmark.triangle.fill") }
+            } action: {
+                if model.fullDisk == .granted { enabledBadge { Permissions.openFullDiskAccessSettings() } } else {
+                    Button(L("Open System Settings…")) { Permissions.openFullDiskAccessSettings() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                }
+            }
+
+            // 3. 自動化
+            card(n: 3, step: .automation, title: L("Automation"), tag: L("Recommended"), tagColor: Theme.cyan, symbol: "gearshape.2",
                  detail: L("Some apps must be quit before they can be updated, and Homebrew does this through Stackvane. When it's needed, macOS asks you once for each app to allow it."),
                  steps: automationSteps) {
                 automationStatus
@@ -277,8 +394,26 @@ struct PermissionsView: View {
                 }
             }
 
-            // 3. 開機時自動啟動
-            card(n: 3, title: L("Launch at login"), tag: L("Optional"), tagColor: Theme.dim, symbol: "power",
+            // 4. 通知
+            card(n: 4, step: .notifications, title: L("Notifications"), tag: L("Optional"), tagColor: Theme.dim, symbol: "bell.badge",
+                 detail: L("Optional: get a macOS notification when new updates are found, even when the panel is closed."),
+                 steps: model.notifications == .denied ? L("In the page that opens, turn on Allow Notifications.") : nil) {
+                if model.notifications == .denied { notificationStatus }
+            } action: {
+                switch model.notifications {
+                case .authorized where Notifier.enabled, .provisional where Notifier.enabled:
+                    enabledBadge { Notifier.openSettings() }
+                case .notDetermined, .authorized, .provisional:
+                    Button(L("Allow…")) { model.requestNotifications() }
+                    .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                default:
+                    Button(L("Open System Settings…")) { Notifier.openSettings() }
+                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
+                }
+            }
+
+            // 5. 開機時自動啟動
+            card(n: 5, title: L("Launch at login"), tag: L("Optional"), tagColor: Theme.dim, symbol: "power",
                  detail: L("Optional: keeps the menu bar icon and automatic update checks running after you restart."),
                  steps: model.login == .requiresApproval ? L("In the page that opens, turn on Stackvane.") : nil) {
                 if model.login != .enabled { loginStatus }
@@ -294,58 +429,10 @@ struct PermissionsView: View {
                 }
             }
 
-            // 4. 通知
-            card(n: 4, title: L("Notifications"), tag: L("Optional"), tagColor: Theme.dim, symbol: "bell.badge",
-                 detail: L("Optional: get a macOS notification when new updates are found, even when the panel is closed."),
-                 steps: model.notifications == .denied ? L("In the page that opens, turn on Allow Notifications.") : nil) {
-                if model.notifications == .denied { notificationStatus }
-            } action: {
-                switch model.notifications {
-                case .authorized where Notifier.enabled, .provisional where Notifier.enabled:
-                    enabledBadge { Notifier.openSettings() }
-                case .notDetermined, .authorized, .provisional:
-                    // 在這裡按「允許」就是要收到通知：同時打開設定裡的開關（預設關閉）
-                    Button(L("Allow…")) {
-                        Task { @MainActor in
-                            if await Notifier.request() { UserDefaults.standard.set(true, forKey: "notifyNewUpdates") }
-                            model.refresh()
-                        }
-                    }
-                    .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
-                default:
-                    Button(L("Open System Settings…")) { Notifier.openSettings() }
-                        .buttonStyle(NeonButtonStyle(color: Theme.cyan, filled: true))
-                }
-            }
-
-            // 管理員密碼：不是系統權限，不用設定
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "key").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.dim).accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Administrator password")).font(.system(size: 12, weight: .bold))
-                    Text(L("Not a permission: Stackvane asks only when an update needs it (such as App Store updates). It goes straight to macOS and is never saved."))
-                        .font(.system(size: 11)).foregroundStyle(Theme.dim).fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .padding(.horizontal, 14)
-
-            HStack {
-                Text(L("You can open this again from Settings or the menu bar panel."))
-                    .font(.system(size: 11)).foregroundStyle(Theme.dim)
-                Spacer()
-                Button { model.refresh() } label: { Label(L("Check Again"), systemImage: "arrow.clockwise") }
-                    .buttonStyle(NeonButtonStyle(color: Theme.dim))
-                Button(L("Done")) { done() }
-                    .buttonStyle(NeonButtonStyle(color: Theme.green, filled: model.allGood))
-                    .keyboardShortcut(.defaultAction)
-            }
-            .padding(.top, 2)
-        }
-        .padding(.horizontal, 22).padding(.bottom, 20).padding(.top, 34)
-        .frame(width: 600)
-        .background(TechBackground())
-        .foregroundStyle(Theme.text)
-        .themed()
+            // 6. 管理員密碼：不是系統權限，選擇要不要記住
+            card(n: 6, title: L("Administrator password"), tag: L("Optional"), tagColor: Theme.dim, symbol: "key",
+                 detail: L("Used only when an update or uninstall needs it, and passed only to macOS (sudo). If you save it, updates and uninstalls you start can use it without asking."),
+                 steps: nil) { EmptyView() } action: { PasswordPicker(vault: vault).labelsHidden().fixedSize() }
     }
 
     @ViewBuilder private var automationStatus: some View {
@@ -416,7 +503,7 @@ struct PermissionsView: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func card<S: View, A: View>(n: Int, title: String, tag: String?, tagColor: Color, symbol: String, detail: String,
+    private func card<S: View, A: View>(n: Int, step: PermissionsModel.Step? = nil, title: String, tag: String?, tagColor: Color, symbol: String, detail: String,
                                         steps: String?, @ViewBuilder status: () -> S, @ViewBuilder action: () -> A) -> some View {
         HStack(alignment: .center, spacing: 14) {
             ZStack(alignment: .topLeading) {
@@ -443,10 +530,31 @@ struct PermissionsView: View {
                 }
             }
             Spacer(minLength: 8)
-            action().named(for: title)
+            VStack(alignment: .trailing, spacing: 8) {
+                action().named(for: title)
+                if let step, step == model.step {
+                    Button(L("Skip This Step")) { model.skip() }.buttonStyle(.plain).font(.system(size: 11)).foregroundStyle(Theme.dim).named(for: title)
+                }
+            }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel()
+        .overlay { if let step, step == model.step { RoundedRectangle(cornerRadius: 12).stroke(Theme.cyan, lineWidth: 2) } }
+        .id(step.map(AnyHashable.init) ?? AnyHashable(title))
+    }
+}
+
+/// 管理員密碼：每次詢問，或存在鑰匙圈
+struct PasswordPicker: View {
+    @ObservedObject var vault: PasswordVault
+    var body: some View {
+        Picker(L("Administrator password"), selection: Binding(get: { vault.saved }, set: { on in
+            // 等選單收起來再跳出視窗
+            DispatchQueue.main.async { if on { if !vault.saved { vault.askAndSave() } } else { vault.forget() } }
+        })) {
+            Text(L("Ask every time")).tag(false)
+            Text(L("Save in Keychain")).tag(true)
+        }
     }
 }

@@ -22,7 +22,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 
 ## Cập nhật
 - Bản cập nhật chạy bên trong Stackvane với thanh tiến trình.
-- Khi cần mật khẩu, Stackvane hỏi trong cửa sổ riêng. Mật khẩu không bao giờ được lưu.
+- Khi cần mật khẩu, Stackvane hỏi trong cửa sổ riêng. Mật khẩu chỉ được lưu nếu bạn chọn **{{Save in Keychain}}**.
 - Một số ứng dụng phải thoát trước khi cập nhật. Stackvane sẽ hỏi bạn trước.
 - Bấm chuột phải vào một mục và chọn **{{Skip Version %@}}** để không được nhắc về phiên bản đó nữa.
 - Chọn **{{Never Show Updates}}** để ẩn mọi bản cập nhật của một mục. Hoàn tác trong {{Settings}} › **{{Skipped Versions}}**.
@@ -53,6 +53,7 @@ Stackvane nằm trên thanh menu. Ứng dụng liệt kê mọi ứng dụng và
 ## Quyền
 - Trình hướng dẫn quyền mở ra lần đầu bạn chạy Stackvane. Sau này mở từ **{{Settings}} › {{General}} › {{Permissions…}}**.
 - **{{App Management}}** cho phép Stackvane thay thế ứng dụng khi cập nhật. **{{Automation}}** cho phép thoát ứng dụng trước khi cập nhật. **{{Notifications}}** báo cho bạn khi có bản cập nhật mới.
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - Mỗi nút mở đúng trang trong Cài đặt hệ thống. Khi quyền đã bật sẽ hiện **{{Enabled}}** màu xanh lá.
 
 ## Mẹo

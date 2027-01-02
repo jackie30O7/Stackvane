@@ -30,7 +30,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 
 ## Actualizar
 - Las actualizaciones se ejecutan dentro de Stackvane con una barra de progreso.
-- Si una actualización necesita tu contraseña, Stackvane la pide en su propia ventana. Nunca se guarda.
+- Si una actualización necesita tu contraseña, Stackvane la pide en su propia ventana. Solo se guarda si eliges **Guardar en el llavero**.
 - Algunas apps deben cerrarse antes de actualizarse. Stackvane te lo pregunta primero.
 - Haz clic derecho en un elemento y elige **Omitir versión …** para que no te avise más de esa versión.
 - Elige **No mostrar nunca actualizaciones** para ocultar todas las actualizaciones de un elemento. Puedes deshacerlo en Ajustes › **Versiones omitidas**.
@@ -61,6 +61,7 @@ Stackvane vive en la barra de menús. Muestra todas las apps y paquetes de tu Ma
 ## Permisos
 - El asistente de permisos se abre la primera vez que inicias Stackvane. Después, ábrelo desde **Ajustes › General › Permisos…**.
 - **Gestión de apps** permite a Stackvane reemplazar apps al actualizar. **Automatización** le permite cerrar apps antes de actualizarlas. Las **Notificaciones** te avisan de nuevas actualizaciones.
+- **Acceso total al disco**: Necesario para eliminar todo lo que deja una app. Sin él, macOS no permite tocar los datos de otras apps.
 - Cada botón abre la página correcta de Ajustes del Sistema. Cuando un permiso está activo, aparece un **Activado** verde.
 
 ## Consejos

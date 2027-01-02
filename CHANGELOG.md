@@ -2,6 +2,14 @@
 
 What changed in each version of Stackvane. Stackvane was called 主控 before 2.1.0.
 
+## 2.39.0
+- New: an uninstall that was interrupted continues after Stackvane is reopened, for example when macOS asks to reopen it after you turn on Full Disk Access. Files moved before and after can be put back together.
+- New: the uninstall window says when Full Disk Access is needed before you start, not after the app is already gone.
+- New: on first launch, the permission wizard takes you through every permission Stackvane uses, one after another, and continues where it left off if Stackvane has to reopen. You can skip any step.
+- New: the administrator password can be saved in the Keychain, or asked every time (the default). Change it in the permission wizard or in Settings › General.
+- Fixed: when uninstalling, folders that Stackvane can't look into, or that have too many files to check, are no longer selected as if they held nothing important. Each one says why it wasn't checked.
+- Improved: all current community recipes come with the app, so a new installation finds updates for manually installed apps sooner.
+
 ## 2.38.0
 - New: after uninstalling an app, Put Back restores its files from the Trash, in the same window or later in Settings › Update History. An app that Homebrew removed has to be installed again.
 - New: uninstalling lists data that may exist only on this Mac, such as messages, bookmarks, password vaults and virtual machines, without selecting it.
@@ -274,6 +282,14 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 # 版本紀錄
 
 Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
+
+## 2.39.0
+- 新增：解除安裝中斷後，重新打開 Stackvane 會接著做完，例如打開「完全取用磁碟」後 macOS 要求重新打開時。中斷前後移走的檔案可以一起放回去。
+- 新增：需要「完全取用磁碟」時，解除安裝視窗會在開始前就提醒，不會等 App 已經移除才說。
+- 新增：第一次啟動時，權限精靈會依序帶你打開 Stackvane 用得到的所有權限；需要重新打開時，會從中斷的那一步繼續。每一步都可以略過。
+- 新增：管理員密碼可以儲存在鑰匙圈，或每次都詢問（預設）。可以在權限精靈或「設定」›「一般」更改。
+- 修正：解除安裝時，Stackvane 無法查看內容或檔案太多而檢查不完的資料夾，不再當成沒有重要資料而預先勾選，並會說明沒有檢查的原因。
+- 改善：App 內附目前所有的社群食譜，新安裝後能更快查到手動安裝的 App 有沒有更新。
 
 ## 2.38.0
 - 新增：解除安裝後可以按「放回去」，把檔案從垃圾桶還原；在原視窗，或之後到「設定」›「更新紀錄」都能操作。由 Homebrew 移除的 App 要重新安裝。

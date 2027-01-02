@@ -20,6 +20,8 @@ for s in $SUITES; do
     EXE="$T/stackvane-tests-$s"
     # 換語言的測試要有翻譯檔：放在程式旁邊
     if [ $s = settings ]; then mkdir -p "$T/app"; cp -R Resources/*.lproj "$T/app/"; EXE="$T/app/stackvane-tests-$s"; fi
+    # 附上食譜，測試時才不用從網路下載好幾百個檔案
+    if [ $s = recheck ]; then mkdir -p "$T/recipes"; cp -R Resources/OpenUpdaterRecipes "$T/recipes/"; EXE="$T/recipes/stackvane-tests-$s"; fi
     cp "$T/stackvane-tests" "$EXE"
     ( CFFIXED_USER_HOME="$T/home-$s" "$EXE" --self-test $s > "$T/$s.txt" 2>&1 && C=0 || C=$?; echo $C > "$T/$s.code" ) &
 done

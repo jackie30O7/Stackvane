@@ -22,7 +22,7 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 
 ## Aktualisieren
 - Updates laufen in Stackvane mit einem Fortschrittsbalken.
-- Braucht ein Update dein Passwort, fragt Stackvane in einem eigenen Fenster. Das Passwort wird nie gespeichert.
+- Braucht ein Update dein Passwort, fragt Stackvane in einem eigenen Fenster. Es wird nur gesichert, wenn du **Im Schlüsselbund sichern** wählst.
 - Manche Apps müssen vor dem Update beendet werden. Stackvane fragt dich vorher.
 - Rechtsklicke auf ein Objekt und wähle **Version … überspringen**, um nicht mehr an diese Version erinnert zu werden.
 - **Updates nie anzeigen** blendet alle Updates eines Objekts aus. Rückgängig machen kannst du das unter Einstellungen › **Übersprungene Versionen**.
@@ -53,6 +53,7 @@ Stackvane wohnt in der Menüleiste. Es listet alle Apps und Pakete auf deinem Ma
 ## Berechtigungen
 - Der Berechtigungsassistent öffnet sich beim ersten Start. Später öffnest du ihn über **Einstellungen › Allgemein › Berechtigungen …**.
 - **App-Verwaltung** erlaubt Stackvane, Apps beim Update zu ersetzen. **Automation** erlaubt, Apps vor dem Update zu beenden. **Mitteilungen** informieren dich über neue Updates.
+- **Festplattenvollzugriff**: Nötig, um alles zu entfernen, was eine App zurücklässt. Ohne ihn gibt macOS die Daten anderer Apps nicht frei.
 - Jede Taste öffnet die passende Seite in den Systemeinstellungen. Ist eine Berechtigung aktiv, steht dort ein grünes **Aktiviert**.
 
 ## Tipps

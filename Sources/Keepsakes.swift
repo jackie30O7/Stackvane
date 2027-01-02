@@ -1,7 +1,7 @@
 import Foundation
 
 /// 刪掉就拿不回來的資料：虛擬機、聊天紀錄、密碼庫、瀏覽器的書籤等，可能只存在這台 Mac 上。
-/// 解除安裝時照樣列出來，但不預先勾選，由使用者自己決定。
+/// 解除安裝時照樣列出來，但不預先勾選，由使用者自己決定。沒辦法確認有沒有的，也不預先勾選。
 enum Keepsakes {
     /// 資料夾名稱（小寫，去掉「group.」和開發者代號）。只比對放資料的位置，快取和紀錄檔不算
     private static let names: Set<String> = [
@@ -29,39 +29,51 @@ enum Keepsakes {
     /// 名稱就說明是備份或存檔的資料夾
     private static let folders: Set<String> = ["backup", "backups", "saves", "savegames", "save games", "saved games"]
 
+    /// 檢查的結果。看不完或看不到時不能當成沒有，要讓使用者知道
+    enum Verdict: Equatable { case none, found, noAccess, tooMany }
+
+    /// 最多看這麼多個檔案
+    static let limit = 20_000
+
     /// canRead：能不能看其他 App 沙盒裡的內容。不能時只看名稱，不去讀，不然 macOS 會跳詢問視窗
-    static func holds(_ path: String, _ p: Uninstaller.Places = .init(), canRead: Bool = true) -> Bool {
+    static func check(_ path: String, _ p: Uninstaller.Places = .init(), canRead: Bool = true, limit: Int = limit) -> Verdict {
         let name = (path as NSString).lastPathComponent.lowercased()
         let lib = p.library + "/"
         let place = path.hasPrefix(lib) ? path.dropFirst(lib.count).split(separator: "/").first.map(String.init) ?? "" : ""
         let isData = ["Application Support", "Containers", "Group Containers"].contains(place) || !path.hasPrefix(lib) && path.hasPrefix(p.home + "/.")
         // 「.cache」和當機報告這類不是使用者的資料
-        guard isData, !path.hasPrefix(p.home + "/.cache/"), !path.contains("/CrashReporter/"), !path.contains("/com.apple.") else { return false }
-        if names.contains(name) || names.contains(Uninstaller.ungrouped(name)) { return true }
-        guard isFolder(path), canRead || !Uninstaller.isPrivateData(path, p) else { return false }
+        guard isData, !path.hasPrefix(p.home + "/.cache/"), !path.contains("/CrashReporter/"), !path.contains("/com.apple.") else { return .none }
+        if names.contains(name) || names.contains(Uninstaller.ungrouped(name)) { return .found }
+        guard isFolder(path) else { return .none }
+        guard canRead || !Uninstaller.isPrivateData(path, p) else { return .noAccess }
+        var blocked = false
+        func list(_ d: String) -> [String] {
+            if let l = try? FileManager.default.contentsOfDirectory(atPath: d) { return l }
+            if Uninstaller.exists(d) { blocked = true }      // 在，但是讀不到
+            return []
+        }
         // 沙盒 App 的「文件」資料夾
-        if place == "Containers", list(path + "/Data/Documents").contains(where: { !$0.hasPrefix(".") }) { return true }
-        // 往下看兩層就好，最多看 3000 個
-        var left = 3000, level = [path]
+        if place == "Containers", list(path + "/Data/Documents").contains(where: { !$0.hasPrefix(".") }) { return .found }
+        // 往下看兩層就好
+        var left = limit, level = [path]
         for _ in 0..<2 {
             var next: [String] = []
             for dir in level {
                 for f in list(dir) {
                     left -= 1
-                    guard left > 0 else { return false }
+                    guard left >= 0 else { return .tooMany }
                     let low = f.lowercased(), full = dir + "/" + f
-                    if extensions.contains((low as NSString).pathExtension) { return true }
+                    if extensions.contains((low as NSString).pathExtension) { return .found }
                     guard isFolder(full) else { continue }
-                    if folders.contains(low), !list(full).isEmpty { return true }
+                    if folders.contains(low), !list(full).isEmpty { return .found }
                     next.append(full)
                 }
             }
             level = next
         }
-        return false
+        return blocked ? .noAccess : .none
     }
 
-    private static func list(_ d: String) -> [String] { (try? FileManager.default.contentsOfDirectory(atPath: d)) ?? [] }
     /// 真的資料夾；捷徑不跟過去
     private static func isFolder(_ p: String) -> Bool { var s = stat(); return lstat(p, &s) == 0 && s.st_mode & S_IFMT == S_IFDIR }
 }

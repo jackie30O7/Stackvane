@@ -105,6 +105,7 @@ final class Runner: ObservableObject {
     private var sudoDeclined = false
     private let prompts = PromptWatcher()
     private var wrongPassword = false
+    private var triedSavedPassword = false   // 這一輪已經用過鑰匙圈裡的密碼
     private var currentJobID: String?
     private var askpassPIDs = Set<Int32>()   // 同一個 sudo 又來要密碼 = 上一次的密碼錯了
     private var ticker: Timer?
@@ -170,6 +171,7 @@ final class Runner: ObservableObject {
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
             Uninstaller.discardPlan(jobs[i].item)
+            settle(jobs[i], .cancelled)
         }
         if let p = current { stop(p) }
     }
@@ -214,6 +216,11 @@ final class Runner: ObservableObject {
     #if DEBUG
     var testDeclined: Bool { get { sudoDeclined } set { sudoDeclined = newValue } }
     func testPassword(_ p: String) { sudoPassword = p }   // 自動測試用：不跳出密碼視窗
+    /// 有存密碼時不會跳出視窗；沒有存的情況不能在測試裡呼叫
+    func testSavedPassword() -> String? {
+        defer { sudoPassword = nil; triedSavedPassword = false }
+        return passwordForSudo(Job(id: "x", item: Item(name: "x", source: .manual, key: "x", version: "")))
+    }
     #endif
 
     /// 清掉已完成的結果
@@ -331,22 +338,35 @@ final class Runner: ObservableObject {
         if cancelRequested && stopSent && code != 0 {   // 按取消的瞬間剛好做完，還是算完成
             jobs[i].status = .cancelled
             jobs[i].phase = L("Cancelled")
+            settle(jobs[i], .cancelled)
         } else if code == 0 {
             jobs[i].status = .done
             jobs[i].progress = 1
             jobs[i].phase = L("Done")
             if jobs[i].item.source == .brewCask, jobs[i].item.action == .update { Permissions.record(caskUpdateSucceeded: true, blockedByAppManagement: false) }
             record(jobs[i], ok: true)
+            settle(jobs[i], .done)
         } else {
             let f = Failure.diagnose(jobs[i].lines, app: jobs[i].item.source.group == .apps)
             jobs[i].failure = f
             if f == .appManagement { Permissions.record(caskUpdateSucceeded: false, blockedByAppManagement: true) }
             jobs[i].status = .failed(f.text)
             record(jobs[i], ok: false)
+            settle(jobs[i], .failed(permission: f.isPermission, password: f == .password))
             jobs[i].phase = L("Failed")
             Log.info("update failed: \(jobs[i].item.id) code=\(code) reason=\(f.text)")
         }
         append(jobs[i].status == .done ? "✔ " + L("Done") : "✘ " + jobs[i].phase + (jobs[i].failure.map { "：" + $0.text } ?? ""))
+    }
+
+    /// 解除安裝沒做完的要記住，做完或放回去的就不用了
+    private func settle(_ j: Job, _ outcome: PendingUninstall.Outcome) {
+        guard let path = j.item.path else { return }
+        switch j.item.update?.args.first {
+        case "--uninstall": PendingUninstall.finished(path, outcome, record: j.undo, access: Uninstaller.canReadPrivateData)
+        case "--put-back": if case .done = outcome { PendingUninstall.drop(path) }
+        default: break
+        }
     }
 
     /// 更新某個套件後，用到它的其他套件可能還連著已被刪掉的舊函式庫（例如 simdjson 更新後 node 就打不開）。
@@ -392,6 +412,10 @@ final class Runner: ObservableObject {
     private func passwordForSudo(_ job: Job) -> String? {
         if let p = sudoPassword { return p }
         if sudoDeclined { return nil }
+        // 使用者選擇記住密碼：先用鑰匙圈裡的。sudo 說不對就刪掉，改成詢問
+        let vault = PasswordVault.shared
+        if triedSavedPassword { if wrongPassword { vault.forget() } }
+        else if !wrongPassword, let p = vault.password() { triedSavedPassword = true; sudoPassword = p; return p }
         let rows = jobs.filter { $0.id == job.id || $0.status == .queued && ($0.item.update?.sudo == true || $0.item.mayAskPassword) }
             .map { (name: "\($0.item.name)（\($0.item.source.title)）", path: $0.item.path) }
         let a = NSAlert()
@@ -400,7 +424,8 @@ final class Runner: ObservableObject {
             + "\n" + L("You're asked once for this round of updates. The password is passed only to macOS (sudo), is not saved, and is forgotten when the updates finish.")
         let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
         field.placeholderString = L("Login password")
-        a.accessoryView = Updater.passwordAccessory(rows, field: field)
+        let remember = NSButton(checkboxWithTitle: L("Save in Keychain so Stackvane doesn't ask again"), target: nil, action: nil)
+        a.accessoryView = Updater.passwordAccessory(rows, field: field, remember: remember)
         a.addButton(withTitle: L("OK"))
         a.addButton(withTitle: L("Cancel"))
         a.window.initialFirstResponder = field
@@ -408,6 +433,8 @@ final class Runner: ObservableObject {
         wrongPassword = false
         guard a.runModal() == .alertFirstButtonReturn, !field.stringValue.isEmpty else { sudoDeclined = true; return nil }
         sudoPassword = field.stringValue
+        // 密碼打錯時不存，sudo 會再問一次
+        if remember.state == .on, PasswordVault.verify(field.stringValue), !vault.save(field.stringValue) { append("⚠️ " + L("The password could not be saved in the Keychain.")) }
         return sudoPassword
     }
 
@@ -422,6 +449,7 @@ final class Runner: ObservableObject {
         sudoPassword = nil
         sudoDeclined = false
         wrongPassword = false
+        triedSavedPassword = false
         currentJobID = nil
         askpassPIDs.removeAll()
         AskpassServer.shared.stop()

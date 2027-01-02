@@ -22,7 +22,7 @@ Stackvane 常駐在選單列，列出你 Mac 上所有的 App 和套件，以及
 
 ## 更新
 - 更新在 Stackvane 裡進行，並顯示進度條。
-- 需要密碼時，Stackvane 會用自己的視窗詢問，密碼不會被保存。
+- 需要密碼時，Stackvane 會用自己的視窗詢問。只有選擇「**{{Save in Keychain}}**」時才會儲存密碼。
 - 有些 App 要先結束才能更新，Stackvane 會先問你。
 - 在項目上按右鍵，選「**{{Skip Version %@}}**」，就不會再提醒這個版本。
 - 選「**{{Never Show Updates}}**」會隱藏這個項目的所有更新，之後可以到 {{Settings}} ›「**{{Skipped Versions}}**」取消。
@@ -53,6 +53,7 @@ Stackvane 常駐在選單列，列出你 Mac 上所有的 App 和套件，以及
 ## 權限
 - 第一次打開 Stackvane 時會跳出權限精靈，之後可以從「**{{Settings}} › {{General}} › {{Permissions…}}**」打開。
 - **{{App Management}}**讓 Stackvane 更新時能替換 App；**{{Automation}}**讓它能在更新前結束 App；**{{Notifications}}**用來告訴你有新的更新。
+- **{{Full Disk Access}}**：{{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - 每個按鈕都會跳到系統設定的對應頁面，權限打開後會顯示綠色的「**{{Enabled}}**」。
 
 ## 小提示

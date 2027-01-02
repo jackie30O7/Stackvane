@@ -22,7 +22,7 @@ Stackvane はメニューバーに常駐し、Mac にあるすべての App と�
 
 ## アップデート
 - アップデートは Stackvane 内で進行バーとともに実行されます。
-- パスワードが必要なときは Stackvane 独自のウインドウで尋ねます。パスワードは保存されません。
+- パスワードが必要なときは Stackvane 独自のウインドウで尋ねます。「**{{Save in Keychain}}**」を選んだ場合だけ保存されます。
 - 終了してからでないとアップデートできない App もあります。その場合は先に確認します。
 - 項目を右クリックして「**{{Skip Version %@}}**」を選ぶと、そのバージョンは通知されなくなります。
 - 「**{{Never Show Updates}}**」を選ぶと、その項目のアップデートをすべて隠します。{{Settings}} ›「**{{Skipped Versions}}**」で元に戻せます。
@@ -53,6 +53,7 @@ Stackvane はメニューバーに常駐し、Mac にあるすべての App と�
 ## 権限
 - 権限ウィザードは初回起動時に開きます。あとから「**{{Settings}} › {{General}} › {{Permissions…}}**」で開けます。
 - **{{App Management}}**はアップデート時に App を置き換えるため、**{{Automation}}**はアップデート前に App を終了するため、**{{Notifications}}**は新しいアップデートを知らせるために使います。
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - 各ボタンでシステム設定の該当ページが開きます。権限がオンになると緑の「**{{Enabled}}**」が表示されます。
 
 ## ヒント

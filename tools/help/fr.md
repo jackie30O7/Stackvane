@@ -22,7 +22,7 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 
 ## Mettre à jour
 - Les mises à jour s’effectuent dans Stackvane avec une barre de progression.
-- Quand une mise à jour demande votre mot de passe, Stackvane le demande dans sa propre fenêtre. Il n’est jamais enregistré.
+- Quand une mise à jour demande votre mot de passe, Stackvane le demande dans sa propre fenêtre. Il n’est enregistré que si vous choisissez **{{Save in Keychain}}**.
 - Certaines apps doivent être quittées avant leur mise à jour. Stackvane vous le demande d’abord.
 - Faites un clic droit sur un élément et choisissez **{{Skip Version %@}}** pour ne plus être averti de cette version.
 - Choisissez **{{Never Show Updates}}** pour masquer toutes les mises à jour d’un élément. Pour annuler : {{Settings}} › **{{Skipped Versions}}**.
@@ -53,6 +53,7 @@ Stackvane vit dans la barre des menus. Il liste toutes les apps et tous les paqu
 ## Autorisations
 - L’assistant des autorisations s’ouvre au premier lancement. Ouvrez-le ensuite depuis **{{Settings}} › {{General}} › {{Permissions…}}**.
 - **{{App Management}}** permet à Stackvane de remplacer des apps lors des mises à jour. **{{Automation}}** lui permet de quitter des apps avant leur mise à jour. Les **{{Notifications}}** vous signalent les nouvelles mises à jour.
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - Chaque bouton ouvre la bonne page des Réglages Système. Une fois l’autorisation accordée, un **{{Enabled}}** vert s’affiche.
 
 ## Astuces

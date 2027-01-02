@@ -14,7 +14,7 @@ preflight_build
 
 APP="Stackvane.app"
 EXE="Stackvane"
-VERSION="2.38.0"
+VERSION="2.39.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 # 已經裝過就裝回原來的位置（不算專案資料夾裡剛編好的那份）
@@ -83,14 +83,15 @@ ${LOCALIZATIONS}    </array>
 </plist>
 EOF
 
+# --options runtime：不讓其他程式把程式碼塞進 Stackvane（它可以讀鑰匙圈裡的管理員密碼）
 # 用鑰匙圈裡的「Local Code Signing」簽章，每次編譯身分都一樣；沒有的話改用臨時簽章
 SIGN_IDENTITY="${STACKVANE_SIGN_IDENTITY:-${ZHUKONG_SIGN_IDENTITY:-Local Code Signing}}"
 if security find-certificate -c "$SIGN_IDENTITY" >/dev/null 2>&1; then
     echo "用「${SIGN_IDENTITY}」簽章…"
-    codesign --force --deep -s "$SIGN_IDENTITY" "$APP"
+    codesign --force --deep --options runtime --entitlements tools/Stackvane.entitlements -s "$SIGN_IDENTITY" "$APP"
 else
     echo "找不到「${SIGN_IDENTITY}」憑證，改用臨時簽章。"
-    codesign --force --deep -s - "$APP"
+    codesign --force --deep --options runtime --entitlements tools/Stackvane.entitlements -s - "$APP"
 fi
 rm -rf "$BUILD_DIR"
 echo "完成：${APP}（版本 ${VERSION}）"

@@ -22,7 +22,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 
 ## Güncelleme
 - Güncellemeler Stackvane içinde ilerleme çubuğuyla çalışır.
-- Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola asla kaydedilmez.
+- Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola yalnızca **Anahtar Zinciri’ne kaydet** seçeneğini seçerseniz kaydedilir.
 - Bazı uygulamaların güncellenmeden önce kapatılması gerekir. Stackvane önce size sorar.
 - Bir öğeye sağ tıklayıp **… Sürümünü Atla** seçeneğini seçerseniz o sürüm için artık hatırlatma almazsınız.
 - Bir öğenin tüm güncellemelerini gizlemek için **Güncellemeleri Asla Gösterme** seçeneğini kullanın. Ayarlar › **Atlanan Sürümler** bölümünden geri alabilirsiniz.
@@ -53,6 +53,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## İzinler
 - İzin sihirbazı Stackvane’i ilk açtığınızda açılır. Daha sonra **Ayarlar › Genel › İzinler…** ile açabilirsiniz.
 - **Uygulama Yönetimi**, Stackvane’in güncellerken uygulamaları değiştirmesini sağlar. **Otomasyon**, güncellemeden önce uygulamaları kapatmasını sağlar. **Bildirimler** yeni güncellemeleri bildirir.
+- **Tam Disk Erişimi**: Bir uygulamanın geride bıraktığı her şeyi kaldırmak için gerekir. Bu izin olmadan macOS diğer uygulamaların verilerine dokundurmaz.
 - Her düğme Sistem Ayarları’nda doğru sayfayı açar. İzin açıldığında yeşil **Etkin** görünür.
 
 ## İpuçları

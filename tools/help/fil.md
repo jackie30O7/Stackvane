@@ -22,7 +22,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 
 ## Pag-update
 - Tumatakbo ang mga update sa loob ng Stackvane na may progress bar.
-- Kapag kailangan ng update ang iyong password, hihingin ito ng Stackvane sa sarili nitong window. Hindi kailanman ito sine-save.
+- Kapag kailangan ng update ang iyong password, hihingin ito ng Stackvane sa sarili nitong window. Sine-save lang ito kung pipiliin mo ang **{{Save in Keychain}}**.
 - May mga app na kailangang isara bago i-update. Magtatanong muna ang Stackvane.
 - I-right-click ang isang item at piliin ang **{{Skip Version %@}}** para hindi ka na paalalahanan tungkol sa bersyong iyon.
 - Piliin ang **{{Never Show Updates}}** para itago ang lahat ng update ng isang item. Ibalik ito sa {{Settings}} › **{{Skipped Versions}}**.
@@ -53,6 +53,7 @@ Nasa menu bar ang Stackvane. Ipinapakita nito ang lahat ng app at package sa iyo
 ## Mga pahintulot
 - Bumubukas ang permission wizard sa unang pagbukas ng Stackvane. Sa susunod, buksan ito mula sa **{{Settings}} › {{General}} › {{Permissions…}}**.
 - Pinapayagan ng **{{App Management}}** ang Stackvane na palitan ang mga app kapag nag-a-update. Pinapayagan ng **{{Automation}}** na isara ang mga app bago i-update. Sinasabi sa iyo ng **{{Notifications}}** ang mga bagong update.
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - Binubuksan ng bawat button ang tamang pahina sa System Settings. Kapag naka-on na ang pahintulot, may lalabas na berdeng **{{Enabled}}**.
 
 ## Mga tip

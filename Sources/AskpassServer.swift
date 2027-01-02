@@ -55,7 +55,7 @@ final class AskpassServer: @unchecked Sendable {
                 var limit = timeval(tv_sec: 5, tv_usec: 0)   // 連上來卻不說話的，不要一直等
                 setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &limit, socklen_t(MemoryLayout<timeval>.size))
                 var uid: uid_t = 0, gid: gid_t = 0
-                guard getpeereid(c, &uid, &gid) == 0, uid == getuid() else { close(c); continue }
+                guard getpeereid(c, &uid, &gid) == 0, uid == getuid(), Self.isOurs(c) else { close(c); continue }
                 let line = Self.readLine(c)
                 let parts = line.split(separator: " ")
                 var reply = ""
@@ -103,6 +103,30 @@ final class AskpassServer: @unchecked Sendable {
             b[bytes.count] = 0
         }
         return addr
+    }
+
+    /// 對方是不是 Stackvane 自己叫出來的（Stackvane → brew → sudo → 小程式）。
+    /// 代碼寫在 askpass.sh 裡，同一個使用者的其他程式也讀得到，不能只靠代碼，不然它們可以來拿密碼
+    private static func isOurs(_ c: Int32) -> Bool {
+        var pid: pid_t = 0, size = socklen_t(MemoryLayout<pid_t>.size)
+        guard getsockopt(c, SOL_LOCAL, LOCAL_PEERPID, &pid, &size) == 0 else { return false }
+        return descends(pid, from: getpid())
+    }
+
+    static func descends(_ pid: pid_t, from root: pid_t) -> Bool {
+        var p = pid
+        for _ in 0..<32 {
+            if p == root { return true }
+            guard p > 1, let up = parent(p) else { return false }
+            p = up
+        }
+        return false
+    }
+
+    private static func parent(_ pid: pid_t) -> pid_t? {
+        var k = kinfo_proc(), n = MemoryLayout<kinfo_proc>.stride
+        var mib = [CTL_KERN, KERN_PROC, KERN_PROC_PID, pid]
+        return sysctl(&mib, 4, &k, &n, nil, 0) == 0 && n > 0 ? k.kp_eproc.e_ppid : nil
     }
 
     private static func readLine(_ c: Int32) -> String {

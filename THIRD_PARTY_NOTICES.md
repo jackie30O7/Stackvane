@@ -26,7 +26,7 @@ Copyright (c) 2026 jizhi0v0
 
 Developed by Chen Asraf.
 
-- `Resources/OpenUpdaterRecipes` contains a snapshot of the community recipes (135 recipes, 2026-12-22). Newer recipes are downloaded from the OpenUpdater repository at run time.
+- `Resources/OpenUpdaterRecipes` contains a snapshot of the community recipes (715 recipes, 2027-01-02). Newer recipes are downloaded from the OpenUpdater repository at run time.
 - The synchronization in `Sources/RecipeSync.swift` follows the approach of OpenUpdater's `RemoteRecipes.swift`.
 - Changes: Stackvane uses its own recipe reader and only the version lookup. Recipes that need to run a command are not used.
 

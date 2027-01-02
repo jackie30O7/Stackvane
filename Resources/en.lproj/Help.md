@@ -22,7 +22,7 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 
 ## Updating
 - Updates run inside Stackvane with a progress bar.
-- When an update needs your password, Stackvane asks in its own window. The password is never saved.
+- When an update needs your password, Stackvane asks in its own window. It is saved only if you choose **Save in Keychain**.
 - Some apps have to be quit before they can be updated. Stackvane asks you first.
 - Right-click an item and choose **Skip Version …** to stop being told about that version.
 - Choose **Never Show Updates** to hide every update of an item. Undo it under Settings › **Skipped Versions**.
@@ -53,6 +53,7 @@ Stackvane lives in the menu bar. It lists every app and package on your Mac with
 ## Permissions
 - The permission wizard opens the first time you start Stackvane. Open it later from **Settings › General › Permissions…**.
 - **App Management** lets Stackvane replace apps when updating. **Automation** lets it quit apps before updating them. **Notifications** tell you about new updates.
+- **Full Disk Access**: Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.
 - Each button opens the right page in System Settings. Once a permission is on, it shows a green **Enabled**.
 
 ## Tips

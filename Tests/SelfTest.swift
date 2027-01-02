@@ -766,10 +766,48 @@ enum SelfTest {
         // 重要資料
         for f in ["Application Support/Signal/db", "Application Support/Thing/Backups/b", "Application Support/Machines/vm/disk.qcow2", "Containers/a.b.notes/Data/Documents/n.txt", "Containers/a.b.empty/Data/Documents/.DS_Store",
                   "Containers/a.b.empty/Data/tmp", "Group Containers/group.com.docker/x", "Caches/Firefox/c", "Application Support/Plain/config.json", "Preferences/signal/x"] { put("\(L)/" + f, "x") }
-        for f in ["Application Support/Signal", "Application Support/Thing", "Application Support/Machines", "Containers/a.b.notes", "Group Containers/group.com.docker"] { check("keep: \(f)", Keepsakes.holds("\(L)/" + f, p)) }
-        for f in ["Containers/a.b.empty", "Caches/Firefox", "Application Support/Plain", "Preferences/signal"] { check("keep: not \(f)", !Keepsakes.holds("\(L)/" + f, p)) }
-        check("keep: other apps' folders aren't read without permission", !Keepsakes.holds("\(L)/Containers/a.b.notes", p, canRead: false) && Keepsakes.holds("\(L)/Group Containers/group.com.docker", p, canRead: false))
-        check("keep: listed but not selected", !U.Leftover(path: "a", reason: .own, keep: true).preselected && U.Leftover(path: "a", reason: .own).preselected)
+        for f in ["Application Support/Signal", "Application Support/Thing", "Application Support/Machines", "Containers/a.b.notes", "Group Containers/group.com.docker"] { check("keep: \(f)", Keepsakes.check("\(L)/" + f, p) == .found) }
+        for f in ["Containers/a.b.empty", "Caches/Firefox", "Application Support/Plain", "Preferences/signal"] { check("keep: not \(f)", Keepsakes.check("\(L)/" + f, p) == .none) }
+        check("keep: other apps' folders aren't read without permission", Keepsakes.check("\(L)/Containers/a.b.notes", p, canRead: false) == .noAccess && Keepsakes.check("\(L)/Group Containers/group.com.docker", p, canRead: false) == .found)
+        // 看不完、看不到時不能當成沒有重要資料
+        for i in 0..<30 { put("\(L)/Application Support/Crowded/f\(i)", "x") }
+        check("keep: too many files to check is not “nothing found”", Keepsakes.check("\(L)/Application Support/Crowded", p, limit: 29) == .tooMany && Keepsakes.check("\(L)/Application Support/Crowded", p, limit: 30) == .none)
+        put("\(L)/Application Support/Locked/in/x", "x")
+        chmod("\(L)/Application Support/Locked/in", 0)
+        check("keep: a folder that can't be read is not “nothing found”", Keepsakes.check("\(L)/Application Support/Locked", p) == .noAccess)
+        chmod("\(L)/Application Support/Locked/in", 0o755)
+        check("keep: unchecked folders are not selected and say why", [Keepsakes.Verdict.noAccess, .tooMany].allSatisfy { let l = U.Leftover(path: "a", reason: .own, data: $0); return !l.preselected && !l.keep && l.unchecked != nil })
+        check("keep: listed but not selected", !U.Leftover(path: "a", reason: .own, data: .found).preselected && U.Leftover(path: "a", reason: .own).preselected)
+
+        // 中斷的解除安裝：重新打開後接著做
+        let pf = dir + "/pending.json", now = Date()
+        func pending(_ path: String, confirmed: Bool = true) -> PendingUninstall {
+            .init(path: path, name: "x", source: "manual", key: path, version: "1", bundleID: "a.b", leftovers: ["/left"], confirmed: confirmed)
+        }
+        let there: (String) -> Bool = { _ in true }, onlyLeft: (String) -> Bool = { $0 == "/left" }
+        check("resume: app gone, files left: finish it", pending("/a.app").next(exists: onlyLeft) == .carryOn)
+        check("resume: app still there: ask again", pending("/a.app").next(exists: there) == .review)
+        check("resume: never without confirmation", pending("/a.app", confirmed: false).next(exists: onlyLeft) == .drop)
+        check("resume: nothing left", pending("/a.app").next(exists: { _ in false }) == .drop)
+        check("resume: installed again in the meantime", { var q = pending("/a.app"); q.removed = true; return q.next(exists: there) == .drop }())
+        check("resume: too old", pending("/a.app").next(now: now.addingTimeInterval(8 * 86_400), exists: onlyLeft) == .drop)
+        put("\(L)/Caches/stuck/x", "x")
+        var q = pending("/gone.app"); q.leftovers = ["\(L)/Caches/stuck", "\(L)/Caches/moved"]
+        q.save(in: pf); pending("/other.app").save(in: pf)
+        PendingUninstall.finished("/gone.app", .failed(permission: false, password: false), record: "r1", access: false, in: pf)
+        let kept = PendingUninstall.all(in: pf).first { $0.path == "/gone.app" }
+        check("resume: remembers what is left and the record", kept?.removed == true && kept?.record == "r1" && kept?.leftovers == ["\(L)/Caches/stuck"], kept as Any)
+        PendingUninstall.finished("/gone.app", .failed(permission: false, password: false), record: nil, access: true, in: pf)
+        check("resume: doesn't retry forever when access was on", PendingUninstall.all(in: pf).map(\.path) == ["/other.app"])
+        PendingUninstall.finished("/other.app", .done, record: nil, access: true, in: pf)
+        check("resume: forgotten when done", PendingUninstall.all(in: pf).isEmpty && !U.exists(pf))
+        // 接續的部分記在同一份紀錄：可以一起放回去
+        put("\(L)/Caches/first/x", "x")
+        var t2 = tools; t2.load = { U.removal($0, in: dir) }
+        let a1 = U.perform(.init(app: "/gone.app", bundleID: "", brew: nil, leftovers: ["\(L)/Caches/first"]), t2), rec = saved().first { $0.app == "/gone.app" }
+        let a2 = U.perform(.init(app: "/gone.app", bundleID: "", brew: nil, leftovers: ["\(L)/Caches/stuck"], record: rec?.id), t2)
+        check("resume: one record for both parts", a1 == 0 && a2 == 0 && U.removal(rec?.id ?? "", in: dir)?.moves.count == 2)
+        check("resume: both parts can be put back", U.putBack(rec?.id ?? "", tools, in: dir) == 0 && U.exists("\(L)/Caches/first/x") && U.exists("\(L)/Caches/stuck/x"))
 
         // Homebrew 的下載檔
         let c = "\(L)/Caches/Homebrew", h = String(repeating: "a", count: 64), h2 = String(repeating: "b", count: 64)
@@ -999,6 +1037,18 @@ enum SelfTest {
         check("a new round always gets its own answer", replies.allSatisfy { $0 == "second\n" }, replies)
         server.stop()
         check("closed after the round", connect("x 1\n", thenClose: false) == nil)
+        check("only programs Stackvane started get an answer", AskpassServer.descends(getpid(), from: getpid()) && AskpassServer.descends(getpid(), from: getppid()) && !AskpassServer.descends(getppid(), from: getpid()) && !AskpassServer.descends(1, from: getpid()))
+        // 記住密碼
+        MainActor.assumeIsolated {
+            let v = PasswordVault.shared
+            check("password: not saved by default", !v.saved && v.password() == nil)
+            check("password: a wrong one is not saved", !v.save("wrong") && !v.saved)
+            check("password: saved one is used without asking", v.save("right") && v.saved && Runner.shared.testSavedPassword() == "right")
+            PasswordVault.testCorrect = "changed"
+            check("password: forgotten after the login password changes", v.password() == nil && !v.saved)
+            PasswordVault.testCorrect = "right"; v.save("right"); v.forget()
+            check("password: Ask every time deletes it", PasswordVault.testSaved == nil && !v.saved)
+        }
     }
 
     // MARK: fuzz

@@ -132,6 +132,12 @@ python3 -I tools/extract_installomator.py /tmp/inst/fragments/labels /tmp/raw.js
 python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-recipes.json
 ```
 
+Refresh the bundled OpenUpdater recipes before each release, so new users have little to download:
+
+```bash
+python3 tools/update_recipes.py
+```
+
 ## Release
 
 1. Update `VERSION` in `build.sh` and add an entry to `CHANGELOG.md`.

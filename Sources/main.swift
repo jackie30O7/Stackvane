@@ -180,6 +180,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var installWindow: NSWindow?
     private let installModel = InstallModel()
     private var uninstallWindow: NSWindow?
+    private var uninstallModel: UninstallModel?
+    private var resumed = Set<String>()     // 這次打開後已經接續過的
     let permissionsModel = PermissionsModel()
     let viewState = ViewState()
     private var timer: Timer?
@@ -260,10 +262,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { InstallPlace.explain() }
             return
         }
-        // 第一次啟動時打開權限精靈（之後可從設定或面板再打開）
-        if !UserDefaults.standard.bool(forKey: "permissionsWizardShown") {
-            UserDefaults.standard.set(true, forKey: "permissionsWizardShown")
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in self?.openPermissions() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            self?.setUpPermissions()
+            self?.resumeUninstall()
+        }
+    }
+
+    /// 第一次啟動（或新版多了權限）時，自動引導打開所有用得到的權限。
+    /// 打開權限時 macOS 可能要求重新打開 Stackvane：沒做完就從那一步繼續
+    private func setUpPermissions() {
+        let d = UserDefaults.standard, now = 2
+        let unfinished = permissionsModel.savedStep != nil
+        guard unfinished || d.integer(forKey: "permissionsSetup") < now else { return }
+        d.set(now, forKey: "permissionsSetup")
+        openPermissions()
+        permissionsModel.guide()
+    }
+
+    /// 接續中斷的解除安裝
+    private func resumeUninstall() {
+        for p in PendingUninstall.all() where !resumed.contains(p.path) {
+            resumed.insert(p.path)
+            let next = p.next()
+            guard next != .drop, let item = p.item else { PendingUninstall.drop(p.path); continue }
+            guard next == .review else { openUninstall(item, pending: p); return }
+            // 要先有完整的清單，才知道哪些檔案是別的 App 也在用的
+            Task { @MainActor in
+                for _ in 0..<240 where store.loading || store.items.isEmpty { try? await Task.sleep(nanoseconds: 500_000_000) }
+                if !store.loading, let now = store.items.first(where: { $0.path == p.path }) { openUninstall(now, pending: p) }
+            }
+            return
         }
     }
 
@@ -484,7 +512,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// 用 Homebrew 安裝軟體
-    func openUninstall(_ item: Item) {
+    func openUninstall(_ item: Item, pending: PendingUninstall? = nil) {
         guard let path = item.path else { return }
         if uninstallWindow == nil {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 560),
@@ -494,11 +522,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.isReleasedWhenClosed = false
             uninstallWindow = w
             NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: w, queue: .main) { [weak self] _ in
-                Task { @MainActor in self?.uninstallWindow?.contentViewController = nil; self?.updateActivationPolicy() }
+                Task { @MainActor in
+                    self?.uninstallModel?.closed()
+                    self?.uninstallModel = nil
+                    self?.uninstallWindow?.contentViewController = nil
+                    self?.updateActivationPolicy()
+                    self?.resumeUninstall()
+                }
             }
         }
         guard let w = uninstallWindow else { return }
-        let model = UninstallModel(item: item, path: path)
+        uninstallModel?.closed()
+        let model = UninstallModel(item: item, path: path, pending: pending)
+        uninstallModel = model
+        resumed.insert(path)
         w.title = L("Uninstall “%@”", item.name)
         // 放進內容時視窗會先縮小再放大，位置會跑掉：已經開著就留在原位，不然放到螢幕中央
         let old = w.isVisible ? w.frame : nil
@@ -508,7 +545,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         w.makeKeyAndOrderFront(nil)
         updateActivationPolicy()
         NSApp.activate(ignoringOtherApps: true)
-        model.scan()
+        model.begin()
     }
 
     func openInstall(byAuthor: Bool = false) {
@@ -548,7 +585,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             w.isReleasedWhenClosed = false
             permissionsWindow = w
             NotificationCenter.default.publisher(for: NSWindow.willCloseNotification, object: w)
-                .sink { [weak self] _ in self?.permissionsModel.stop() }
+                .sink { [weak self] _ in self?.permissionsModel.stop(); self?.permissionsModel.endGuide() }
                 .store(in: &bag)
         }
         permissionsModel.start()
@@ -610,7 +647,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--put-back"), i + 1 < CommandLi
 if let i = CommandLine.arguments.firstIndex(of: "--leftovers"), i + 1 < CommandLine.arguments.count {
     let a = Array(CommandLine.arguments[(i + 1)...])
     let token = a.count > 1 ? a[1] : CaskIndex.lookup(appPath: a[0], bundleID: nil)?.token
-    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false), token: token) { print("\(f.reason)\(f.keep ? "+keep" : "")\t\(f.why)\t\(f.path)") }
+    for f in Uninstaller.scan(path: a[0], installed: Inventory.collect(sync: false), token: token) { print("\(f.reason)\(f.data == .none ? "" : f.keep ? "+keep" : "+unchecked")\t\(f.why)\t\(f.path)") }
     exit(0)
 }
 

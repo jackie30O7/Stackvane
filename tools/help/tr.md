@@ -22,7 +22,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 
 ## Güncelleme
 - Güncellemeler Stackvane içinde ilerleme çubuğuyla çalışır.
-- Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola asla kaydedilmez.
+- Bir güncelleme parolanızı isterse Stackvane kendi penceresinde sorar. Parola yalnızca **{{Save in Keychain}}** seçeneğini seçerseniz kaydedilir.
 - Bazı uygulamaların güncellenmeden önce kapatılması gerekir. Stackvane önce size sorar.
 - Bir öğeye sağ tıklayıp **{{Skip Version %@}}** seçeneğini seçerseniz o sürüm için artık hatırlatma almazsınız.
 - Bir öğenin tüm güncellemelerini gizlemek için **{{Never Show Updates}}** seçeneğini kullanın. {{Settings}} › **{{Skipped Versions}}** bölümünden geri alabilirsiniz.
@@ -53,6 +53,7 @@ Stackvane menü çubuğunda yaşar. Mac’inizdeki tüm uygulamaları ve paketle
 ## İzinler
 - İzin sihirbazı Stackvane’i ilk açtığınızda açılır. Daha sonra **{{Settings}} › {{General}} › {{Permissions…}}** ile açabilirsiniz.
 - **{{App Management}}**, Stackvane’in güncellerken uygulamaları değiştirmesini sağlar. **{{Automation}}**, güncellemeden önce uygulamaları kapatmasını sağlar. **{{Notifications}}** yeni güncellemeleri bildirir.
+- **{{Full Disk Access}}**: {{Needed to remove everything an app leaves behind. Without it, macOS keeps other apps' data out of reach.}}
 - Her düğme Sistem Ayarları’nda doğru sayfayı açar. İzin açıldığında yeşil **{{Enabled}}** görünür.
 
 ## İpuçları

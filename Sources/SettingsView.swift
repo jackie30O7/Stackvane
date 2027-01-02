@@ -158,6 +158,11 @@ struct SettingsView: View {
                 Toggle(L("Launch at login"), isOn: $model.launchAtLogin)
                 Button(L("Permissions…")) { AppDelegate.shared.openPermissions() }
                 VStack(alignment: .leading, spacing: 3) {
+                    PasswordPicker(vault: PasswordVault.shared)
+                    Text(L("Used only when an update or uninstall needs it, and passed only to macOS (sudo). If you save it, updates and uninstalls you start can use it without asking."))
+                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(alignment: .leading, spacing: 3) {
                     Toggle(L("Use the “stackvane” command in Terminal"), isOn: $model.terminalCommand).disabled(CLI.linkFolder == nil)
                     Text(CLI.linkFolder == nil ? L("Homebrew is not installed. Get it from brew.sh first.") : L("Search, install, update and uninstall from Terminal. Type “stackvane help” to start."))
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)

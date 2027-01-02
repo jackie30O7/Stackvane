@@ -13,7 +13,7 @@ Stackvane is a macOS menu bar app that lists installed apps and packages with th
 - Single inventory of apps, command-line tools and developer packages
 - Update status in the menu bar, with a searchable panel
 - Updates run in the app with progress and a live log
-- One administrator password prompt per update session
+- One administrator password prompt per update session, or save the password in the Keychain
 - Update everything, a selection, or a single item
 - Skipped versions or items, update history, and a warning before major upgrades of paid apps
 - Links to release notes before updating
@@ -64,7 +64,7 @@ Or without Homebrew:
 
 macOS blocks the first launch because the app is signed with a self-signed certificate and is not notarized. To allow it, go to **System Settings > Privacy & Security** and click **Open Anyway**.
 
-On first launch, a setup window lists the permissions Stackvane uses. App Management is required to update Homebrew casks; the others are optional.
+On first launch, a setup wizard takes you through the permissions Stackvane uses. App Management is required to update Homebrew casks, and Full Disk Access to uninstall apps completely; the others are optional.
 
 ### Terminal
 

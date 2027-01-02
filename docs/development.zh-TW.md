@@ -132,6 +132,12 @@ python3 -I tools/extract_installomator.py /tmp/inst/fragments/labels /tmp/raw.js
 python3 -I tools/probe_installomator.py /tmp/raw.json Resources/installomator-recipes.json
 ```
 
+每次發佈前更新內附的 OpenUpdater 食譜，新使用者就不用下載太多檔案：
+
+```bash
+python3 tools/update_recipes.py
+```
+
 ## 發布
 
 1. 更新 `build.sh` 中的 `VERSION`，並在 `CHANGELOG.md` 新增內容。
