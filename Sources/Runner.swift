@@ -192,7 +192,8 @@ final class Runner: ObservableObject {
         }
         // 用管理員身分執行的程式，一般身分停不了：用這一輪的密碼請 sudo 來停
         let pid = String(p.processIdentifier)
-        DispatchQueue.global().async {
+        // 用自己的執行緒：系統共用的佇列可能被背景下載占住，要等很久才輪得到
+        Thread.detachNewThread {
             for cmd in [["/bin/kill", "-TERM", pid], ["/usr/bin/pkill", "-TERM", "-P", pid]] where p.isRunning {
                 _ = Shell.stream(Shell.sudo, ["-S", "-p", "", "--"] + cmd, input: pw, onStart: { _ in }, onLine: { _ in })
                 for _ in 0..<20 where p.isRunning { Thread.sleep(forTimeInterval: 0.1) }

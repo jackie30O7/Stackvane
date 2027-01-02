@@ -85,6 +85,9 @@ enum Shell {
         return ["--connect-timeout", "8", "--proto", "=http,https", "--proto-redir", "=http,https"] + Array(args.dropLast()) + ["--", url]
     }
 
+    /// 逾時和強制結束的計時。不用系統共用的佇列：它被背景工作占滿時，時間到了也不會執行
+    private static let clock = DispatchQueue(label: "stackvane.clock", qos: .userInitiated)
+
     /// 邊讀邊存一個管道的輸出。
     private final class Collector: @unchecked Sendable {
         private let lock = NSLock()
@@ -134,7 +137,7 @@ enum Shell {
         }
         var timedOut = false
         let timer = DispatchWorkItem { timedOut = true; terminateThenKill(p) }
-        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: timer)
+        clock.asyncAfter(deadline: .now() + timeout, execute: timer)
         p.waitUntilExit()
         timer.cancel()
         // 程式結束了，但它留下的背景程式可能還握著管道：最多再等 3 秒，不要永遠卡住
@@ -211,7 +214,7 @@ enum Shell {
         guard p.isRunning else { return }
         p.terminate()
         let pid = p.processIdentifier
-        DispatchQueue.global().asyncAfter(deadline: .now() + grace) {
+        clock.asyncAfter(deadline: .now() + grace) {
             if p.isRunning { kill(pid, SIGKILL) }
         }
     }

@@ -224,6 +224,12 @@ enum SelfTest {
     // MARK: shell
 
     private static func shell() {
+        // 系統共用的佇列被占滿時，逾時也要準時
+        let jam = DispatchSemaphore(value: 0)
+        for _ in 0..<100 { DispatchQueue.global().async { _ = jam.wait(timeout: .now() + 30) } }
+        let t0 = Date(), slow = Shell.run("/bin/sleep", ["20"], timeout: 1)
+        for _ in 0..<100 { jam.signal() }
+        check("a timeout fires while background work is busy", slow.timedOut && Date().timeIntervalSince(t0) < 10, Date().timeIntervalSince(t0))
         var t = Date()
         func secs() -> Double { defer { t = Date() }; return Date().timeIntervalSince(t) }
         let a = Shell.run("/bin/bash", ["-c", "sleep 12 & echo hi"], timeout: 60)
@@ -351,10 +357,15 @@ enum SelfTest {
         wait(10) { r.job(for: "brewCask:K")?.status == .running || asked > 0 }
         check("\"try again later\" isn't a wrong password", asked == 0 && r.job(for: "brewCask:J")?.status != .done, asked)
         spin(1)
+        // 系統共用的佇列被背景工作占滿時（例如正在下載食譜），停止也要馬上有反應
+        let jam = DispatchSemaphore(value: 0), jammed = 100
+        for _ in 0..<jammed { DispatchQueue.global().async { _ = jam.wait(timeout: .now() + 60) } }
+        spin(0.5)
         r.cancel()
         let t2 = Date()
         wait(45) { r.job(for: "brewCask:K")?.status.finished == true }   // 平常 2 秒；沒停成的話要 90 秒才會結束。CI 的機器有時會停頓十幾秒
         let sudoLog = (try? String(contentsOfFile: NSHomeDirectory() + "/sudo.log", encoding: .utf8)) ?? ""
+        for _ in 0..<jammed { jam.signal() }
         check("Stop reaches an update that runs as administrator", sudoLog.contains("pw /bin/kill -TERM") && Date().timeIntervalSince(t2) < 45, "\(Date().timeIntervalSince(t2)) \(sudoLog)")
         wait(20) { !r.running }
         installAndRemove(r)

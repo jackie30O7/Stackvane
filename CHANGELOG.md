@@ -9,6 +9,7 @@ What changed in each version of Stackvane. Stackvane was called 主控 before 2.
 - New: the administrator password can be saved in the Keychain, or asked every time (the default). Change it in the permission wizard or in Settings › General.
 - Fixed: when uninstalling, folders that Stackvane can't look into, or that have too many files to check, are no longer selected as if they held nothing important. Each one says why it wasn't checked.
 - Improved: all current community recipes come with the app, so a new installation finds updates for manually installed apps sooner.
+- Fixed: Stop and timeouts react right away while lookup data is downloading in the background. Before, on Macs with few processor cores, they could wait until the download finished.
 
 ## 2.38.0
 - New: after uninstalling an app, Put Back restores its files from the Trash, in the same window or later in Settings › Update History. An app that Homebrew removed has to be installed again.
@@ -290,6 +291,7 @@ Stackvane 每個版本改了什麼。2.1.0 以前叫「主控」。
 - 新增：管理員密碼可以儲存在鑰匙圈，或每次都詢問（預設）。可以在權限精靈或「設定」›「一般」更改。
 - 修正：解除安裝時，Stackvane 無法查看內容或檔案太多而檢查不完的資料夾，不再當成沒有重要資料而預先勾選，並會說明沒有檢查的原因。
 - 改善：App 內附目前所有的社群食譜，新安裝後能更快查到手動安裝的 App 有沒有更新。
+- 修正：背景正在下載對照資料時，「停止」和逾時會馬上有反應。以前在處理器核心較少的 Mac 上，可能要等下載完才會停。
 
 ## 2.38.0
 - 新增：解除安裝後可以按「放回去」，把檔案從垃圾桶還原；在原視窗，或之後到「設定」›「更新紀錄」都能操作。由 Homebrew 移除的 App 要重新安裝。

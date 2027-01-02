@@ -14,7 +14,7 @@ enum Inventory {
     /// 第一次可能要半分鐘以上，所以 App 裡是先顯示清單、再在背景做這件事
     static func syncData() -> Bool {
         var cask = false, recipes = false
-        DispatchQueue.concurrentPerform(iterations: 2) { i in
+        Shell.parallel(2) { i in      // 可能要下載好幾分鐘，不能占住系統共用的佇列
             if i == 0 { cask = CaskIndex.refreshIfNeeded() } else { recipes = RecipeSync.syncIfNeeded() }
         }
         return cask || recipes
